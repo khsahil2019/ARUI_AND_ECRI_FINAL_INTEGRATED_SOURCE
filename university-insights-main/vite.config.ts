@@ -10,6 +10,10 @@ const apiProxy = {
   target: "http://localhost:4000",
   changeOrigin: true,
   bypass: (req: any) => {
+    // Endpoints that are always API / JSON / PDF should always proxy to backend
+    if (req.url === "/health" || req.url?.startsWith("/health") || req.url?.startsWith("/api/") || req.url?.endsWith(".pdf")) {
+      return undefined;
+    }
     // If it's a browser page navigation request, let Vite/TanStack Start serve the SPA
     if (req.headers?.accept?.includes("text/html")) {
       return req.url;

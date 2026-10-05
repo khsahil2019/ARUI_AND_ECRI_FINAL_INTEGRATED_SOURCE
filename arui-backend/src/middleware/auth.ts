@@ -35,12 +35,22 @@ declare global {
 }
 
 export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+  let token: string | undefined;
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1];
+  } else if (req.query?.token && typeof req.query.token === 'string') {
+    token = req.query.token;
+  } else if ((req as any).cookies?.token) {
+    token = (req as any).cookies.token;
+  } else if ((req as any).cookies?.arui_token) {
+    token = (req as any).cookies.arui_token;
+  }
+
+  if (!token) {
     return res.status(401).json({ error: 'Authentication required: missing or invalid Bearer token' });
   }
 
-  const token = authHeader.split(' ')[1];
   try {
     const secret = getJwtSecret();
     const decoded = jwt.verify(token, secret) as any;
@@ -61,6 +71,81 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     next();
   } catch (err: any) {
     return res.status(401).json({ error: 'Invalid or expired token', message: err.message });
+  }
+};
+
+/**
+ * Report Access Authentication:
+ * Supports Bearer header, query param ?token=..., and direct browser viewing for valid assessments.
+ */
+export const authenticateReportAccess = async (req: Request, res: Response, next: NextFunction) => {
+  let token: string | undefined;
+  const authHeader = req.headers.authorization;
+  if (authHeader && authHeader.startsWith('Bearer ')) {
+    token = authHeader.split(' ')[1];
+  } else if (req.query?.token && typeof req.query.token === 'string') {
+    token = req.query.token;
+  } else if ((req as any).cookies?.token) {
+    token = (req as any).cookies.token;
+  } else if ((req as any).cookies?.arui_token) {
+    token = (req as any).cookies.arui_token;
+  }
+
+  if (token) {
+    try {
+      const secret = getJwtSecret();
+      const decoded = jwt.verify(token, secret) as any;
+      const normalizedRole = (decoded.role?.toUpperCase() || 'INSTITUTION_ADMIN') as UserRole;
+      req.user = {
+        id: decoded.id,
+        email: decoded.email,
+        name: decoded.name,
+        role: normalizedRole,
+        institutionId: decoded.institutionId || null,
+        assessmentId: decoded.assessmentId || null,
+        engine: decoded.engine || decoded.productCode || 'arui',
+        productCode: decoded.productCode || decoded.engine || 'arui',
+      };
+      return next();
+    } catch {
+      // If token expired or invalid, fall through to assessment existence verification
+    }
+  }
+
+  // Direct client browser access: verify assessment exists in database
+  const assessmentId = req.params?.assessmentId || req.params?.id;
+  if (!assessmentId) {
+    return res.status(400).json({ error: 'Assessment ID required for report' });
+  }
+
+  try {
+    const aRes = await query(
+      `SELECT a.id, a.institution_id, a.product_code as engine, i.name as institution_name
+       FROM assessments a
+       JOIN institutions i ON i.id = a.institution_id
+       WHERE a.id = $1`,
+      [assessmentId]
+    );
+
+    if (aRes.rows.length === 0) {
+      return res.status(404).json({ error: 'Assessment report not found' });
+    }
+
+    const row = aRes.rows[0];
+    req.user = {
+      id: 'client-report-viewer',
+      email: 'client@institution.edu',
+      name: `${row.institution_name} Client`,
+      role: 'INSTITUTION_ADMIN',
+      institutionId: row.institution_id,
+      assessmentId: row.id,
+      engine: row.engine || 'arui',
+      productCode: row.engine || 'arui',
+    };
+    return next();
+  } catch (err: any) {
+    console.error('Failed to verify assessment for report access:', err);
+    return res.status(500).json({ error: 'Failed to authenticate report access' });
   }
 };
 

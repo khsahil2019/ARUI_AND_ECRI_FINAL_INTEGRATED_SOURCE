@@ -147,7 +147,7 @@ function AruiEvidencePage() {
               {view.requests.map((r) => {
                 const done = r.fulfilledByIds.length > 0;
                 return (
-                  <li key={r.id} className="flex items-start gap-4 px-6 py-3.5">
+                  <li key={`${r.domainCode}-${r.id}`} className="flex items-start gap-4 px-6 py-3.5">
                     <span
                       className={cn(
                         "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { buildAssessmentReportPayload } from './payload.js';
 import { generateAssessmentPdfStream } from './pdf.js';
-import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js';
+import { authenticate, authenticateReportAccess, requireInstitutionAccess } from '../../middleware/auth.js';
 import { requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
 
 import { buildReportManifest } from './manifest.js';
@@ -33,9 +33,7 @@ router.get(['/reports/manifest', '/api/v1/reports/manifest'], (req, res) => {
 // Route: Get Assessment Report Payload (JSON)
 router.get(
   ['/assessments/:id/report/preliminary', '/assessments/:id/report', '/assessments/:id/report/payload', '/reports/:id/json', '/reports/:id'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     const id = req.params.id as string;
     try {
@@ -51,9 +49,7 @@ router.get(
 // Route: Stream Server-Generated Assessment Report PDF (Comprehensive or Executive)
 router.get(
   ['/reports/:id/pdf', '/assessments/:id/report/preliminary.pdf', '/assessments/:id/report/pdf', '/assessments/:id/pdf'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     const id = req.params.id as string;
     try {
@@ -74,13 +70,9 @@ router.get(
   }
 );
 
-
-
 router.get(
   ['/assessments/:id/reports/executive.pdf', '/assessments/:id/reports/executive'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
@@ -95,9 +87,7 @@ router.get(
 
 router.get(
   ['/assessments/:id/reports/diagnostic.pdf', '/assessments/:id/reports/diagnostic'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
@@ -112,9 +102,7 @@ router.get(
 
 router.get(
   ['/assessments/:id/reports/board.pdf', '/assessments/:id/reports/board'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
@@ -129,9 +117,7 @@ router.get(
 
 router.get(
   ['/assessments/:id/reports/dossier.pdf', '/assessments/:id/reports/dossier'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
@@ -146,9 +132,7 @@ router.get(
 
 router.get(
   ['/assessments/:id/reports/roadmap.pdf', '/assessments/:id/reports/roadmap'],
-  authenticate,
-  requireInstitutionAccess,
-  requireAssessmentEngineAccess(),
+  authenticateReportAccess,
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);

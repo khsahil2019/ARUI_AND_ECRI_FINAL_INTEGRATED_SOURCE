@@ -16,13 +16,16 @@ const kindLabel: Record<EvidenceKind, string> = {
 };
 
 export const evidenceStatusTone: Record<
-  EvidenceSubmissionStatus,
+  string,
   { tone: "neutral" | "blue" | "teal" | "amber" | "rose"; label: string }
 > = {
   draft: { tone: "neutral", label: "Draft" },
   submitted: { tone: "blue", label: "Submitted" },
   under_review: { tone: "amber", label: "Under review" },
   accepted: { tone: "teal", label: "Supporting assessment" },
+  verified: { tone: "teal", label: "Verified & Audited" },
+  reviewed: { tone: "teal", label: "Reviewed" },
+  approved: { tone: "teal", label: "Approved" },
   returned: { tone: "rose", label: "Returned" },
 };
 
@@ -46,11 +49,15 @@ interface EvidenceCardProps {
 }
 
 export function EvidenceCard({ item, selected, onSelect, actions, className }: EvidenceCardProps) {
-  const Icon = kindIcon[item.kind];
-  const st = evidenceStatusTone[item.status];
+  const Icon = kindIcon[item.kind] || FileText;
+  const statusKey = (item.status || "draft").toLowerCase();
+  const st = evidenceStatusTone[statusKey] || {
+    tone: "teal" as const,
+    label: item.status ? item.status.replace(/_/g, " ") : "Submitted",
+  };
   const period = formatPeriod(item);
-  const supports = item.confirmedSupports.length ? item.confirmedSupports : item.proposedSupports;
-  const confirmed = item.confirmedSupports.length > 0;
+  const supports = item.confirmedSupports?.length ? item.confirmedSupports : (item.proposedSupports || []);
+  const confirmed = (item.confirmedSupports?.length ?? 0) > 0;
   return (
     <article
       role={onSelect ? "button" : undefined}

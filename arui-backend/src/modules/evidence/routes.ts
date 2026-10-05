@@ -83,7 +83,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
         proposedSupports: links,
         confirmedSupports: row.status === 'REVIEWED' ? links : [],
         fulfilsRequestIds: ['req-01'],
-        status: row.status ? row.status.toLowerCase() : 'draft',
+        status: row.status ? (['VERIFIED', 'REVIEWED', 'ACCEPTED'].includes(row.status.toUpperCase()) ? 'accepted' : row.status.toLowerCase()) : 'draft',
         addedAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString(),
       });
     }
@@ -100,7 +100,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
     );
 
     const requests = reqsRes.rows.map((r: any) => ({
-      id: r.code || r.id,
+      id: `${r.domain_code}-${r.code || r.id}`,
       domainCode: r.domain_code,
       domainName: r.domain_name || `Domain ${r.domain_code}`,
       label: r.title,
