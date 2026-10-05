@@ -1,0 +1,55 @@
+[
+  {
+    "productCode": "ecri",
+    "code": "ECRI_EMPLOYABILITY_EXCELLENCE",
+    "name": "ECRI Employability Excellence Badge",
+    "meaning": "Awarded to institutions demonstrating Level 4+ maturity across Employer Demand, Industry Curriculum, and Outcome Quality.",
+    "difficulty": "Platinum",
+    "criteriaJson": {
+      "minScore": 85.0,
+      "minDimensionsLevel4": 8
+    },
+    "requirementsJson": {
+      "evidenceVerified": true,
+      "zeroAntiGamingFlags": true
+    },
+    "awardRule": "Overall Score >= 85.0 and D10 Employment Outcome >= Level 4",
+    "validityMonths": 24,
+    "icon": "award"
+  },
+  {
+    "productCode": "ecri",
+    "code": "ECRI_INDUSTRY_ALIGNED_CURRICULUM",
+    "name": "Industry-Aligned Curriculum Pioneer",
+    "meaning": "Recognizes exceptional co-design, experiential learning, and employer advisory governance.",
+    "difficulty": "Gold",
+    "criteriaJson": {
+      "minD03Score": 80.0,
+      "minD04Score": 80.0
+    },
+    "requirementsJson": {
+      "advisoryMinutesProvided": true
+    },
+    "awardRule": "D03 >= 80% and D04 >= 80%",
+    "validityMonths": 12,
+    "icon": "book-open"
+  },
+  {
+    "productCode": "ecri",
+    "code": "ECRI_CAREER_ADAPTABILITY_LEADER",
+    "name": "Career Readiness & Adaptability Benchmark",
+    "meaning": "Awarded for outstanding digital readiness, human capability development, and lifelong employability tracking.",
+    "difficulty": "Gold",
+    "criteriaJson": {
+      "minD06Score": 80.0,
+      "minD07Score": 80.0,
+      "minD11Score": 80.0
+    },
+    "requirementsJson": {
+      "alumniTrackingActive": true
+    },
+    "awardRule": "D06 >= 80%, D07 >= 80%, and D11 >= 80%",
+    "validityMonths": 12,
+    "icon": "shield-check"
+  }
+]
