@@ -1,9 +1,16 @@
 import { chromium } from 'playwright';
-import path from 'path';
-import fs from 'fs';
+import path from 'node:path';
+import fs from 'node:fs';
+import process from 'node:process';
 
 const BASE_URL = 'http://localhost:8080';
-const TARGET_FOLDER = path.resolve(process.cwd(), '..', 'sample_full_screenshots');
+
+// Robust root directory resolution whether run from arui-backend or project root
+const workspaceRoot = process.cwd().endsWith('arui-backend')
+  ? path.resolve(process.cwd(), '..')
+  : process.cwd();
+
+const TARGET_FOLDER = path.resolve(workspaceRoot, 'sample_full_screenshots');
 const ARTIFACT_FOLDER = '/Users/sahilkhan/.gemini/antigravity-ide/brain/a02a8bc1-4485-4554-9bc7-79cbe3f35950/sample_full_screenshots';
 
 // Ensure output directories exist
@@ -83,8 +90,9 @@ async function captureAllLongScreenshots() {
       const sizeKb = Math.round(stats.size / 1024);
       console.log(`   ✅ Success (${sizeKb} KB)`);
       successCount++;
-    } catch (err: any) {
-      console.error(`   ❌ Failed to capture ${item.path}:`, err.message);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error(`   ❌ Failed to capture ${item.path}:`, msg);
     }
   }
 
