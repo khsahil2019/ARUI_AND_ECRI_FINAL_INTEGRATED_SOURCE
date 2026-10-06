@@ -10,7 +10,8 @@ export const Route = createFileRoute("/ecri")({
     if (
       location.pathname === "/ecri" ||
       location.pathname === "/ecri/" ||
-      location.pathname.startsWith("/ecri/login")
+      location.pathname.startsWith("/ecri/login") ||
+      location.pathname.startsWith("/ecri/sample")
     ) {
       return {};
     }
@@ -32,7 +33,11 @@ function EcriLayout() {
   const session = (ctx as any)?.session;
   const assessmentId = (ctx as any)?.assessmentId;
   const isPublic =
-    pathname === "/ecri" || pathname === "/ecri/" || pathname.startsWith("/ecri/login") || !session;
+    pathname === "/ecri" ||
+    pathname === "/ecri/" ||
+    pathname.startsWith("/ecri/login") ||
+    pathname.startsWith("/ecri/sample") ||
+    !session;
 
   const status = useQuery({
     ...queries.status(assessmentId || ""),
