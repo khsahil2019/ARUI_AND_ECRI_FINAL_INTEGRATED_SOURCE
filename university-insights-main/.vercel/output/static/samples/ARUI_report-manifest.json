@@ -1,0 +1,31 @@
+{
+  "product": "ARUI",
+  "methodologyVersion": "ARUI v4.0",
+  "institution": "Metropolitan Apex University",
+  "synthetic": true,
+  "assessmentId": "ARUI-DEMO-2026-001",
+  "overallScore": 75.8,
+  "reports": [
+    {
+      "file": "ARUI_Sample_Executive_Intelligence_Report.pdf",
+      "reportType": "ARUI_Sample_Executive_Intelligence_Report"
+    },
+    {
+      "file": "ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf",
+      "reportType": "ARUI_Sample_Detailed_143_Metric_Diagnostic"
+    },
+    {
+      "file": "ARUI_Sample_Board_Scorecard.pdf",
+      "reportType": "ARUI_Sample_Board_Scorecard"
+    },
+    {
+      "file": "ARUI_Sample_Evidence_Integrity_Dossier.pdf",
+      "reportType": "ARUI_Sample_Evidence_Integrity_Dossier"
+    },
+    {
+      "file": "ARUI_Sample_Transformation_Roadmap.pdf",
+      "reportType": "ARUI_Sample_Transformation_Roadmap"
+    }
+  ],
+  "publicProfile": "ARUI_Institutional_Profile.html"
+}

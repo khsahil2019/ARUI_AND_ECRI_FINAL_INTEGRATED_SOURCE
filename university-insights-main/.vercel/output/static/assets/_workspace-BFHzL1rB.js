@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";import{t}from"./useQuery-DaJutJWW.js";import{I as n,Rt as r,mt as i,pt as a,z as o}from"./index-kS8oiigx.js";var s=e();function c(){let{session:e,assessmentId:c}=a.useRouteContext(),l=t(i.status(c));return(0,s.jsx)(n,{session:e,nav:o,navLabel:`Workspace`,status:l.data??null,children:(0,s.jsx)(r,{})})}export{c as component};
