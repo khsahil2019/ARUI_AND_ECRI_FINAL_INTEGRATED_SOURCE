@@ -49,6 +49,7 @@ import { Route as WorkspaceAssessmentDomainRouteImport } from './routes/_workspa
 import { Route as AruiAssessmentIndexRouteImport } from './routes/arui.assessment.index'
 import { Route as AruiAssessmentDomainRouteImport } from './routes/arui.assessment.$domain'
 import { Route as AruiSampleIndexRouteImport } from './routes/arui.sample.index'
+import { Route as AruiSampleAssessorRouteImport } from './routes/arui.sample.assessor'
 import { Route as AruiSampleContinuousRouteImport } from './routes/arui.sample.continuous'
 import { Route as AruiSampleDomainsRouteImport } from './routes/arui.sample.domains'
 import { Route as AruiSampleFlowRouteImport } from './routes/arui.sample.flow'
@@ -275,6 +276,11 @@ const AruiSampleIndexRoute = AruiSampleIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AruiSampleRoute,
 } as any)
+const AruiSampleAssessorRoute = AruiSampleAssessorRouteImport.update({
+  id: '/assessor',
+  path: '/assessor',
+  getParentRoute: () => AruiSampleRoute,
+} as any)
 const AruiSampleContinuousRoute = AruiSampleContinuousRouteImport.update({
   id: '/continuous',
   path: '/continuous',
@@ -433,6 +439,7 @@ export interface FileRoutesByFullPath {
   '/ecri/': typeof EcriIndexRoute
   '/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
   '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
+  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
   '/arui/sample/continuous': typeof AruiSampleContinuousRoute
   '/arui/sample/domains': typeof AruiSampleDomainsRoute
   '/arui/sample/flow': typeof AruiSampleFlowRoute
@@ -492,6 +499,7 @@ export interface FileRoutesByTo {
   '/ecri': typeof EcriIndexRoute
   '/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
   '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
+  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
   '/arui/sample/continuous': typeof AruiSampleContinuousRoute
   '/arui/sample/domains': typeof AruiSampleDomainsRoute
   '/arui/sample/flow': typeof AruiSampleFlowRoute
@@ -559,6 +567,7 @@ export interface FileRoutesById {
   '/ecri/': typeof EcriIndexRoute
   '/_workspace/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
   '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
+  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
   '/arui/sample/continuous': typeof AruiSampleContinuousRoute
   '/arui/sample/domains': typeof AruiSampleDomainsRoute
   '/arui/sample/flow': typeof AruiSampleFlowRoute
@@ -626,6 +635,7 @@ export interface FileRouteTypes {
     | '/ecri/'
     | '/assessment/$domain'
     | '/arui/assessment/$domain'
+    | '/arui/sample/assessor'
     | '/arui/sample/continuous'
     | '/arui/sample/domains'
     | '/arui/sample/flow'
@@ -685,6 +695,7 @@ export interface FileRouteTypes {
     | '/ecri'
     | '/assessment/$domain'
     | '/arui/assessment/$domain'
+    | '/arui/sample/assessor'
     | '/arui/sample/continuous'
     | '/arui/sample/domains'
     | '/arui/sample/flow'
@@ -751,6 +762,7 @@ export interface FileRouteTypes {
     | '/ecri/'
     | '/_workspace/assessment/$domain'
     | '/arui/assessment/$domain'
+    | '/arui/sample/assessor'
     | '/arui/sample/continuous'
     | '/arui/sample/domains'
     | '/arui/sample/flow'
@@ -1073,6 +1085,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AruiSampleIndexRouteImport
       parentRoute: typeof AruiSampleRoute
     }
+    '/arui/sample/assessor': {
+      id: '/arui/sample/assessor'
+      path: '/assessor'
+      fullPath: '/arui/sample/assessor'
+      preLoaderRoute: typeof AruiSampleAssessorRouteImport
+      parentRoute: typeof AruiSampleRoute
+    }
     '/arui/sample/continuous': {
       id: '/arui/sample/continuous'
       path: '/continuous'
@@ -1271,6 +1290,7 @@ const WorkspaceRouteWithChildren = WorkspaceRoute._addFileChildren(
 )
 
 interface AruiSampleRouteChildren {
+  AruiSampleAssessorRoute: typeof AruiSampleAssessorRoute
   AruiSampleContinuousRoute: typeof AruiSampleContinuousRoute
   AruiSampleDomainsRoute: typeof AruiSampleDomainsRoute
   AruiSampleFlowRoute: typeof AruiSampleFlowRoute
@@ -1285,6 +1305,7 @@ interface AruiSampleRouteChildren {
 }
 
 const AruiSampleRouteChildren: AruiSampleRouteChildren = {
+  AruiSampleAssessorRoute: AruiSampleAssessorRoute,
   AruiSampleContinuousRoute: AruiSampleContinuousRoute,
   AruiSampleDomainsRoute: AruiSampleDomainsRoute,
   AruiSampleFlowRoute: AruiSampleFlowRoute,

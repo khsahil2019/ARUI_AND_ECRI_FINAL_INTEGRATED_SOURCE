@@ -37,7 +37,6 @@ export default defineConfig({
         "/methodology": apiProxy,
         "/assessor": apiProxy,
         "/reports": apiProxy,
-        "/arui": apiProxy,
         "/evidence": apiProxy,
         "/questions": apiProxy,
         "/profile": apiProxy,
