@@ -298,17 +298,17 @@ export async function seed() {
       [
         ecriVersionId,
         q.domainCode,
-        q.code,
-        q.cardCode,
+        q.code || q.questionCode || q.id,
+        q.cardCode || null,
         q.prompt,
         q.displayPrompt || q.prompt,
         q.whatWeAreAsking || null,
         q.whatShouldIProvide || null,
         JSON.stringify(q.evidenceExamples || []),
         q.whyThisMatters || null,
-        q.inputType,
-        q.presentationKind,
-        q.role,
+        q.inputType || 'single',
+        q.presentationKind || 'single_choice',
+        q.role || 'Diagnostic',
         JSON.stringify(q.options || []),
         i + 1
       ]
