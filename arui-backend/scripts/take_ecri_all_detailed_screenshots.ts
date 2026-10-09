@@ -3,14 +3,16 @@ import path from 'node:path';
 import fs from 'node:fs';
 import process from 'node:process';
 
-const BASE_URL = 'http://localhost:8080';
+declare const window: any;
+
+const BASE_URL = process.env.BASE_URL || 'http://localhost:8080';
 
 const workspaceRoot = process.cwd().endsWith('arui-backend')
   ? path.resolve(process.cwd(), '..')
   : process.cwd();
 
 const TARGET_FOLDER = path.resolve(workspaceRoot, 'sample_full_screenshots');
-const ARTIFACT_FOLDER = '/Users/sahilkhan/.gemini/antigravity-ide/brain/a02a8bc1-4485-4554-9bc7-79cbe3f35950/sample_full_screenshots';
+const ARTIFACT_FOLDER = process.env.ARTIFACT_FOLDER || '/Users/sahilkhan/.gemini/antigravity-ide/brain/a02a8bc1-4485-4554-9bc7-79cbe3f35950/sample_full_screenshots';
 
 for (const dir of [TARGET_FOLDER, ARTIFACT_FOLDER]) {
   if (!fs.existsSync(dir)) {

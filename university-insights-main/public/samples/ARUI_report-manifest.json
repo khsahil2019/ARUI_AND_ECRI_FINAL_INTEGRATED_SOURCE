@@ -2,30 +2,84 @@
   "product": "ARUI",
   "methodologyVersion": "ARUI v4.0",
   "institution": "Metropolitan Apex University",
-  "synthetic": true,
   "assessmentId": "ARUI-DEMO-2026-001",
   "overallScore": 75.8,
+  "synthetic": true,
   "reports": [
     {
-      "file": "ARUI_Sample_Executive_Intelligence_Report.pdf",
-      "reportType": "ARUI_Sample_Executive_Intelligence_Report"
+      "reportId": "RPT-ARUI-EXEC-001",
+      "reportType": "EXECUTIVE",
+      "title": "ARUI Executive Intelligence Report",
+      "filename": "ARUI_Sample_Executive_Intelligence_Report.pdf",
+      "pageCount": 20,
+      "fileSizeBytes": 67200,
+      "generatedAt": "2026-10-08T17:58:13.017Z",
+      "institution": "Metropolitan Apex University",
+      "assessmentId": "ARUI-DEMO-2026-001",
+      "methodologyVersion": "ARUI v4.0",
+      "overallScore": 75.8,
+      "audience": "Vice-Chancellor & Executive Leadership",
+      "publicUrl": "/samples/ARUI_Sample_Executive_Intelligence_Report.pdf"
     },
     {
-      "file": "ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf",
-      "reportType": "ARUI_Sample_Detailed_143_Metric_Diagnostic"
+      "reportId": "RPT-ARUI-DET-002",
+      "reportType": "DETAILED_143_METRIC",
+      "title": "ARUI Detailed 143-Metric Diagnostic",
+      "filename": "ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf",
+      "pageCount": 14,
+      "fileSizeBytes": 39745,
+      "generatedAt": "2026-10-08T17:58:13.050Z",
+      "institution": "Metropolitan Apex University",
+      "assessmentId": "ARUI-DEMO-2026-001",
+      "methodologyVersion": "ARUI v4.0",
+      "overallScore": 75.8,
+      "audience": "Academic leaders, deans and programme owners",
+      "publicUrl": "/samples/ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf"
     },
     {
-      "file": "ARUI_Sample_Board_Scorecard.pdf",
-      "reportType": "ARUI_Sample_Board_Scorecard"
+      "reportId": "RPT-ARUI-BRD-003",
+      "reportType": "BOARD_SCORECARD",
+      "title": "ARUI Board & Leadership Scorecard",
+      "filename": "ARUI_Sample_Board_Scorecard.pdf",
+      "pageCount": 4,
+      "fileSizeBytes": 11407,
+      "generatedAt": "2026-10-08T17:58:13.058Z",
+      "institution": "Metropolitan Apex University",
+      "assessmentId": "ARUI-DEMO-2026-001",
+      "methodologyVersion": "ARUI v4.0",
+      "overallScore": 75.8,
+      "audience": "Board, Council and senior leadership",
+      "publicUrl": "/samples/ARUI_Sample_Board_Scorecard.pdf"
     },
     {
-      "file": "ARUI_Sample_Evidence_Integrity_Dossier.pdf",
-      "reportType": "ARUI_Sample_Evidence_Integrity_Dossier"
+      "reportId": "RPT-ARUI-EVI-004",
+      "reportType": "EVIDENCE_DOSSIER",
+      "title": "ARUI Evidence & Integrity Dossier",
+      "filename": "ARUI_Sample_Evidence_Integrity_Dossier.pdf",
+      "pageCount": 4,
+      "fileSizeBytes": 11385,
+      "generatedAt": "2026-10-08T17:58:13.065Z",
+      "institution": "Metropolitan Apex University",
+      "assessmentId": "ARUI-DEMO-2026-001",
+      "methodologyVersion": "ARUI v4.0",
+      "overallScore": 75.8,
+      "audience": "Quality, governance and evidence owners",
+      "publicUrl": "/samples/ARUI_Sample_Evidence_Integrity_Dossier.pdf"
     },
     {
-      "file": "ARUI_Sample_Transformation_Roadmap.pdf",
-      "reportType": "ARUI_Sample_Transformation_Roadmap"
+      "reportId": "RPT-ARUI-RDM-005",
+      "reportType": "TRANSFORMATION_ROADMAP",
+      "title": "ARUI Transformation Roadmap",
+      "filename": "ARUI_Sample_Transformation_Roadmap.pdf",
+      "pageCount": 4,
+      "fileSizeBytes": 10981,
+      "generatedAt": "2026-10-08T17:58:13.072Z",
+      "institution": "Metropolitan Apex University",
+      "assessmentId": "ARUI-DEMO-2026-001",
+      "methodologyVersion": "ARUI v4.0",
+      "overallScore": 75.8,
+      "audience": "Transformation and institutional leadership",
+      "publicUrl": "/samples/ARUI_Sample_Transformation_Roadmap.pdf"
     }
-  ],
-  "publicProfile": "ARUI_Institutional_Profile.html"
+  ]
 }

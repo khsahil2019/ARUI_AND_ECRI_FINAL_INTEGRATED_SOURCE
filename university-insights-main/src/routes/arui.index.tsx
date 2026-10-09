@@ -1127,13 +1127,24 @@ function AruiPublicExperiencePage() {
                       Generated deterministically from one canonical institutional evaluation.
                     </p>
                   </div>
-                  <Link
-                    to="/arui/sample/reports"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:underline"
-                  >
-                    <span>View all sample PDFs</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href="/samples/ARUI_Sample_Assessment_Report.pdf"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-teal/40 bg-teal/10 px-3 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal hover:text-white"
+                    >
+                      <Download className="size-3.5" />
+                      <span>ARUI Sample Assessment Report</span>
+                    </a>
+                    <Link
+                      to="/arui/sample/reports"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:underline"
+                    >
+                      <span>View all sample PDFs</span>
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
