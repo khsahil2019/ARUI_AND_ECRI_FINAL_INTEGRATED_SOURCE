@@ -143,44 +143,55 @@ function computePosition(list: any[], prompt: any, responseMap: Record<string, a
 router.get('/assessments/:id/screening', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
   const { id } = req.params;
   try {
+    const productRes = await query(`SELECT product_code, methodology_version_id FROM assessments WHERE id = $1`, [id]);
+    if (productRes.rows.length === 0) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const productCode = String(productRes.rows[0]?.product_code || '').toLowerCase();
+    const methodologyVersionId = productRes.rows[0]?.methodology_version_id;
+    const isEcri = productCode === 'ecri';
+
     let qRes = await query(
       `SELECT q.* FROM questions q
-       JOIN assessments a ON a.id = $1
-       WHERE (q.methodology_version_id = a.methodology_version_id OR q.methodology_version_id IS NULL)
+       WHERE q.methodology_version_id = $1
          AND q.role = 'Screening'
        ORDER BY q.domain_code, q.sort_order LIMIT 30`,
-      [id]
+      [methodologyVersionId]
     );
 
     if (qRes.rows.length === 0) {
       // Fallback for ARUI v4.0 where pulse questions are the primary domain diagnostic anchors (e.g. Q01 per domain)
       qRes = await query(
         `SELECT DISTINCT ON (q.domain_code) q.* FROM questions q
-         JOIN assessments a ON a.id = $1
-         WHERE (q.methodology_version_id = a.methodology_version_id OR q.methodology_version_id IS NULL)
+         WHERE q.methodology_version_id = $1
          ORDER BY q.domain_code, q.sort_order ASC, q.code ASC`,
-        [id]
+        [methodologyVersionId]
       );
     }
 
-    // Fetch existing responses
-    const rRes = await query(`SELECT * FROM assessment_responses WHERE assessment_id = $1`, [id]);
-    const responses = rRes.rows.map((r) => ({
-      promptId: r.prompt_id,
-      state: r.state,
-      value: r.response_value_json,
-      note: r.notes || undefined,
-      notApplicableRationale: undefined,
-      updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
-    }));
-
-    const productRes = await query(`SELECT product_code FROM assessments WHERE id = $1`, [id]);
-    const productCode = String(productRes.rows[0]?.product_code || '').toLowerCase();
     const prompts = qRes.rows.map((q) => mapQuestionToPrompt(q, 'screening', undefined, productCode));
-    const respondedIds = new Set(responses.map((r) => r.promptId));
+    const promptIdSet = new Set(prompts.map((p) => p.id));
+
+    // Fetch existing responses strictly for prompts in this screening prompt set
+    const rRes = await query(`SELECT * FROM assessment_responses WHERE assessment_id = $1`, [id]);
+    const responses = rRes.rows
+      .filter((r) => promptIdSet.has(r.prompt_id))
+      .map((r) => ({
+        promptId: r.prompt_id,
+        state: r.state,
+        value: r.response_value_json,
+        note: r.notes || undefined,
+        notApplicableRationale: undefined,
+        updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
+      }));
+
+    const respondedIds = new Set(
+      responses
+        .filter((r) => r.state === 'answered' || (r.value !== null && r.value !== undefined))
+        .map((r) => r.promptId)
+    );
     const complete = prompts.length > 0 && prompts.every((p) => respondedIds.has(p.id));
 
-    const isEcri = String(productRes.rows[0]?.product_code || '').toLowerCase() === 'ecri';
     return res.json({
       title: isEcri ? 'Institutional Employability Pulse' : 'Institutional Pulse',
       intro: isEcri
@@ -189,8 +200,10 @@ router.get('/assessments/:id/screening', authenticate, requireInstitutionAccess,
       prompts,
       responses,
       earlySignal: {
-        title: 'Initial Strategic Baseline Signal',
-        body: 'Initial institutional signals indicate emerging awareness and strategic priority alignment across executive leadership and academic faculties.',
+        title: isEcri ? 'Initial Employability Baseline Signal' : 'Initial Strategic Baseline Signal',
+        body: isEcri
+          ? 'Initial institutional signals indicate early curriculum alignment and employer partnership baseline.'
+          : 'Initial institutional signals indicate emerging awareness and strategic priority alignment across executive leadership and academic faculties.',
       },
       complete,
     });
@@ -209,7 +222,7 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
     const domainQuestionsRes = await query(
       `SELECT q.* FROM questions q
        JOIN assessments a ON a.id = $1
-       WHERE (q.methodology_version_id = a.methodology_version_id OR q.methodology_version_id IS NULL)
+       WHERE q.methodology_version_id = a.methodology_version_id
          AND q.domain_code = $2
        ORDER BY q.sort_order ASC, q.code ASC`,
       [id, code]
@@ -319,7 +332,7 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
     const domainQuestionsRes = await query(
       `SELECT q.* FROM questions q
        JOIN assessments a ON a.id = $1
-       WHERE (q.methodology_version_id = a.methodology_version_id OR q.methodology_version_id IS NULL)
+       WHERE q.methodology_version_id = a.methodology_version_id
          AND q.domain_code = $2
        ORDER BY q.sort_order ASC, q.code ASC`,
       [id, code]

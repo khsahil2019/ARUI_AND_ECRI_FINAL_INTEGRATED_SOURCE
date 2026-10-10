@@ -17,10 +17,10 @@ export const Route = createFileRoute("/arui/login")({
   },
   head: () => ({
     meta: [
-      { title: "ARUI Engine Sign In — AI Resilient University Index" },
+      { title: "MIRA — Institutional AI Resilience Index | Sign In" },
       {
         name: "description",
-        content: "Sign in to your institution's AI Resilience assessment workspace.",
+        content: "Sign in to MIRA — Institutional AI Resilience Index workspace.",
       },
     ],
   }),
@@ -64,14 +64,13 @@ function AruiLoginPage() {
         <Wordmark inverse engine="arui" />
         <div className="max-w-md">
           <span className="rounded bg-navy/30 px-2.5 py-1 text-[11px] font-bold text-sidebar-primary uppercase tracking-wider">
-            ARUI Framework Engine
+            MIRA Assessment Engine
           </span>
           <h1 className="mt-5 text-4xl leading-[1.12] text-sidebar-primary">
-            A whole-institution reading of AI readiness and transformation.
+            Institutional AI resilience and intelligence.
           </h1>
           <p className="mt-6 text-[15px] leading-relaxed text-sidebar-foreground/70">
-            Evaluating 11 Domains, 143 Capabilities and 143 Metrics with context-calibrated maturity
-            baselines and verifiable audit evidence.
+            AI resilience and institutional intelligence for universities, colleges and other higher education institutions across 11 critical domains and 143 metrics.
           </p>
 
           <div className="mt-8 grid grid-cols-2 gap-3 text-xs text-sidebar-foreground/60 border-t border-sidebar-border pt-6">
@@ -86,7 +85,7 @@ function AruiLoginPage() {
           </div>
         </div>
         <div className="flex items-center justify-between text-xs text-sidebar-foreground/50">
-          <span>© 2026 AI Resilient University</span>
+          <span>© 2026 MIRA — Institutional AI Resilience Index</span>
           <Link to="/ecri/login" className="text-teal hover:underline font-semibold">
             Switch to ECRI Engine Login →
           </Link>
@@ -99,15 +98,15 @@ function AruiLoginPage() {
           <div className="mb-8">
             <div className="flex items-center justify-between">
               <span className="rounded bg-navy/10 px-2.5 py-1 text-xs font-bold text-navy uppercase tracking-wider">
-                ARUI Engine
+                MIRA · AI Resilience
               </span>
               <Link to="/ecri/login" className="text-xs text-muted-foreground hover:text-teal">
                 Switch to <strong>ECRI Engine</strong>
               </Link>
             </div>
-            <h2 className="mt-3 text-2xl font-bold text-foreground">Sign in to ARUI Workspace</h2>
+            <h2 className="mt-3 text-2xl font-bold text-foreground">Sign in to MIRA Workspace</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Enter authorized institutional credentials to access the AI Resilience assessment.
+              Enter authorized institutional credentials to access your assessment workspace.
             </p>
           </div>
 
@@ -122,7 +121,7 @@ function AruiLoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="lead@apex.edu"
+                placeholder="lead@institution.edu"
                 className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
               />
             </div>
@@ -132,21 +131,12 @@ function AruiLoginPage() {
                 <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
                   Password
                 </label>
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+                <Link
+                  to="/arui/forgot-password"
+                  className="text-xs text-navy hover:underline font-medium"
                 >
-                  {showPassword ? (
-                    <>
-                      <EyeOff className="size-3.5" /> Hide
-                    </>
-                  ) : (
-                    <>
-                      <Eye className="size-3.5" /> Show
-                    </>
-                  )}
-                </button>
+                  Forgot password?
+                </Link>
               </div>
               <div className="relative">
                 <input
@@ -181,16 +171,32 @@ function AruiLoginPage() {
               disabled={login.isPending}
               className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy text-[14px] font-semibold text-primary-foreground shadow-raised transition-colors hover:bg-navy-deep disabled:opacity-60"
             >
-              {login.isPending ? "Signing in…" : "Sign in to ARUI Workspace"}
+              {login.isPending ? "Signing in…" : "Sign in to MIRA Workspace"}
               <ArrowRight className="size-4" />
             </button>
           </form>
+
+          {/* First-time access journey */}
+          <div className="mt-6 rounded-lg border border-border bg-muted/30 p-4 text-center">
+            <p className="text-xs font-semibold text-foreground">First-time evaluating your institution?</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Universities, colleges, and higher education institutions can apply for accredited access.
+            </p>
+            <div className="mt-3">
+              <Link
+                to="/arui/request-access"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:underline"
+              >
+                Request Institutional Access <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
+          </div>
 
           <div className="mt-6 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
             <Link to="/" className="hover:underline">
               ← Master Portal Home
             </Link>
-            <span className="font-mono text-[11px]">ARUI Master v4.0</span>
+            <span className="font-mono text-[11px]">MIRA v4.0 Master</span>
           </div>
         </div>
       </main>

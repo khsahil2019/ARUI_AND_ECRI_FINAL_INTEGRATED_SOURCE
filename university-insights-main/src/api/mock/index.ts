@@ -788,6 +788,29 @@ export function createMockApi(): ArUiApi {
       persist();
       return clone(s.session);
     },
+    async requestAccess(input) {
+      await wait(350);
+      return {
+        success: true,
+        status: "PENDING_REVIEW",
+        message:
+          "Your institutional access request has been received. Our review committee will verify your credentials and reach out within 1-2 business days.",
+        details: {
+          institutionName: input.institutionName,
+          institutionType: input.institutionType || "university",
+          email: input.email,
+          productCode: input.productCode || "arui",
+        },
+      };
+    },
+    async forgotPassword() {
+      await wait(300);
+      return {
+        success: true,
+        message:
+          "If an institutional account is associated with this email, instructions to reset your password have been sent to your inbox.",
+      };
+    },
     async logout() {
       const s = load();
       s.session = null;

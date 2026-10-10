@@ -11,6 +11,8 @@ export const Route = createFileRoute("/arui")({
       location.pathname === "/arui" ||
       location.pathname === "/arui/" ||
       location.pathname.startsWith("/arui/login") ||
+      location.pathname.startsWith("/arui/request-access") ||
+      location.pathname.startsWith("/arui/forgot-password") ||
       location.pathname.startsWith("/arui/sample")
     ) {
       return {};
@@ -30,7 +32,13 @@ function AruiLayout() {
   const session = (ctx as any)?.session;
   const assessmentId = (ctx as any)?.assessmentId;
   const isPublic =
-    pathname === "/arui" || pathname === "/arui/" || pathname.startsWith("/arui/login") || pathname.startsWith("/arui/sample") || !session;
+    pathname === "/arui" ||
+    pathname === "/arui/" ||
+    pathname.startsWith("/arui/login") ||
+    pathname.startsWith("/arui/request-access") ||
+    pathname.startsWith("/arui/forgot-password") ||
+    pathname.startsWith("/arui/sample") ||
+    !session;
 
   const status = useQuery({
     ...queries.status(assessmentId || ""),

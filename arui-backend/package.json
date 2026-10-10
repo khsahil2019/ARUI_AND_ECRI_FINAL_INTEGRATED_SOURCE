@@ -23,7 +23,8 @@
     "generate:arui": "tsx src/modules/reports/generateAllAruiReports.ts",
     "generate:ecri": "tsx src/modules/reports/generateAllEcriReports.ts",
     "generate:all": "tsx src/modules/reports/generateAllAruiReports.ts && tsx src/modules/reports/generateAllEcriReports.ts",
-    "test:all": "npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility"
+    "test:corrections": "tsx src/tests/arui_corrections_verification.test.ts",
+    "test:all": "npm run test:corrections && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility"
   },
   "keywords": [],
   "author": "",

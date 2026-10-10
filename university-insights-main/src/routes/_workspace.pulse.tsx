@@ -70,7 +70,12 @@ function PulsePage() {
   const prompt = prompts[index] || prompts[0];
   if (!prompt) return null;
   const existing = (screening?.responses || []).find((r) => r.promptId === prompt.id) ?? null;
-  const captured = screening?.responses?.length || 0;
+  const promptIdSet = new Set(prompts.map((p) => p.id));
+  const validResponses = (screening?.responses || []).filter(
+    (r) => promptIdSet.has(r.promptId) && (r.state === "answered" || (r.value !== null && r.value !== undefined)),
+  );
+  const respondedValid = new Set(validResponses.map((r) => r.promptId));
+  const captured = Math.min(respondedValid.size, prompts.length);
 
   const next = () => {
     if (index < prompts.length - 1) setIndex(index + 1);

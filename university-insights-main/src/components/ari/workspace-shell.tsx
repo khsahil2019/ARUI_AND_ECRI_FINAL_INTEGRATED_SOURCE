@@ -41,8 +41,8 @@ export function getEngineConfig(engine?: EngineType | string): EngineConfig {
   }
   return {
     code: "arui",
-    title: "AI Resilient University",
-    shortTitle: "ARUI",
+    title: "MIRA — Institutional AI Resilience Index",
+    shortTitle: "MIRA Resilience",
     domainsLabel: "11 Domains · 143 Metrics",
   };
 }
@@ -131,7 +131,7 @@ export function Wordmark({
               : "border-navy bg-navy text-primary-foreground",
         )}
       >
-        {isEcri ? "EC" : "AR"}
+        {isEcri ? "EC" : "MI"}
       </span>
       <span className="leading-tight">
         <span

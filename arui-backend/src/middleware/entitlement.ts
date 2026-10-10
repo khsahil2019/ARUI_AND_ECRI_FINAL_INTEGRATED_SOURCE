@@ -71,6 +71,26 @@ export function requireAssessmentEngineAccess() {
       const productCode = String(assessment.product_code || '').toLowerCase();
       if (!productCode) return res.status(409).json({ error: 'ASSESSMENT_PRODUCT_UNDEFINED' });
 
+      // Enforce strict engine isolation: prevent cross-engine token or header access
+      const userEngine = String(req.user?.engine || req.user?.productCode || '').toLowerCase();
+      if (userEngine && userEngine !== productCode) {
+        return res.status(403).json({
+          error: 'CROSS_ENGINE_ACCESS_DENIED',
+          message: `Assessment ${assessmentId} belongs to engine ${productCode.toUpperCase()}, but active session is for engine ${userEngine.toUpperCase()}.`,
+          assessmentEngine: productCode,
+          sessionEngine: userEngine,
+        });
+      }
+      const headerEngine = String(req.headers['x-engine'] || '').toLowerCase();
+      if (headerEngine && headerEngine !== productCode) {
+        return res.status(403).json({
+          error: 'CROSS_ENGINE_ACCESS_DENIED',
+          message: `Assessment ${assessmentId} belongs to engine ${productCode.toUpperCase()}, but request x-engine header is ${headerEngine.toUpperCase()}.`,
+          assessmentEngine: productCode,
+          requestedEngine: headerEngine,
+        });
+      }
+
       const check = await EntitlementService.checkEngineAccess(institutionId, productCode);
       if (!check.isAllowed) {
         return res.status(403).json({

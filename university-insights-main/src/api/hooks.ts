@@ -20,8 +20,10 @@ export const queries = {
       queryFn: () => getApi().getSession(engine),
       staleTime: 60_000,
     }),
-  status: (id: string) =>
-    queryOptions({ queryKey: ["assessment", id, "status"], queryFn: () => getApi().getStatus(id) }),
+  status: (id: string, engine?: string) => {
+    const resolvedEngine = engine ?? (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri") ? "ecri" : "arui");
+    return queryOptions({ queryKey: ["assessment", resolvedEngine, id, "status"], queryFn: () => getApi().getStatus(id) });
+  },
   profileForm: () =>
     queryOptions({
       queryKey: ["methodology", "profile-form"],
@@ -33,11 +35,13 @@ export const queries = {
       queryKey: ["assessment", id, "profile"],
       queryFn: () => getApi().getProfile(id),
     }),
-  screening: (id: string) =>
-    queryOptions({
-      queryKey: ["assessment", id, "screening"],
+  screening: (id: string, engine?: string) => {
+    const resolvedEngine = engine ?? (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri") ? "ecri" : "arui");
+    return queryOptions({
+      queryKey: ["assessment", resolvedEngine, id, "screening"],
       queryFn: () => getApi().getScreening(id),
-    }),
+    });
+  },
   nextPrompt: (id: string, domain: DomainCode, after: string | null) =>
     queryOptions({
       queryKey: ["assessment", id, "domain", domain, "next", after ?? "first"],
@@ -183,5 +187,17 @@ export function useRequestScoreRun(assessmentId: string) {
   return useMutation({
     mutationFn: (kind: ScoreRun["kind"]) => getApi().requestScoreRun(assessmentId, kind),
     onSuccess: () => invalidate(["assessor", assessmentId]),
+  });
+}
+
+export function useRequestAccess() {
+  return useMutation({
+    mutationFn: (input: import("./types").RequestAccessInput) => getApi().requestAccess(input),
+  });
+}
+
+export function useForgotPassword() {
+  return useMutation({
+    mutationFn: (input: import("./types").ForgotPasswordInput) => getApi().forgotPassword(input),
   });
 }

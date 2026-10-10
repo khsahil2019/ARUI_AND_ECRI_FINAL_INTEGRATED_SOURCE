@@ -24,11 +24,11 @@ export const Route = createFileRoute("/arui/pulse")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "ARUI Institutional Pulse — Signals & Sentiment" },
+      { title: "Institutional AI Pulse — MIRA Institutional AI Resilience Index" },
       {
         name: "description",
         content:
-          "A short set of strategic signals that give the ARUI assessment an early read of how AI is positioned, governed and practised across the institution.",
+          "A short set of strategic signals that give the assessment an early read of how AI is positioned, governed and practised across the institution.",
       },
     ],
   }),
@@ -39,7 +39,7 @@ function AruiPulsePage() {
   const ctx = Route.useRouteContext();
   const assessmentId = (ctx as any)?.assessmentId;
   const { data: screening } = useQuery({
-    ...queries.screening(assessmentId || ""),
+    ...queries.screening(assessmentId || "", "arui"),
     enabled: !!assessmentId,
   });
   const save = useSaveResponse(assessmentId || "");
@@ -51,8 +51,12 @@ function AruiPulsePage() {
   }
 
   const prompts = screening?.prompts || [];
-  const responded = new Set((screening?.responses || []).map((r) => r.promptId));
-  const captured = screening?.responses?.length || 0;
+  const promptIdSet = new Set(prompts.map((p) => p.id));
+  const validResponses = (screening?.responses || []).filter(
+    (r) => promptIdSet.has(r.promptId) && (r.state === "answered" || (r.value !== null && r.value !== undefined)),
+  );
+  const responded = new Set(validResponses.map((r) => r.promptId));
+  const captured = Math.min(responded.size, prompts.length);
 
   if (prompts.length === 0) {
     return (

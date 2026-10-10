@@ -730,3 +730,35 @@ export interface PeerGroupDefinition {
   minSampleSize: number;
   isActive: boolean;
 }
+
+export interface RequestAccessInput {
+  institutionName: string;
+  institutionType?: string;
+  name: string;
+  email: string;
+  role?: string;
+  notes?: string;
+  productCode?: string;
+}
+
+export interface RequestAccessResponse {
+  success: boolean;
+  status: string;
+  message: string;
+  details?: {
+    institutionName: string;
+    institutionType: string;
+    email: string;
+    productCode: string;
+  };
+}
+
+export interface ForgotPasswordInput {
+  email: string;
+  productCode?: string;
+}
+
+export interface ForgotPasswordResponse {
+  success: boolean;
+  message: string;
+}

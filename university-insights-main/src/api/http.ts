@@ -9,40 +9,48 @@
 import type { ArUiApi } from "./client";
 import type { LoginRequest, Session } from "./types";
 
-function getStorageKey(engine?: string): string {
-  if (engine) return `${engine.toLowerCase()}.session`;
-  if (typeof window !== "undefined") {
-    if (window.location.pathname.startsWith("/ecri")) {
-      return "ecri.session";
-    }
-    if (window.location.pathname.startsWith("/arui")) {
-      return "arui.session";
-    }
+export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | undefined {
+  if (explicitEngine) {
+    const norm = explicitEngine.toLowerCase();
+    if (norm === "ecri" || norm === "arui") return norm;
   }
+  if (typeof window !== "undefined") {
+    if (window.location.pathname.startsWith("/ecri")) return "ecri";
+    if (window.location.pathname.startsWith("/arui")) return "arui";
+  }
+  return undefined;
+}
+
+function getStorageKey(engine?: string): string {
+  const active = getActiveEngine(engine);
+  if (active) return `${active}.session`;
   return "arui.session";
 }
 
 function readSession(engine?: string): Session | null {
   if (typeof window === "undefined") return null;
-  const key = getStorageKey(engine);
-  const raw = window.localStorage.getItem(key);
-  if (raw) {
-    try {
-      return JSON.parse(raw) as Session;
-    } catch {
-      // Continue to fallback
-    }
-  }
-  // Check engine-specific or fallback session keys
-  const fallbackKeys = engine ? [getStorageKey(engine)] : ["arui.session", "ecri.session"];
-  for (const fk of fallbackKeys) {
-    const fRaw = window.localStorage.getItem(fk);
-    if (fRaw) {
+  const active = getActiveEngine(engine);
+  // Strict isolation: if an engine is specified or matched by path, only return that engine's session
+  if (active) {
+    const key = `${active}.session`;
+    const raw = window.localStorage.getItem(key);
+    if (raw) {
       try {
-        const s = JSON.parse(fRaw) as Session;
-        if (!engine || s.engine === engine || s.productCode === engine) {
+        const s = JSON.parse(raw) as Session;
+        if (s && (s.engine === active || s.productCode === active)) {
           return s;
         }
+      } catch {}
+    }
+    return null;
+  }
+
+  // If on generic/shared route without engine prefix, try arui then ecri
+  for (const fk of ["arui.session", "ecri.session"]) {
+    const raw = window.localStorage.getItem(fk);
+    if (raw) {
+      try {
+        return JSON.parse(raw) as Session;
       } catch {}
     }
   }
@@ -57,14 +65,13 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     path: string,
     body?: unknown,
   ): Promise<T> {
-    let session = readSession();
-    if (!session && typeof window !== "undefined") {
-      session = readSession("arui") || readSession("ecri");
-    }
+    const activeEngine = getActiveEngine(path.includes("/ecri") ? "ecri" : path.includes("/arui") ? "arui" : undefined);
+    const session = readSession(activeEngine);
     const init: RequestInit = {
       method,
       headers: {
         "content-type": "application/json",
+        ...(activeEngine ? { "x-engine": activeEngine } : {}),
         ...(session ? { authorization: `Bearer ${session.token}` } : {}),
       },
     };
@@ -105,6 +112,18 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       const key = getStorageKey(targetEngine);
       window.localStorage.setItem(key, JSON.stringify(session));
       return session;
+    },
+    async requestAccess(input) {
+      return call("POST", "/auth/request-access", {
+        ...input,
+        productCode: input.productCode || "arui",
+      });
+    },
+    async forgotPassword(input) {
+      return call("POST", "/auth/forgot-password", {
+        ...input,
+        productCode: input.productCode || "arui",
+      });
     },
     async logout(engine?: string) {
       await call<void>("POST", "/auth/logout").catch(() => undefined);

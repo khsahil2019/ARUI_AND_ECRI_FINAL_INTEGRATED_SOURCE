@@ -310,6 +310,127 @@ router.get('/me', authenticate, async (req, res) => {
   }
 });
 
+// Request Institutional Access (First-Time Institutional User Journey)
+router.post('/request-access', async (req, res) => {
+  const { institutionName, institutionType = 'university', name, email, role, notes, productCode = 'arui' } = req.body;
+
+  if (!institutionName || !name || !email) {
+    return res.status(400).json({
+      error: 'VALIDATION_FAILED',
+      message: 'Institution name, applicant name, and institutional email are required.',
+    });
+  }
+
+  const normalizedEmail = String(email).trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(normalizedEmail)) {
+    return res.status(400).json({
+      error: 'INVALID_EMAIL',
+      message: 'Please provide a valid institutional email address.',
+    });
+  }
+
+  try {
+    // Ensure table exists
+    await query(`
+      CREATE TABLE IF NOT EXISTS access_requests (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        institution_name TEXT NOT NULL,
+        institution_type TEXT DEFAULT 'university',
+        applicant_name TEXT NOT NULL,
+        applicant_email TEXT NOT NULL,
+        applicant_role TEXT,
+        notes TEXT,
+        product_code TEXT DEFAULT 'arui',
+        status TEXT DEFAULT 'PENDING_REVIEW',
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    await query(
+      `INSERT INTO access_requests (institution_name, institution_type, applicant_name, applicant_email, applicant_role, notes, product_code)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        String(institutionName).trim(),
+        String(institutionType).trim(),
+        String(name).trim(),
+        normalizedEmail,
+        role ? String(role).trim() : null,
+        notes ? String(notes).trim() : null,
+        String(productCode).toLowerCase(),
+      ]
+    );
+
+    return res.status(201).json({
+      success: true,
+      status: 'PENDING_REVIEW',
+      message: 'Your institutional access request has been submitted successfully. Our accreditation and onboarding review team will verify your credentials and follow up at your institutional email within 1–2 business days.',
+      details: {
+        institutionName: String(institutionName).trim(),
+        institutionType: String(institutionType).trim(),
+        email: normalizedEmail,
+        productCode: String(productCode).toLowerCase(),
+      },
+    });
+  } catch (err: any) {
+    console.error('Error submitting access request:', err);
+    return res.status(500).json({ error: 'Failed to process access request', message: err.message });
+  }
+});
+
+// Password Recovery Request
+router.post('/forgot-password', async (req, res) => {
+  const { email, productCode = 'arui' } = req.body;
+
+  if (!email) {
+    return res.status(400).json({
+      error: 'EMAIL_REQUIRED',
+      message: 'Institutional email address is required.',
+    });
+  }
+
+  const normalizedEmail = String(email).trim().toLowerCase();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(normalizedEmail)) {
+    return res.status(400).json({
+      error: 'INVALID_EMAIL',
+      message: 'Please provide a valid email address.',
+    });
+  }
+
+  try {
+    await query(`
+      CREATE TABLE IF NOT EXISTS password_resets (
+        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+        email TEXT NOT NULL,
+        token TEXT NOT NULL,
+        product_code TEXT DEFAULT 'arui',
+        used BOOLEAN DEFAULT FALSE,
+        expires_at TIMESTAMP WITH TIME ZONE DEFAULT (NOW() + INTERVAL '24 hours'),
+        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+      )
+    `);
+
+    // Check if user exists (without revealing status to user)
+    const userRes = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
+    if (userRes.rows.length > 0) {
+      const resetToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      await query(
+        `INSERT INTO password_resets (email, token, product_code) VALUES ($1, $2, $3)`,
+        [normalizedEmail, resetToken, String(productCode).toLowerCase()]
+      );
+    }
+
+    return res.json({
+      success: true,
+      message: 'If an authorized institutional account is registered under this email, password recovery instructions have been dispatched to your inbox.',
+    });
+  } catch (err: any) {
+    console.error('Error handling password reset request:', err);
+    return res.status(500).json({ error: 'Failed to process password recovery request' });
+  }
+});
+
 export default router;
 
 

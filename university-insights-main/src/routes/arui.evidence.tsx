@@ -26,11 +26,11 @@ export const Route = createFileRoute("/arui/evidence")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "ARUI Evidence Vault — AI Resilient University" },
+      { title: "Evidence Workspace — MIRA Institutional AI Resilience Index" },
       {
         name: "description",
         content:
-          "Upload documents, add links and short descriptions. One evidence item can support several areas of the institutional assessment.",
+          "Upload documents, add links and records. One evidence item can support multiple domains of the institutional AI resilience assessment.",
       },
     ],
   }),
@@ -119,9 +119,9 @@ function AruiEvidencePage() {
   return (
     <PageContainer width="wide">
       <PageHeader
-        eyebrow="ARUI Evidence Vault"
+        eyebrow="MIRA Evidence Intelligence"
         title="Institutional AI Evidence & Verification"
-        lede="Evidence strengthens confidence in the institution's position. Upload policies, compute architecture reports, and AI curriculum guidelines."
+        lede="Verifiable evidence strengthens confidence in institutional maturity. Upload institutional strategies, governance policies, academic integrity frameworks, or compute infrastructure records. Redacted/anonymised documents are permitted."
         meta={
           <div className="w-56">
             <div className="mb-1.5 flex items-baseline justify-between text-xs">

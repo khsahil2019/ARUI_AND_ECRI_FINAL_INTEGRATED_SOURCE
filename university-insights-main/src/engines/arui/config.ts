@@ -11,10 +11,11 @@ export interface AruiDomainDefinition {
 
 export const ARUI_CONFIG = {
   code: "arui" as const,
-  name: "AI-Resilient University Index",
-  shortTitle: "ARUI",
+  name: "MIRA — Institutional AI Resilience Index",
+  shortTitle: "MIRA Resilience",
   version: "v4.0",
-  tagline: "Institutional Benchmark for AI Resilience, Governance & Transformation",
+  tagline: "AI resilience and institutional intelligence for universities, colleges and other higher education institutions.",
+  descriptor: "AI resilience and institutional intelligence for universities, colleges and other higher education institutions.",
   domainsLabel: "11 Domains · 143 Metrics",
   brandColor: "#0F172A", // Deep Navy
   accentColor: "#0D9488", // Teal

@@ -1,6 +1,8 @@
 {
-  "product": "ARUI",
-  "methodologyVersion": "ARUI v4.0",
+  "product": "MIRA — Institutional AI Resilience Index",
+  "productName": "MIRA — Institutional AI Resilience Index",
+  "descriptor": "AI resilience and institutional intelligence for universities, colleges and other higher education institutions.",
+  "methodologyVersion": "MIRA v4.0",
   "institution": "Metropolitan Apex University",
   "assessmentId": "ARUI-DEMO-2026-001",
   "overallScore": 75.8,
@@ -9,7 +11,7 @@
     {
       "reportId": "RPT-ARUI-EXEC-001",
       "reportType": "EXECUTIVE",
-      "title": "ARUI Executive Intelligence Report",
+      "title": "MIRA Executive Intelligence Report",
       "filename": "ARUI_Sample_Executive_Intelligence_Report.pdf",
       "pageCount": 20,
       "fileSizeBytes": 67200,

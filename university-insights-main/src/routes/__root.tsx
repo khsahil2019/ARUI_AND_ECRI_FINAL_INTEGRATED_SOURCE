@@ -35,11 +35,13 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
   const router = useRouter();
+  const errorRef = typeof window !== "undefined" ? `ERR-${Math.random().toString(36).substring(2, 8).toUpperCase()}` : "ERR-INIT";
+
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+    console.error(`[MIRA Root Error Boundary] Reference: ${errorRef}`, error);
+    reportLovableError(error, { boundary: "tanstack_root_error_component", referenceId: errorRef });
+  }, [error, errorRef]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -48,7 +50,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+          Something went wrong loading this view. You can try refreshing or returning to the institutional workspace.
+        </p>
+        <p className="mt-3 font-mono text-xs text-muted-foreground/75">
+          Reference: {errorRef}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -56,7 +61,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-deep"
           >
             Try again
           </button>
@@ -77,18 +82,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "AI Resilient University — Institutional AI Resilience Assessment" },
+      { title: "MIRA — Institutional AI Resilience Index" },
       {
         name: "description",
         content:
-          "Understand how prepared your institution is for an AI-shaped future. An institutional AI resilience assessment for universities.",
+          "AI resilience and institutional intelligence for universities, colleges and other higher education institutions.",
       },
-      { name: "author", content: "AI Resilient University" },
-      { property: "og:title", content: "AI Resilient University" },
+      { name: "author", content: "MIRA — Institutional AI Resilience Index" },
+      { property: "og:title", content: "MIRA — Institutional AI Resilience Index" },
       {
         property: "og:description",
         content:
-          "Institutional AI Resilience Assessment for universities and higher-education institutions.",
+          "AI resilience and institutional intelligence for universities, colleges and other higher education institutions.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
