@@ -19,6 +19,7 @@ export const Route = createFileRoute("/arui/overview")({
         .ensureQueryData(queries.status(assessmentId, "arui"))
         .catch(() => undefined);
     }
+
   },
   pendingComponent: () => <PagePending />,
   head: () => ({
@@ -116,7 +117,7 @@ function AruiOverviewPage() {
                       step.state === "complete" && "border-teal bg-teal text-primary-foreground",
                       step.state === "current" && "border-navy text-navy",
                       (step.state === "upcoming" || step.state === "locked") &&
-                        "border-border text-muted-foreground",
+                      "border-border text-muted-foreground",
                     )}
                   >
                     {step.state === "complete" ? (
