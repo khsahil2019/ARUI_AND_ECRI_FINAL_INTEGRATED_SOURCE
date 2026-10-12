@@ -300,8 +300,8 @@ function AruiSampleOverviewPage() {
             Institution View →
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Overall score 78.4, 11-domain resilience profile, current vs required maturity, strengths,
-            and priority gaps.
+            Overall score 78.4, 11-domain resilience profile, current vs required maturity,
+            strengths, and priority gaps.
           </p>
         </Link>
 
@@ -348,8 +348,8 @@ function AruiSampleOverviewPage() {
         </div>
         <h2 className="text-2xl font-serif font-bold text-foreground">What is ARUI?</h2>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          The <strong>Artificial Intelligence Resilience & University Intelligence (ARUI)</strong> is
-          an institutional diagnostic system designed to measure, validate, and accelerate the AI
+          The <strong>Artificial Intelligence Resilience & University Intelligence (ARUI)</strong>{" "}
+          is an institutional diagnostic system designed to measure, validate, and accelerate the AI
           readiness, governance maturity, and transformative resilience of universities and higher
           education institutions.
         </p>

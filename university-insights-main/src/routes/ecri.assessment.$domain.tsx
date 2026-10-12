@@ -113,7 +113,9 @@ function EcriDomainRunner() {
                 : "Evaluation Session Concluded"}
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              All metric cards and calibration signals for this dimension have been recorded. You can review your responses below, modify any answer, or continue to supporting evidence.
+              All metric cards and calibration signals for this dimension have been recorded. You
+              can review your responses below, modify any answer, or continue to supporting
+              evidence.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -128,7 +130,11 @@ function EcriDomainRunner() {
               <Button asChild variant="outline">
                 <Link to="/ecri/assessment">All 11 Dimensions</Link>
               </Button>
-              <Button asChild variant="outline" className="border-emerald-300 text-emerald-800 hover:bg-emerald-50">
+              <Button
+                asChild
+                variant="outline"
+                className="border-emerald-300 text-emerald-800 hover:bg-emerald-50"
+              >
                 <Link to="/ecri/evidence">WIL & Evidence Vault →</Link>
               </Button>
             </div>
@@ -140,7 +146,9 @@ function EcriDomainRunner() {
                 <h3 className="text-sm font-semibold text-foreground">
                   Recorded Responses ({data.history.length} Prompts Evaluated)
                 </h3>
-                <span className="text-xs text-muted-foreground">Click any item to review or modify</span>
+                <span className="text-xs text-muted-foreground">
+                  Click any item to review or modify
+                </span>
               </div>
               <div className="divide-y divide-border rounded-xl border bg-card">
                 {data.history.map((h, i) => (
@@ -150,8 +158,12 @@ function EcriDomainRunner() {
                   >
                     <div className="min-w-0 flex-1 pr-4">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-bold text-emerald-700">{h.promptId}</span>
-                        <span className="text-xs text-muted-foreground">· Card {i + 1} of {data.history.length}</span>
+                        <span className="font-mono text-xs font-bold text-emerald-700">
+                          {h.promptId}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          · Card {i + 1} of {data.history.length}
+                        </span>
                       </div>
                       <p className="mt-1 text-sm font-medium text-foreground truncate">
                         {h.theme || `Dimension metric evaluation ${i + 1}`}

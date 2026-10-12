@@ -49,8 +49,15 @@ export interface ArUiApi {
   /* session & platform identity */
   login(input: LoginRequest): Promise<Session>;
   register(input: import("./types").RegisterRequest): Promise<Session>;
-  requestAccess(input: import("./types").RequestAccessInput): Promise<import("./types").RequestAccessResponse>;
-  forgotPassword(input: import("./types").ForgotPasswordInput): Promise<import("./types").ForgotPasswordResponse>;
+  requestAccess(
+    input: import("./types").RequestAccessInput,
+  ): Promise<import("./types").RequestAccessResponse>;
+  forgotPassword(
+    input: import("./types").ForgotPasswordInput,
+  ): Promise<import("./types").ForgotPasswordResponse>;
+  resetPassword(
+    input: import("./types").ResetPasswordInput,
+  ): Promise<import("./types").ResetPasswordResponse>;
   logout(engine?: string): Promise<void>;
   getSession(engine?: string): Promise<Session | null>;
   /* platform portfolio & engine entitlements */

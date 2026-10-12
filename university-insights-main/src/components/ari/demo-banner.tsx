@@ -8,11 +8,7 @@ interface DemoBannerProps {
   showStartLink?: boolean;
 }
 
-export function DemoBanner({
-  engine = "ecri",
-  className,
-  showStartLink = true,
-}: DemoBannerProps) {
+export function DemoBanner({ engine = "ecri", className, showStartLink = true }: DemoBannerProps) {
   const isEcri = engine === "ecri";
   const startPath = isEcri ? "/ecri/login" : "/arui/login";
   const frameworkName = isEcri ? "ECRI v6.0" : "MIRA v4.0";

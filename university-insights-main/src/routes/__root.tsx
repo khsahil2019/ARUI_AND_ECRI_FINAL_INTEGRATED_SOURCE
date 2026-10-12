@@ -36,7 +36,10 @@ function NotFoundComponent() {
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
-  const errorRef = typeof window !== "undefined" ? `ERR-${Math.random().toString(36).substring(2, 8).toUpperCase()}` : "ERR-INIT";
+  const errorRef =
+    typeof window !== "undefined"
+      ? `ERR-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+      : "ERR-INIT";
 
   useEffect(() => {
     console.error(`[MIRA Root Error Boundary] Reference: ${errorRef}`, error);
@@ -50,11 +53,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
           This page didn't load
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong loading this view. You can try refreshing or returning to the institutional workspace.
+          Something went wrong loading this view. You can try refreshing or returning to the
+          institutional workspace.
         </p>
-        <p className="mt-3 font-mono text-xs text-muted-foreground/75">
-          Reference: {errorRef}
-        </p>
+        <p className="mt-3 font-mono text-xs text-muted-foreground/75">Reference: {errorRef}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {

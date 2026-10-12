@@ -63,7 +63,9 @@ function EcriOrientationPage() {
           <Briefcase className="size-6 text-emerald-700 mb-3" />
           <h3 className="text-base font-semibold text-foreground">11 Dimensions Universe</h3>
           <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            Evaluates employer demand intelligence, capability frameworks, curriculum co-design, structured internships (WIL), professional readiness, digital workplace capabilities, and career outcome quality across 132 granular metrics.
+            Evaluates employer demand intelligence, capability frameworks, curriculum co-design,
+            structured internships (WIL), professional readiness, digital workplace capabilities,
+            and career outcome quality across 132 granular metrics.
           </p>
         </Panel>
 
@@ -73,15 +75,21 @@ function EcriOrientationPage() {
             Calibrated Maturity Levels (0–5)
           </h3>
           <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            Measures institutional maturity across 6 progressive tiers: Absent (0), Isolated / Reactive (1), Emerging (2), Structured (3), Integrated (4), and Adaptive (5), weighted against your university's degree and programme mix.
+            Measures institutional maturity across 6 progressive tiers: Absent (0), Isolated /
+            Reactive (1), Emerging (2), Structured (3), Integrated (4), and Adaptive (5), weighted
+            against your university's degree and programme mix.
           </p>
         </Panel>
 
         <Panel className="p-6 border-emerald-100 shadow-sm">
           <ShieldCheck className="size-6 text-emerald-700 mb-3" />
-          <h3 className="text-base font-semibold text-foreground">Independent Evidence Corroboration</h3>
+          <h3 className="text-base font-semibold text-foreground">
+            Independent Evidence Corroboration
+          </h3>
           <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-            Every claimed score above Level 2 must be corroborated with authentic, dated operational artifacts (such as Advisory Board minutes, tripartite WIL agreements, and audited placement registers).
+            Every claimed score above Level 2 must be corroborated with authentic, dated operational
+            artifacts (such as Advisory Board minutes, tripartite WIL agreements, and audited
+            placement registers).
           </p>
         </Panel>
       </div>
@@ -93,7 +101,8 @@ function EcriOrientationPage() {
             Peer Cohorts & Comparative Benchmarking Rules
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            How your institution is positioned against sector benchmarks and the governance safeguards in place.
+            How your institution is positioned against sector benchmarks and the governance
+            safeguards in place.
           </p>
         </div>
 
@@ -103,10 +112,15 @@ function EcriOrientationPage() {
               1. Minimum Cohort Size (n ≥ 15)
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              To protect statistical integrity and prevent individual institutional identification, comparative sector ranks, percentiles, and quartile positioning are calculated only when a peer cohort contains at least <strong>15 verified institutions</strong> sharing a similar operating profile.
+              To protect statistical integrity and prevent individual institutional identification,
+              comparative sector ranks, percentiles, and quartile positioning are calculated only
+              when a peer cohort contains at least <strong>15 verified institutions</strong> sharing
+              a similar operating profile.
             </p>
             <div className="rounded-lg bg-emerald-50/60 border border-emerald-200 p-3 text-xs text-emerald-900">
-              <strong>Current Stage:</strong> Institutional diagnostic baselines are available immediately. Comparative peer quartile rankings unlock once cohort validation requirements are met.
+              <strong>Current Stage:</strong> Institutional diagnostic baselines are available
+              immediately. Comparative peer quartile rankings unlock once cohort validation
+              requirements are met.
             </div>
           </Panel>
 
@@ -115,10 +129,14 @@ function EcriOrientationPage() {
               2. Double-Blind Anonymisation Protocol
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Institutional benchmark comparisons are strictly anonymised. Other universities cannot view your raw scores, individual faculty evaluations, internal curriculum minutes, or proprietary employer partner lists.
+              Institutional benchmark comparisons are strictly anonymised. Other universities cannot
+              view your raw scores, individual faculty evaluations, internal curriculum minutes, or
+              proprietary employer partner lists.
             </p>
             <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-700">
-              <strong>Data Privacy:</strong> All submitted operational evidence is stored in encrypted vault storage and accessible exclusively by assigned lead calibration auditors.
+              <strong>Data Privacy:</strong> All submitted operational evidence is stored in
+              encrypted vault storage and accessible exclusively by assigned lead calibration
+              auditors.
             </div>
           </Panel>
         </div>
@@ -131,7 +149,8 @@ function EcriOrientationPage() {
             Three Levels of Comparative Evaluation
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            The benchmark separates internal institutional performance from external comparative indicators.
+            The benchmark separates internal institutional performance from external comparative
+            indicators.
           </p>
         </div>
 
@@ -140,10 +159,13 @@ function EcriOrientationPage() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold text-emerald-700">LEVEL 1</span>
-                <span className="text-sm font-semibold text-foreground">Institutional Absolute Capability</span>
+                <span className="text-sm font-semibold text-foreground">
+                  Institutional Absolute Capability
+                </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Your university's own verified maturity score (0–100) across all 11 dimensions and 132 metrics, evaluated against objective rubric criteria.
+                Your university's own verified maturity score (0–100) across all 11 dimensions and
+                132 metrics, evaluated against objective rubric criteria.
               </p>
             </div>
             <span className="px-2.5 py-1 rounded text-xs font-medium bg-emerald-100 text-emerald-800 shrink-0">
@@ -155,10 +177,13 @@ function EcriOrientationPage() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold text-emerald-700">LEVEL 2</span>
-                <span className="text-sm font-semibold text-foreground">Disciplinary & Programme-Mix Calibration</span>
+                <span className="text-sm font-semibold text-foreground">
+                  Disciplinary & Programme-Mix Calibration
+                </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Target maturity thresholds weighted specifically according to your student enrolment distribution (e.g. STEM, Business, Humanities, Healthcare).
+                Target maturity thresholds weighted specifically according to your student enrolment
+                distribution (e.g. STEM, Business, Humanities, Healthcare).
               </p>
             </div>
             <span className="px-2.5 py-1 rounded text-xs font-medium bg-emerald-100 text-emerald-800 shrink-0">
@@ -170,10 +195,13 @@ function EcriOrientationPage() {
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="font-mono text-xs font-bold text-slate-500">LEVEL 3</span>
-                <span className="text-sm font-semibold text-foreground">National Sector Cohort Quartiles</span>
+                <span className="text-sm font-semibold text-foreground">
+                  National Sector Cohort Quartiles
+                </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Percentile distribution and quartile comparison against participating universities in your classification cluster (Requires verified cohort n ≥ 15).
+                Percentile distribution and quartile comparison against participating universities
+                in your classification cluster (Requires verified cohort n ≥ 15).
               </p>
             </div>
             <span className="px-2.5 py-1 rounded text-xs font-medium bg-slate-100 text-slate-600 shrink-0">

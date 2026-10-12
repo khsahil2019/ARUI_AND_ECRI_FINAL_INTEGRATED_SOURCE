@@ -11,8 +11,10 @@ export const Route = createFileRoute("/arui")({
       location.pathname === "/arui" ||
       location.pathname === "/arui/" ||
       location.pathname.startsWith("/arui/login") ||
+      location.pathname.startsWith("/arui/register") ||
       location.pathname.startsWith("/arui/request-access") ||
       location.pathname.startsWith("/arui/forgot-password") ||
+      location.pathname.startsWith("/arui/reset-password") ||
       location.pathname.startsWith("/arui/sample")
     ) {
       return {};
@@ -35,8 +37,10 @@ function AruiLayout() {
     pathname === "/arui" ||
     pathname === "/arui/" ||
     pathname.startsWith("/arui/login") ||
+    pathname.startsWith("/arui/register") ||
     pathname.startsWith("/arui/request-access") ||
     pathname.startsWith("/arui/forgot-password") ||
+    pathname.startsWith("/arui/reset-password") ||
     pathname.startsWith("/arui/sample") ||
     !session;
 

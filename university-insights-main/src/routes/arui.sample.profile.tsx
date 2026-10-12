@@ -165,13 +165,14 @@ function AruiSamplePublicProfileView() {
         <div className="p-5 rounded-xl bg-muted/30 border border-border/60 space-y-4 text-xs text-muted-foreground">
           <div className="space-y-2">
             <p className="font-semibold text-foreground flex items-center gap-1.5">
-              <ShieldCheck className="size-4 text-teal" /> Evidence Integrity & Cryptographic Provenance
+              <ShieldCheck className="size-4 text-teal" /> Evidence Integrity & Cryptographic
+              Provenance
             </p>
             <p className="leading-relaxed">
               This institutional baseline was evaluated against the{" "}
-              <strong>ARUI v4.2 Methodology</strong> with AI-assisted evidence analysis and deterministic scoring.
-              All capability claims above Level 2 have been corroborated with audited institutional artifacts under
-              strict anti-gaming governance protocols.
+              <strong>ARUI v4.2 Methodology</strong> with AI-assisted evidence analysis and
+              deterministic scoring. All capability claims above Level 2 have been corroborated with
+              audited institutional artifacts under strict anti-gaming governance protocols.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] text-muted-foreground font-mono">
               <span>Cycle: 2026 Academic Baseline</span>

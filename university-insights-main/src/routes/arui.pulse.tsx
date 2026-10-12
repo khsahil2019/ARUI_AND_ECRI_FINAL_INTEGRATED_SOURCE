@@ -53,7 +53,9 @@ function AruiPulsePage() {
   const prompts = screening?.prompts || [];
   const promptIdSet = new Set(prompts.map((p) => p.id));
   const validResponses = (screening?.responses || []).filter(
-    (r) => promptIdSet.has(r.promptId) && (r.state === "answered" || (r.value !== null && r.value !== undefined)),
+    (r) =>
+      promptIdSet.has(r.promptId) &&
+      (r.state === "answered" || (r.value !== null && r.value !== undefined)),
   );
   const responded = new Set(validResponses.map((r) => r.promptId));
   const captured = Math.min(responded.size, prompts.length);

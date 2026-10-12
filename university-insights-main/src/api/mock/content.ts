@@ -1635,9 +1635,15 @@ const E = (
   label,
   quantity,
   requirement,
-  whyNeeded: whyNeeded || `Corroborates institutional capability and operational practice in ${domainNames[code]}.`,
+  whyNeeded:
+    whyNeeded ||
+    `Corroborates institutional capability and operational practice in ${domainNames[code]}.`,
   instruction: `Provide 1–2 verified records or approved documents demonstrating ongoing implementation.`,
-  examples: examples || ["Institutional policy / approved strategy", "Committee minutes / executive decision records", "Operational register or evaluation report"],
+  examples: examples || [
+    "Institutional policy / approved strategy",
+    "Committee minutes / executive decision records",
+    "Operational register or evaluation report",
+  ],
   periodRequirement: "Last 12–24 months",
   authorityOwner: "Institutional Executive / Academic Directorate",
   confidentiality: "Redact student personal data and commercial vendor terms prior to upload.",

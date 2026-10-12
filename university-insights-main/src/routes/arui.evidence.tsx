@@ -150,7 +150,10 @@ function AruiEvidencePage() {
                 const isExpanded = expandedReqId === r.id;
 
                 return (
-                  <li key={`${r.domainCode}-${r.id}`} className="p-4 transition-colors hover:bg-muted/10">
+                  <li
+                    key={`${r.domainCode}-${r.id}`}
+                    className="p-4 transition-colors hover:bg-muted/10"
+                  >
                     <div className="flex items-start gap-3">
                       <span
                         className={cn(
@@ -176,7 +179,9 @@ function AruiEvidencePage() {
                             {!done && (
                               <button
                                 type="button"
-                                onClick={() => setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))}
+                                onClick={() =>
+                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
+                                }
                                 className="cursor-pointer rounded bg-navy/5 px-2 py-0.5 text-xs font-semibold text-navy hover:bg-navy/10"
                               >
                                 Provide Artifact
@@ -192,13 +197,17 @@ function AruiEvidencePage() {
                           <div className="mt-3 space-y-2.5 rounded-lg border border-navy/15 bg-navy/5 p-3.5 text-xs text-foreground/90">
                             {r.whyNeeded && (
                               <div>
-                                <span className="font-semibold text-navy block">Why it is needed:</span>
+                                <span className="font-semibold text-navy block">
+                                  Why it is needed:
+                                </span>
                                 <span className="text-muted-foreground">{r.whyNeeded}</span>
                               </div>
                             )}
                             {r.examples && r.examples.length > 0 && (
                               <div>
-                                <span className="font-semibold text-navy block">Acceptable document examples:</span>
+                                <span className="font-semibold text-navy block">
+                                  Acceptable document examples:
+                                </span>
                                 <ul className="list-disc pl-4 text-muted-foreground space-y-0.5">
                                   {r.examples.map((ex, i) => (
                                     <li key={i}>{ex}</li>
@@ -210,21 +219,29 @@ function AruiEvidencePage() {
                               {r.periodRequirement && (
                                 <div>
                                   <span className="font-semibold text-navy">Period:</span>{" "}
-                                  <span className="text-muted-foreground">{r.periodRequirement}</span>
+                                  <span className="text-muted-foreground">
+                                    {r.periodRequirement}
+                                  </span>
                                 </div>
                               )}
                               {r.authorityOwner && (
                                 <div>
-                                  <span className="font-semibold text-navy">Responsible Owner:</span>{" "}
+                                  <span className="font-semibold text-navy">
+                                    Responsible Owner:
+                                  </span>{" "}
                                   <span className="text-muted-foreground">{r.authorityOwner}</span>
                                 </div>
                               )}
                             </div>
                             <div className="text-[11px] text-muted-foreground pt-1 border-t border-border">
-                              <strong>Confidentiality:</strong> {r.confidentiality || "Redact sensitive student, staff or proprietary system credentials before uploading."}
+                              <strong>Confidentiality:</strong>{" "}
+                              {r.confidentiality ||
+                                "Redact sensitive student, staff or proprietary system credentials before uploading."}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                              <strong>If unavailable:</strong> If your institution does not yet produce this specific policy or register, upload an operational memorandum explaining current informal controls.
+                              <strong>If unavailable:</strong> If your institution does not yet
+                              produce this specific policy or register, upload an operational
+                              memorandum explaining current informal controls.
                             </div>
                           </div>
                         )}

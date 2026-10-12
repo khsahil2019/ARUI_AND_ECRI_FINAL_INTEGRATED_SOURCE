@@ -803,12 +803,24 @@ export function createMockApi(): ArUiApi {
         },
       };
     },
-    async forgotPassword() {
+    async forgotPassword(input: import("../types").ForgotPasswordInput) {
       await wait(300);
+      const token = "mock-reset-" + Date.now();
+      const enginePath = (input?.productCode || "arui").toLowerCase() === "ecri" ? "ecri" : "arui";
       return {
         success: true,
         message:
           "If an institutional account is associated with this email, instructions to reset your password have been sent to your inbox.",
+        resetToken: token,
+        resetUrl: `/${enginePath}/reset-password?email=${encodeURIComponent(input?.email || "")}&token=${token}`,
+      };
+    },
+    async resetPassword() {
+      await wait(300);
+      return {
+        success: true,
+        message:
+          "Password successfully updated. You may now sign in with your updated credentials.",
       };
     },
     async logout() {

@@ -134,15 +134,23 @@ function EcriIntelligencePage() {
               </h3>
               <div className="grid gap-3 pt-2 text-sm md:grid-cols-2">
                 <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
-                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">Why is it withheld?</span>
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">
+                    Why is it withheld?
+                  </span>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    A certified institutional employability benchmark requires complete coverage across all 11 core dimensions. Scoring with partial coverage would present an incomplete picture of your institution.
+                    A certified institutional employability benchmark requires complete coverage
+                    across all 11 core dimensions. Scoring with partial coverage would present an
+                    incomplete picture of your institution.
                   </p>
                 </div>
                 <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
-                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">What must be completed?</span>
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">
+                    What must be completed?
+                  </span>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Complete the remaining {results.coverage.total - results.coverage.assessed} dimensions in the evaluation runner and upload supporting Work-Integrated Learning (WIL) evidence artifacts.
+                    Complete the remaining {results.coverage.total - results.coverage.assessed}{" "}
+                    dimensions in the evaluation runner and upload supporting Work-Integrated
+                    Learning (WIL) evidence artifacts.
                   </p>
                 </div>
               </div>

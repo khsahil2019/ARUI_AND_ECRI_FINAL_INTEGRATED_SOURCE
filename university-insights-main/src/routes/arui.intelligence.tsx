@@ -1,6 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Hourglass, Download, ExternalLink, FileText, Globe2, RefreshCw, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Hourglass,
+  Download,
+  ExternalLink,
+  FileText,
+  Globe2,
+  RefreshCw,
+  CheckCircle2,
+} from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { PageHeader, SectionHeading } from "@/components/ari/page-header";
 import { Panel, PanelHeader } from "@/components/ari/panel";
@@ -134,15 +143,23 @@ function AruiIntelligencePage() {
               </h3>
               <div className="grid gap-3 pt-2 text-sm md:grid-cols-2">
                 <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
-                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">Why is it withheld?</span>
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">
+                    Why is it withheld?
+                  </span>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    A certified institutional AI resilience benchmark requires complete evaluation across all 11 core domains. Scoring with partial coverage would present an incomplete picture of your institution.
+                    A certified institutional AI resilience benchmark requires complete evaluation
+                    across all 11 core domains. Scoring with partial coverage would present an
+                    incomplete picture of your institution.
                   </p>
                 </div>
                 <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
-                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">What must be completed?</span>
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">
+                    What must be completed?
+                  </span>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Complete the remaining {results.coverage.total - results.coverage.assessed} domains in the evaluation runner and upload supporting policy and operational evidence.
+                    Complete the remaining {results.coverage.total - results.coverage.assessed}{" "}
+                    domains in the evaluation runner and upload supporting policy and operational
+                    evidence.
                   </p>
                 </div>
               </div>
@@ -316,7 +333,8 @@ function AruiIntelligencePage() {
               <span className="text-xs font-bold text-teal">REPORT 01</span>
               <h3 className="mt-2 text-lg font-bold">Executive AI Intelligence Report</h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Strategic summary for VC and Executive Board covering 11-domain profile, key findings, and transformation priorities.
+                Strategic summary for VC and Executive Board covering 11-domain profile, key
+                findings, and transformation priorities.
               </p>
             </div>
             <a
@@ -335,7 +353,8 @@ function AruiIntelligencePage() {
               <span className="text-xs font-bold text-teal">REPORT 02</span>
               <h3 className="mt-2 text-lg font-bold">Detailed 143-Metric Diagnostic</h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Exhaustive metric evaluation across D01–D11 for IQAC and implementation teams with M/I/O calibration.
+                Exhaustive metric evaluation across D01–D11 for IQAC and implementation teams with
+                M/I/O calibration.
               </p>
             </div>
             <a
@@ -354,7 +373,8 @@ function AruiIntelligencePage() {
               <span className="text-xs font-bold text-teal">REPORT 03</span>
               <h3 className="mt-2 text-lg font-bold">Board & Leadership Scorecard</h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                High-level governance view designed for University Council: strategic posture, risk flags, and resource envelopes.
+                High-level governance view designed for University Council: strategic posture, risk
+                flags, and resource envelopes.
               </p>
             </div>
             <a
@@ -373,7 +393,8 @@ function AruiIntelligencePage() {
               <span className="text-xs font-bold text-teal">REPORT 04</span>
               <h3 className="mt-2 text-lg font-bold">Evidence & Integrity Dossier</h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Audit trail answering what evidence supports claims, extracted findings, provenance, and anti-gaming verification.
+                Audit trail answering what evidence supports claims, extracted findings, provenance,
+                and anti-gaming verification.
               </p>
             </div>
             <a
@@ -392,7 +413,8 @@ function AruiIntelligencePage() {
               <span className="text-xs font-bold text-teal">REPORT 05</span>
               <h3 className="mt-2 text-lg font-bold">Transformation Roadmap</h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Sequenced 3-horizon action plan connecting diagnostic gaps directly to accountable institutional milestones.
+                Sequenced 3-horizon action plan connecting diagnostic gaps directly to accountable
+                institutional milestones.
               </p>
             </div>
             <a
@@ -409,9 +431,12 @@ function AruiIntelligencePage() {
           <div className="rounded-2xl border border-teal/40 bg-teal/5 p-6 flex flex-col justify-between">
             <div>
               <span className="text-xs font-bold text-teal">PUBLIC DISCLOSURE</span>
-              <h3 className="mt-2 text-lg font-bold text-foreground">Verified Institutional Profile</h3>
+              <h3 className="mt-2 text-lg font-bold text-foreground">
+                Verified Institutional Profile
+              </h3>
               <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
-                Deployable standalone HTML profile and offline website package for transparent stakeholder communication.
+                Deployable standalone HTML profile and offline website package for transparent
+                stakeholder communication.
               </p>
             </div>
             <div className="mt-5 flex flex-col gap-2">

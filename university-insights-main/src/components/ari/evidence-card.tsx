@@ -56,7 +56,9 @@ export function EvidenceCard({ item, selected, onSelect, actions, className }: E
     label: item.status ? item.status.replace(/_/g, " ") : "Submitted",
   };
   const period = formatPeriod(item);
-  const supports = item.confirmedSupports?.length ? item.confirmedSupports : (item.proposedSupports || []);
+  const supports = item.confirmedSupports?.length
+    ? item.confirmedSupports
+    : item.proposedSupports || [];
   const confirmed = (item.confirmedSupports?.length ?? 0) > 0;
   return (
     <article

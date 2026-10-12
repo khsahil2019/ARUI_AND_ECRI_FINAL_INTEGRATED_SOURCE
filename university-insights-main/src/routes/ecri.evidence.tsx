@@ -181,7 +181,9 @@ function EcriEvidencePage() {
                             {!done && (
                               <button
                                 type="button"
-                                onClick={() => setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))}
+                                onClick={() =>
+                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
+                                }
                                 className="cursor-pointer rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
                               >
                                 Provide Artifact
@@ -197,13 +199,17 @@ function EcriEvidencePage() {
                           <div className="mt-3 space-y-2.5 rounded-lg border border-emerald-100 bg-emerald-50/40 p-3.5 text-xs text-foreground/90">
                             {r.whyNeeded && (
                               <div>
-                                <span className="font-semibold text-emerald-900 block">Why it is needed:</span>
+                                <span className="font-semibold text-emerald-900 block">
+                                  Why it is needed:
+                                </span>
                                 <span className="text-muted-foreground">{r.whyNeeded}</span>
                               </div>
                             )}
                             {r.examples && r.examples.length > 0 && (
                               <div>
-                                <span className="font-semibold text-emerald-900 block">Acceptable document examples:</span>
+                                <span className="font-semibold text-emerald-900 block">
+                                  Acceptable document examples:
+                                </span>
                                 <ul className="list-disc pl-4 text-muted-foreground space-y-0.5">
                                   {r.examples.map((ex, i) => (
                                     <li key={i}>{ex}</li>
@@ -215,21 +221,29 @@ function EcriEvidencePage() {
                               {r.periodRequirement && (
                                 <div>
                                   <span className="font-semibold text-emerald-900">Period:</span>{" "}
-                                  <span className="text-muted-foreground">{r.periodRequirement}</span>
+                                  <span className="text-muted-foreground">
+                                    {r.periodRequirement}
+                                  </span>
                                 </div>
                               )}
                               {r.authorityOwner && (
                                 <div>
-                                  <span className="font-semibold text-emerald-900">Responsible Owner:</span>{" "}
+                                  <span className="font-semibold text-emerald-900">
+                                    Responsible Owner:
+                                  </span>{" "}
                                   <span className="text-muted-foreground">{r.authorityOwner}</span>
                                 </div>
                               )}
                             </div>
                             <div className="text-[11px] text-muted-foreground pt-1 border-t border-emerald-200/50">
-                              <strong>Confidentiality:</strong> {r.confidentiality || "Redact personally identifiable student/staff details or commercially sensitive fee rates prior to submission."}
+                              <strong>Confidentiality:</strong>{" "}
+                              {r.confidentiality ||
+                                "Redact personally identifiable student/staff details or commercially sensitive fee rates prior to submission."}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                              <strong>If unavailable:</strong> If your university does not produce this standalone document, upload an explanatory note or advisory committee memo detailing your institution's equivalent workflow.
+                              <strong>If unavailable:</strong> If your university does not produce
+                              this standalone document, upload an explanatory note or advisory
+                              committee memo detailing your institution's equivalent workflow.
                             </div>
                           </div>
                         )}

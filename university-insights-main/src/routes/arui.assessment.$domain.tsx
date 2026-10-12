@@ -104,12 +104,11 @@ function AruiDomainRunner() {
               {domain} · {domainNames[domain]}
             </p>
             <h1 className="mt-3 text-3xl md:text-4xl font-serif">
-              {data.domainComplete
-                ? "Domain Evaluation Complete"
-                : "Evaluation Session Concluded"}
+              {data.domainComplete ? "Domain Evaluation Complete" : "Evaluation Session Concluded"}
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-              All metric cards and calibration signals for this domain have been recorded. You can review your responses below, modify any answer, or continue to supporting evidence.
+              All metric cards and calibration signals for this domain have been recorded. You can
+              review your responses below, modify any answer, or continue to supporting evidence.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -124,7 +123,11 @@ function AruiDomainRunner() {
               <Button asChild variant="outline">
                 <Link to="/arui/assessment">All 11 Domains</Link>
               </Button>
-              <Button asChild variant="outline" className="border-navy/30 text-navy hover:bg-navy/5">
+              <Button
+                asChild
+                variant="outline"
+                className="border-navy/30 text-navy hover:bg-navy/5"
+              >
                 <Link to="/arui/evidence">Evidence Vault →</Link>
               </Button>
             </div>
@@ -136,7 +139,9 @@ function AruiDomainRunner() {
                 <h3 className="text-sm font-semibold text-foreground">
                   Recorded Responses ({data.history.length} Prompts Evaluated)
                 </h3>
-                <span className="text-xs text-muted-foreground">Click any item to review or modify</span>
+                <span className="text-xs text-muted-foreground">
+                  Click any item to review or modify
+                </span>
               </div>
               <div className="divide-y divide-border rounded-xl border bg-card">
                 {data.history.map((h, i) => (
@@ -147,7 +152,9 @@ function AruiDomainRunner() {
                     <div className="min-w-0 flex-1 pr-4">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-bold text-navy">{h.promptId}</span>
-                        <span className="text-xs text-muted-foreground">· Card {i + 1} of {data.history.length}</span>
+                        <span className="text-xs text-muted-foreground">
+                          · Card {i + 1} of {data.history.length}
+                        </span>
                       </div>
                       <p className="mt-1 text-sm font-medium text-foreground truncate">
                         {h.theme || `Domain metric evaluation ${i + 1}`}

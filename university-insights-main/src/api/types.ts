@@ -60,9 +60,9 @@ export interface RegisterRequest {
   email: string;
   password: string;
   name: string;
-  designation?: string;
-  phone?: string;
-  productCode?: string;
+  designation?: string | undefined;
+  phone?: string | undefined;
+  productCode?: string | undefined;
 }
 
 export interface EngineEntitlementItem {
@@ -766,6 +766,19 @@ export interface ForgotPasswordInput {
 }
 
 export interface ForgotPasswordResponse {
+  success: boolean;
+  message: string;
+  resetToken?: string | null;
+  resetUrl?: string | null;
+}
+
+export interface ResetPasswordInput {
+  email: string;
+  token?: string | undefined;
+  newPassword: string;
+}
+
+export interface ResetPasswordResponse {
   success: boolean;
   message: string;
 }

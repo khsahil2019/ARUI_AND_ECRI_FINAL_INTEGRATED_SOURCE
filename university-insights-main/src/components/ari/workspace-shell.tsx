@@ -307,7 +307,9 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
-              <StatusBadge tone="demo">{isDemo ? "Demo Mode" : apiMode === "mock" ? "Mock data" : "Live"}</StatusBadge>
+              <StatusBadge tone="demo">
+                {isDemo ? "Demo Mode" : apiMode === "mock" ? "Mock data" : "Live"}
+              </StatusBadge>
               <span className="hidden text-xs text-muted-foreground sm:inline">
                 {session.user.name} · {roleLabels[session.user.role]}
               </span>

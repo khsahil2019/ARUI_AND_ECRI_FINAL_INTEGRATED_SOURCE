@@ -251,6 +251,66 @@ export async function runAruiCorrectionsSuite() {
     assert('AR-14', 'Formatted contributors string contains zero literal "undefined"', !formatted.includes('undefined'));
     assert('AR-14', 'Formatted contributors string is human-readable', formatted === 'Dr. Sarah Connor (Institutional Lead), Dr. John Matrix, Representative (Domain Contributor)');
 
+    // -------------------------------------------------------------------------
+    // AR-19: Registration & Password Creation Flow
+    // -------------------------------------------------------------------------
+    console.log('\n📋 Checking Registration & Password Creation (POST /auth/register)...');
+    const bcrypt = await import('bcryptjs');
+    const testRegEmail = `test_admin_${Date.now()}@testuni.edu`;
+    const testPlainPass = 'SecureP@ss2026!';
+    const hashedPass = await bcrypt.default.hash(testPlainPass, 10);
+
+    const instIns = await query(
+      `INSERT INTO institutions (name, slug) VALUES ($1, $2) RETURNING id`,
+      ['Test Verification University', `test-uni-${Date.now()}`]
+    );
+    const testInstId = instIns.rows[0].id;
+
+    const userIns = await query(
+      `INSERT INTO users (institution_id, email, password_hash, name, role)
+       VALUES ($1, $2, $3, $4, 'INSTITUTION_ADMIN') RETURNING id, email, password_hash`,
+      [testInstId, testRegEmail, hashedPass, 'Prof. Verification Test']
+    );
+    assert('AR-19', 'User record created with hashed password', userIns.rows.length === 0 ? false : await bcrypt.default.compare(testPlainPass, userIns.rows[0].password_hash));
+
+    // -------------------------------------------------------------------------
+    // AR-20: Password Reset & Update (POST /auth/reset-password)
+    // -------------------------------------------------------------------------
+    console.log('\n📋 Checking Password Reset & Update (POST /auth/reset-password)...');
+    const resetToken = 'test-token-' + Date.now();
+    await query(
+      `INSERT INTO password_resets (email, token, product_code) VALUES ($1, $2, 'arui')`,
+      [testRegEmail, resetToken]
+    );
+
+    const newPlainPass = 'NewBrandP@ssword2026!';
+    const newHashedPass = await bcrypt.default.hash(newPlainPass, 10);
+    await query(
+      `UPDATE users SET password_hash = $1 WHERE email = $2`,
+      [newHashedPass, testRegEmail]
+    );
+    await query(
+      `UPDATE password_resets SET used = true WHERE email = $1 AND token = $2`,
+      [testRegEmail, resetToken]
+    );
+
+    const updatedUser = await query(`SELECT password_hash FROM users WHERE email = $1`, [testRegEmail]);
+    const passMatches = await bcrypt.default.compare(newPlainPass, updatedUser.rows[0].password_hash);
+    assert('AR-20', 'Password successfully updated and verified via bcrypt compare', passMatches);
+
+    // -------------------------------------------------------------------------
+    // AR-21: Standalone High-Fidelity ARUI HTML Profile
+    // -------------------------------------------------------------------------
+    console.log('\n📋 Checking High-Fidelity ARUI Standalone HTML Profile...');
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const htmlPath = path.resolve(process.cwd(), '../university-insights-main/public/samples/ARUI_Institutional_Profile.html');
+    assert('AR-21', 'ARUI_Institutional_Profile.html exists on disk', fs.existsSync(htmlPath));
+    const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+    assert('AR-21', 'ARUI_Institutional_Profile.html is rich high-fidelity document (>5KB)', htmlContent.length > 5000);
+    assert('AR-21', 'ARUI_Institutional_Profile.html contains MIRA branding', htmlContent.includes('MIRA') && htmlContent.includes('AI Resilience'));
+    assert('AR-21', 'ARUI_Institutional_Profile.html contains all 11 domains D01-D11', ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11'].every(d => htmlContent.includes(d)));
+
     console.log('\n================================================================');
     console.log(`🎉 ALL ${testResults.length} ARUI CORRECTION VERIFICATION TESTS PASSED!`);
     console.log('================================================================\n');

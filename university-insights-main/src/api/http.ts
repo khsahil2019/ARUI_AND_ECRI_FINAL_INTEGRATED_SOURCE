@@ -65,7 +65,9 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     path: string,
     body?: unknown,
   ): Promise<T> {
-    const activeEngine = getActiveEngine(path.includes("/ecri") ? "ecri" : path.includes("/arui") ? "arui" : undefined);
+    const activeEngine = getActiveEngine(
+      path.includes("/ecri") ? "ecri" : path.includes("/arui") ? "arui" : undefined,
+    );
     const session = readSession(activeEngine);
     const init: RequestInit = {
       method,
@@ -123,6 +125,11 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       return call("POST", "/auth/forgot-password", {
         ...input,
         productCode: input.productCode || "arui",
+      });
+    },
+    async resetPassword(input) {
+      return call("POST", "/auth/reset-password", {
+        ...input,
       });
     },
     async logout(engine?: string) {

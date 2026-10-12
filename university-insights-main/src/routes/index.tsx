@@ -136,9 +136,10 @@ function WelcomePage() {
                     MIRA — Institutional AI Resilience Index
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    AI resilience and institutional intelligence for universities, colleges and other higher education institutions.
-                    Comprehensive evaluation measuring how institutional strategy, governance, curriculum, faculty capability,
-                    and technology infrastructure respond to artificial intelligence.
+                    AI resilience and institutional intelligence for universities, colleges and
+                    other higher education institutions. Comprehensive evaluation measuring how
+                    institutional strategy, governance, curriculum, faculty capability, and
+                    technology infrastructure respond to artificial intelligence.
                   </p>
                 </div>
 
@@ -225,9 +226,10 @@ function WelcomePage() {
                     Employability & Career Readiness Index
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Understand how well your institution prepares students for employment and changing careers.
-                    ECRI examines whether programmes reflect employer needs, students gain practical experience,
-                    graduates secure meaningful work, and the institution uses career outcomes to improve teaching and industry partnerships.
+                    Understand how well your institution prepares students for employment and
+                    changing careers. ECRI examines whether programmes reflect employer needs,
+                    students gain practical experience, graduates secure meaningful work, and the
+                    institution uses career outcomes to improve teaching and industry partnerships.
                   </p>
                 </div>
 
@@ -237,28 +239,40 @@ function WelcomePage() {
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
                     <div>
                       <span className="font-semibold block">Courses matching real job needs</span>
-                      <span className="text-[10px] text-muted-foreground block">Curriculum updated with employer input</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Curriculum updated with employer input
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
                     <div>
-                      <span className="font-semibold block">Practical experience before graduation</span>
-                      <span className="text-[10px] text-muted-foreground block">Internships, live projects & WIL</span>
+                      <span className="font-semibold block">
+                        Practical experience before graduation
+                      </span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Internships, live projects & WIL
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
                     <div>
-                      <span className="font-semibold block">Graduate employment & career progress</span>
-                      <span className="text-[10px] text-muted-foreground block">Longer-term career & outcome tracking</span>
+                      <span className="font-semibold block">
+                        Graduate employment & career progress
+                      </span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Longer-term career & outcome tracking
+                      </span>
                     </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
                     <div>
                       <span className="font-semibold block">Strong links with employers</span>
-                      <span className="text-[10px] text-muted-foreground block">Mentoring, recruitment & advisory input</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Mentoring, recruitment & advisory input
+                      </span>
                     </div>
                   </div>
                 </div>

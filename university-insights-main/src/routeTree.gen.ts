@@ -32,7 +32,9 @@ import { Route as AruiOrientationRouteImport } from './routes/arui.orientation'
 import { Route as AruiOverviewRouteImport } from './routes/arui.overview'
 import { Route as AruiProfileRouteImport } from './routes/arui.profile'
 import { Route as AruiPulseRouteImport } from './routes/arui.pulse'
+import { Route as AruiRegisterRouteImport } from './routes/arui.register'
 import { Route as AruiRequestAccessRouteImport } from './routes/arui.request-access'
+import { Route as AruiResetPasswordRouteImport } from './routes/arui.reset-password'
 import { Route as AruiSampleRouteImport } from './routes/arui.sample'
 import { Route as AssessorIndexRouteImport } from './routes/assessor.index'
 import { Route as AssessorIdRouteImport } from './routes/assessor.$id'
@@ -191,9 +193,19 @@ const AruiPulseRoute = AruiPulseRouteImport.update({
   path: '/pulse',
   getParentRoute: () => AruiRoute,
 } as any)
+const AruiRegisterRoute = AruiRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => AruiRoute,
+} as any)
 const AruiRequestAccessRoute = AruiRequestAccessRouteImport.update({
   id: '/request-access',
   path: '/request-access',
+  getParentRoute: () => AruiRoute,
+} as any)
+const AruiResetPasswordRoute = AruiResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => AruiRoute,
 } as any)
 const AruiSampleRoute = AruiSampleRouteImport.update({
@@ -436,7 +448,9 @@ export interface FileRoutesByFullPath {
   '/arui/overview': typeof AruiOverviewRoute
   '/arui/profile': typeof AruiProfileRoute
   '/arui/pulse': typeof AruiPulseRoute
+  '/arui/register': typeof AruiRegisterRoute
   '/arui/request-access': typeof AruiRequestAccessRoute
+  '/arui/reset-password': typeof AruiResetPasswordRoute
   '/arui/sample': typeof AruiSampleRouteWithChildren
   '/assessor/$id': typeof AssessorIdRouteWithChildren
   '/ecri/engagement': typeof EcriEngagementRoute
@@ -501,7 +515,9 @@ export interface FileRoutesByTo {
   '/arui/overview': typeof AruiOverviewRoute
   '/arui/profile': typeof AruiProfileRoute
   '/arui/pulse': typeof AruiPulseRoute
+  '/arui/register': typeof AruiRegisterRoute
   '/arui/request-access': typeof AruiRequestAccessRoute
+  '/arui/reset-password': typeof AruiResetPasswordRoute
   '/ecri/engagement': typeof EcriEngagementRoute
   '/ecri/evidence': typeof EcriEvidenceRoute
   '/ecri/intelligence': typeof EcriIntelligenceRoute
@@ -568,7 +584,9 @@ export interface FileRoutesById {
   '/arui/overview': typeof AruiOverviewRoute
   '/arui/profile': typeof AruiProfileRoute
   '/arui/pulse': typeof AruiPulseRoute
+  '/arui/register': typeof AruiRegisterRoute
   '/arui/request-access': typeof AruiRequestAccessRoute
+  '/arui/reset-password': typeof AruiResetPasswordRoute
   '/arui/sample': typeof AruiSampleRouteWithChildren
   '/assessor/$id': typeof AssessorIdRouteWithChildren
   '/ecri/engagement': typeof EcriEngagementRoute
@@ -638,7 +656,9 @@ export interface FileRouteTypes {
     | '/arui/overview'
     | '/arui/profile'
     | '/arui/pulse'
+    | '/arui/register'
     | '/arui/request-access'
+    | '/arui/reset-password'
     | '/arui/sample'
     | '/assessor/$id'
     | '/ecri/engagement'
@@ -703,7 +723,9 @@ export interface FileRouteTypes {
     | '/arui/overview'
     | '/arui/profile'
     | '/arui/pulse'
+    | '/arui/register'
     | '/arui/request-access'
+    | '/arui/reset-password'
     | '/ecri/engagement'
     | '/ecri/evidence'
     | '/ecri/intelligence'
@@ -769,7 +791,9 @@ export interface FileRouteTypes {
     | '/arui/overview'
     | '/arui/profile'
     | '/arui/pulse'
+    | '/arui/register'
     | '/arui/request-access'
+    | '/arui/reset-password'
     | '/arui/sample'
     | '/assessor/$id'
     | '/ecri/engagement'
@@ -990,11 +1014,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AruiPulseRouteImport
       parentRoute: typeof AruiRoute
     }
+    '/arui/register': {
+      id: '/arui/register'
+      path: '/register'
+      fullPath: '/arui/register'
+      preLoaderRoute: typeof AruiRegisterRouteImport
+      parentRoute: typeof AruiRoute
+    }
     '/arui/request-access': {
       id: '/arui/request-access'
       path: '/request-access'
       fullPath: '/arui/request-access'
       preLoaderRoute: typeof AruiRequestAccessRouteImport
+      parentRoute: typeof AruiRoute
+    }
+    '/arui/reset-password': {
+      id: '/arui/reset-password'
+      path: '/reset-password'
+      fullPath: '/arui/reset-password'
+      preLoaderRoute: typeof AruiResetPasswordRouteImport
       parentRoute: typeof AruiRoute
     }
     '/arui/sample': {
@@ -1370,7 +1408,9 @@ interface AruiRouteChildren {
   AruiOverviewRoute: typeof AruiOverviewRoute
   AruiProfileRoute: typeof AruiProfileRoute
   AruiPulseRoute: typeof AruiPulseRoute
+  AruiRegisterRoute: typeof AruiRegisterRoute
   AruiRequestAccessRoute: typeof AruiRequestAccessRoute
+  AruiResetPasswordRoute: typeof AruiResetPasswordRoute
   AruiSampleRoute: typeof AruiSampleRouteWithChildren
   AruiIndexRoute: typeof AruiIndexRoute
   AruiAssessmentDomainRoute: typeof AruiAssessmentDomainRoute
@@ -1386,7 +1426,9 @@ const AruiRouteChildren: AruiRouteChildren = {
   AruiOverviewRoute: AruiOverviewRoute,
   AruiProfileRoute: AruiProfileRoute,
   AruiPulseRoute: AruiPulseRoute,
+  AruiRegisterRoute: AruiRegisterRoute,
   AruiRequestAccessRoute: AruiRequestAccessRoute,
+  AruiResetPasswordRoute: AruiResetPasswordRoute,
   AruiSampleRoute: AruiSampleRouteWithChildren,
   AruiIndexRoute: AruiIndexRoute,
   AruiAssessmentDomainRoute: AruiAssessmentDomainRoute,

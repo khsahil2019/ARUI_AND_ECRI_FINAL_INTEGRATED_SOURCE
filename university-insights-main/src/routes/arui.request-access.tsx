@@ -1,6 +1,16 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, Building2, ShieldCheck, Mail, User, Briefcase, FileText } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Building2,
+  ShieldCheck,
+  Mail,
+  User,
+  Briefcase,
+  FileText,
+} from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { useRequestAccess } from "@/api/hooks";
 import { Button } from "@/components/ui/button";
@@ -69,7 +79,9 @@ function AruiRequestAccessPage() {
             Request accredited institutional access.
           </h1>
           <p className="mt-6 text-[15px] leading-relaxed text-sidebar-foreground/70">
-            MIRA evaluates AI resilience across 11 critical domains and 143 metrics. Access is granted to verified institutional leadership, academic executives, and digital transformation officers.
+            MIRA evaluates AI resilience across 11 critical domains and 143 metrics. Access is
+            granted to verified institutional leadership, academic executives, and digital
+            transformation officers.
           </p>
 
           <div className="mt-8 space-y-3 text-xs text-sidebar-foreground/70 border-t border-sidebar-border pt-6">
@@ -105,32 +117,43 @@ function AruiRequestAccessPage() {
               </div>
               <h2 className="text-2xl font-bold text-foreground">Access Request Received</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Thank you for submitting your request for <strong>{submittedData.institutionName}</strong>.
+                Thank you for submitting your request for{" "}
+                <strong>{submittedData.institutionName}</strong>.
               </p>
 
               <div className="my-6 rounded-lg border border-border bg-muted/40 p-4 text-left text-xs space-y-2">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Institution:</span>
-                  <span className="font-semibold text-foreground">{submittedData.institutionName}</span>
+                  <span className="font-semibold text-foreground">
+                    {submittedData.institutionName}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Type:</span>
-                  <span className="font-semibold text-foreground capitalize">{submittedData.institutionType}</span>
+                  <span className="font-semibold text-foreground capitalize">
+                    {submittedData.institutionType}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Authorized Contact:</span>
-                  <span className="font-semibold text-foreground">{submittedData.name} ({submittedData.role || "Lead"})</span>
+                  <span className="font-semibold text-foreground">
+                    {submittedData.name} ({submittedData.role || "Lead"})
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Verification Email:</span>
-                  <span className="font-mono font-medium text-foreground">{submittedData.email}</span>
+                  <span className="font-mono font-medium text-foreground">
+                    {submittedData.email}
+                  </span>
                 </div>
               </div>
 
               <div className="rounded-lg bg-teal-soft/40 border border-teal/20 p-3.5 text-xs text-foreground/80 text-left">
                 <p className="font-semibold text-teal mb-1">Next steps:</p>
                 <p className="leading-relaxed">
-                  Our accreditation verification team will review your submission within 1–2 business days. Once verified, activation credentials will be dispatched to your institutional inbox.
+                  Our accreditation verification team will review your submission within 1–2
+                  business days. Once verified, activation credentials will be dispatched to your
+                  institutional inbox.
                 </p>
               </div>
 
@@ -150,7 +173,8 @@ function AruiRequestAccessPage() {
                   Request Institutional Access
                 </h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Complete this form to request access to the MIRA assessment workspace for your institution.
+                  Complete this form to request access to the MIRA assessment workspace for your
+                  institution.
                 </p>
               </div>
 
@@ -247,7 +271,8 @@ function AruiRequestAccessPage() {
 
                 {requestAccess.isError && (
                   <div className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium">
-                    {(requestAccess.error as any)?.message || "Failed to submit request. Please check details and try again."}
+                    {(requestAccess.error as any)?.message ||
+                      "Failed to submit request. Please check details and try again."}
                   </div>
                 )}
 

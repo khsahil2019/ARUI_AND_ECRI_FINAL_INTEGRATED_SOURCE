@@ -430,9 +430,10 @@ function AruiPublicExperiencePage() {
 
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground max-w-3xl">
               An authoritative institutional assessment and transformation instrument for higher
-              education leadership. Evaluates universities across <strong>11 Canonical Domains</strong> and{" "}
-              <strong>143 Metrics</strong> spanning institutional strategy, governance, human capability,
-              curriculum resilience, faculty transformation, student agency, authentic assessment, and AI-enabled infrastructure.
+              education leadership. Evaluates universities across{" "}
+              <strong>11 Canonical Domains</strong> and <strong>143 Metrics</strong> spanning
+              institutional strategy, governance, human capability, curriculum resilience, faculty
+              transformation, student agency, authentic assessment, and AI-enabled infrastructure.
             </p>
 
             {/* Quick Action & Consultative Engagement Banner */}
@@ -487,7 +488,8 @@ function AruiPublicExperiencePage() {
                   </span>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Autonomous State University · Enrolment: 18,500 · 11 Evaluated Domains · 143 Metrics
+                  Autonomous State University · Enrolment: 18,500 · 11 Evaluated Domains · 143
+                  Metrics
                 </p>
               </div>
             </div>
@@ -604,8 +606,9 @@ function AruiPublicExperiencePage() {
                       <span>Level 4 · Integrated & Scaling</span>
                     </div>
                     <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                      The institution demonstrates robust cognitive readiness and authentic assessment redesign,
-                      with priority transformation required in enterprise GPU computing infrastructure and agile curriculum approval velocity.
+                      The institution demonstrates robust cognitive readiness and authentic
+                      assessment redesign, with priority transformation required in enterprise GPU
+                      computing infrastructure and agile curriculum approval velocity.
                     </p>
                   </div>
 
@@ -627,8 +630,9 @@ function AruiPublicExperiencePage() {
                           Primary Institutional Strength
                         </span>
                         <p className="text-muted-foreground leading-relaxed">
-                          <strong>Authentic Assessment (D07: 80.3%):</strong> Transition from rote take-home exams to oral viva defenses
-                          and invigilated capstones prevents automated plagiarism across 70% of degree programmes.
+                          <strong>Authentic Assessment (D07: 80.3%):</strong> Transition from rote
+                          take-home exams to oral viva defenses and invigilated capstones prevents
+                          automated plagiarism across 70% of degree programmes.
                         </p>
                       </div>
 
@@ -637,8 +641,9 @@ function AruiPublicExperiencePage() {
                           Critical Transformation Opportunity
                         </span>
                         <p className="text-muted-foreground leading-relaxed">
-                          <strong>Digital & Data Intelligence (D08: 68.9%):</strong> On-premise GPU clusters suffer bottleneck queues during thesis submissions;
-                          departmental student data silos hinder early intervention.
+                          <strong>Digital & Data Intelligence (D08: 68.9%):</strong> On-premise GPU
+                          clusters suffer bottleneck queues during thesis submissions; departmental
+                          student data silos hinder early intervention.
                         </p>
                       </div>
 
@@ -647,7 +652,8 @@ function AruiPublicExperiencePage() {
                           Cognitive Readiness (D03: 79.6%)
                         </span>
                         <p className="text-muted-foreground leading-relaxed">
-                          Universal prompt critique, verification skills, and cognitive independence mandated across first-year undergraduate curricula.
+                          Universal prompt critique, verification skills, and cognitive independence
+                          mandated across first-year undergraduate curricula.
                         </p>
                       </div>
 
@@ -656,7 +662,8 @@ function AruiPublicExperiencePage() {
                           Curriculum Agility Lag (D04: 71.2%)
                         </span>
                         <p className="text-muted-foreground leading-relaxed">
-                          Lengthy 12–18 month Academic Senate review cycles create friction in rapidly embedding emerging multimodal AI toolchains into coursework.
+                          Lengthy 12–18 month Academic Senate review cycles create friction in
+                          rapidly embedding emerging multimodal AI toolchains into coursework.
                         </p>
                       </div>
                     </div>
@@ -830,7 +837,8 @@ function AruiPublicExperiencePage() {
                 <div className="mt-6 pt-4 border-t border-border flex flex-wrap items-center justify-between text-xs text-muted-foreground gap-4">
                   <div className="flex items-center gap-4">
                     <span>
-                      Metric Constructs Evaluated: <strong>{selectedDimension.metricCount} Canonical Metrics</strong>
+                      Metric Constructs Evaluated:{" "}
+                      <strong>{selectedDimension.metricCount} Canonical Metrics</strong>
                     </span>
                     <span>
                       Index Weight: <strong>{selectedDimension.weight}</strong>
@@ -860,7 +868,8 @@ function AruiPublicExperiencePage() {
                     <BarChart3 className="size-4 text-teal" /> 11-Domain Performance Distribution
                   </h4>
                   <p className="text-xs text-muted-foreground mb-6">
-                    Comparison across evaluated AI resilience constructs vs. Level 4 benchmark threshold (70.0%).
+                    Comparison across evaluated AI resilience constructs vs. Level 4 benchmark
+                    threshold (70.0%).
                   </p>
 
                   <div className="space-y-3.5">
@@ -890,10 +899,12 @@ function AruiPublicExperiencePage() {
 
                   <div className="mt-4 pt-4 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground">
                     <span className="flex items-center gap-1.5">
-                      <span className="size-2 rounded-full bg-teal inline-block" /> Institutional Score
+                      <span className="size-2 rounded-full bg-teal inline-block" /> Institutional
+                      Score
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <span className="w-2 h-0.5 bg-foreground/40 inline-block" /> Benchmark Line (70%)
+                      <span className="w-2 h-0.5 bg-foreground/40 inline-block" /> Benchmark Line
+                      (70%)
                     </span>
                   </div>
                 </div>
@@ -905,7 +916,8 @@ function AruiPublicExperiencePage() {
                       <PieChart className="size-4 text-teal" /> The System–Practice–Evidence Triad
                     </h4>
                     <p className="text-xs text-muted-foreground mb-4">
-                      ARUI evaluates institutional capability across three distinct operational layers.
+                      ARUI evaluates institutional capability across three distinct operational
+                      layers.
                     </p>
 
                     <div className="grid gap-3 sm:grid-cols-3 text-center">
@@ -913,24 +925,36 @@ function AruiPublicExperiencePage() {
                         <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                           System Capability
                         </span>
-                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">75.6%</div>
-                        <span className="mt-1 block text-[11px] text-teal font-semibold">Governance & Infrastructure</span>
+                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">
+                          75.6%
+                        </div>
+                        <span className="mt-1 block text-[11px] text-teal font-semibold">
+                          Governance & Infrastructure
+                        </span>
                       </div>
 
                       <div className="rounded-xl border border-teal/30 bg-teal/5 p-4">
                         <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                           Operational Practice
                         </span>
-                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">74.2%</div>
-                        <span className="mt-1 block text-[11px] text-teal font-semibold">Faculty & Student Adoption</span>
+                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">
+                          74.2%
+                        </div>
+                        <span className="mt-1 block text-[11px] text-teal font-semibold">
+                          Faculty & Student Adoption
+                        </span>
                       </div>
 
                       <div className="rounded-xl border border-teal/30 bg-teal/5 p-4">
                         <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                           Observable Outcome
                         </span>
-                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">78.1%</div>
-                        <span className="mt-1 block text-[11px] text-teal font-semibold">Authentic Capability & Verification</span>
+                        <div className="mt-2 text-2xl font-serif font-bold text-foreground">
+                          78.1%
+                        </div>
+                        <span className="mt-1 block text-[11px] text-teal font-semibold">
+                          Authentic Capability & Verification
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -938,24 +962,34 @@ function AruiPublicExperiencePage() {
                   {/* Evidence Reconciliation Audit */}
                   <div className="rounded-2xl border border-border bg-card p-6">
                     <h4 className="text-sm font-bold uppercase tracking-wider text-foreground mb-1 flex items-center gap-2">
-                      <ShieldCheck className="size-4 text-teal" /> Evidence Integrity & Reconciliation
+                      <ShieldCheck className="size-4 text-teal" /> Evidence Integrity &
+                      Reconciliation
                     </h4>
                     <p className="text-xs text-muted-foreground mb-4">
-                      All claims reconciled deterministically against verified institutional documentation.
+                      All claims reconciled deterministically against verified institutional
+                      documentation.
                     </p>
 
                     <div className="space-y-2 text-xs">
                       <div className="flex justify-between py-1.5 border-b border-border/60">
-                        <span className="text-muted-foreground">Uploaded & Parsed Evidence Artifacts</span>
+                        <span className="text-muted-foreground">
+                          Uploaded & Parsed Evidence Artifacts
+                        </span>
                         <strong className="text-foreground">128 Documents (15 Categories)</strong>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-border/60">
                         <span className="text-muted-foreground">Verifiable Claim Coverage</span>
-                        <strong className="text-emerald-700 dark:text-emerald-400">92.4% Verified</strong>
+                        <strong className="text-emerald-700 dark:text-emerald-400">
+                          92.4% Verified
+                        </strong>
                       </div>
                       <div className="flex justify-between py-1.5 border-b border-border/60">
-                        <span className="text-muted-foreground">Provisional / Uncorroborated Claims</span>
-                        <strong className="text-amber-700 dark:text-amber-400">7.6% (Requires Review)</strong>
+                        <span className="text-muted-foreground">
+                          Provisional / Uncorroborated Claims
+                        </span>
+                        <strong className="text-amber-700 dark:text-amber-400">
+                          7.6% (Requires Review)
+                        </strong>
                       </div>
                       <div className="flex justify-between py-1.5">
                         <span className="text-muted-foreground">Deterministic Scoring State</span>
@@ -980,7 +1014,8 @@ function AruiPublicExperiencePage() {
                       Strategic Transformation Priority Matrix
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      Action prioritization mapped by diagnostic gap magnitude and institutional return-on-investment.
+                      Action prioritization mapped by diagnostic gap magnitude and institutional
+                      return-on-investment.
                     </p>
                   </div>
                   <span className="rounded-md bg-teal/10 px-3 py-1 text-xs font-bold text-teal">
@@ -998,9 +1033,18 @@ function AruiPublicExperiencePage() {
                       High Impact / High Urgency
                     </h5>
                     <ul className="space-y-2 text-xs text-muted-foreground">
-                      <li>• Upgrade campus cloud GPU cluster bandwidth to eliminate thesis computation queues.</li>
-                      <li>• Deploy universal assessment disclosure guidelines to standardize viva defenses.</li>
-                      <li>• Unify disparate student academic and placement registries into central data lake.</li>
+                      <li>
+                        • Upgrade campus cloud GPU cluster bandwidth to eliminate thesis computation
+                        queues.
+                      </li>
+                      <li>
+                        • Deploy universal assessment disclosure guidelines to standardize viva
+                        defenses.
+                      </li>
+                      <li>
+                        • Unify disparate student academic and placement registries into central
+                        data lake.
+                      </li>
                     </ul>
                   </div>
 
@@ -1013,9 +1057,15 @@ function AruiPublicExperiencePage() {
                       Systemic Capability Build
                     </h5>
                     <ul className="space-y-2 text-xs text-muted-foreground">
-                      <li>• Establish accelerated 60-day Academic Senate curriculum approval sandbox.</li>
-                      <li>• Expand AI-integrated teaching fellowships to tenured senior faculty.</li>
-                      <li>• Embed disciplinary AI tools across non-STEM humanities and legal studies.</li>
+                      <li>
+                        • Establish accelerated 60-day Academic Senate curriculum approval sandbox.
+                      </li>
+                      <li>
+                        • Expand AI-integrated teaching fellowships to tenured senior faculty.
+                      </li>
+                      <li>
+                        • Embed disciplinary AI tools across non-STEM humanities and legal studies.
+                      </li>
                     </ul>
                   </div>
 
@@ -1028,9 +1078,18 @@ function AruiPublicExperiencePage() {
                       Sustainable Sector Leadership
                     </h5>
                     <ul className="space-y-2 text-xs text-muted-foreground">
-                      <li>• Establish University AI Research & Enterprise Incubator with corporate partners.</li>
-                      <li>• Maintain annual continuous ARUI reassessments to measure capability transformation.</li>
-                      <li>• Launch peer-reviewed reproducible research repository across all faculties.</li>
+                      <li>
+                        • Establish University AI Research & Enterprise Incubator with corporate
+                        partners.
+                      </li>
+                      <li>
+                        • Maintain annual continuous ARUI reassessments to measure capability
+                        transformation.
+                      </li>
+                      <li>
+                        • Launch peer-reviewed reproducible research repository across all
+                        faculties.
+                      </li>
                     </ul>
                   </div>
                 </div>
@@ -1050,7 +1109,8 @@ function AruiPublicExperiencePage() {
                       The Continuous Living Assessment Model
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      ARUI is engineered as an active institutional operating cycle — not a static one-time inspection.
+                      ARUI is engineered as an active institutional operating cycle — not a static
+                      one-time inspection.
                     </p>
                   </div>
                   <span className="rounded-md border border-teal/30 bg-teal/5 px-3 py-1 text-xs font-bold text-teal">
@@ -1061,14 +1121,17 @@ function AruiPublicExperiencePage() {
                 <div className="grid gap-6 lg:grid-cols-2 items-center">
                   <div className="space-y-4 text-xs text-muted-foreground leading-relaxed">
                     <p>
-                      <strong>Frozen Baseline & Repeatable Measurement:</strong> Once an institutional assessment
-                      is locked, its scores and underlying evidence artifacts are cryptographically frozen.
-                      Subsequent evaluations are executed against this verifiable benchmark.
+                      <strong>Frozen Baseline & Repeatable Measurement:</strong> Once an
+                      institutional assessment is locked, its scores and underlying evidence
+                      artifacts are cryptographically frozen. Subsequent evaluations are executed
+                      against this verifiable benchmark.
                     </p>
                     <p>
-                      <strong>Delta Tracking:</strong> In this illustrative demonstration, Metropolitan Apex University
-                      achieved an initial baseline score of <strong>75.8% (Level 4)</strong>. Following structured intervention
-                      in authentic assessment and faculty training, the reassessment run recorded <strong>82.1% (+6.3)</strong>.
+                      <strong>Delta Tracking:</strong> In this illustrative demonstration,
+                      Metropolitan Apex University achieved an initial baseline score of{" "}
+                      <strong>75.8% (Level 4)</strong>. Following structured intervention in
+                      authentic assessment and faculty training, the reassessment run recorded{" "}
+                      <strong>82.1% (+6.3)</strong>.
                     </p>
 
                     <div className="rounded-xl border border-teal/30 bg-teal/5 p-4 text-foreground">
@@ -1077,7 +1140,9 @@ function AruiPublicExperiencePage() {
                       </div>
                       <div className="text-3xl font-serif font-bold">
                         75.8 <span className="text-teal text-xl">→</span> 82.1{" "}
-                        <span className="text-sm font-semibold text-teal font-sans">(+6.3 Delta)</span>
+                        <span className="text-sm font-semibold text-teal font-sans">
+                          (+6.3 Delta)
+                        </span>
                       </div>
                       <span className="text-[11px] text-muted-foreground mt-1 block">
                         Annual Reassessment Cycle · Baseline Frozen at Assessment Run #1
@@ -1090,11 +1155,31 @@ function AruiPublicExperiencePage() {
                       Continuous Assessment Workflow Cycle
                     </h5>
                     {[
-                      { step: "01", title: "Baseline Freeze", desc: "Institutional evidence and initial 143-metric score frozen in permanent ledger." },
-                      { step: "02", title: "Targeted Transformation", desc: "Leadership allocates resources using the 5 boardroom reports." },
-                      { step: "03", title: "Evidence Ingestion", desc: "Updated course syllabi, committee minutes, and compute telemetry uploaded." },
-                      { step: "04", title: "Automated Reconciliation", desc: "AI intelligence reconciles updated claims against newly uploaded records." },
-                      { step: "05", title: "Delta Verification", desc: "New score run published with verifiable longitudinal progress deltas." },
+                      {
+                        step: "01",
+                        title: "Baseline Freeze",
+                        desc: "Institutional evidence and initial 143-metric score frozen in permanent ledger.",
+                      },
+                      {
+                        step: "02",
+                        title: "Targeted Transformation",
+                        desc: "Leadership allocates resources using the 5 boardroom reports.",
+                      },
+                      {
+                        step: "03",
+                        title: "Evidence Ingestion",
+                        desc: "Updated course syllabi, committee minutes, and compute telemetry uploaded.",
+                      },
+                      {
+                        step: "04",
+                        title: "Automated Reconciliation",
+                        desc: "AI intelligence reconciles updated claims against newly uploaded records.",
+                      },
+                      {
+                        step: "05",
+                        title: "Delta Verification",
+                        desc: "New score run published with verifiable longitudinal progress deltas.",
+                      },
                     ].map((s) => (
                       <div key={s.step} className="flex items-start gap-3 text-xs">
                         <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-teal/15 font-mono text-[11px] font-bold text-teal">
@@ -1230,7 +1315,8 @@ function AruiPublicExperiencePage() {
               From Raw Institutional Records to Verifiable Resilience
             </h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              A structured 4-phase methodology combining AI evidence analysis with deterministic evaluation.
+              A structured 4-phase methodology combining AI evidence analysis with deterministic
+              evaluation.
             </p>
           </div>
 
@@ -1333,7 +1419,8 @@ function AruiPublicExperiencePage() {
           </div>
 
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} MIRA. All rights reserved. Illustrative sample content is synthetic.
+            © {new Date().getFullYear()} MIRA. All rights reserved. Illustrative sample content is
+            synthetic.
           </p>
         </div>
       </footer>
@@ -1364,8 +1451,9 @@ function AruiPublicExperiencePage() {
                   Consultation Request Received
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-                  Thank you for contacting the ARUI Advisory Directorate. A senior higher education advisor
-                  will review your institution&apos;s request and respond within one business day.
+                  Thank you for contacting the ARUI Advisory Directorate. A senior higher education
+                  advisor will review your institution&apos;s request and respond within one
+                  business day.
                 </p>
                 <button
                   type="button"
@@ -1388,7 +1476,8 @@ function AruiPublicExperiencePage() {
                     Request an ARUI Institutional Consultation
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1.5">
-                    Discuss assessment onboarding, institutional benchmarking, or confidential evidence evaluation with our advisory team.
+                    Discuss assessment onboarding, institutional benchmarking, or confidential
+                    evidence evaluation with our advisory team.
                   </p>
                 </div>
 

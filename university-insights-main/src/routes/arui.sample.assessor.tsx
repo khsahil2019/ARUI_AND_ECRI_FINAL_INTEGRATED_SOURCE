@@ -23,9 +23,19 @@ export const Route = createFileRoute("/arui/sample/assessor")({
 const dimensionsList = [
   { code: "D01", name: "Institutional Strategy, Foresight & AI Direction", score: 76.4, count: 10 },
   { code: "D02", name: "Governance, Responsible AI & Institutional Risk", score: 73.8, count: 14 },
-  { code: "D03", name: "Human Capability, Cognitive Readiness & AI-Ready Education", score: 79.6, count: 17 },
+  {
+    code: "D03",
+    name: "Human Capability, Cognitive Readiness & AI-Ready Education",
+    score: 79.6,
+    count: 17,
+  },
   { code: "D04", name: "Curriculum & Programme Future Resilience", score: 71.2, count: 12 },
-  { code: "D05", name: "Faculty Capability & Academic Workforce Transformation", score: 75.4, count: 12 },
+  {
+    code: "D05",
+    name: "Faculty Capability & Academic Workforce Transformation",
+    score: 75.4,
+    count: 12,
+  },
   { code: "D06", name: "Student Capability, Agency & Future Readiness", score: 77.1, count: 14 },
   { code: "D07", name: "Learning, Assessment & Evidence of Capability", score: 80.3, count: 12 },
   { code: "D08", name: "Digital, Data & Institutional Intelligence", score: 68.9, count: 12 },
@@ -224,8 +234,8 @@ function AruiSampleAssessorView() {
                 {selectedDim} — {dimensionsList.find((d) => d.code === selectedDim)?.name}
               </h3>
               <span className="px-2.5 py-1 rounded bg-teal/10 text-teal text-xs font-bold">
-                Domain Score:{" "}
-                {dimensionsList.find((d) => d.code === selectedDim)?.score.toFixed(1)} / 100
+                Domain Score: {dimensionsList.find((d) => d.code === selectedDim)?.score.toFixed(1)}{" "}
+                / 100
               </span>
             </div>
 

@@ -197,13 +197,38 @@ router.post('/register', async (req, res) => {
     const entitlementsMap: Record<string, string> = {};
     for (const p of productsRes.rows) {
       const code = p.code.toLowerCase();
+      const status = code === targetProduct ? 'ACTIVE' : 'NOT_PURCHASED';
       await query(
         `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle)
-         VALUES ($1, $2, 'NOT_PURCHASED', '2026-2027')
-         ON CONFLICT (institution_id, product_code, cycle) DO NOTHING`,
-        [institution.id, code]
+         VALUES ($1, $2, $3, '2026-2027')
+         ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET status = EXCLUDED.status`,
+        [institution.id, code, status]
       );
-      entitlementsMap[code] = 'NOT_PURCHASED';
+      entitlementsMap[code] = status;
+    }
+
+    // 4b. Create initial assessment for registering user
+    let assessmentId: string | null = null;
+    const mvRes = await query(
+      `SELECT id FROM methodology_versions WHERE product_code = $1 AND is_active = true LIMIT 1`,
+      [targetProduct]
+    );
+    const versionId = mvRes.rows[0]?.id || null;
+    const insRes = await query(
+      `INSERT INTO assessments (product_code, institution_id, methodology_version_id, title, status, stage, current_domain)
+       VALUES ($1, $2, $3, $4, 'DRAFT', 'profile', 'D01')
+       RETURNING id`,
+      [
+        targetProduct,
+        institution.id,
+        versionId,
+        targetProduct === 'ecri'
+          ? 'Institutional Career Readiness Assessment (2026 Baseline)'
+          : 'Institutional AI Resilience Assessment (2026 Baseline)',
+      ]
+    );
+    if (insRes.rows.length > 0) {
+      assessmentId = insRes.rows[0].id;
     }
 
     // 5. Generate Session Token
@@ -213,7 +238,7 @@ router.post('/register', async (req, res) => {
       name: userRow.name,
       role: 'INSTITUTION_ADMIN',
       institutionId: institution.id,
-      assessmentId: null,
+      assessmentId,
       engine: targetProduct,
       productCode: targetProduct,
     };
@@ -235,7 +260,7 @@ router.post('/register', async (req, res) => {
         phone: userRow.phone,
       },
       institution: { id: institution.id, name: institution.name },
-      assessmentId: null,
+      assessmentId,
       engineEntitlements: entitlementsMap,
       expiresAt,
     });
@@ -413,21 +438,98 @@ router.post('/forgot-password', async (req, res) => {
 
     // Check if user exists (without revealing status to user)
     const userRes = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
+    let resetToken: string | null = null;
+    let resetUrl: string | null = null;
+
     if (userRes.rows.length > 0) {
-      const resetToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      resetToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
       await query(
         `INSERT INTO password_resets (email, token, product_code) VALUES ($1, $2, $3)`,
         [normalizedEmail, resetToken, String(productCode).toLowerCase()]
       );
+      const enginePath = String(productCode).toLowerCase() === 'ecri' ? 'ecri' : 'arui';
+      resetUrl = `/${enginePath}/reset-password?email=${encodeURIComponent(normalizedEmail)}&token=${resetToken}`;
     }
 
     return res.json({
       success: true,
       message: 'If an authorized institutional account is registered under this email, password recovery instructions have been dispatched to your inbox.',
+      resetToken,
+      resetUrl,
     });
   } catch (err: any) {
     console.error('Error handling password reset request:', err);
     return res.status(500).json({ error: 'Failed to process password recovery request' });
+  }
+});
+
+// Password Reset / Set New Password Endpoint
+router.post('/reset-password', async (req, res) => {
+  const { email, token, newPassword, password } = req.body;
+  const effectivePassword = newPassword || password;
+
+  if (!email || !effectivePassword) {
+    return res.status(400).json({
+      error: 'MISSING_FIELDS',
+      message: 'Email address and new password are required.',
+    });
+  }
+
+  if (effectivePassword.length < 6) {
+    return res.status(400).json({
+      error: 'PASSWORD_TOO_SHORT',
+      message: 'New password must be at least 6 characters long.',
+    });
+  }
+
+  const normalizedEmail = String(email).trim().toLowerCase();
+
+  try {
+    const userRes = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
+    if (userRes.rows.length === 0) {
+      return res.status(404).json({
+        error: 'USER_NOT_FOUND',
+        message: 'No institutional user account found matching this email address.',
+      });
+    }
+
+    // If token provided, check validity
+    if (token) {
+      const resetRes = await query(
+        `SELECT id, expires_at, used FROM password_resets 
+         WHERE LOWER(email) = $1 AND token = $2 
+         ORDER BY created_at DESC LIMIT 1`,
+        [normalizedEmail, String(token).trim()]
+      );
+      if (resetRes.rows.length > 0) {
+        const row = resetRes.rows[0];
+        if (row.used) {
+          return res.status(400).json({
+            error: 'TOKEN_ALREADY_USED',
+            message: 'This password reset link has already been used. Please request a fresh reset link.',
+          });
+        }
+        if (new Date(row.expires_at).getTime() < Date.now()) {
+          return res.status(400).json({
+            error: 'TOKEN_EXPIRED',
+            message: 'This password reset link has expired. Please request a fresh reset link.',
+          });
+        }
+        await query(`UPDATE password_resets SET used = true WHERE id = $1`, [row.id]);
+      }
+    }
+
+    // Hash new password and update user record
+    const passwordHash = await bcrypt.hash(effectivePassword.trim(), 10);
+    await query(`UPDATE users SET password_hash = $1 WHERE LOWER(email) = $2`, [passwordHash, normalizedEmail]);
+
+    return res.json({
+      success: true,
+      message: 'Password successfully updated. You may now sign in with your updated credentials.',
+    });
+  } catch (err: any) {
+    console.error('Error resetting password:', err);
+    return res.status(500).json({ error: 'Failed to reset password', message: err.message });
   }
 });
 

@@ -21,8 +21,15 @@ export const queries = {
       staleTime: 60_000,
     }),
   status: (id: string, engine?: string) => {
-    const resolvedEngine = engine ?? (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri") ? "ecri" : "arui");
-    return queryOptions({ queryKey: ["assessment", resolvedEngine, id, "status"], queryFn: () => getApi().getStatus(id) });
+    const resolvedEngine =
+      engine ??
+      (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
+        ? "ecri"
+        : "arui");
+    return queryOptions({
+      queryKey: ["assessment", resolvedEngine, id, "status"],
+      queryFn: () => getApi().getStatus(id),
+    });
   },
   profileForm: () =>
     queryOptions({
@@ -36,7 +43,11 @@ export const queries = {
       queryFn: () => getApi().getProfile(id),
     }),
   screening: (id: string, engine?: string) => {
-    const resolvedEngine = engine ?? (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri") ? "ecri" : "arui");
+    const resolvedEngine =
+      engine ??
+      (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
+        ? "ecri"
+        : "arui");
     return queryOptions({
       queryKey: ["assessment", resolvedEngine, id, "screening"],
       queryFn: () => getApi().getScreening(id),
@@ -190,6 +201,22 @@ export function useRequestScoreRun(assessmentId: string) {
   });
 }
 
+export function useRegister() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: import("./types").RegisterRequest) => getApi().register(input),
+    onSuccess: (session) => {
+      qc.setQueryData(queries.session().queryKey, session);
+      if (session.engine) {
+        qc.setQueryData(queries.session(session.engine).queryKey, session);
+      }
+      if (session.productCode) {
+        qc.setQueryData(queries.session(session.productCode).queryKey, session);
+      }
+    },
+  });
+}
+
 export function useRequestAccess() {
   return useMutation({
     mutationFn: (input: import("./types").RequestAccessInput) => getApi().requestAccess(input),
@@ -199,5 +226,11 @@ export function useRequestAccess() {
 export function useForgotPassword() {
   return useMutation({
     mutationFn: (input: import("./types").ForgotPasswordInput) => getApi().forgotPassword(input),
+  });
+}
+
+export function useResetPassword() {
+  return useMutation({
+    mutationFn: (input: import("./types").ResetPasswordInput) => getApi().resetPassword(input),
   });
 }

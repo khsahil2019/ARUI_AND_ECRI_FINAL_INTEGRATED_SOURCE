@@ -1018,7 +1018,7 @@ function AdminPage() {
                     "px-3 py-1.5 text-xs font-medium rounded-md transition-all",
                     methodologyEngine === "ecri"
                       ? "bg-card text-foreground shadow-sm font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   ECRI (132 Metrics)
@@ -1030,7 +1030,7 @@ function AdminPage() {
                     "px-3 py-1.5 text-xs font-medium rounded-md transition-all",
                     methodologyEngine === "arui"
                       ? "bg-card text-foreground shadow-sm font-semibold"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   ARUI (143 Metrics)
@@ -1042,29 +1042,114 @@ function AdminPage() {
               {(methodologyEngine === "ecri"
                 ? [
                     { code: "D01", name: "Employer Demand Intelligence", capCount: 3, metrics: 12 },
-                    { code: "D02", name: "Employability Capability Framework", capCount: 3, metrics: 12 },
+                    {
+                      code: "D02",
+                      name: "Employability Capability Framework",
+                      capCount: 3,
+                      metrics: 12,
+                    },
                     { code: "D03", name: "Industry-Aligned Curriculum", capCount: 3, metrics: 12 },
-                    { code: "D04", name: "Experiential & Practice-Based Learning", capCount: 3, metrics: 12 },
-                    { code: "D05", name: "Career Development Infrastructure", capCount: 3, metrics: 12 },
+                    {
+                      code: "D04",
+                      name: "Experiential & Practice-Based Learning",
+                      capCount: 3,
+                      metrics: 12,
+                    },
+                    {
+                      code: "D05",
+                      name: "Career Development Infrastructure",
+                      capCount: 3,
+                      metrics: 12,
+                    },
                     { code: "D06", name: "Transferable Core Skills", capCount: 3, metrics: 12 },
-                    { code: "D07", name: "Technology, AI & Data Literacy", capCount: 3, metrics: 12 },
+                    {
+                      code: "D07",
+                      name: "Technology, AI & Data Literacy",
+                      capCount: 3,
+                      metrics: 12,
+                    },
                     { code: "D08", name: "Evidence-Backed Portfolio", capCount: 3, metrics: 12 },
-                    { code: "D09", name: "Industry Ecosystem & Partnerships", capCount: 3, metrics: 12 },
+                    {
+                      code: "D09",
+                      name: "Industry Ecosystem & Partnerships",
+                      capCount: 3,
+                      metrics: 12,
+                    },
                     { code: "D10", name: "Employment Outcome Quality", capCount: 3, metrics: 12 },
-                    { code: "D11", name: "Career Adaptability & Lifelong Readiness", capCount: 3, metrics: 12 },
+                    {
+                      code: "D11",
+                      name: "Career Adaptability & Lifelong Readiness",
+                      capCount: 3,
+                      metrics: 12,
+                    },
                   ]
                 : [
-                    { code: "D01", name: "Institutional Strategy & Leadership", capCount: 13, metrics: 13 },
-                    { code: "D02", name: "Policy, Integrity & Governance", capCount: 13, metrics: 13 },
-                    { code: "D03", name: "Workforce & Talent Transformation", capCount: 13, metrics: 13 },
-                    { code: "D04", name: "Curriculum Modernisation & Pedagogy", capCount: 13, metrics: 13 },
-                    { code: "D05", name: "Student AI Literacy & Readiness", capCount: 13, metrics: 13 },
-                    { code: "D06", name: "Teaching Innovation & Learning", capCount: 13, metrics: 13 },
-                    { code: "D07", name: "Institutional Technology & Infrastructure", capCount: 13, metrics: 13 },
-                    { code: "D08", name: "Employability & Career Adaptability", capCount: 13, metrics: 13 },
-                    { code: "D09", name: "Research, Innovation & Commercialisation", capCount: 13, metrics: 13 },
-                    { code: "D10", name: "Operational Efficiency & Analytics", capCount: 13, metrics: 13 },
-                    { code: "D11", name: "Future Readiness & Continuous Evolution", capCount: 13, metrics: 13 },
+                    {
+                      code: "D01",
+                      name: "Institutional Strategy & Leadership",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D02",
+                      name: "Policy, Integrity & Governance",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D03",
+                      name: "Workforce & Talent Transformation",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D04",
+                      name: "Curriculum Modernisation & Pedagogy",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D05",
+                      name: "Student AI Literacy & Readiness",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D06",
+                      name: "Teaching Innovation & Learning",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D07",
+                      name: "Institutional Technology & Infrastructure",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D08",
+                      name: "Employability & Career Adaptability",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D09",
+                      name: "Research, Innovation & Commercialisation",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D10",
+                      name: "Operational Efficiency & Analytics",
+                      capCount: 13,
+                      metrics: 13,
+                    },
+                    {
+                      code: "D11",
+                      name: "Future Readiness & Continuous Evolution",
+                      capCount: 13,
+                      metrics: 13,
+                    },
                   ]
               ).map((domain) => (
                 <Panel key={domain.code} tone="card" className="p-6">

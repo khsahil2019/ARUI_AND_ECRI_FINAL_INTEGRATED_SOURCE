@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, KeyRound, ShieldAlert, Sparkles } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { useForgotPassword } from "@/api/hooks";
 import { Button } from "@/components/ui/button";
@@ -23,20 +23,26 @@ function AruiForgotPasswordPage() {
   const forgotPassword = useForgotPassword();
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [resetToken, setResetToken] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      await forgotPassword.mutateAsync({
+      const res = await forgotPassword.mutateAsync({
         email: email.trim().toLowerCase(),
         productCode: "arui",
       });
+      if (res?.resetToken) {
+        setResetToken(res.resetToken);
+      }
       setSubmitted(true);
     } catch {
       // Still set submitted to avoid account enumeration
       setSubmitted(true);
     }
   };
+
+  const resetTargetUrl = `/arui/reset-password?email=${encodeURIComponent(email.trim().toLowerCase())}${resetToken ? `&token=${encodeURIComponent(resetToken)}` : ""}`;
 
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
@@ -51,7 +57,8 @@ function AruiForgotPasswordPage() {
             Institutional credential recovery.
           </h1>
           <p className="mt-6 text-[15px] leading-relaxed text-sidebar-foreground/70">
-            For institutional security, password reset links are dispatched only to verified institutional domains.
+            Secure password recovery for verified institutional personnel. Reset links allow instant
+            creation of a new password.
           </p>
         </div>
         <div className="text-xs text-sidebar-foreground/50">
@@ -71,20 +78,52 @@ function AruiForgotPasswordPage() {
 
           {submitted ? (
             <div className="rounded-xl border border-border bg-card p-8 text-center shadow-raised">
-              <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-teal-soft text-teal mb-5">
+              <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-teal-soft text-teal mb-4">
                 <CheckCircle2 className="size-8" strokeWidth={2.2} />
               </div>
-              <h2 className="text-2xl font-bold text-foreground">Recovery Link Dispatched</h2>
+              <h2 className="text-2xl font-bold text-foreground">Recovery Link Prepared</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                If an authorized institutional account is registered for <strong className="text-foreground">{email}</strong>, a secure password reset link has been dispatched to your inbox.
+                Password recovery has been initiated for{" "}
+                <strong className="text-foreground">{email}</strong>.
               </p>
-              <p className="mt-4 text-xs text-muted-foreground/80">
-                Please check your inbox (and spam/quarantine folder) within the next few minutes. Reset links remain valid for 24 hours.
-              </p>
-              <div className="mt-8">
-                <Button asChild className="w-full bg-navy text-white hover:bg-navy-deep">
-                  <Link to="/arui/login">Return to Sign In</Link>
-                </Button>
+
+              {/* Immediate Reset Action Card */}
+              <div className="mt-6 rounded-lg border border-teal/30 bg-teal/5 p-4 text-left">
+                <div className="flex items-start gap-2.5">
+                  <Sparkles className="size-4 text-teal shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-xs font-bold text-foreground">
+                      Instant Password Reset Available
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      You can proceed immediately to set a new password without waiting for an email
+                      dispatch.
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-4">
+                  <Button
+                    asChild
+                    className="w-full bg-navy text-white hover:bg-navy-deep font-semibold"
+                  >
+                    <Link to={resetTargetUrl as any}>
+                      Set New Password Now <ArrowRight className="size-4 ml-1" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
+                <Link to="/arui/login" className="hover:text-foreground hover:underline">
+                  ← Return to Sign In
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="hover:text-foreground hover:underline cursor-pointer"
+                >
+                  Enter different email
+                </button>
               </div>
             </div>
           ) : (
@@ -95,7 +134,7 @@ function AruiForgotPasswordPage() {
                 </div>
                 <h2 className="text-2xl font-bold text-foreground">Reset Account Password</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Enter your registered institutional email to receive a password reset link.
+                  Enter your registered institutional email to reset your account password.
                 </p>
               </div>
 
@@ -119,10 +158,19 @@ function AruiForgotPasswordPage() {
                   disabled={forgotPassword.isPending}
                   className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy text-[14px] font-semibold text-white shadow-raised transition-colors hover:bg-navy-deep disabled:opacity-60"
                 >
-                  {forgotPassword.isPending ? "Sending instructions…" : "Send Recovery Instructions"}
+                  {forgotPassword.isPending ? "Preparing reset link…" : "Proceed to Reset Password"}
                   <ArrowRight className="size-4" />
                 </button>
               </form>
+
+              <div className="mt-6 text-center">
+                <p className="text-xs text-muted-foreground">
+                  Remember your password?{" "}
+                  <Link to="/arui/login" className="font-semibold text-navy hover:underline">
+                    Sign in here
+                  </Link>
+                </p>
+              </div>
             </div>
           )}
         </div>

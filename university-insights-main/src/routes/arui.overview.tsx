@@ -1,6 +1,15 @@
 import { createFileRoute, Link, type LinkProps } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowRight, Check, Sparkles, BrainCircuit, Layers, FileCheck, Users, Shield } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Sparkles,
+  BrainCircuit,
+  Layers,
+  FileCheck,
+  Users,
+  Shield,
+} from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { PageHeader } from "@/components/ari/page-header";
 import { Panel, PanelHeader, DefinitionList } from "@/components/ari/panel";
@@ -19,7 +28,6 @@ export const Route = createFileRoute("/arui/overview")({
         .ensureQueryData(queries.status(assessmentId, "arui"))
         .catch(() => undefined);
     }
-
   },
   pendingComponent: () => <PagePending />,
   head: () => ({
@@ -117,7 +125,7 @@ function AruiOverviewPage() {
                       step.state === "complete" && "border-teal bg-teal text-primary-foreground",
                       step.state === "current" && "border-navy text-navy",
                       (step.state === "upcoming" || step.state === "locked") &&
-                      "border-border text-muted-foreground",
+                        "border-border text-muted-foreground",
                     )}
                   >
                     {step.state === "complete" ? (
@@ -177,7 +185,8 @@ function AruiOverviewPage() {
               <FileCheck className="size-3.5" /> Evidence Intelligence
             </p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {submittedArtifacts} {artifactPlural} submitted. Verified against institutional integrity protocols.
+              {submittedArtifacts} {artifactPlural} submitted. Verified against institutional
+              integrity protocols.
             </p>
           </Panel>
         </div>
@@ -194,7 +203,8 @@ function AruiOverviewPage() {
               11 Evaluated Domains
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Comprehensive institutional AI capability and resilience assessment across 143 calibrated metrics. Click any domain to access prompts and metrics.
+              Comprehensive institutional AI capability and resilience assessment across 143
+              calibrated metrics. Click any domain to access prompts and metrics.
             </p>
           </div>
           <Link

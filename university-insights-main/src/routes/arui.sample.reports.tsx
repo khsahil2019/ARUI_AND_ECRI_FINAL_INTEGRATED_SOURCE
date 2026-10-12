@@ -153,8 +153,8 @@ function AruiSampleReportsView() {
               </h3>
               <p className="text-xs text-muted-foreground mt-1 leading-relaxed max-w-2xl">
                 Receive a ready-to-publish, certified institutional HTML profile that can be placed
-                directly on your university website or public disclosures portal to showcase verified
-                AI resilience leadership.
+                directly on your university website or public disclosures portal to showcase
+                verified AI resilience leadership.
               </p>
               <div className="flex flex-wrap items-center gap-4 mt-3 text-[11px] text-muted-foreground">
                 <span>
@@ -162,7 +162,8 @@ function AruiSampleReportsView() {
                 </span>
                 <span>•</span>
                 <span>
-                  <strong>Audience:</strong> Prospective Students, Research Sponsors, Accreditors & Public
+                  <strong>Audience:</strong> Prospective Students, Research Sponsors, Accreditors &
+                  Public
                 </span>
               </div>
             </div>

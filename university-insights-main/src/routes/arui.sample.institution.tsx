@@ -359,9 +359,9 @@ function AruiSampleInstitutionView() {
           </p>
           <p>
             Strong transmission exists from Institutional Strategy (D01) and Ethics Governance (D02)
-            into Authentic Assessment Integrity (D07). The primary structural friction point is between
-            Governance directives and Curriculum modernization cycles (D04), where annual departmental
-            course catalog revisions lag behind faculty technological adoption.
+            into Authentic Assessment Integrity (D07). The primary structural friction point is
+            between Governance directives and Curriculum modernization cycles (D04), where annual
+            departmental course catalog revisions lag behind faculty technological adoption.
           </p>
         </div>
       </div>
