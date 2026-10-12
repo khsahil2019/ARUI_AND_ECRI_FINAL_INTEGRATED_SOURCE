@@ -117,6 +117,54 @@ function EcriIntelligencePage() {
         }
       />
 
+      {results.coverage.assessed < results.coverage.total && (
+        <div className="mt-8 rounded-xl border border-amber-300 bg-amber-50/80 p-6 text-foreground shadow-sm">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2">
+                <span className="rounded bg-amber-200 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-900">
+                  Assessment In Progress · Results Withheld
+                </span>
+                <span className="text-xs text-muted-foreground font-medium">
+                  {results.coverage.assessed} of {results.coverage.total} dimensions evaluated
+                </span>
+              </div>
+              <h3 className="text-lg font-serif font-bold text-amber-950">
+                Overall Composite ECRI Score Withheld
+              </h3>
+              <div className="grid gap-3 pt-2 text-sm md:grid-cols-2">
+                <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">Why is it withheld?</span>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    A certified institutional employability benchmark requires complete coverage across all 11 core dimensions. Scoring with partial coverage would present an incomplete picture of your institution.
+                  </p>
+                </div>
+                <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
+                  <span className="block font-semibold text-amber-900 text-xs uppercase tracking-wide">What must be completed?</span>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Complete the remaining {results.coverage.total - results.coverage.assessed} dimensions in the evaluation runner and upload supporting Work-Integrated Learning (WIL) evidence artifacts.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col gap-2 shrink-0 pt-2">
+              <Link
+                to="/ecri/assessment"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-emerald-600 px-4 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+              >
+                Continue Assessment <ArrowRight className="ml-1.5 size-3.5" />
+              </Link>
+              <Link
+                to="/ecri/sample"
+                className="inline-flex h-9 items-center justify-center rounded-lg border border-amber-300 bg-white px-4 text-xs font-semibold text-amber-900 hover:bg-amber-100/50 transition-colors"
+              >
+                Explore Sample Benchmark →
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
       <section className="mt-10 grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:items-start">
         <Panel tone="navy" className="px-7 py-6">
           <p className="eyebrow text-primary-foreground/60">

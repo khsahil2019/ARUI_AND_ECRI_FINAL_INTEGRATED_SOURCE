@@ -95,30 +95,77 @@ function AruiDomainRunner() {
   if (!data.prompt) {
     return (
       <PageContainer width="narrow">
-        <div className="mx-auto max-w-2xl py-10 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-teal-soft text-teal">
-            <Check className="size-5" strokeWidth={2.5} />
-          </span>
-          <p className="eyebrow mt-8">
-            {domain} · {domainNames[domain]}
-          </p>
-          <h1 className="mt-3 text-3xl md:text-4xl font-serif">
-            {data.domainComplete
-              ? "This domain is complete for now."
-              : "Nothing further to ask right now."}
-          </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            The assessment may return with targeted follow-ups once responses and evidence have been
-            reviewed.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild variant="outline">
-              <Link to="/arui/assessment">All 11 Domains</Link>
-            </Button>
-            <Button asChild className="bg-navy text-white hover:bg-navy-deep">
-              <Link to="/arui/evidence">Continue to Evidence Vault →</Link>
-            </Button>
+        <div className="mx-auto max-w-2xl py-10">
+          <div className="text-center">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-teal-soft text-teal">
+              <Check className="size-5" strokeWidth={2.5} />
+            </span>
+            <p className="eyebrow mt-6">
+              {domain} · {domainNames[domain]}
+            </p>
+            <h1 className="mt-3 text-3xl md:text-4xl font-serif">
+              {data.domainComplete
+                ? "Domain Evaluation Complete"
+                : "Evaluation Session Concluded"}
+            </h1>
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+              All metric cards and calibration signals for this domain have been recorded. You can review your responses below, modify any answer, or continue to supporting evidence.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {data.history.length > 0 && (
+                <Button
+                  onClick={() => goTo(data.history[0]?.promptId)}
+                  className="bg-navy text-white hover:bg-navy-deep shadow-sm"
+                >
+                  Review from Question 1 <ArrowRight className="ml-2 size-4" />
+                </Button>
+              )}
+              <Button asChild variant="outline">
+                <Link to="/arui/assessment">All 11 Domains</Link>
+              </Button>
+              <Button asChild variant="outline" className="border-navy/30 text-navy hover:bg-navy/5">
+                <Link to="/arui/evidence">Evidence Vault →</Link>
+              </Button>
+            </div>
           </div>
+
+          {data.history.length > 0 && (
+            <div className="mt-12 space-y-4">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="text-sm font-semibold text-foreground">
+                  Recorded Responses ({data.history.length} Prompts Evaluated)
+                </h3>
+                <span className="text-xs text-muted-foreground">Click any item to review or modify</span>
+              </div>
+              <div className="divide-y divide-border rounded-xl border bg-card">
+                {data.history.map((h, i) => (
+                  <div
+                    key={h.promptId}
+                    className="flex items-center justify-between p-4 transition-colors hover:bg-muted/30"
+                  >
+                    <div className="min-w-0 flex-1 pr-4">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-navy">{h.promptId}</span>
+                        <span className="text-xs text-muted-foreground">· Card {i + 1} of {data.history.length}</span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-foreground truncate">
+                        {h.theme || `Domain metric evaluation ${i + 1}`}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => goTo(h.promptId)}
+                      className="text-xs text-navy hover:text-navy-deep hover:bg-navy/5 shrink-0"
+                    >
+                      Review <ArrowRight className="ml-1.5 size-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </PageContainer>
     );

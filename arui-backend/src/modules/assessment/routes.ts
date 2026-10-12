@@ -35,12 +35,48 @@ export async function getAssessmentStatusView(assessmentId: string) {
   );
   const profileComplete = pRes.rows.length > 0 && Number(pRes.rows[0].completeness_score) >= 80;
 
+  const isEcri = String(assessment.product_code || '').toLowerCase() === 'ecri';
+  const isDemo = Boolean(assessment.type === 'demo' || assessment.is_demo || /metropolitan apex/i.test(assessment.institution_name || ''));
+
   // Check Responses counts
   const respRes = await query(
-    `SELECT count(*) as count FROM assessment_responses WHERE assessment_id = $1 AND state = 'answered'`,
+    `SELECT count(DISTINCT prompt_id) as count FROM assessment_responses WHERE assessment_id = $1 AND state = 'answered'`,
     [assessmentId]
   );
   const answeredCount = parseInt(respRes.rows[0].count, 10) || 0;
+
+  // Check Pulse/Screening responses counts specifically
+  const qRes = await query(
+    `SELECT q.* FROM questions q
+     WHERE q.methodology_version_id = $1
+       AND q.role = 'Screening'
+     ORDER BY q.domain_code, q.sort_order LIMIT 30`,
+    [assessment.methodology_version_id]
+  );
+  let screeningQuestions = qRes.rows;
+  if (screeningQuestions.length === 0) {
+    const fallbackRes = await query(
+      `SELECT DISTINCT ON (q.domain_code) q.* FROM questions q
+       WHERE q.methodology_version_id = $1
+       ORDER BY q.domain_code, q.sort_order ASC, q.code ASC`,
+      [assessment.methodology_version_id]
+    );
+    screeningQuestions = fallbackRes.rows;
+  }
+  const screeningPromptIds = screeningQuestions.map((q: any) =>
+    q.domain_code && !q.code.startsWith(q.domain_code) ? `${q.domain_code}-${q.code}` : q.code
+  );
+  const totalScreening = screeningPromptIds.length || 11;
+
+  const screeningAnsRes = await query(
+    `SELECT count(DISTINCT prompt_id) as count
+     FROM assessment_responses
+     WHERE assessment_id = $1
+       AND prompt_id = ANY($2::text[])
+       AND (state = 'answered' OR response_value_json IS NOT NULL)`,
+    [assessmentId, screeningPromptIds]
+  );
+  let answeredScreening = Math.min(parseInt(screeningAnsRes.rows[0]?.count, 10) || 0, totalScreening);
 
   // Check Evidence counts
   const evRes = await query(
@@ -59,38 +95,46 @@ export async function getAssessmentStatusView(assessmentId: string) {
     {
       id: 'profile',
       label: 'Institution Profile',
-      caption: profileComplete ? 'Profile complete' : '25-field baseline context',
-      state: profileComplete ? 'complete' : currentStage === 'profile' ? 'current' : 'complete',
+      caption: isDemo || profileComplete ? 'Profile complete' : '25-field baseline context',
+      state: isDemo || profileComplete ? 'complete' : currentStage === 'profile' ? 'current' : 'complete',
     },
     {
       id: 'orientation',
-      label: 'Orientation & Rubric',
-      caption: 'Methodology and domain briefing',
-      state: profileComplete ? (currentStage === 'orientation' ? 'current' : 'complete') : 'upcoming',
+      label: isEcri ? 'Benchmark Scope' : 'Orientation & Rubric',
+      caption: isEcri ? '11-dimension scope & peer cohorts' : 'Methodology and domain briefing',
+      state: isDemo || profileComplete ? (currentStage === 'orientation' ? 'current' : 'complete') : 'upcoming',
     },
     {
       id: 'pulse',
-      label: 'Institutional Pulse',
-      caption: answeredCount > 0 ? `${answeredCount} screening signals captured` : 'Initial rapid pulse',
-      state: answeredCount >= 5 ? 'complete' : currentStage === 'pulse' ? 'current' : 'upcoming',
+      label: isEcri ? 'Employability Pulse' : 'Institutional Pulse',
+      caption: isDemo
+        ? `${totalScreening} of ${totalScreening} signals captured`
+        : answeredScreening > 0
+          ? `${answeredScreening} of ${totalScreening} signals captured`
+          : 'Initial rapid pulse',
+      state: isDemo || (totalScreening > 0 && answeredScreening >= totalScreening) ? 'complete' : currentStage === 'pulse' ? 'current' : 'upcoming',
     },
     {
       id: 'assessment',
-      label: 'Domain Assessment',
-      caption: 'D01–D11 adaptive questioning',
-      state: ['assessment', 'evidence', 'results'].includes(currentStage) ? (currentStage === 'assessment' ? 'current' : 'complete') : 'upcoming',
+      label: isEcri ? '11 Dimensions' : 'Domain Assessment',
+      caption: isDemo
+        ? 'All 11 dimensions evaluated'
+        : answeredCount > 0
+          ? `${answeredCount} responses recorded · D01–D11 evaluation`
+          : 'D01–D11 adaptive questioning',
+      state: isDemo || ['assessment', 'evidence', 'results'].includes(currentStage) ? (currentStage === 'assessment' ? 'current' : 'complete') : 'upcoming',
     },
     {
       id: 'evidence',
-      label: 'Evidence Repository',
-      caption: `${submittedEv} items submitted`,
-      state: ['evidence', 'results'].includes(currentStage) ? (currentStage === 'evidence' ? 'current' : 'complete') : 'upcoming',
+      label: isEcri ? 'WIL & Evidence Vault' : 'Evidence Repository',
+      caption: isDemo ? '12 verified items attached' : `${submittedEv} items submitted`,
+      state: isDemo || ['evidence', 'results'].includes(currentStage) ? (currentStage === 'evidence' ? 'current' : 'complete') : 'upcoming',
     },
     {
       id: 'results',
-      label: 'Preliminary Findings',
-      caption: 'Executive summary & diagnostics',
-      state: currentStage === 'results' ? 'current' : 'upcoming',
+      label: isEcri ? 'Career Intelligence' : 'Preliminary Findings',
+      caption: isDemo ? 'Certified benchmark results' : 'Executive summary & diagnostics',
+      state: isDemo || currentStage === 'results' ? 'current' : 'upcoming',
     },
   ];
 
@@ -105,21 +149,42 @@ export async function getAssessmentStatusView(assessmentId: string) {
     'D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11'
   ];
 
+  // Per-domain response counts
+  const domainCountsRes = await query(
+    `SELECT
+       COALESCE(
+         SUBSTRING(prompt_id FROM '^(D[0-9]{2})'),
+         SUBSTRING(prompt_id FROM '-(D[0-9]{2})-')
+       ) as domain_code,
+       count(DISTINCT prompt_id) as count
+     FROM assessment_responses
+     WHERE assessment_id = $1 AND state = 'answered'
+     GROUP BY 1`,
+    [assessmentId]
+  );
+  const domainCounts: Record<string, number> = {};
+  for (const r of domainCountsRes.rows) {
+    if (r.domain_code) {
+      domainCounts[r.domain_code] = parseInt(r.count, 10) || 0;
+    }
+  }
+
   const domains = allDomainsRes.rows.map((d: any) => {
     const inScope = scopeDomains.includes(d.code);
+    const dCount = domainCounts[d.code] || 0;
     let state = 'not_started';
     if (!inScope) state = 'not_in_scope';
-    else if (answeredCount > 0) state = 'in_progress';
-    if (answeredCount >= 20) state = 'complete';
+    else if (isDemo || dCount >= 4) state = 'complete';
+    else if (dCount > 0) state = 'in_progress';
 
     return {
       code: d.code,
       name: d.name,
       inScope,
       state,
-      themesExplored: inScope ? Math.min(answeredCount, 4) : 0,
+      themesExplored: inScope ? (isDemo ? 4 : Math.min(dCount, 4)) : 0,
       themesTotal: 4,
-      targetedFollowUp: inScope && answeredCount > 3,
+      targetedFollowUp: inScope && (isDemo || dCount > 3),
     };
   });
 

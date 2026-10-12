@@ -102,7 +102,7 @@ function WelcomePage() {
 
           {/* Large Distinct Product Assessment Cards */}
           <div className="mt-12 grid gap-8 lg:grid-cols-2">
-            {/* Card 1: ARUI */}
+            {/* Card 1: MIRA / ARUI */}
             <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-border/90 bg-card p-8 shadow-card transition-all duration-300 hover:border-navy hover:shadow-xl">
               {/* Subtle background glow */}
               <div className="absolute top-0 right-0 -mr-12 -mt-12 size-48 rounded-full bg-navy/5 blur-3xl pointer-events-none transition-all group-hover:bg-navy/10" />
@@ -116,10 +116,10 @@ function WelcomePage() {
                     </span>
                     <div>
                       <span className="block font-bold text-xs uppercase tracking-widest text-navy">
-                        ARUI Framework
+                        MIRA Framework
                       </span>
                       <span className="block text-[11px] text-muted-foreground">
-                        Version 4.0 Assessment Model
+                        Institutional AI Resilience
                       </span>
                     </div>
                   </div>
@@ -133,51 +133,60 @@ function WelcomePage() {
                 {/* Card Title & Description */}
                 <div className="mt-6">
                   <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-navy transition-colors">
-                    AI-Resilient University Index
+                    MIRA — Institutional AI Resilience Index
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Comprehensive research-grade evaluation measuring how institutional strategy,
-                    ethical governance, curriculum co-adaptation, faculty capability, and tech
-                    infrastructure respond to artificial intelligence.
+                    AI resilience and institutional intelligence for universities, colleges and other higher education institutions.
+                    Comprehensive evaluation measuring how institutional strategy, governance, curriculum, faculty capability,
+                    and technology infrastructure respond to artificial intelligence.
                   </p>
                 </div>
 
-                {/* Key Pillars */}
+                {/* Four Plain-Language Pillars */}
                 <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
                   <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Strategic AI Leadership</span>
+                    <span>Strategic AI Leadership & Foresight</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Academic & Exam Integrity</span>
+                    <span>Academic & Assessment Integrity</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Faculty AI Capability</span>
+                    <span>Faculty AI Capability & Pedagogy</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Compute & Data Sovereignty</span>
+                    <span>Secure Compute & Data Sovereignty</span>
                   </div>
                 </div>
               </div>
 
               {/* Action Buttons */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-                <Link
-                  to="/arui/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-navy/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-navy/30"
-                >
-                  <span>Start ARUI Workspace</span>
-                  <ArrowRight className="size-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    to="/arui/login"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-navy/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-navy/30"
+                  >
+                    <span>Start a New MIRA Assessment</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                  <Link
+                    to="/arui/sample"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/30 bg-navy/5 px-3.5 py-2.5 text-xs font-bold text-navy hover:bg-navy/10 transition-colors"
+                  >
+                    <Sparkles className="size-3.5 text-navy" />
+                    <span>Explore MIRA Sample</span>
+                  </Link>
+                </div>
                 <Link
                   to="/arui"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-navy hover:text-navy/80 hover:underline px-2 py-1.5"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-navy hover:underline px-2 py-1.5"
                 >
-                  <BookOpen className="size-3.5" />
-                  <span>Explore Product Specs</span>
+                  <BookOpen className="size-3" />
+                  <span>Product Specs</span>
                 </Link>
               </div>
             </div>
@@ -210,54 +219,75 @@ function WelcomePage() {
                   </div>
                 </div>
 
-                {/* Card Title & Description */}
+                {/* Card Title & Plain-Language Description (Correction 04) */}
                 <div className="mt-6">
                   <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-teal transition-colors">
                     Employability & Career Readiness Index
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    In-depth multi-dimensional framework assessing employer partnerships, industry
-                    co-designed curriculum, Work-Integrated Learning (WIL), alumni tracking, and
-                    high-impact career pathways.
+                    Understand how well your institution prepares students for employment and changing careers.
+                    ECRI examines whether programmes reflect employer needs, students gain practical experience,
+                    graduates secure meaningful work, and the institution uses career outcomes to improve teaching and industry partnerships.
                   </p>
                 </div>
 
-                {/* Key Pillars */}
+                {/* Four Plain-Language Capability Statements (Correction 04) */}
                 <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <span>Employer Curriculum Co-Design</span>
+                    <div>
+                      <span className="font-semibold block">Courses matching real job needs</span>
+                      <span className="text-[10px] text-muted-foreground block">Curriculum updated with employer input</span>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <span>Structured Internships (WIL)</span>
+                    <div>
+                      <span className="font-semibold block">Practical experience before graduation</span>
+                      <span className="text-[10px] text-muted-foreground block">Internships, live projects & WIL</span>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <span>Alumni Career Progression</span>
+                    <div>
+                      <span className="font-semibold block">Graduate employment & career progress</span>
+                      <span className="text-[10px] text-muted-foreground block">Longer-term career & outcome tracking</span>
+                    </div>
                   </div>
                   <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
                     <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <span>Industry Faculty Exchange</span>
+                    <div>
+                      <span className="font-semibold block">Strong links with employers</span>
+                      <span className="text-[10px] text-muted-foreground block">Mentoring, recruitment & advisory input</span>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Action Buttons */}
+              {/* Action Buttons (Correction 04) */}
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-teal/20 pt-6">
-                <Link
-                  to="/ecri/login"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-5 py-2.5 text-sm font-bold text-white shadow-md transition-all hover:bg-teal/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal/30"
-                >
-                  <span>Start ECRI Workspace</span>
-                  <ArrowRight className="size-4" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    to="/ecri/login"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-teal/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal/30"
+                  >
+                    <span>Start a New ECRI Assessment</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                  <Link
+                    to="/ecri/sample"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal/30 bg-teal/10 px-3.5 py-2.5 text-xs font-bold text-teal hover:bg-teal/20 transition-colors"
+                  >
+                    <Sparkles className="size-3.5 text-teal" />
+                    <span>Explore ECRI Sample</span>
+                  </Link>
+                </div>
                 <Link
                   to="/ecri"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:text-teal/80 hover:underline px-2 py-1.5"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-teal hover:underline px-2 py-1.5"
                 >
-                  <BookOpen className="size-3.5" />
-                  <span>Explore Product Specs</span>
+                  <BookOpen className="size-3" />
+                  <span>Product Specs</span>
                 </Link>
               </div>
             </div>

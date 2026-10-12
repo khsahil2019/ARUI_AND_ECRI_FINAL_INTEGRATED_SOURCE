@@ -17,6 +17,7 @@ import {
   Globe,
 } from "lucide-react";
 import { Wordmark } from "@/components/ari/wordmark";
+import { DemoBanner } from "@/components/ari/demo-banner";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/arui/sample")({
@@ -214,8 +215,11 @@ function AruiSampleLayout() {
       </aside>
 
       {/* Main Experience Viewport */}
-      <main className="flex-1 min-w-0 bg-background/50 overflow-y-auto">
-        <Outlet />
+      <main className="flex-1 min-w-0 bg-background/50 overflow-y-auto flex flex-col">
+        <DemoBanner engine="arui" />
+        <div className="flex-1">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

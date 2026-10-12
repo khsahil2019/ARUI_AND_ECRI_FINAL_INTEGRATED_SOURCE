@@ -425,6 +425,13 @@ export interface EvidenceRequest {
   quantity: string;
   requirement: string;
   fulfilledByIds: string[];
+  whyNeeded?: string;
+  instruction?: string;
+  examples?: string[];
+  periodRequirement?: string;
+  authorityOwner?: string;
+  confidentiality?: string;
+  metricLink?: string;
 }
 
 export interface EvidenceView {

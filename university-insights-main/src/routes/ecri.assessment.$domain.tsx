@@ -99,30 +99,77 @@ function EcriDomainRunner() {
   if (!data.prompt) {
     return (
       <PageContainer width="narrow">
-        <div className="mx-auto max-w-2xl py-10 text-center">
-          <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-            <Check className="size-5" strokeWidth={2.5} />
-          </span>
-          <p className="eyebrow mt-8 text-emerald-800">
-            {domain} · {ecriDimensionNames[domain]}
-          </p>
-          <h1 className="mt-3 text-3xl md:text-4xl font-serif">
-            {data.domainComplete
-              ? "This dimension is complete for now."
-              : "Nothing further to evaluate right now."}
-          </h1>
-          <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
-            The assessment will calculate calibration signals and verify against industry co-design
-            metrics.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild variant="outline">
-              <Link to="/ecri/assessment">All 11 Dimensions</Link>
-            </Button>
-            <Button asChild className="bg-emerald-600 text-white hover:bg-emerald-700">
-              <Link to="/ecri/evidence">Continue to WIL & Evidence Vault →</Link>
-            </Button>
+        <div className="mx-auto max-w-2xl py-10">
+          <div className="text-center">
+            <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+              <Check className="size-5" strokeWidth={2.5} />
+            </span>
+            <p className="eyebrow mt-6 text-emerald-800">
+              {domain} · {ecriDimensionNames[domain]}
+            </p>
+            <h1 className="mt-3 text-3xl md:text-4xl font-serif">
+              {data.domainComplete
+                ? "Dimension Evaluation Complete"
+                : "Evaluation Session Concluded"}
+            </h1>
+            <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+              All metric cards and calibration signals for this dimension have been recorded. You can review your responses below, modify any answer, or continue to supporting evidence.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              {data.history.length > 0 && (
+                <Button
+                  onClick={() => goTo(data.history[0]?.promptId)}
+                  className="bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm"
+                >
+                  Review from Question 1 <ArrowRight className="ml-2 size-4" />
+                </Button>
+              )}
+              <Button asChild variant="outline">
+                <Link to="/ecri/assessment">All 11 Dimensions</Link>
+              </Button>
+              <Button asChild variant="outline" className="border-emerald-300 text-emerald-800 hover:bg-emerald-50">
+                <Link to="/ecri/evidence">WIL & Evidence Vault →</Link>
+              </Button>
+            </div>
           </div>
+
+          {data.history.length > 0 && (
+            <div className="mt-12 space-y-4">
+              <div className="flex items-center justify-between border-b border-border pb-3">
+                <h3 className="text-sm font-semibold text-foreground">
+                  Recorded Responses ({data.history.length} Prompts Evaluated)
+                </h3>
+                <span className="text-xs text-muted-foreground">Click any item to review or modify</span>
+              </div>
+              <div className="divide-y divide-border rounded-xl border bg-card">
+                {data.history.map((h, i) => (
+                  <div
+                    key={h.promptId}
+                    className="flex items-center justify-between p-4 transition-colors hover:bg-muted/30"
+                  >
+                    <div className="min-w-0 flex-1 pr-4">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-emerald-700">{h.promptId}</span>
+                        <span className="text-xs text-muted-foreground">· Card {i + 1} of {data.history.length}</span>
+                      </div>
+                      <p className="mt-1 text-sm font-medium text-foreground truncate">
+                        {h.theme || `Dimension metric evaluation ${i + 1}`}
+                      </p>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => goTo(h.promptId)}
+                      className="text-xs text-emerald-700 hover:text-emerald-800 hover:bg-emerald-50 shrink-0"
+                    >
+                      Review <ArrowRight className="ml-1.5 size-3.5" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </PageContainer>
     );

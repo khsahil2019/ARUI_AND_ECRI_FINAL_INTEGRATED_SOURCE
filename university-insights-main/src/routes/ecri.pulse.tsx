@@ -51,8 +51,12 @@ function EcriPulsePage() {
   }
 
   const prompts = screening?.prompts || [];
-  const responded = new Set((screening?.responses || []).map((r) => r.promptId));
-  const captured = screening?.responses?.length || 0;
+  const promptIdSet = new Set(prompts.map((p) => p.id));
+  const validResponses = (screening?.responses || []).filter(
+    (r) => promptIdSet.has(r.promptId) && (r.state === "answered" || (r.value !== null && r.value !== undefined)),
+  );
+  const responded = new Set(validResponses.map((r) => r.promptId));
+  const captured = Math.min(responded.size, prompts.length);
 
   if (prompts.length === 0) {
     return (

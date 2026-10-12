@@ -73,6 +73,7 @@ function AruiEvidencePage() {
   const [periodEnd, setPeriodEnd] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [requestIds, setRequestIds] = useState<string[]>([]);
+  const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -146,34 +147,89 @@ function AruiEvidencePage() {
             <ul className="divide-y divide-border">
               {view.requests.map((r) => {
                 const done = r.fulfilledByIds.length > 0;
+                const isExpanded = expandedReqId === r.id;
+
                 return (
-                  <li key={`${r.domainCode}-${r.id}`} className="flex items-start gap-4 px-6 py-3.5">
-                    <span
-                      className={cn(
-                        "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
-                        done ? "border-teal bg-teal text-primary-foreground" : "border-border",
-                      )}
-                    >
-                      {done && <Check className="size-3" strokeWidth={3} />}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium text-foreground">
-                        {r.label}{" "}
-                        <span className="font-normal text-muted-foreground">· {r.quantity}</span>
-                      </span>
-                      <span className="block text-xs text-muted-foreground">
-                        {r.domainCode} · {r.requirement}
-                      </span>
-                    </span>
-                    {!done && (
-                      <button
-                        type="button"
-                        onClick={() => setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))}
-                        className="cursor-pointer text-xs font-medium text-blue underline-offset-4 hover:underline"
+                  <li key={`${r.domainCode}-${r.id}`} className="p-4 transition-colors hover:bg-muted/10">
+                    <div className="flex items-start gap-3">
+                      <span
+                        className={cn(
+                          "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
+                          done ? "border-teal bg-teal text-primary-foreground" : "border-border",
+                        )}
                       >
-                        Provide
-                      </button>
-                    )}
+                        {done && <Check className="size-3" strokeWidth={3} />}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="block text-sm font-semibold text-foreground">
+                            {r.label}
+                          </span>
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
+                              className="text-xs text-muted-foreground hover:text-foreground underline"
+                            >
+                              {isExpanded ? "Hide Guidance" : "Document Guidance"}
+                            </button>
+                            {!done && (
+                              <button
+                                type="button"
+                                onClick={() => setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))}
+                                className="cursor-pointer rounded bg-navy/5 px-2 py-0.5 text-xs font-semibold text-navy hover:bg-navy/10"
+                              >
+                                Provide Artifact
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        <p className="mt-0.5 text-xs text-muted-foreground">
+                          {r.domainCode} · {r.quantity} · {r.requirement}
+                        </p>
+
+                        {isExpanded && (
+                          <div className="mt-3 space-y-2.5 rounded-lg border border-navy/15 bg-navy/5 p-3.5 text-xs text-foreground/90">
+                            {r.whyNeeded && (
+                              <div>
+                                <span className="font-semibold text-navy block">Why it is needed:</span>
+                                <span className="text-muted-foreground">{r.whyNeeded}</span>
+                              </div>
+                            )}
+                            {r.examples && r.examples.length > 0 && (
+                              <div>
+                                <span className="font-semibold text-navy block">Acceptable document examples:</span>
+                                <ul className="list-disc pl-4 text-muted-foreground space-y-0.5">
+                                  {r.examples.map((ex, i) => (
+                                    <li key={i}>{ex}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-border">
+                              {r.periodRequirement && (
+                                <div>
+                                  <span className="font-semibold text-navy">Period:</span>{" "}
+                                  <span className="text-muted-foreground">{r.periodRequirement}</span>
+                                </div>
+                              )}
+                              {r.authorityOwner && (
+                                <div>
+                                  <span className="font-semibold text-navy">Responsible Owner:</span>{" "}
+                                  <span className="text-muted-foreground">{r.authorityOwner}</span>
+                                </div>
+                              )}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground pt-1 border-t border-border">
+                              <strong>Confidentiality:</strong> {r.confidentiality || "Redact sensitive student, staff or proprietary system credentials before uploading."}
+                            </div>
+                            <div className="text-[11px] text-muted-foreground">
+                              <strong>If unavailable:</strong> If your institution does not yet produce this specific policy or register, upload an operational memorandum explaining current informal controls.
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
                   </li>
                 );
               })}

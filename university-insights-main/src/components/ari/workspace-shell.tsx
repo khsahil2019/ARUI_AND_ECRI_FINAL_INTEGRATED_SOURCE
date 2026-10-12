@@ -12,6 +12,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { StatusBadge } from "./status-badge";
+import { DemoBanner } from "./demo-banner";
 import { cn } from "@/lib/utils";
 import { assessmentStatusLabels } from "@/lib/catalogue";
 import { apiMode } from "@/api/client";
@@ -203,11 +204,18 @@ export function WorkspaceShell({
   const isActive = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
   const current = [...items].reverse().find((n) => isActive(resolve(n)))?.label ?? navLabel;
 
+  const isDemo =
+    Boolean((session as any)?.isDemo) ||
+    Boolean(session.institution?.name?.toLowerCase().includes("apex")) ||
+    Boolean(session.institution?.name?.toLowerCase().includes("metropolitan")) ||
+    Boolean(status?.institutionName?.toLowerCase().includes("apex")) ||
+    Boolean(status?.institutionName?.toLowerCase().includes("metropolitan"));
+
   const id = identity ?? {
     title:
       status?.institutionName ??
       session.institution?.name ??
-      (engine === "ecri" ? "ECRI Institutional Workspace" : "ARUI Institutional Workspace"),
+      (engine === "ecri" ? "Institutional ECRI Workspace" : "Institutional MIRA Workspace"),
     subtitle: `${engineConfig.shortTitle} Cycle · 2026`,
     badge: status ? (
       <StatusBadge tone="outline" className="border-sidebar-border text-sidebar-foreground/80">
@@ -299,7 +307,7 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
-              <StatusBadge tone="demo">{apiMode === "mock" ? "Mock data" : "Live"}</StatusBadge>
+              <StatusBadge tone="demo">{isDemo ? "Demo Mode" : apiMode === "mock" ? "Mock data" : "Live"}</StatusBadge>
               <span className="hidden text-xs text-muted-foreground sm:inline">
                 {session.user.name} · {roleLabels[session.user.role]}
               </span>
@@ -338,7 +346,10 @@ export function WorkspaceShell({
             </ul>
           </nav>
         </header>
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 flex flex-col">
+          {isDemo && <DemoBanner engine={engine} />}
+          <div className="flex-1">{children}</div>
+        </main>
       </div>
     </div>
   );

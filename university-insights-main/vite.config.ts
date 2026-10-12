@@ -10,8 +10,17 @@ const apiProxy = {
   target: "http://localhost:4000",
   changeOrigin: true,
   bypass: (req: any) => {
-    // Endpoints that are always API / JSON / PDF should always proxy to backend
-    if (req.url === "/health" || req.url?.startsWith("/health") || req.url?.startsWith("/api/") || req.url?.endsWith(".pdf")) {
+    // Static sample assets under /samples/ must always be served directly by Vite/static server
+    if (req.url?.startsWith("/samples/")) {
+      return req.url;
+    }
+    // Endpoints that are always API / JSON / dynamic PDF reports should proxy to backend
+    if (
+      req.url === "/health" ||
+      req.url?.startsWith("/health") ||
+      req.url?.startsWith("/api/") ||
+      (req.url?.startsWith("/reports/") && req.url?.endsWith("/pdf"))
+    ) {
       return undefined;
     }
     // If it's a browser page navigation request, let Vite/TanStack Start serve the SPA

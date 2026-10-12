@@ -87,6 +87,12 @@ app.use('/uploads', express.static(uploadsDir));
 app.use('/docs', dashboardRoutes);
 app.get('/', dashboardRoutes);
 
+// Static Sample PDFs and Deliverables (Direct access & proxy fallback)
+const SAMPLES_DIR = path.resolve(process.cwd(), '../university-insights-main/public/samples');
+if (fs.existsSync(SAMPLES_DIR)) {
+  app.use('/samples', express.static(SAMPLES_DIR));
+}
+
 // Health Check
 app.get('/health', (req, res) => {
   res.json({

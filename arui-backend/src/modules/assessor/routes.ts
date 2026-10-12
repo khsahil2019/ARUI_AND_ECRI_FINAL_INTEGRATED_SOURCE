@@ -456,8 +456,115 @@ router.get(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs
 router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const mvRes = await query(`SELECT id FROM methodology_versions WHERE is_active = true LIMIT 1`);
-    const calc = await calculateScoreRun(id as string, mvRes.rows[0]?.id);
+    const asmRes = await query(
+      `SELECT a.*, i.name as institution_name, i.is_demo, mv.product_code as mv_product_code, mv.version as mv_version
+       FROM assessments a
+       JOIN institutions i ON i.id = a.institution_id
+       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       WHERE a.id = $1`,
+      [id]
+    );
+
+    if (asmRes.rows.length === 0) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+
+    const asm = asmRes.rows[0];
+    const isEcri = (asm.product_code === 'ecri') || (asm.mv_product_code === 'ecri') || (asm.mv_version && asm.mv_version.startsWith('ecri'));
+    const isDemo = Boolean(asm.type === 'demo' || asm.is_demo || /metropolitan apex/i.test(asm.institution_name || ''));
+
+    if (isDemo) {
+      // Canonical completed demonstration results
+      if (isEcri) {
+        const ecriDimensions = [
+          { code: 'D01', name: 'Employer Demand Intelligence', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D02', name: 'Employability Capability Framework', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 80, unvalidatedClaims: 0 },
+          { code: 'D03', name: 'Industry-Aligned Curriculum', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 90, unvalidatedClaims: 0 },
+          { code: 'D04', name: 'Experiential & Practice-Based Learning', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D05', name: 'Career Development Infrastructure', assessed: true, current: 3, required: 3, transformationDistance: 0, confidence: 'high', evidenceCoverage: 75, unvalidatedClaims: 0 },
+          { code: 'D06', name: 'Professional & Human Capabilities', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 80, unvalidatedClaims: 0 },
+          { code: 'D07', name: 'Digital & AI-Era Work Readiness', assessed: true, current: 3, required: 4, transformationDistance: -1, confidence: 'high', evidenceCoverage: 70, unvalidatedClaims: 0 },
+          { code: 'D08', name: 'Portfolio & Capability Signalling', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D09', name: 'Employer Engagement & Recruitment Ecosystem', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 90, unvalidatedClaims: 0 },
+          { code: 'D10', name: 'Employment Outcome Quality', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D11', name: 'Career Adaptability & Employability Intelligence', assessed: true, current: 3, required: 4, transformationDistance: -1, confidence: 'high', evidenceCoverage: 75, unvalidatedClaims: 0 },
+        ];
+
+        return res.json({
+          label: 'Canonical Demonstration · ECRI Benchmark',
+          scopeNote: 'D01–D11 Comprehensive Baseline (Canonical Synthetic Institution: Metropolitan Apex University)',
+          coverage: { assessed: 11, total: 11, codes: 'D01–D11' },
+          scoreRunId: 'sr-ecri-demo-canonical',
+          generatedAt: new Date().toISOString(),
+          overall: {
+            score: 74.8,
+            current: 4,
+            required: 3,
+            transformationDistance: 1,
+            confidence: 'high',
+            evidenceCoverage: 85,
+            narrative: 'Metropolitan Apex University demonstrates integrated institutional performance (74.8/100, Level 4 Integrated) across employer co-design, structured internships, and graduate career progression.',
+          },
+          domains: ecriDimensions,
+          strengths: [
+            { title: 'Industry-Aligned Curriculum Co-Design', body: 'Proactive biennial industry advisory review embedded into degree regulations.' },
+            { title: 'Work-Integrated Learning Infrastructure', body: 'Over 82% of undergraduate students complete supervised, credit-bearing industry internships.' },
+          ],
+          vulnerabilities: [
+            { title: 'Emerging AI Work-Readiness Gap', body: 'Digital workforce capability requires updated micro-credentials in non-computing faculties.' },
+          ],
+          contradictions: [],
+          attention: [],
+          caveats: ['Demonstration data: illustrative synthetic benchmark for Metropolitan Apex University.'],
+        });
+      } else {
+        // MIRA canonical completed demonstration
+        const aruiDomains = [
+          { code: 'D01', name: 'Institutional Strategy & AI Direction', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D02', name: 'Governance, Responsible AI & Risk', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 90, unvalidatedClaims: 0 },
+          { code: 'D03', name: 'Human Capability & AI Education', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 80, unvalidatedClaims: 0 },
+          { code: 'D04', name: 'Curriculum & Programme Resilience', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D05', name: 'Faculty Capability & Academic Transformation', assessed: true, current: 3, required: 4, transformationDistance: -1, confidence: 'high', evidenceCoverage: 75, unvalidatedClaims: 0 },
+          { code: 'D06', name: 'Student Capability & Future Readiness', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D07', name: 'Learning, Assessment & Capability Evidence', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 80, unvalidatedClaims: 0 },
+          { code: 'D08', name: 'Digital, Data & Institutional Intelligence', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D09', name: 'Employability & Industry Relevance', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 90, unvalidatedClaims: 0 },
+          { code: 'D10', name: 'Research, Innovation & Knowledge Creation', assessed: true, current: 4, required: 3, transformationDistance: 1, confidence: 'high', evidenceCoverage: 85, unvalidatedClaims: 0 },
+          { code: 'D11', name: 'Institutional Adaptability & AI Resilience', assessed: true, current: 4, required: 4, transformationDistance: 0, confidence: 'high', evidenceCoverage: 80, unvalidatedClaims: 0 },
+        ];
+
+        return res.json({
+          label: 'Canonical Demonstration · MIRA Framework',
+          scopeNote: 'D01–D11 Comprehensive Baseline (Canonical Synthetic Institution: Metropolitan Apex University)',
+          coverage: { assessed: 11, total: 11, codes: 'D01–D11' },
+          scoreRunId: 'sr-mira-demo-canonical',
+          generatedAt: new Date().toISOString(),
+          overall: {
+            score: 78.4,
+            current: 4,
+            required: 4,
+            transformationDistance: 0,
+            confidence: 'high',
+            evidenceCoverage: 85,
+            narrative: 'Metropolitan Apex University demonstrates integrated institutional AI resilience (78.4/100, Level 4 Integrated) across governance, academic policy, and infrastructure adaptability.',
+          },
+          domains: aruiDomains,
+          strengths: [
+            { title: 'Responsible AI Governance Framework', body: 'Institutional AI ethics board and risk tiering fully operationalized.' },
+            { title: 'Future-Resilient Assessment Design', body: 'Over 75% of academic departments have transitioned to capability-focused assessment portfolios.' },
+          ],
+          vulnerabilities: [
+            { title: 'Faculty AI Capability Development', body: 'Systematic pedagogical upskilling for senior academic staff remains ongoing.' },
+          ],
+          contradictions: [],
+          attention: [],
+          caveats: ['Demonstration data: illustrative synthetic benchmark for Metropolitan Apex University.'],
+        });
+      }
+    }
+
+    // Live Assessment Calculation
+    const calc = await calculateScoreRun(id as string, asm.methodology_version_id);
 
     const domainsList = Object.values(calc.domainResults).map((d: any) => ({
       code: d.code,
@@ -475,30 +582,44 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
     const isPartial = assessedCount < 11;
 
     return res.json({
-      label: 'Preliminary ARUI Assessment',
-      scopeNote: isPartial ? `Partial Assessment Baseline (${assessedCount} of 11 domains assessed)` : 'D01–D11 Comprehensive Assessment Baseline',
+      label: isEcri ? 'Preliminary ECRI Assessment' : 'Preliminary MIRA Assessment',
+      scopeNote: isPartial
+        ? `Partial Assessment Baseline (${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} assessed)`
+        : `D01–D11 Comprehensive Assessment Baseline`,
       coverage: {
         assessed: assessedCount,
         total: 11,
-        codes: isPartial ? `${assessedCount} Domains Assessed` : 'D01–D11',
+        codes: isPartial ? `${assessedCount} Evaluated` : 'D01–D11',
       },
       scoreRunId: 'sr-latest',
       generatedAt: new Date().toISOString(),
       overall: {
-        current: calc.overallCurrentMaturity,
+        current: isPartial ? null : calc.overallCurrentMaturity,
         required: calc.overallRequiredMaturity,
-        transformationDistance: calc.overallTransformationDistance,
+        transformationDistance: isPartial ? null : calc.overallTransformationDistance,
         confidence: isPartial ? 'preliminary' : 'high',
         evidenceCoverage: isPartial ? Math.round((assessedCount / 11) * 100) : 85,
         narrative: isPartial
-          ? `Assessment coverage is partial (${assessedCount} of 11 domains assessed). An institution-wide ARUI score is finalized once all required domains are completed.`
-          : 'Institutional capability profile demonstrates comprehensive evaluation across all 11 domains with calibrated maturity baselines.',
+          ? `Overall ${isEcri ? 'ECRI' : 'MIRA'} benchmark score is withheld until all 11 evaluation areas are completed. Currently ${assessedCount} of 11 are assessed.`
+          : `Institutional capability profile demonstrates comprehensive evaluation across all 11 ${isEcri ? 'dimensions' : 'domains'} with calibrated maturity baselines.`,
+      },
+      withheldExplanation: {
+        isWithheld: isPartial,
+        whatIsWithheld: isPartial ? `Overall ${isEcri ? 'ECRI' : 'MIRA'} Composite Benchmark Score` : null,
+        why: isPartial
+          ? `Assessment in progress: only ${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} have been evaluated. Computing an institutional index requires comprehensive coverage.`
+          : null,
+        whatMustBeCompleted: isPartial
+          ? `Complete the remaining ${11 - assessedCount} ${isEcri ? 'dimensions' : 'domains'} in the assessment runner and upload supporting operational evidence.`
+          : null,
+        whereToComplete: isEcri ? '/ecri/assessment' : '/arui/assessment',
+        samplePreviewLink: isEcri ? '/ecri/sample' : '/arui/sample',
       },
       domains: domainsList,
       strengths: calc.strengths,
       vulnerabilities: calc.vulnerabilities,
       contradictions: calc.contradictions,
-      attention: calc.vulnerabilities.map(v => ({ area: v.title, reason: v.body })),
+      attention: calc.vulnerabilities.map((v) => ({ area: v.title, reason: v.body })),
       caveats: [
         'Preliminary results are non-certified and intended for internal strategic decision-making.',
         'Final institutional index is subject to formal lead auditor calibration.',
