@@ -90,7 +90,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
 
     // Evidence Requests pinned to assessment's methodology version
     const reqsRes = await query(
-      `SELECT e.*, d.name as domain_name, m.why_this_matters, m.what_should_i_provide, m.construct_owner, m.name as metric_name
+      `SELECT e.*, d.name as domain_name, m.name as metric_name, m.explanation as metric_explanation, m.what_measured as metric_what_measured
        FROM evidence_requirements e
        JOIN assessments a ON a.id = $1
        JOIN domains d ON d.code = e.domain_code AND d.methodology_version_id = a.methodology_version_id
@@ -105,7 +105,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
       const docLabel = r.display_title || (cleanMetricName ? `${cleanMetricName} Operational Record & Report` : r.title);
       const examples = Array.isArray(r.examples_json) && r.examples_json.length > 0
         ? r.examples_json
-        : (r.what_should_i_provide ? [r.what_should_i_provide] : ['Operational registers and datasets', 'Approved committee/advisory minutes', 'Tripartite agreements and audits']);
+        : ['Operational registers and datasets', 'Approved committee/advisory minutes', 'Tripartite agreements and audits'];
 
       return {
         id: `${r.domain_code}-${r.code || r.id}`,
@@ -114,11 +114,11 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
         label: docLabel,
         quantity: r.quantity || '1-2 items',
         requirement: r.requirement || 'Required for verified assessment',
-        whyNeeded: r.why_this_matters || 'Corroborates that this capability functions in ongoing institutional practice rather than narrative policy alone.',
-        instruction: r.display_instruction || r.what_should_i_provide || 'Upload 1–2 recent documents or records demonstrating active operational execution.',
+        whyNeeded: r.metric_explanation || 'Corroborates that this capability functions in ongoing institutional practice rather than narrative policy alone.',
+        instruction: r.display_instruction || (r.metric_what_measured ? `Evidence demonstrating: ${r.metric_what_measured}` : 'Upload 1–2 recent documents or records demonstrating active operational execution.'),
         examples,
         periodRequirement: 'Last 12–24 months (dated and active)',
-        authorityOwner: r.construct_owner || 'Designated Faculty Dean / Academic Affairs',
+        authorityOwner: 'Designated Faculty Dean / Academic Affairs',
         confidentiality: 'Redact individual student, staff or commercially sensitive pricing details before uploading.',
         metricLink: r.metric_link || r.code,
         fulfilledByIds: items.filter((it) => it.proposedSupports.includes(r.domain_code)).map((it) => it.id),

@@ -329,11 +329,13 @@ CREATE TABLE IF NOT EXISTS brand_configs (
       prompt_id VARCHAR(50) NOT NULL,
       state VARCHAR(50) NOT NULL DEFAULT 'not_answered', -- answered, not_sure, not_applicable_requested, not_answered
       response_value_json JSONB,
+      notes TEXT,
       answered_by UUID REFERENCES users(id) ON DELETE SET NULL,
       answered_at TIMESTAMP WITH TIME ZONE,
       updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
       UNIQUE(assessment_id, prompt_id)
     );
+    ALTER TABLE assessment_responses ADD COLUMN IF NOT EXISTS notes TEXT;
 
     -- Institutional Data Values
     CREATE TABLE IF NOT EXISTS assessment_institutional_data (

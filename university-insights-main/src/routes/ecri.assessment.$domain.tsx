@@ -59,12 +59,13 @@ function EcriDomainRunner() {
   const domain = (ctx as any)?.domain as DomainCode;
   const { p } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
-  const { data } = useQuery({
+  const queryResult = useQuery({
     ...(p
       ? queries.promptById(assessmentId || "", domain, p)
       : queries.nextPrompt(assessmentId || "", domain, null)),
     enabled: !!assessmentId && !!domain,
   });
+  const data = queryResult.data;
   const save = useSaveResponse(assessmentId || "");
 
   const priorId =
@@ -76,6 +77,22 @@ function EcriDomainRunner() {
     ...queries.promptById(assessmentId || "", domain, priorId ?? "none"),
     enabled: !!priorId,
   });
+
+  if (queryResult.isError) {
+    return (
+      <PageContainer width="narrow">
+        <div className="mx-auto max-w-lg py-16 text-center">
+          <p className="text-sm font-semibold text-rose-600">Failed to load dimension questions</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {(queryResult.error as Error)?.message || "An unexpected error occurred while loading this dimension."}
+          </p>
+          <Button onClick={() => queryResult.refetch()} className="mt-4" size="sm" variant="outline">
+            Retry
+          </Button>
+        </div>
+      </PageContainer>
+    );
+  }
 
   if (!data) {
     return <PagePending />;

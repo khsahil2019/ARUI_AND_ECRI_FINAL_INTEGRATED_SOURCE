@@ -1,0 +1,64 @@
+ARUI + ECRI — PLAIN-LANGUAGE QUESTION & EVIDENCE PATCH
+Version: 2.0 | Date: 12 October 2026
+Purpose: Apply the revised respondent-facing question and evidence layer to the existing application without changing the canonical scoring methodology.
+
+FILES
+1. ARUI_Master_v4_PlainLanguage_EvidencePatch_v2.xlsx
+2. ECRI_P0-3_P0-4_PlainLanguage_EvidencePatch_v2.xlsx
+
+WHAT CHANGED
+- Added PL_Question_Bank_v2 to each workbook: one respondent-facing question, clarification, and metric-specific evidence request for each canonical metric.
+- Added Evidence_Families_16: shared evidence categories to organize requests without forcing every institution to upload 16 files.
+- Added Evidence_Verification_v2: provenance, source checking, AI extraction, triangulation, denominator, freshness, contradiction, double-counting, score history, privacy and crawler controls.
+- Added Developer_Patch_Instructions: implementation requirements and acceptance tests.
+- The original sheets are retained. New wording sheets are additive and should become the UI content source only after review/mapping.
+
+NON-NEGOTIABLE METHOD RULES
+1. Do not change metric IDs, domain/dimension count, metric weights, score formula, maturity anchors, routing or applicability as part of this content patch.
+2. Question wording and evidence wording are not scoring rules. Continue to use the existing versioned methodology for scoring.
+3. Separate capability/performance score from evidence confidence. AI extraction is not authentication.
+4. Narrative-only evidence cannot create high maturity. Under the current methodology, E0/E1 cannot substantiate maturity Level 3+ and policy-only evidence caps maturity at Level 2.
+5. For Level 3+ require a dated operating example plus corroboration; outcome claims require appropriate outcome evidence and a checked denominator; high-stakes claims require stronger triangulation and/or human review.
+6. Missing evidence is not N/A. N/A requires contextual rationale and approval under the existing rules.
+7. Material contradictions must be retained and flagged; unresolved cases stay provisional or are held for adjudication.
+8. Preserve original uploads, source URLs, retrieval timestamps, file hashes, evidence periods, owners, source locations and versions. Hashes prove file identity after capture, not truth or authenticity.
+9. Public-source crawling must be lawful, respect robots.txt/site terms/rate limits and authentication boundaries, and not bypass access controls.
+10. Each score run is immutable. Record the previous score, new score, methodology version, evidence cutoff, changed evidence and reason code. Never silently overwrite the prior score.
+
+UI REQUIREMENTS
+- Show a clear question in ordinary professional English.
+- Show the clarification in a secondary line, not as a second question.
+- Show the evidence request with concrete examples and what the evidence must demonstrate.
+- Ask for direct public URLs only where relevant to the metric; allow secure internal evidence where public information cannot prove the process.
+- Tell respondents the required period, scope, denominator/sample, and independent corroboration expected.
+- Allow the institution to save and return without losing earlier responses/evidence.
+- Do not show hidden weights, internal anti-gaming triggers or detailed score manipulation pathways.
+
+AI EVIDENCE PIPELINE
+A. Ingest original file/URL and provenance metadata.
+B. Extract claims, dates, entities, figures, scope and source spans.
+C. Check completeness, freshness, consistency, duplicate/near-duplicate content and cross-domain contradictions.
+D. For rate metrics, recalculate from source numerator and denominator.
+E. Compare with independent sources where available and appropriate.
+F. Assign evidence-confidence recommendation and verification flags; never let the AI itself certify authenticity or directly award score uplift.
+G. Apply deterministic methodology rules; route high-risk/contradictory claims to human review.
+H. Store an immutable trace explaining the score and every adjustment.
+
+ACCEPTANCE TESTS — MUST PASS BEFORE RELEASE
+- Only a polished policy is uploaded: maturity cannot exceed Level 2 under current rules.
+- Narrative claim without usable evidence: no high maturity.
+- Two copies of the same source: not counted as independent corroboration.
+- Old evidence for a current-state claim: confidence is reduced or fresh evidence requested per metric freshness rule.
+- Inflated placement/employer/student percentage without denominator: outcome claim remains provisional/unscored as applicable.
+- Public page contradicts the submitted claim: flag contradiction and hold affected metric pending review.
+- Uploaded document has suspicious or conflicting dates: flag for review; do not silently accept.
+- One event reused across metrics: only score where each construct is independently evidenced; prevent double counting.
+- Missing evidence labelled N/A: reject unless contextual rationale and approval are recorded.
+- Genuine improvement supported by new operating evidence and results: allow score to improve, with a recorded reason and new immutable score run.
+- Evidence replaced without any change in underlying practice: do not automatically increase maturity.
+- Every ARUI metric (143) and every ECRI metric (132) has a question and evidence request mapped to its original ID.
+- Existing scoring formulas and canonical metric mappings remain unchanged.
+- Report shows performance score, evidence confidence, flags, provisional status, methodology version and evidence cutoff separately.
+
+IMPORTANT
+These spreadsheets provide a revised content layer and implementation specification. They do not, by themselves, modify the deployed application. The developer must wire the new sheets into the UI and implement/enforce the verification controls server-side, then return test results and a code diff.

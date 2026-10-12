@@ -61,7 +61,7 @@ const kinds: { value: EvidenceKind; label: string; icon: typeof FileText; hint: 
 function EcriEvidencePage() {
   const ctx = Route.useRouteContext();
   const assessmentId = (ctx as any)?.assessmentId;
-  const { data: view } = useQuery({
+  const { data: view, isError, error, refetch } = useQuery({
     ...queries.evidence(assessmentId || ""),
     enabled: !!assessmentId,
   });
@@ -81,6 +81,22 @@ function EcriEvidencePage() {
   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+
+  if (isError) {
+    return (
+      <PageContainer>
+        <div className="mx-auto max-w-lg py-16 text-center">
+          <p className="text-sm font-semibold text-rose-600">Failed to load evidence vault</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {(error as Error)?.message || "An unexpected error occurred while loading the evidence repository."}
+          </p>
+          <Button onClick={() => refetch()} className="mt-4" size="sm" variant="outline">
+            Retry
+          </Button>
+        </div>
+      </PageContainer>
+    );
+  }
 
   if (!view) {
     return <PagePending />;
