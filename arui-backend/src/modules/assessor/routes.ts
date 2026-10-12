@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { query } from '../../db/index.js';
 import { calculateScoreRun } from '../scoring/engine.js';
 import { authenticate, requireInstitutionAccess, requireRole } from '../../middleware/auth.js';
+import { validateScoreRunMetadata, ScoreChangeReason } from '../evidence/guard.js';
 import crypto from 'crypto';
 
 const router = Router();
@@ -372,11 +373,21 @@ router.get('/assessor/assessments/:id/context', authenticate, requireInstitution
 router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs'], authenticate, requireInstitutionAccess, async (req, res) => {
   const id = req.params.id as string;
   try {
-    const mvRes = await query(`SELECT id, version FROM methodology_versions WHERE is_active = true LIMIT 1`);
-    const versionId = mvRes.rows[0]?.id;
-    const versionStr = mvRes.rows[0]?.version || 'v4.0';
+    const asmRes = await query(
+      `SELECT a.id, a.methodology_version_id, a.product_code, mv.version, mv.product_code as mv_product_code
+       FROM assessments a
+       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       WHERE a.id = $1`,
+      [id]
+    );
+    const asm = asmRes.rows[0];
+    const isEcri = (asm?.product_code === 'ecri') || (asm?.mv_product_code === 'ecri') || (asm?.version && asm.version.startsWith('ecri'));
 
-    const calculation = await calculateScoreRun(id, versionId);
+    const mvRes = await query(`SELECT id, version FROM methodology_versions WHERE is_active = true LIMIT 1`);
+    const versionId = asm?.methodology_version_id || mvRes.rows[0]?.id;
+    const versionStr = asm?.version || mvRes.rows[0]?.version || 'v4.0';
+
+    const calculation = await calculateScoreRun(id, versionId, { enforceEvidenceGuard: req.body?.enforceEvidenceGuard === true });
 
     // Deterministic input hash
     const inputHash = crypto
@@ -388,9 +399,42 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
     const countRes = await query(`SELECT count(*) as count FROM score_runs WHERE assessment_id = $1`, [id]);
     const runNumber = (parseInt(countRes.rows[0].count, 10) || 0) + 1;
 
+    // Previous score run if exists
+    const prevRunRes = await query(
+      `SELECT id, overall_score FROM score_runs WHERE assessment_id = $1 ORDER BY run_number DESC LIMIT 1`,
+      [id]
+    );
+    const prevScoreRunId = prevRunRes.rows[0]?.id;
+
+    const evidenceCutoffAt = req.body?.evidenceCutoffAt || calculation.evidenceCutoffAt || new Date().toISOString();
+    const scoreChangeReason: ScoreChangeReason = req.body?.scoreChangeReason || (runNumber > 1 ? 'newly_verified_evidence' : 'genuine_capability_change');
+    const changedEvidenceIds = Array.isArray(req.body?.changedEvidenceIds) ? req.body.changedEvidenceIds : [];
+
+    // Enforce Rule 10 / Control V11: Validate score run metadata if updating an existing run
+    if (runNumber > 1 && prevScoreRunId) {
+      const validationErrors = validateScoreRunMetadata({
+        engine: isEcri ? 'ECRI' : 'ARUI',
+        assessmentId: id,
+        methodologyVersion: versionStr,
+        evidenceCutoffAt,
+        previousScoreRunId: prevScoreRunId,
+        scoreChangeReason,
+        changedEvidenceIds,
+        reviewerId: req.user?.id,
+      });
+      if (validationErrors.length > 0) {
+        return res.status(400).json({ error: 'Score run metadata validation failed', details: validationErrors });
+      }
+    }
+
     const insRes = await query(
-      `INSERT INTO score_runs (assessment_id, methodology_version_id, run_number, input_hash, overall_score, domain_results_json, metric_results_json, context_results_json, cross_domain_results_json)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      `INSERT INTO score_runs (
+         assessment_id, methodology_version_id, run_number, input_hash, overall_score,
+         domain_results_json, metric_results_json, context_results_json, cross_domain_results_json,
+         evidence_cutoff_at, previous_score_run_id, score_change_reason, changed_evidence_ids,
+         evidence_confidence, flags_json, is_provisional, metadata_json
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
        RETURNING *`,
       [
         id,
@@ -402,6 +446,14 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
         JSON.stringify(calculation.metricResults),
         JSON.stringify(calculation.contextResults),
         JSON.stringify(calculation.crossDomainFindings),
+        evidenceCutoffAt,
+        prevScoreRunId || null,
+        scoreChangeReason,
+        JSON.stringify(changedEvidenceIds),
+        calculation.overallEvidenceConfidence,
+        JSON.stringify(calculation.flags),
+        calculation.isProvisional,
+        JSON.stringify(req.body?.metadata || {}),
       ]
     );
 
@@ -415,6 +467,12 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
       kind: 'preliminary',
       methodologyVersion: versionStr,
       overallScore: calculation.overallScore,
+      evidenceConfidence: savedRun.evidence_confidence,
+      flags: savedRun.flags_json,
+      isProvisional: savedRun.is_provisional,
+      evidenceCutoffAt: savedRun.evidence_cutoff_at,
+      previousScoreRunId: savedRun.previous_score_run_id,
+      scoreChangeReason: savedRun.score_change_reason,
       summary: `Score run #${runNumber} completed successfully. Overall index: ${calculation.overallScore !== null ? calculation.overallScore + '%' : 'Pending (Partial assessment)'}.`,
       calculation,
     });

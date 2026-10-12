@@ -128,9 +128,19 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
     // Pinned representative queue
     const visibleRequests = requests.slice(0, 12);
 
+    // Query the 16 structured Evidence Families
+    const famsRes = await query(
+      `SELECT ef.* FROM evidence_families ef
+       JOIN assessments a ON a.id = $1
+       WHERE ef.methodology_version_id = a.methodology_version_id
+       ORDER BY ef.family_number ASC`,
+      [id]
+    );
+
     return res.json({
       items,
       requests: visibleRequests,
+      evidenceFamilies: famsRes.rows,
       coreTarget: { min: 8, max: 12 },
       evidenceTypes: [
         { value: 'policy', label: 'Policy / approved framework' },
@@ -395,6 +405,26 @@ router.post('/evidence/:id/review', authenticate, requireRole(['ASSESSOR', 'LEAD
   } catch (err) {
     console.error('Error reviewing evidence:', err);
     return res.status(500).json({ error: 'Failed to save review' });
+  }
+});
+
+// Route: Get All 16 Evidence Families
+router.get('/evidence/families', authenticate, async (_req, res) => {
+  try {
+    const fams = await query(`SELECT * FROM evidence_families ORDER BY family_number ASC`);
+    return res.json({ families: fams.rows });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to fetch evidence families' });
+  }
+});
+
+// Route: Get All 16 Verification Controls (V01-V16)
+router.get('/evidence/verification-controls', authenticate, async (_req, res) => {
+  try {
+    const ctrls = await query(`SELECT * FROM evidence_verification_controls ORDER BY control_id ASC`);
+    return res.json({ controls: ctrls.rows });
+  } catch (err) {
+    return res.status(500).json({ error: 'Failed to fetch verification controls' });
   }
 });
 

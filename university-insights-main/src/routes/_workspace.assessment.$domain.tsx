@@ -199,6 +199,10 @@ function DomainRunner() {
           )
         }
         question={prompt.prompt}
+        clarification={prompt.clarification}
+        evidenceRequest={prompt.evidenceRequest}
+        publicUrlGuidance={prompt.publicUrlGuidance}
+        periodGuidance={prompt.periodGuidance}
         help={prompt.help}
         className="mt-6 animate-in fade-in-0 slide-in-from-bottom-1 duration-300"
         footer={

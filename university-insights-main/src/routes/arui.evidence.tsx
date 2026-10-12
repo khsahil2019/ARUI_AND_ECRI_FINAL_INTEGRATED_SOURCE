@@ -328,6 +328,42 @@ function AruiEvidencePage() {
                 <p key={i}>{g}</p>
               ))}
             </div>
+
+            <div className="mt-6 pt-5 border-t border-border">
+              <p className="eyebrow">Evidence Architecture</p>
+              <h3 className="text-base font-semibold text-foreground mt-1">16 Shared Evidence Families</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Organize your submissions across these standardized categories. A single comprehensive artifact can corroborate multiple families.
+              </p>
+              <div className="mt-4 grid gap-2.5 sm:grid-cols-2 text-[12.5px]">
+                {[
+                  { n: 1, title: "Strategy & Approved Plans", desc: "Approved strategies, objectives, accountable roles, targets and review dates." },
+                  { n: 2, title: "Policies & Governance", desc: "Current policies, approval records, committee decisions, risk registers." },
+                  { n: 3, title: "Operating Records", desc: "Dated records showing completed workflows, case records, or logs in use." },
+                  { n: 4, title: "Institutional Datasets", desc: "Structured extracts with definitions, reporting periods, and owners." },
+                  { n: 5, title: "Financial & Resource Records", desc: "Approved allocations and utilisation records for budgets and tools." },
+                  { n: 6, title: "Meeting & Decision Trails", desc: "Minutes with action owners, due dates and follow-up evidence." },
+                  { n: 7, title: "Implementation Samples", desc: "Actual curricula, teaching artifacts, work products, or system outputs." },
+                  { n: 8, title: "Participation & Coverage Records", desc: "Eligible and covered populations, scope, dates and sampling." },
+                  { n: 9, title: "Staffing & Capability Records", desc: "Capability frameworks, training completion, and staffing rosters." },
+                  { n: 10, title: "System & Infrastructure Records", desc: "Architecture diagrams, access logs, integrations, and configs." },
+                  { n: 11, title: "Quality, Evaluation & Review", desc: "Internal/external reviews, audits, benchmarks, quality checks." },
+                  { n: 12, title: "Stakeholder & External Feedback", desc: "Employer, advisory board, student or community input logs." },
+                  { n: 13, title: "Outcome & Destination Datasets", desc: "Verified destination data, student employment, or impact metrics." },
+                  { n: 14, title: "Independent Corroboration", desc: "External reports, third-party audits, co-signed agreements." },
+                  { n: 15, title: "Direct Public Sources", desc: "Accredited directories, statutory filings, direct official URLs." },
+                  { n: 16, title: "Exceptions, Limitations & Redactions", desc: "Disclosed constraints, missing periods, or sensitive redactions." },
+                ].map((f) => (
+                  <div key={f.n} className="rounded-md border border-border/60 bg-card/60 p-2.5">
+                    <div className="font-medium text-foreground flex items-center gap-1.5">
+                      <span className="font-mono text-[10px] text-muted-foreground bg-muted px-1.5 py-0.5 rounded">F{f.n < 10 ? `0${f.n}` : f.n}</span>
+                      <span>{f.title}</span>
+                    </div>
+                    <p className="text-muted-foreground mt-1 text-[11.5px] leading-relaxed">{f.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </Panel>
         </section>
 

@@ -87,6 +87,10 @@ export async function seed() {
   const questions = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'question_bank.json'), 'utf8'));
   const antiGaming = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'anti_gaming_rules.json'), 'utf8'));
   const crossDomain = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'cross_domain_rules.json'), 'utf8'));
+  const aruiPlQuestions = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'pl_question_bank_v2.json'), 'utf8'));
+  const aruiPlMap = new Map<string, any>(aruiPlQuestions.map((q: any) => [q.fullCode, q]));
+  const evidenceFamilies = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'evidence_families_16.json'), 'utf8'));
+  const verificationControls = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'evidence_verification_v2.json'), 'utf8'));
 
   // Insert ARUI Domains
   for (let i = 0; i < domains.length; i++) {
@@ -114,19 +118,45 @@ export async function seed() {
     );
   }
 
-  // Insert ARUI Metrics
+  // Insert ARUI Metrics (with Doc5 Plain-Language Question Bank & Evidence Requests)
   for (let i = 0; i < metrics.length; i++) {
     const m = metrics[i];
+    const pl = aruiPlMap.get(m.fullCode);
     await query(
-      `INSERT INTO metrics (methodology_version_id, domain_code, code, full_code, name, what_measured, measurement_method, exposure, weight, has_outcome, sort_order)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      `INSERT INTO metrics (methodology_version_id, domain_code, code, full_code, name, what_measured, measurement_method, exposure, weight, has_outcome, sort_order, plain_language_question, clarification, evidence_request, public_url_guidance, period_guidance)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
        ON CONFLICT (methodology_version_id, full_code) DO UPDATE SET
          name = EXCLUDED.name,
          what_measured = EXCLUDED.what_measured,
          measurement_method = EXCLUDED.measurement_method,
          exposure = EXCLUDED.exposure,
-         weight = EXCLUDED.weight`,
-      [versionId, m.domainCode, m.code, m.fullCode, m.name, m.whatMeasured, m.measurementMethod, m.exposure, m.weight, m.hasOutcome, i + 1]
+         weight = EXCLUDED.weight,
+         plain_language_question = EXCLUDED.plain_language_question,
+         clarification = EXCLUDED.clarification,
+         evidence_request = EXCLUDED.evidence_request,
+         public_url_guidance = EXCLUDED.public_url_guidance,
+         period_guidance = EXCLUDED.period_guidance`,
+      [
+        versionId, m.domainCode, m.code, m.fullCode, m.name, m.whatMeasured, m.measurementMethod, m.exposure, m.weight, m.hasOutcome, i + 1,
+        pl?.plainLanguageQuestion || null,
+        pl?.clarification || null,
+        pl?.evidenceRequest || null,
+        pl?.publicUrlGuidance || null,
+        pl?.periodGuidance || null,
+      ]
+    );
+  }
+
+  // Insert ARUI Evidence Families (16 Structured Categories)
+  await query(`DELETE FROM evidence_families WHERE methodology_version_id = $1`, [versionId]);
+  for (const fam of evidenceFamilies) {
+    await query(
+      `INSERT INTO evidence_families (methodology_version_id, family_number, name, description)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (methodology_version_id, family_number) DO UPDATE SET
+         name = EXCLUDED.name,
+         description = EXCLUDED.description`,
+      [versionId, fam.number, fam.name, fam.description]
     );
   }
 
@@ -249,13 +279,17 @@ export async function seed() {
     );
   }
 
-  // Insert ECRI 132 Metrics
+  const ecriPlQuestions = JSON.parse(fs.readFileSync(path.join(ECRI_REGISTRY_DIR, 'pl_question_bank_v2.json'), 'utf8'));
+  const ecriPlMap = new Map<string, any>(ecriPlQuestions.map((q: any) => [q.fullCode, q]));
+
+  // Insert ECRI 132 Metrics (with Doc5 Plain-Language Question Bank & Evidence Requests)
   await query(`DELETE FROM metrics WHERE methodology_version_id = $1`, [ecriVersionId]);
   for (let i = 0; i < ecriMetrics.length; i++) {
     const m = ecriMetrics[i];
+    const pl = ecriPlMap.get(m.fullCode);
     await query(
-      `INSERT INTO metrics (methodology_version_id, domain_code, code, full_code, name, display_name, explanation, what_measured, measurement_method, exposure, weight, has_outcome, sort_order)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
+      `INSERT INTO metrics (methodology_version_id, domain_code, code, full_code, name, display_name, explanation, what_measured, measurement_method, exposure, weight, has_outcome, sort_order, plain_language_question, clarification, evidence_request, public_url_guidance, period_guidance)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
        ON CONFLICT (methodology_version_id, full_code) DO UPDATE SET
          name = EXCLUDED.name,
          display_name = EXCLUDED.display_name,
@@ -263,8 +297,48 @@ export async function seed() {
          what_measured = EXCLUDED.what_measured,
          measurement_method = EXCLUDED.measurement_method,
          exposure = EXCLUDED.exposure,
-         weight = EXCLUDED.weight`,
-      [ecriVersionId, m.domainCode, m.code, m.fullCode, m.name, m.displayName || m.name, m.explanation || m.whatMeasured, m.whatMeasured, m.measurementMethod, m.exposure, m.weight, m.hasOutcome, i + 1]
+         weight = EXCLUDED.weight,
+         plain_language_question = EXCLUDED.plain_language_question,
+         clarification = EXCLUDED.clarification,
+         evidence_request = EXCLUDED.evidence_request,
+         public_url_guidance = EXCLUDED.public_url_guidance,
+         period_guidance = EXCLUDED.period_guidance`,
+      [
+        ecriVersionId, m.domainCode, m.code, m.fullCode, m.name, m.displayName || m.name, m.explanation || m.whatMeasured, m.whatMeasured, m.measurementMethod, m.exposure, m.weight, m.hasOutcome, i + 1,
+        pl?.plainLanguageQuestion || null,
+        pl?.clarification || null,
+        pl?.evidenceRequest || null,
+        pl?.publicUrlGuidance || null,
+        pl?.periodGuidance || null,
+      ]
+    );
+  }
+
+  // Insert ECRI Evidence Families (16 Structured Categories)
+  await query(`DELETE FROM evidence_families WHERE methodology_version_id = $1`, [ecriVersionId]);
+  for (const fam of evidenceFamilies) {
+    await query(
+      `INSERT INTO evidence_families (methodology_version_id, family_number, name, description)
+       VALUES ($1, $2, $3, $4)
+       ON CONFLICT (methodology_version_id, family_number) DO UPDATE SET
+         name = EXCLUDED.name,
+         description = EXCLUDED.description`,
+      [ecriVersionId, fam.number, fam.name, fam.description]
+    );
+  }
+
+  // Insert Evidence Verification Controls (V01-V16 Server-Side Audit Rules)
+  for (const ctrl of verificationControls) {
+    await query(
+      `INSERT INTO evidence_verification_controls (control_id, control, implementation_requirement, applies_to, scoring_trust_guardrail, owner)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       ON CONFLICT (control_id) DO UPDATE SET
+         control = EXCLUDED.control,
+         implementation_requirement = EXCLUDED.implementation_requirement,
+         applies_to = EXCLUDED.applies_to,
+         scoring_trust_guardrail = EXCLUDED.scoring_trust_guardrail,
+         owner = EXCLUDED.owner`,
+      [ctrl.controlId, ctrl.control, ctrl.implementationRequirement, ctrl.appliesTo, ctrl.scoringTrustGuardrail, ctrl.owner]
     );
   }
 
@@ -288,29 +362,36 @@ export async function seed() {
     );
   }
 
-  // Insert ECRI Questions
+  // Insert ECRI Questions (with Doc5 Plain-Language Question Bank & Evidence Requests)
   await query(`DELETE FROM questions WHERE methodology_version_id = $1`, [ecriVersionId]);
   for (let i = 0; i < ecriQuestions.length; i++) {
     const q = ecriQuestions[i];
+    const pl = ecriPlMap.get(q.metricCode || q.metricLink || q.code) || ecriPlMap.get(`${q.domainCode}-${q.metricCode}`);
+    const promptText = pl?.plainLanguageQuestion || q.prompt;
     await query(
-      `INSERT INTO questions (methodology_version_id, domain_code, code, card_code, prompt, display_prompt, what_we_are_asking, what_should_i_provide, evidence_examples, why_this_matters, input_type, presentation_kind, role, options_json, sort_order)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)`,
+      `INSERT INTO questions (methodology_version_id, domain_code, code, card_code, prompt, display_prompt, what_we_are_asking, what_should_i_provide, evidence_examples, why_this_matters, input_type, presentation_kind, role, options_json, sort_order, clarification, evidence_request, public_url_guidance, period_guidance, metric_link)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)`,
       [
         ecriVersionId,
         q.domainCode,
         q.code || q.questionCode || q.id,
         q.cardCode || null,
-        q.prompt,
-        q.displayPrompt || q.prompt,
-        q.whatWeAreAsking || null,
-        q.whatShouldIProvide || null,
+        promptText,
+        promptText,
+        pl?.clarification || q.whatWeAreAsking || null,
+        pl?.evidenceRequest || q.whatShouldIProvide || null,
         JSON.stringify(q.evidenceExamples || []),
         q.whyThisMatters || null,
         q.inputType || 'single',
         q.presentationKind || 'single_choice',
         q.role || 'Diagnostic',
         JSON.stringify(q.options || []),
-        i + 1
+        i + 1,
+        pl?.clarification || null,
+        pl?.evidenceRequest || null,
+        pl?.publicUrlGuidance || null,
+        pl?.periodGuidance || null,
+        pl?.fullCode || q.metricLink || q.metricCode || null,
       ]
     );
   }

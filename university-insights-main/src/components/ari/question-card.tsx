@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, FileText, Calendar, Globe } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface WhyAskingProps {
@@ -42,6 +42,10 @@ interface QuestionCardProps {
   eyebrow?: ReactNode;
   theme?: ReactNode;
   question: ReactNode;
+  clarification?: ReactNode;
+  evidenceRequest?: ReactNode;
+  publicUrlGuidance?: ReactNode;
+  periodGuidance?: ReactNode;
   help?: ReactNode;
   helpLabel?: string;
   children: ReactNode;
@@ -55,6 +59,10 @@ export function QuestionCard({
   eyebrow,
   theme,
   question,
+  clarification,
+  evidenceRequest,
+  publicUrlGuidance,
+  periodGuidance,
   help,
   helpLabel,
   children,
@@ -74,7 +82,7 @@ export function QuestionCard({
         )}
         <h2
           className={cn(
-            "max-w-3xl text-foreground",
+            "max-w-3xl text-foreground font-semibold tracking-tight",
             variant === "hero"
               ? "text-3xl leading-[1.18] md:text-[2.5rem]"
               : "text-2xl leading-snug md:text-[1.75rem]",
@@ -82,10 +90,42 @@ export function QuestionCard({
         >
           {question}
         </h2>
+        {clarification && (
+          <p className="mt-2.5 max-w-3xl text-[14.5px] md:text-[15px] font-normal leading-relaxed text-muted-foreground">
+            {clarification}
+          </p>
+        )}
         {help && (
-          <WhyAsking label={helpLabel} className="mt-4">
+          <WhyAsking label={helpLabel} className="mt-3">
             {help}
           </WhyAsking>
+        )}
+        {(evidenceRequest || periodGuidance || publicUrlGuidance) && (
+          <div className="mt-4 rounded-lg border border-border/80 bg-muted/30 p-4 text-xs md:text-sm text-foreground/90">
+            <div className="flex items-center gap-2 font-semibold text-foreground mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">
+              <FileText className="size-3.5 text-blue" />
+              <span>Evidence Verification Request</span>
+            </div>
+            {evidenceRequest && (
+              <p className="text-foreground/80 leading-relaxed text-[13px] md:text-[13.5px] mb-2">
+                {evidenceRequest}
+              </p>
+            )}
+            <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-[12px] text-muted-foreground pt-2 border-t border-border/50">
+              {periodGuidance && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="size-3 text-muted-foreground/80" />
+                  <span><strong>Lookback Period:</strong> {periodGuidance}</span>
+                </span>
+              )}
+              {publicUrlGuidance && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Globe className="size-3 text-muted-foreground/80" />
+                  <span><strong>Source Guidance:</strong> {publicUrlGuidance}</span>
+                </span>
+              )}
+            </div>
+          </div>
         )}
       </div>
       <div

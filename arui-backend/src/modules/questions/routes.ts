@@ -104,6 +104,11 @@ function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' =
     evidenceExamples: aruiExamples,
     whyThisMatters: aruiWhy,
     technicalMetricName: q.metric_name || undefined,
+    clarification: q.clarification || undefined,
+    evidenceRequest: q.evidence_request || aruiProvide,
+    publicUrlGuidance: q.public_url_guidance || undefined,
+    periodGuidance: q.period_guidance || undefined,
+    metricLink: q.metric_link || undefined,
     presentation,
     evidenceHints: [
       'Official committee minutes, council mandate, or institutional strategy document',

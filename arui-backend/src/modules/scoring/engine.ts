@@ -1,5 +1,6 @@
 import { query } from '../../db/index.js';
 import { calculateEcriMetricPerformance, calculateWeightedMean, ECRI_DIMENSION_WEIGHTS, ECRI_REQUIRED_MATURITY_TARGETS, ECRI_MATURITY_LABELS } from './methodologyFormula.js';
+import { assessEvidenceGuard, type EvidenceAssessment, type EvidenceDecision } from '../evidence/guard.js';
 
 export interface ScoreRunCalculationResult {
   overallScore: number | null;
@@ -17,9 +18,18 @@ export interface ScoreRunCalculationResult {
   strengths: any[];
   vulnerabilities: any[];
   contradictions: any[];
+  overallEvidenceConfidence: 'low' | 'limited' | 'moderate' | 'strong' | 'independent';
+  flags: string[];
+  isProvisional: boolean;
+  heldMetrics: string[];
+  evidenceCutoffAt: string;
 }
 
-export async function calculateScoreRun(assessmentId: string, methodologyVersionId?: string): Promise<ScoreRunCalculationResult> {
+export interface ScoreRunOptions {
+  enforceEvidenceGuard?: boolean;
+}
+
+export async function calculateScoreRun(assessmentId: string, methodologyVersionId?: string, options: ScoreRunOptions = {}): Promise<ScoreRunCalculationResult> {
   // 1. Resolve Assessment & Pinned Methodology Version
   const asmRes = await query(
     `SELECT a.id, a.methodology_version_id, a.product_code, mv.version, mv.product_code as mv_product_code
@@ -170,10 +180,54 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   const factorSum = mandateDelta + discExposureDelta + researchDelta + scaleDelta + locationDelta + facultyDelta + progComplexityDelta + ecosystemDelta + intlDelta;
   const baseContextShift = factorSum > 0 ? factorSum / 3.0 : 0.0;
 
+  // 3. Query Evidence Items and Metric Links (Provenance, Freshness, Triangulation)
+  const evRes = await query(
+    `SELECT e.*, er.level as reviewed_level, er.temporal_validity_status, er.authenticity_status
+     FROM evidence_items e
+     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
+     WHERE e.assessment_id = $1`,
+    [assessmentId]
+  );
+  const evidenceItems = evRes.rows;
+
+  const linksRes = await query(
+    `SELECT eml.metric_full_code, eml.evidence_id, e.status, e.source_origin, e.file_hash, e.file_name, er.level as reviewed_level, er.temporal_validity_status, er.authenticity_status, e.evidence_level
+     FROM evidence_metric_links eml
+     JOIN evidence_items e ON e.id = eml.evidence_id
+     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
+     WHERE e.assessment_id = $1`,
+    [assessmentId]
+  );
+
+  const domainEvidenceMap: Record<string, any[]> = {};
+  for (const d of domainsRes.rows) {
+    domainEvidenceMap[d.code] = [];
+  }
+  for (const row of linksRes.rows) {
+    const domainCode = row.metric_full_code.split('-')[0];
+    if (domainEvidenceMap[domainCode]) {
+      domainEvidenceMap[domainCode].push(row);
+    }
+  }
+
+  // Fallback for assessment-level evidence
+  if (linksRes.rows.length === 0 && evidenceItems.length > 0) {
+    for (const d of domainsRes.rows) {
+      domainEvidenceMap[d.code] = evidenceItems.map((e) => ({
+        ...e,
+        metric_full_code: `${d.code}-I01`,
+        evidence_id: e.id,
+      }));
+    }
+  }
+
   const metricResults: Record<string, any> = {};
   const domainMetricScores: Record<string, number[]> = {};
+  const allGuardFlags: string[] = [];
+  const heldMetrics: string[] = [];
+  let isProvisional = false;
 
-  // 3. Score Each Metric (Methodology Specific Formula)
+  // 4. Score Each Metric (Methodology Specific Formula & Server-Side Guardrails)
   for (const m of metricsRes.rows) {
     const sm = scoreMap[m.full_code];
     let score: number | null = null;
@@ -182,23 +236,86 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     let implementation: number | null = null;
     let outcomes: number | null = null;
 
+    // Resolve evidence linked to this metric
+    let mLinks = linksRes.rows.filter((l: any) => l.metric_full_code === m.full_code);
+    if (mLinks.length === 0 && linksRes.rows.length === 0 && evidenceItems.length > 0) {
+      // Use domain-level evidence if available
+      mLinks = domainEvidenceMap[m.domain_code] || [];
+    }
+
+    const hasItems = mLinks.length > 0;
+    const mHashes = mLinks.map((l: any) => l.file_hash).filter(Boolean);
+    const hasDuplicateHash = new Set(mHashes).size < mHashes.length;
+    const mOrigins = new Set(mLinks.map((l: any) => l.source_origin || l.evidence_id).filter(Boolean));
+    const hasIndependentCorroboration = mOrigins.size >= 2 && !hasDuplicateHash;
+    const hasDatedOperatingExample = mLinks.some((l: any) =>
+      ['E2', 'E3', 'E4'].includes(l.reviewed_level || l.evidence_level) &&
+      l.temporal_validity_status !== 'expired'
+    );
+    const policyOnly = hasItems && mLinks.every((l: any) =>
+      (l.reviewed_level === 'E1' || l.evidence_level === 'E1')
+    );
+    const narrativeOnly = !hasItems || (!!sm?.evidence_text && mLinks.length === 0);
+    const evidenceIsCurrent = hasItems ? mLinks.every((l: any) => l.temporal_validity_status !== 'expired') : true;
+    const hasConflictingDates = mLinks.some((l: any) =>
+      l.temporal_validity_status === 'invalid' || l.authenticity_status === 'conflicting_dates'
+    );
+    const outcomeClaimed = !!(m.has_outcome && sm?.outcomes !== null && sm?.outcomes !== undefined && Number(sm.outcomes) > 0);
+    const outcomeEvidencePresent = mLinks.some((l: any) =>
+      ['E3', 'E4'].includes(l.reviewed_level || l.evidence_level)
+    );
+    const denominatorValidated = sm?.denominator_validated !== false;
+    const metricContradiction = sm?.has_contradiction === true || sm?.contradiction_flagged === true;
+
+    let bestLevel: 'E0' | 'E1' | 'E2' | 'E3' | 'E4' = 'E0';
+    if (mLinks.some((l: any) => (l.reviewed_level || l.evidence_level) === 'E4')) bestLevel = 'E4';
+    else if (mLinks.some((l: any) => (l.reviewed_level || l.evidence_level) === 'E3')) bestLevel = 'E3';
+    else if (mLinks.some((l: any) => (l.reviewed_level || l.evidence_level) === 'E2')) bestLevel = 'E2';
+    else if (mLinks.some((l: any) => (l.reviewed_level || l.evidence_level) === 'E1')) bestLevel = 'E1';
+
+    const guardDecision = assessEvidenceGuard({
+      evidenceLevel: bestLevel,
+      hasDatedOperatingExample,
+      hasIndependentCorroboration,
+      outcomeClaimed,
+      outcomeEvidencePresent,
+      denominatorValidated,
+      highStakesClaim: false,
+      materialContradiction: metricContradiction,
+      evidenceIsCurrent,
+      policyOnly,
+      narrativeOnly,
+      isDuplicate: hasDuplicateHash,
+      isDoubleCounted: false,
+      hasConflictingDates,
+    });
+
     if (sm) {
       isNa = !!sm.is_na;
+      if (isNa && (!sm.rationale || !sm.rationale.trim())) {
+        guardDecision.flags.push('MISSING_EVIDENCE_NOT_NA');
+      }
+
       maturity = sm.maturity !== undefined && sm.maturity !== null ? Number(sm.maturity) : null;
       implementation = sm.implementation !== undefined && sm.implementation !== null ? Number(sm.implementation) : null;
       outcomes = sm.outcomes !== undefined && sm.outcomes !== null ? Number(sm.outcomes) : null;
 
       if (!isNa && maturity !== null) {
+        // When enforceEvidenceGuard is requested, cap maturity by defensible limit
+        const activeMaturity = options.enforceEvidenceGuard
+          ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
+          : maturity;
+
         if (isEcri) {
           score = calculateEcriMetricPerformance({
-            maturity,
+            maturity: activeMaturity,
             implementation,
             outcome: outcomes,
             hasOutcome: !!m.has_outcome,
           });
         } else {
           // ARUI Canonical P0-3 Metric Calculation
-          const mat = Math.max(0, Math.min(5, maturity));
+          const mat = Math.max(0, Math.min(5, activeMaturity));
           const imp = implementation !== null ? Math.max(0, Math.min(5, implementation)) : mat;
           if (m.has_outcome && outcomes !== null && outcomes !== undefined) {
             const outVal = Number(outcomes);
@@ -211,16 +328,27 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       }
     }
 
+    if (guardDecision.status === 'held_contradiction') {
+      heldMetrics.push(m.full_code);
+      isProvisional = true;
+    }
+    if (guardDecision.flags.includes('OUTCOME_DENOMINATOR_UNVALIDATED')) {
+      isProvisional = true;
+    }
+    allGuardFlags.push(...guardDecision.flags);
+
     metricResults[m.full_code] = {
       metricCode: m.full_code,
       domainCode: m.domain_code,
       name: m.name,
       maturity,
+      defensibleMaturity: guardDecision.maximumPermittedMaturity,
       implementation,
       outcomes,
       isNa,
       score,
       rationale: sm?.rationale || null,
+      evidenceGuard: guardDecision,
     };
 
     if (!domainMetricScores[m.domain_code]) {
@@ -228,51 +356,6 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     }
     if (score !== null) {
       domainMetricScores[m.domain_code].push(score);
-    }
-  }
-
-  // 4. Query Evidence Items and Metric Links
-  const evRes = await query(
-    `SELECT e.*, er.level as reviewed_level, er.temporal_validity_status, er.authenticity_status
-     FROM evidence_items e
-     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
-     WHERE e.assessment_id = $1`,
-    [assessmentId]
-  );
-  const evidenceItems = evRes.rows;
-
-  const linksRes = await query(
-    `SELECT eml.metric_full_code, eml.evidence_id, e.status, e.source_origin, e.file_hash, er.level as reviewed_level, er.temporal_validity_status
-     FROM evidence_metric_links eml
-     JOIN evidence_items e ON e.id = eml.evidence_id
-     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
-     WHERE e.assessment_id = $1`,
-    [assessmentId]
-  );
-
-  // Group evidence by domain
-  const domainEvidenceMap: Record<string, any[]> = {};
-  for (const d of domainsRes.rows) {
-    domainEvidenceMap[d.code] = [];
-  }
-  for (const row of linksRes.rows) {
-    const domainCode = row.metric_full_code.split('-')[0];
-    if (domainEvidenceMap[domainCode]) {
-      domainEvidenceMap[domainCode].push(row);
-    }
-  }
-
-  // If evidence items exist on the assessment but lack explicit per-metric links,
-  // associate them with assessed domains
-  if (linksRes.rows.length === 0 && evidenceItems.length > 0) {
-    for (const d of domainsRes.rows) {
-      if ((domainMetricScores[d.code] || []).length > 0) {
-        domainEvidenceMap[d.code] = evidenceItems.map((e) => ({
-          ...e,
-          metric_full_code: `${d.code}-I01`,
-          evidence_id: e.id,
-        }));
-      }
     }
   }
 
@@ -557,6 +640,25 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     }
   }
 
+  const uniqueFlags = [...new Set([...allGuardFlags, ...antiGamingFlags.map((f: any) => f.rule_code)])];
+  const allReviewed = evidenceItems.filter((e) =>
+    (e.status === 'REVIEWED' || e.status === 'CORROBORATED') &&
+    e.temporal_validity_status !== 'expired' && e.temporal_validity_status !== 'invalid'
+  );
+  const totalE2Plus = allReviewed.filter((e) => ['E2', 'E3', 'E4'].includes(e.reviewed_level || 'E2')).length;
+  const totalOrigins = new Set(allReviewed.map((e) => e.source_origin || e.id)).size;
+
+  let overallEvidenceConfidence: 'low' | 'limited' | 'moderate' | 'strong' | 'independent' = 'low';
+  if (allReviewed.some((e) => e.reviewed_level === 'E4')) {
+    overallEvidenceConfidence = 'independent';
+  } else if (totalE2Plus >= 4 && totalOrigins >= 3) {
+    overallEvidenceConfidence = 'strong';
+  } else if (totalE2Plus >= 2 && totalOrigins >= 2) {
+    overallEvidenceConfidence = 'moderate';
+  } else if (evidenceItems.length > 0) {
+    overallEvidenceConfidence = 'limited';
+  }
+
   return {
     overallScore,
     isPartial,
@@ -573,5 +675,10 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     strengths,
     vulnerabilities,
     contradictions: crossDomainFindings.filter((f) => f.type === 'contradiction' || f.severity === 'CONTRADICTION'),
+    overallEvidenceConfidence,
+    flags: uniqueFlags,
+    isProvisional: isProvisional || heldMetrics.length > 0,
+    heldMetrics,
+    evidenceCutoffAt: new Date().toISOString(),
   };
 }

@@ -167,6 +167,7 @@ function EcriPulsePage() {
           eyebrow={prompt.theme}
           theme={`Signal ${index + 1}`}
           question={prompt.prompt}
+          clarification={prompt.clarification}
           help={prompt.help}
           className="animate-in fade-in-0 slide-in-from-bottom-1 duration-300 border-emerald-100"
           footer={

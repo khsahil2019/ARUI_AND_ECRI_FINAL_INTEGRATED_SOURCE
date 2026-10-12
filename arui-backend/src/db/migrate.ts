@@ -184,6 +184,29 @@ export async function migrate() {
       created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
     );
 
+    -- Evidence Families (16 Structured Categories)
+    CREATE TABLE IF NOT EXISTS evidence_families (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      methodology_version_id UUID REFERENCES methodology_versions(id) ON DELETE CASCADE,
+      family_number INT NOT NULL,
+      name VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+      UNIQUE(methodology_version_id, family_number)
+    );
+
+    -- Evidence Verification Controls (V01-V16 Server-Side Audit Rules)
+    CREATE TABLE IF NOT EXISTS evidence_verification_controls (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      control_id VARCHAR(20) UNIQUE NOT NULL,
+      control VARCHAR(255) NOT NULL,
+      implementation_requirement TEXT NOT NULL,
+      applies_to VARCHAR(255),
+      scoring_trust_guardrail TEXT NOT NULL,
+      owner VARCHAR(100),
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    );
+
     -- Generic Badge Definitions Engine
     CREATE TABLE IF NOT EXISTS badge_definitions (
       id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -648,6 +671,62 @@ CREATE TABLE IF NOT EXISTS brand_configs (
       END IF;
       IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='explanation') THEN
         ALTER TABLE metrics ADD COLUMN explanation TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='plain_language_question') THEN
+        ALTER TABLE metrics ADD COLUMN plain_language_question TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='clarification') THEN
+        ALTER TABLE metrics ADD COLUMN clarification TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='evidence_request') THEN
+        ALTER TABLE metrics ADD COLUMN evidence_request TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='public_url_guidance') THEN
+        ALTER TABLE metrics ADD COLUMN public_url_guidance TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='metrics' AND column_name='period_guidance') THEN
+        ALTER TABLE metrics ADD COLUMN period_guidance TEXT;
+      END IF;
+      -- Doc5 Question Bank v2 fields
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='questions' AND column_name='clarification') THEN
+        ALTER TABLE questions ADD COLUMN clarification TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='questions' AND column_name='evidence_request') THEN
+        ALTER TABLE questions ADD COLUMN evidence_request TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='questions' AND column_name='public_url_guidance') THEN
+        ALTER TABLE questions ADD COLUMN public_url_guidance TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='questions' AND column_name='period_guidance') THEN
+        ALTER TABLE questions ADD COLUMN period_guidance TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='questions' AND column_name='metric_link') THEN
+        ALTER TABLE questions ADD COLUMN metric_link VARCHAR(100);
+      END IF;
+      -- Doc5 Score Runs immutable verification fields
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='evidence_cutoff_at') THEN
+        ALTER TABLE score_runs ADD COLUMN evidence_cutoff_at TIMESTAMP WITH TIME ZONE DEFAULT NOW();
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='previous_score_run_id') THEN
+        ALTER TABLE score_runs ADD COLUMN previous_score_run_id UUID REFERENCES score_runs(id);
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='score_change_reason') THEN
+        ALTER TABLE score_runs ADD COLUMN score_change_reason VARCHAR(100);
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='changed_evidence_ids') THEN
+        ALTER TABLE score_runs ADD COLUMN changed_evidence_ids JSONB DEFAULT '[]';
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='evidence_confidence') THEN
+        ALTER TABLE score_runs ADD COLUMN evidence_confidence VARCHAR(50);
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='flags_json') THEN
+        ALTER TABLE score_runs ADD COLUMN flags_json JSONB DEFAULT '[]';
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='is_provisional') THEN
+        ALTER TABLE score_runs ADD COLUMN is_provisional BOOLEAN DEFAULT false;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='metadata_json') THEN
+        ALTER TABLE score_runs ADD COLUMN metadata_json JSONB DEFAULT '{}';
       END IF;
     END $$;
 

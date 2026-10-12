@@ -339,6 +339,11 @@ export interface Prompt {
   theme: string;
   prompt: string;
   help?: string;
+  clarification?: string;
+  evidenceRequest?: string;
+  publicUrlGuidance?: string;
+  periodGuidance?: string;
+  metricLink?: string;
   presentation: PromptPresentation;
   evidenceHints?: string[];
   origin: "screening" | "core" | "targeted";
@@ -346,6 +351,13 @@ export interface Prompt {
   targetedReason?: string;
   allowNotSure: boolean;
   allowNotApplicable: boolean;
+}
+
+export interface EvidenceFamily {
+  id: string;
+  familyNumber: number;
+  name: string;
+  description: string;
 }
 
 export interface PromptPosition {

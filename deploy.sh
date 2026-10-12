@@ -17,8 +17,27 @@ rsync -avz --exclude='node_modules' --exclude='.output' --exclude='.tanstack' --
   university-insights-main/ "${SERVER}:${REMOTE_DIR}/university-insights-main/"
 
 # 3. Build & Restart on Server
-echo "⚙️ Building backend and restarting services on server..."
-ssh "${SERVER}" "bash /var/www/arui-ecri/update.sh"
+echo "⚙️ Running migrations, seeds, building and restarting services on server..."
+ssh "${SERVER}" "bash -c '
+  set -e
+  echo \"--- 1. Migrating & Seeding Backend ---\"
+  cd ${REMOTE_DIR}/arui-backend
+  npm install --prefer-offline
+  npm run migrate
+  npm run seed
+  npm run build
+  pm2 restart arui-backend
+
+  echo \"--- 2. Building & Restarting Frontend ---\"
+  cd ${REMOTE_DIR}/university-insights-main
+  npm install --prefer-offline
+  npm run build
+  pm2 restart arui-frontend
+
+  echo \"--- 3. Health Check ---\"
+  curl -s http://localhost:4000/health
+  echo \"\"
+'"
 
 echo ""
 echo "✅ Deployment complete! Website is live at: https://influnero.in/"
