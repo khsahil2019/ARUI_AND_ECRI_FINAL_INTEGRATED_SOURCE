@@ -12,7 +12,9 @@ async function testReproducibility() {
   const run1 = await calculateScoreRun(asm.id, asm.methodology_version_id);
   const run2 = await calculateScoreRun(asm.id, asm.methodology_version_id);
 
-  const match = JSON.stringify(run1) === JSON.stringify(run2);
+  const { evidenceCutoffAt: _t1, ...cleanRun1 } = run1;
+  const { evidenceCutoffAt: _t2, ...cleanRun2 } = run2;
+  const match = JSON.stringify(cleanRun1) === JSON.stringify(cleanRun2);
   console.log(`Deterministic Match: ${match ? '✅ YES' : '❌ NO'}`);
   console.log(`Run 1 Overall: ${run1.overallScore}% | Run 2 Overall: ${run2.overallScore}%`);
   console.log(`Run 1 Assessed Domains: ${run1.assessedDomainsCount} | Run 2 Assessed Domains: ${run2.assessedDomainsCount}`);

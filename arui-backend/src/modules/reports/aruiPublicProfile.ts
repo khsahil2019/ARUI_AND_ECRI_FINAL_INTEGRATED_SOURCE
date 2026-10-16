@@ -5,7 +5,7 @@ export function generateAruiPublicProfileHtml(payload: any): string {
   const score = isPartial ? null : (payload.overall?.domainScore ?? 75.8);
   const scoreStr = score !== null && score !== undefined ? score.toFixed(1) : 'WITHHELD';
   const level = isPartial ? 'Preliminary / Partial Evaluation' : 'Level 4 · Integrated & Scaling';
-  const version = payload.report?.methodologyVersion || 'ARUI v4.0 · Canonical';
+  const version = payload.report?.methodologyVersion || 'IAR Index methodology · version-pinned';
   const cycle = payload.assessment?.cycle || '2026 Assessment Cycle';
   const domains = payload.domains || [];
 
@@ -14,8 +14,8 @@ export function generateAruiPublicProfileHtml(payload: any): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ARUI Institutional Profile — ${institutionName}</title>
-  <meta name="description" content="Verified AI Resilient University Index (ARUI) Institutional Profile for ${institutionName}.">
+  <title>IAR Index Institutional Profile — ${institutionName}</title>
+  <meta name="description" content="Institutional AI Resilience Index (IAR Index) Institutional Profile for ${institutionName}.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
@@ -142,7 +142,7 @@ export function generateAruiPublicProfileHtml(payload: any): string {
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">MIRA · ARUI Institutional Profile</span>
+      <span class="badge">IAR Index · Institutional Profile</span>
       <h1>${institutionName}</h1>
       <p class="subtitle">${subtitle} · ${cycle}</p>
       <div class="score-box">
@@ -193,13 +193,13 @@ export function generateAruiPublicProfileHtml(payload: any): string {
     <section class="card">
       <h2>Institutional Intelligence & Transformation</h2>
       <p style="color:var(--muted);font-size:13px;line-height:1.7">
-        This public institutional profile is generated directly from the canonical ARUI deterministic scoring engine.
+        This public institutional profile is generated directly from the canonical IAR Index deterministic scoring engine.
         Private institutional evidence and internal documents remain confidential within the institutional workspace.
       </p>
     </section>
 
     <footer>
-      MIRA · AI-Resilient University Index · Independent Institutional Intelligence · Not a Commercial Certification
+      IAR Index · Institutional AI Resilience Index · Independent Institutional Intelligence · Not a Commercial Certification
     </footer>
   </div>
 </body>

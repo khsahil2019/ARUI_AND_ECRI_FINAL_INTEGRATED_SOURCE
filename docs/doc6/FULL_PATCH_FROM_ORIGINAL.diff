@@ -1,0 +1,1725 @@
+diff --git a/arui-backend/package.json b/arui-backend/package.json
+index e1f9de1..8adcd5e 100644
+--- a/arui-backend/package.json
++++ b/arui-backend/package.json
+@@ -24,7 +24,9 @@
+     "generate:ecri": "tsx src/modules/reports/generateAllEcriReports.ts",
+     "generate:all": "tsx src/modules/reports/generateAllAruiReports.ts && tsx src/modules/reports/generateAllEcriReports.ts",
+     "test:corrections": "tsx src/tests/arui_corrections_verification.test.ts",
+-    "test:all": "npm run test:corrections && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility"
++    "test:all": "npm run test:corrections && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility",
++    "test:iar-patch": "node src/tests/iar_index_patch_static.test.mjs",
++    "test:evidence-collection-patch": "node src/tests/evidence_collection_patch_static.test.mjs"
+   },
+   "keywords": [],
+   "author": "",
+diff --git a/arui-backend/src/db/migrate.ts b/arui-backend/src/db/migrate.ts
+index fce991e..46ffc9e 100644
+--- a/arui-backend/src/db/migrate.ts
++++ b/arui-backend/src/db/migrate.ts
+@@ -735,6 +735,38 @@ CREATE TABLE IF NOT EXISTS brand_configs (
+   `;
+ 
+   await query(sql);
++  await query(`
++    CREATE TABLE IF NOT EXISTS assessment_reassessment_cycles (
++      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
++      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
++      cycle_number INTEGER NOT NULL,
++      baseline_score_run_id UUID REFERENCES score_runs(id) ON DELETE SET NULL,
++      started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
++      due_at TIMESTAMPTZ NOT NULL,
++      completed_at TIMESTAMPTZ,
++      status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
++      notes TEXT,
++      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
++      UNIQUE (assessment_id, cycle_number)
++    );
++    CREATE TABLE IF NOT EXISTS transformation_actions (
++      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
++      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
++      cycle_id UUID REFERENCES assessment_reassessment_cycles(id) ON DELETE SET NULL,
++      title VARCHAR(300) NOT NULL,
++      rationale TEXT,
++      owner_role VARCHAR(200),
++      due_date DATE,
++      success_measure TEXT,
++      consultancy_support TEXT,
++      status VARCHAR(30) NOT NULL DEFAULT 'NOT_STARTED',
++      progress_note TEXT,
++      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
++      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
++    );
++    CREATE INDEX IF NOT EXISTS idx_reassessment_cycles_assessment ON assessment_reassessment_cycles(assessment_id, cycle_number DESC);
++    CREATE INDEX IF NOT EXISTS idx_transformation_actions_assessment ON transformation_actions(assessment_id, status);
++  `);
+   console.log('PostgreSQL schema migrations successfully applied.');
+ }
+ 
+diff --git a/arui-backend/src/modules/evidence/routes.ts b/arui-backend/src/modules/evidence/routes.ts
+index 2e0694a..2e2d6d1 100644
+--- a/arui-backend/src/modules/evidence/routes.ts
++++ b/arui-backend/src/modules/evidence/routes.ts
+@@ -82,7 +82,8 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+         scope: 'Institution-wide',
+         proposedSupports: links,
+         confirmedSupports: row.status === 'REVIEWED' ? links : [],
+-        fulfilsRequestIds: ['req-01'],
++        // Request fulfilment is derived from verified metric links below; never fabricate a request link.
++        fulfilsRequestIds: [],
+         status: row.status ? (['VERIFIED', 'REVIEWED', 'ACCEPTED'].includes(row.status.toUpperCase()) ? 'accepted' : row.status.toLowerCase()) : 'draft',
+         addedAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString(),
+       });
+@@ -100,7 +101,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+       [id]
+     );
+ 
+-    const requests = reqsRes.rows.map((r: any) => {
++    const requests: any[] = reqsRes.rows.map((r: any) => {
+       const cleanMetricName = (r.metric_name || r.title || '').replace(/^Dated Operational Evidence for\s+/i, '');
+       const docLabel = r.display_title || (cleanMetricName ? `${cleanMetricName} Operational Record & Report` : r.title);
+       const examples = Array.isArray(r.examples_json) && r.examples_json.length > 0
+@@ -121,12 +122,79 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+         authorityOwner: 'Designated Faculty Dean / Academic Affairs',
+         confidentiality: 'Redact individual student, staff or commercially sensitive pricing details before uploading.',
+         metricLink: r.metric_link || r.code,
+-        fulfilledByIds: items.filter((it) => it.proposedSupports.includes(r.domain_code)).map((it) => it.id),
++        // A domain-level link is too broad: only evidence linked to this exact metric can fulfil this request.
++        fulfilledByIds: items
++          .filter((it) => it.status === 'accepted' && r.metric_link && it.proposedSupports.includes(r.metric_link))
++          .map((it) => it.id),
+       };
+     });
+ 
+-    // Pinned representative queue
+-    const visibleRequests = requests.slice(0, 12);
++    // Add a clearly-labelled, metric-specific fallback request for any canonical metric
++    // that has no explicit evidence requirement in the methodology library. This prevents
++    // a representative queue from hiding a missing request during the first collection.
++    const metricsRes = await query(
++      `SELECT m.full_code, m.domain_code, m.name, m.explanation, m.what_measured,
++              d.name AS domain_name
++       FROM metrics m
++       LEFT JOIN domains d ON d.code = m.domain_code
++         AND d.methodology_version_id = m.methodology_version_id
++       WHERE m.methodology_version_id = (SELECT methodology_version_id FROM assessments WHERE id = $1)
++       ORDER BY m.domain_code, m.sort_order, m.full_code`,
++      [id]
++    );
++    const questionsRes = await query(
++      `SELECT DISTINCT metric_link FROM questions
++       WHERE methodology_version_id = (SELECT methodology_version_id FROM assessments WHERE id = $1)
++         AND metric_link IS NOT NULL AND BTRIM(metric_link) <> ''`,
++      [id]
++    );
++    const questionMetricLinks = new Set(questionsRes.rows.map((row: any) => String(row.metric_link)));
++    const explicitlyCoveredMetricLinks = new Set(
++      reqsRes.rows.map((row: any) => String(row.metric_link || '')).filter(Boolean)
++    );
++    const generatedFallbackMetricLinks: string[] = [];
++    for (const metric of metricsRes.rows as any[]) {
++      const fullCode = String(metric.full_code || '');
++      if (!fullCode || explicitlyCoveredMetricLinks.has(fullCode)) continue;
++      generatedFallbackMetricLinks.push(fullCode);
++      requests.push({
++        id: `metric-evidence-${fullCode}`,
++        domainCode: metric.domain_code,
++        domainName: metric.domain_name || `Domain ${metric.domain_code}`,
++        label: `Evidence for ${metric.name || fullCode}`,
++        quantity: '1 suitable record, dataset or source (where applicable)',
++        requirement: 'Address this metric; explain if no documentary evidence is applicable',
++        whyNeeded: metric.explanation || `This evidence request is linked to canonical metric ${fullCode}.`,
++        instruction: metric.what_measured
++          ? `Provide a dated record, dataset, work sample, independent source or other appropriate material that demonstrates: ${metric.what_measured}. If the metric is answered through a direct response or system-generated measure, identify the source and method instead of uploading an unrelated file.`
++          : `Provide the most relevant dated record, dataset, work sample or independent source for metric ${fullCode}. If documentary evidence is not applicable, explain the reason and identify how the claim can be checked.`,
++        examples: [
++          'Dated operational record or implementation artefact',
++          'Relevant dataset or system export with reporting period and denominator where applicable',
++          'Work sample, evaluation, stakeholder feedback or independent corroboration, where relevant',
++        ],
++        periodRequirement: 'Use the period required by the metric; state the reporting period clearly',
++        authorityOwner: 'Owner of the relevant metric or institutional function',
++        confidentiality: 'Redact personal, confidential, security-sensitive and commercially sensitive information.',
++        metricLink: fullCode,
++        generatedForCoverage: true,
++        fulfilledByIds: items.filter((item) => item.status === 'accepted' && item.proposedSupports.includes(fullCode)).map((item) => item.id),
++      });
++    }
++
++    // Return the complete methodology-version request set in one consolidated collection stage.
++    // The UI provides search and domain filters; do not truncate the list to a representative sample.
++    const metricCodes = (metricsRes.rows as any[]).map((m) => String(m.full_code || '')).filter(Boolean);
++    const evidenceMetricLinks = new Set([...explicitlyCoveredMetricLinks, ...generatedFallbackMetricLinks]);
++    const coverageAudit = {
++      canonicalMetrics: metricCodes.length,
++      metricsWithQuestionMapping: metricCodes.filter((code) => questionMetricLinks.has(code)).length,
++      metricsWithExplicitEvidenceRequirement: metricCodes.filter((code) => explicitlyCoveredMetricLinks.has(code)).length,
++      metricsWithEvidenceRequestAfterFallback: metricCodes.filter((code) => evidenceMetricLinks.has(code)).length,
++      metricsMissingQuestionMapping: metricCodes.filter((code) => !questionMetricLinks.has(code)),
++      metricsMissingExplicitEvidenceRequirement: metricCodes.filter((code) => !explicitlyCoveredMetricLinks.has(code)),
++      generatedFallbackRequests: generatedFallbackMetricLinks.length,
++    };
+ 
+     // Query the 16 structured Evidence Families
+     const famsRes = await query(
+@@ -139,7 +207,8 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+ 
+     return res.json({
+       items,
+-      requests: visibleRequests,
++      requests,
++      coverageAudit,
+       evidenceFamilies: famsRes.rows,
+       coreTarget: { min: 8, max: 12 },
+       evidenceTypes: [
+diff --git a/arui-backend/src/modules/reports/aruiPublicProfile.ts b/arui-backend/src/modules/reports/aruiPublicProfile.ts
+index 6cd18d4..14fd291 100644
+--- a/arui-backend/src/modules/reports/aruiPublicProfile.ts
++++ b/arui-backend/src/modules/reports/aruiPublicProfile.ts
+@@ -5,7 +5,7 @@ export function generateAruiPublicProfileHtml(payload: any): string {
+   const score = isPartial ? null : (payload.overall?.domainScore ?? 75.8);
+   const scoreStr = score !== null && score !== undefined ? score.toFixed(1) : 'WITHHELD';
+   const level = isPartial ? 'Preliminary / Partial Evaluation' : 'Level 4 · Integrated & Scaling';
+-  const version = payload.report?.methodologyVersion || 'ARUI v4.0 · Canonical';
++  const version = payload.report?.methodologyVersion || 'IAR Index methodology · version-pinned';
+   const cycle = payload.assessment?.cycle || '2026 Assessment Cycle';
+   const domains = payload.domains || [];
+ 
+@@ -14,8 +14,8 @@ export function generateAruiPublicProfileHtml(payload: any): string {
+ <head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width,initial-scale=1">
+-  <title>ARUI Institutional Profile — ${institutionName}</title>
+-  <meta name="description" content="Verified AI Resilient University Index (ARUI) Institutional Profile for ${institutionName}.">
++  <title>IAR Index Institutional Profile — ${institutionName}</title>
++  <meta name="description" content="Institutional AI Resilience Index (IAR Index) Institutional Profile for ${institutionName}.">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+@@ -142,7 +142,7 @@ export function generateAruiPublicProfileHtml(payload: any): string {
+ <body>
+   <div class="wrap">
+     <section class="hero">
+-      <span class="badge">MIRA · ARUI Institutional Profile</span>
++      <span class="badge">IAR Index · Institutional Profile</span>
+       <h1>${institutionName}</h1>
+       <p class="subtitle">${subtitle} · ${cycle}</p>
+       <div class="score-box">
+@@ -193,13 +193,13 @@ export function generateAruiPublicProfileHtml(payload: any): string {
+     <section class="card">
+       <h2>Institutional Intelligence & Transformation</h2>
+       <p style="color:var(--muted);font-size:13px;line-height:1.7">
+-        This public institutional profile is generated directly from the canonical ARUI deterministic scoring engine.
++        This public institutional profile is generated directly from the canonical IAR Index deterministic scoring engine.
+         Private institutional evidence and internal documents remain confidential within the institutional workspace.
+       </p>
+     </section>
+ 
+     <footer>
+-      MIRA · AI-Resilient University Index · Independent Institutional Intelligence · Not a Commercial Certification
++      IAR Index · Institutional AI Resilience Index · Independent Institutional Intelligence · Not a Commercial Certification
+     </footer>
+   </div>
+ </body>
+diff --git a/arui-backend/src/modules/reports/audienceReports.ts b/arui-backend/src/modules/reports/audienceReports.ts
+new file mode 100644
+index 0000000..924c3c8
+--- /dev/null
++++ b/arui-backend/src/modules/reports/audienceReports.ts
+@@ -0,0 +1,141 @@
++import PDFDocument from 'pdfkit';
++
++export type AudienceKey = 'parents' | 'students' | 'employers';
++
++const AUDIENCES: Record<AudienceKey, { title: string; subtitle: string; questions: string[]; lens: string; actions: string[] }> = {
++  parents: {
++    title: 'Parent Perspective Report',
++    subtitle: 'What the institution’s current capabilities mean for families',
++    questions: ['What is the institution currently doing well?', 'Which capability gaps may affect the student experience?', 'What improvements are planned, and how will progress be demonstrated?'],
++    lens: 'Interpret the findings through learning quality, responsible use of AI, student support, capability development, safety and future opportunities. Do not interpret the index as a guarantee of an individual student’s outcome or admission prospects.',
++    actions: ['Review the institution’s published strengths and clearly stated improvement priorities.', 'Look for dated progress updates and evidence of completed changes.', 'Ask the institution how planned changes will be experienced by students and families.'],
++  },
++  students: {
++    title: 'Student Perspective Report',
++    subtitle: 'What the findings mean for learning, skills and future readiness',
++    questions: ['What opportunities are available to students today?', 'Which skills and learning experiences are being strengthened?', 'How can students participate in the transformation?'],
++    lens: 'Interpret the findings through practical learning, AI literacy, critical thinking, responsible decision-making, projects, research exposure, career preparation and student agency. Clearly separate opportunities already operating from planned initiatives.',
++    actions: ['Identify current programmes and practical opportunities available to you.', 'Participate in relevant feedback, skills-baseline and improvement activities.', 'Review future updates for demonstrated outcomes rather than announcements alone.'],
++  },
++  employers: {
++    title: 'Employer Perspective Report',
++    subtitle: 'What institutional capabilities may mean for future talent and collaboration',
++    questions: ['Which capabilities is the institution developing?', 'What evidence exists of practical learning and student outcomes?', 'Where could employers collaborate on projects, internships or curriculum?'],
++    lens: 'Interpret the findings through applied AI capability, critical thinking, adaptability, responsible judgement, practical learning, industry engagement and work-readiness initiatives. An institutional index is not proof that every graduate possesses a particular skill; programme-level and student-outcome evidence should support talent claims.',
++    actions: ['Review demonstrated outcomes and distinguish them from planned programmes.', 'Explore clearly scoped projects, internships, curriculum input or capability assessments.', 'Agree on measurable outcomes and review them with the institution over time.'],
++  },
++};
++
++const ECRI_AUDIENCES: Record<AudienceKey, { title: string; subtitle: string; questions: string[]; lens: string; actions: string[] }> = {
++  parents: {
++    title: 'Parent Perspective Report',
++    subtitle: 'What the institution’s career-readiness capabilities mean for students and families',
++    questions: ['What learning and career-preparation opportunities are operating today?', 'Where are student support or work-readiness capabilities being strengthened?', 'How will the institution show progress and outcomes?'],
++    lens: 'Interpret findings through practical learning, student support, skills development, work-integrated learning, career guidance and verified graduate outcomes. Institutional results do not guarantee an individual student’s placement or career outcome.',
++    actions: ['Ask which work-readiness and career-support opportunities are currently available.', 'Review dated evidence of implementation and student participation.', 'Look for measured outcomes and clearly identified improvement plans.'],
++  },
++  students: {
++    title: 'Student Perspective Report',
++    subtitle: 'What the findings mean for skills, practical experience and career preparation',
++    questions: ['Which skills and experiences can students access now?', 'How can students participate in work-integrated learning and career support?', 'What outcomes are being measured and improved?'],
++    lens: 'Interpret findings through curriculum relevance, practical projects, internships and work-integrated learning, career guidance, digital workplace skills, professional behaviours and graduate outcomes. Separate opportunities already operating from those only planned.',
++    actions: ['Identify current internships, projects, career services and skills-development opportunities.', 'Participate in feedback and skills-baseline activities where offered.', 'Check future progress updates for participation and outcome evidence, not announcements alone.'],
++  },
++  employers: {
++    title: 'Employer Perspective Report',
++    subtitle: 'What institutional capabilities mean for talent development and industry collaboration',
++    questions: ['How does the institution gather and act on employer demand?', 'What evidence demonstrates applied learning and work readiness?', 'Where can employers collaborate on curriculum, projects or internships?'],
++    lens: 'Interpret findings through employer engagement, curriculum co-design, work-integrated learning, applied skills, professional readiness and verified career outcomes. An institutional index is not proof that every graduate has a particular competency; programme-level and student-level evidence should support specific talent claims.',
++    actions: ['Review evidence of implemented curriculum input, projects, internships and student work.', 'Identify a scoped collaboration with named owners and measurable outcomes.', 'Agree how outcomes will be tracked and reviewed with the institution.'],
++  },
++};
++
++const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
++const list = (items: unknown[]) => items.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>No findings have been recorded for this section yet.</p>';
++
++function audienceContent(payload: any, audience: AudienceKey) {
++  const isEcri = payload?.report?.productCode === 'ecri';
++  const config = (isEcri ? ECRI_AUDIENCES : AUDIENCES)[audience];
++  const institution = payload?.institution?.name || 'Institution';
++  const domains = Array.isArray(payload?.domains) ? payload.domains : [];
++  const assessed = domains.filter((d: any) => d.assessed);
++  const strengths = Array.isArray(payload?.strengths) ? payload.strengths : [];
++  const vulnerabilities = Array.isArray(payload?.vulnerabilities) ? payload.vulnerabilities : [];
++  const actions = Array.isArray(payload?.priorities?.immediateActions) ? payload.priorities.immediateActions : [];
++  const gaps = domains.filter((d: any) => Number(d.transformationDistance || 0) > 0).sort((a: any, b: any) => Number(b.transformationDistance || 0) - Number(a.transformationDistance || 0));
++  const score = payload?.executiveSummary?.overallIndex;
++  return { config, institution, assessed, strengths, vulnerabilities, actions, gaps, score, isEcri };
++}
++
++export function generateAudienceReportHtml(payload: any, audience: AudienceKey): string {
++  const d = audienceContent(payload, audience);
++  const scoreLabel = d.score === null || d.score === undefined ? 'Not reported for this assessment scope' : `${esc(d.score)} (institutional index; not a ranking)`;
++  const domainCards = d.assessed.map((x: any) => `<article class="domain"><h3>${esc(x.code)} · ${esc(x.name)}</h3><p>${x.domainScore === null || x.domainScore === undefined ? 'Score not reported' : `Current capability indicator: ${esc(x.domainScore)}`}</p><p>${x.transformationDistance > 0 ? `Improvement priority: current maturity is ${esc(x.transformationDistance)} level(s) below the context-calibrated target.` : 'No positive maturity gap is recorded in the current assessment.'}</p></article>`).join('');
++  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.config.title)} — ${esc(d.institution)}</title><meta name="description" content="Institution-specific ${esc(d.config.title)} generated from the canonical assessment result."><style>:root{font-family:Inter,Arial,sans-serif;color:#172b3a;background:#f5f7f8}*{box-sizing:border-box}body{margin:0}.hero{background:#10364b;color:white;padding:42px max(24px,calc((100vw - 1080px)/2))}.hero .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:#a7d9d0;font-weight:700}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:14px 0}.hero p{max-width:780px;line-height:1.65;color:#e2edf0}.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}.score{display:inline-block;background:#e4f4ef;color:#145b4c;border-radius:12px;padding:14px 18px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card,.domain{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin:14px 0}.card h2,.domain h3{margin-top:0}.card p,.domain p,li{line-height:1.65}.muted{color:#526774}.notice{border-left:4px solid #d39b39;background:#fff7e7;padding:16px 18px;border-radius:6px;line-height:1.6}.foot{border-top:1px solid #dce4e8;margin-top:32px;padding-top:16px;font-size:12px;color:#526774}h2{margin-top:34px}a{color:#145b72}@media print{body{background:white}.hero{padding:28px}.wrap{padding:20px}.card,.domain{break-inside:avoid}}</style></head><body><header class="hero"><div class="eyebrow">${d.isEcri ? 'ECRI · Employability & Career Readiness' : 'IAR Index · Institutional AI Resilience'} · Audience Report</div><h1>${esc(d.config.title)}</h1><p>${esc(d.config.subtitle)}</p><p><strong>Institution:</strong> ${esc(d.institution)} &nbsp; · &nbsp; <strong>Assessment:</strong> ${esc(payload?.assessment?.cycle || 'Current assessment')}</p></header><main class="wrap"><div class="score">${d.isEcri ? 'ECRI Index' : 'IAR Index'}: ${scoreLabel}</div><p class="muted">Coverage: ${d.assessed.length} of ${domains.length || 11} dimensions currently assessed. Findings below are generated from this institution’s available assessment result, not a peer comparison.</p><section class="card"><h2>How to interpret this report</h2><p>${esc(d.config.lens)}</p><p class="muted">This is a developmental interpretation, not an accreditation, certification, guarantee of employment, guarantee of admission growth or prediction of individual outcomes. Unassessed areas must not be read as evidence of strength or weakness.</p></section><section><h2>Questions this report should answer</h2>${list(d.config.questions)}</section><div class="grid"><section class="card"><h2>Current strengths</h2>${list(d.strengths)}</section><section class="card"><h2>Areas requiring attention</h2>${list(d.vulnerabilities)}</section></div><section><h2>Institution-specific capability picture</h2>${domainCards || '<p>No assessed dimensions are available yet. Complete the assessment before interpreting the institutional profile.</p>'}</section><section><h2>Transformation priorities</h2>${list(d.gaps.map((g: any) => `${g.code} ${g.name}: close the recorded ${g.transformationDistance}-level maturity gap through defined interventions and measurable evidence.`).concat(d.actions))}</section><section class="card"><h2>Practical next steps for this audience</h2>${list(d.config.actions)}</section><section class="notice"><strong>How to read planned improvements:</strong> a roadmap describes intended actions, not completed achievements. Progress should be reported only when the institution can show implementation evidence and relevant outcomes. Any projected admission, employment or student-success impact must be labelled as a scenario with assumptions, then checked against actual results.</section><footer class="foot">Generated from the canonical institutional assessment result. Evidence confidence is distinct from capability. This report is institution-specific and non-comparative. Generated ${esc(new Date().toISOString().slice(0,10))}.</footer></main></body></html>`;
++}
++
++export function generateAudienceReportPdf(payload: any, audience: AudienceKey, res: any) {
++  const d = audienceContent(payload, audience);
++  const doc = new PDFDocument({ size: 'A4', margins: { top: 52, bottom: 52, left: 52, right: 52 }, bufferPages: true });
++  doc.pipe(res);
++  doc.fontSize(10).fillColor('#23766b').text(`${d.isEcri ? 'ECRI · EMPLOYABILITY & CAREER READINESS' : 'INSTITUTIONAL AI RESILIENCE INDEX'} · AUDIENCE REPORT`, { characterSpacing: 1.2 });
++  doc.moveDown(1.5).fontSize(25).fillColor('#10364b').text(d.config.title);
++  doc.moveDown(.5).fontSize(13).fillColor('#344e5c').text(d.config.subtitle);
++  doc.moveDown().fontSize(11).fillColor('#172b3a').text(`Institution: ${d.institution}`);
++  doc.text(`Assessment cycle: ${payload?.assessment?.cycle || 'Current assessment'}`);
++  doc.text(`${d.isEcri ? 'ECRI Index' : 'IAR Index'}: ${d.score === null || d.score === undefined ? 'Not reported for this scope' : `${d.score} (not a ranking)`}`);
++  doc.moveDown().fontSize(15).fillColor('#10364b').text('How to interpret this report');
++  doc.moveDown(.4).fontSize(10).fillColor('#172b3a').text(d.config.lens, { lineGap: 4 });
++  const sections: [string, string[]][] = [
++    ['Questions this report should answer', d.config.questions],
++    ['Current strengths', d.strengths],
++    ['Areas requiring attention', d.vulnerabilities],
++    ['Transformation priorities', d.gaps.map((g: any) => `${g.code} ${g.name}: address the recorded ${g.transformationDistance}-level maturity gap.`).concat(d.actions)],
++    ['Practical next steps', d.config.actions],
++  ];
++  for (const [title, items] of sections) {
++    doc.moveDown().fontSize(15).fillColor('#10364b').text(title);
++    doc.moveDown(.3).fontSize(10).fillColor('#172b3a');
++    for (const item of (items.length ? items : ['No findings recorded in this section yet.'])) doc.text(`• ${String(item)}`, { indent: 12, lineGap: 3 });
++  }
++  doc.moveDown().fontSize(9).fillColor('#526774').text('Developmental and non-comparative report. This is not accreditation or certification. Planned changes are not completed achievements; projected admission, employment and student outcomes are not guaranteed. Unassessed areas must not be interpreted as strengths or weaknesses.', { lineGap: 3 });
++  doc.end();
++}
++
++export function generateTransformationRoadmapHtml(payload: any): string {
++  const isEcri = payload?.report?.productCode === 'ecri';
++  const brand = isEcri ? 'ECRI' : 'IAR Index';
++  const institution = payload?.institution?.name || 'Institution';
++  const gaps = (Array.isArray(payload?.gapAnalysis) ? payload.gapAnalysis : []).filter((g: any) => Number(g.gap || 0) > 0).sort((a: any, b: any) => Number(b.gap || 0) - Number(a.gap || 0));
++  const rows = gaps.map((g: any, i: number) => {
++    const urgency = Number(g.gap) >= 2 ? 'Critical' : 'High';
++    return `<article class="action"><span class="priority">${urgency} priority · ${esc(g.domainCode)}</span><h3>${esc(g.domainName)}</h3><p><strong>Observed gap:</strong> ${esc(g.gap)} maturity level(s) below the context-calibrated target.</p><p><strong>Recommended intervention:</strong> ${esc(g.recommendedAction || `Define and implement a targeted improvement for ${g.domainName}.`)}</p><p><strong>Accountable role:</strong> Institutional leadership to assign an accountable dean/director or functional owner.</p><p><strong>Success measure:</strong> Record a baseline now; define a measurable target, coverage denominator and evidence source before the action starts.</p><p><strong>Potential specialist support:</strong> Where internal capacity is limited, consider optional support for capability baseline design, process design, faculty development, implementation planning or outcome measurement. Scope and cost should be agreed separately.</p><p><strong>Review:</strong> Check action status and supporting evidence at the next 90-day review.</p></article>`;
++  }).join('');
++  const immediate = Array.isArray(payload?.priorities?.immediateActions) ? payload.priorities.immediateActions : [];
++  const medium = Array.isArray(payload?.priorities?.mediumTermActions) ? payload.priorities.mediumTermActions : [];
++  const strategic = Array.isArray(payload?.priorities?.strategicActions) ? payload.priorities.strategicActions : [];
++  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} Transformation Roadmap — ${esc(institution)}</title><style>body{margin:0;background:#f4f7f8;color:#173042;font:16px/1.6 Arial,sans-serif}.hero{background:#10364b;color:#fff;padding:36px max(20px,calc((100vw - 1000px)/2))}.wrap{max-width:1000px;margin:auto;padding:24px 18px 60px}.hero h1{font-size:34px;line-height:1.15}.hero p{color:#e0ecef}.panel,.action{background:#fff;border:1px solid #d9e3e7;border-radius:12px;padding:20px;margin:16px 0}.action h3{margin:8px 0}.priority{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8b4d12;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.grid .panel{margin:0}.note{background:#fff7e7;border-left:4px solid #d39b39;padding:16px}.muted{color:#526774}@media print{body{background:white}.hero{padding:24px}.action,.panel{break-inside:avoid}}</style></head><body><header class="hero"><div>${brand} · Transformation Roadmap</div><h1>From capability gaps to a measurable transformation programme</h1><p>${esc(institution)} · ${esc(payload?.assessment?.cycle || 'Current assessment')} · Quarterly review cadence</p><p>Scope: ${esc(payload?.report?.assessedDomainsCount ?? 0)} of 11 dimensions assessed. Roadmap recommendations are prioritised using the current canonical assessment payload.</p></header><main class="wrap"><section class="panel"><h2>How to use this roadmap</h2><p>Assign an accountable owner and target date to each action. Define the baseline, intended result, coverage denominator and evidence source before implementation. Review progress every 90 days. Do not report a planned action as a completed outcome.</p><p class="muted">Consultancy is optional. Where useful, specialist support may be scoped around the specific capability gap, implementation deliverable and success measure.</p></section><div class="grid"><section class="panel"><h2>First 90 days</h2>${list(immediate)}</section><section class="panel"><h2>Next 3–12 months</h2>${list(medium)}</section><section class="panel"><h2>12–36 month direction</h2>${list(strategic)}</section></div><h2>Prioritised transformation actions</h2>${rows || '<section class="panel"><p>No positive maturity gap is recorded in the assessed data. Confirm evidence coverage and define maintenance/improvement actions with institutional owners.</p></section>'}<section class="note"><strong>Impact and admissions:</strong> Potential impact on student experience, parent perception, admissions or employer engagement should be treated as a hypothesis until measured. Define relevant baseline indicators (for example enquiry-to-application conversion, offer acceptance, retention, student feedback or employer satisfaction), document assumptions, and report actual results separately. The IAR Index does not guarantee admission growth or employment outcomes.</section><footer class="muted" style="border-top:1px solid #d9e3e7;margin-top:30px;padding-top:16px;font-size:12px">Generated from the canonical institutional assessment. Evidence confidence is separate from capability. This is a developmental, non-comparative roadmap.</footer></main></body></html>`;
++}
++
++export function generateTransformationRoadmapPdf(payload: any, res: any) {
++  const isEcri = payload?.report?.productCode === 'ecri';
++  const brand = isEcri ? 'ECRI' : 'IAR Index';
++  const institution = payload?.institution?.name || 'Institution';
++  const gaps = (Array.isArray(payload?.gapAnalysis) ? payload.gapAnalysis : []).filter((g: any) => Number(g.gap || 0) > 0).sort((a: any, b: any) => Number(b.gap || 0) - Number(a.gap || 0));
++  const doc = new PDFDocument({ size: 'A4', margins: { top: 48, bottom: 48, left: 48, right: 48 }, bufferPages: true });
++  doc.pipe(res);
++  doc.fontSize(10).fillColor('#23766b').text(`${brand.toUpperCase()} · TRANSFORMATION ROADMAP`, { characterSpacing: 1.1 });
++  doc.moveDown().fontSize(25).fillColor('#10364b').text('From capability gaps to measurable change');
++  doc.moveDown().fontSize(12).fillColor('#344e5c').text(`${institution} · ${payload?.assessment?.cycle || 'Current assessment'}`);
++  doc.moveDown().fontSize(10).fillColor('#172b3a').text(`Assessment coverage: ${payload?.report?.assessedDomainsCount ?? 0} of 11 dimensions. Actions should be assigned owners, dates, success measures and evidence sources. Review every 90 days.`, { lineGap: 4 });
++  const blocks: [string, unknown[]][] = [
++    ['First 90 days', payload?.priorities?.immediateActions || []],
++    ['Next 3–12 months', payload?.priorities?.mediumTermActions || []],
++    ['12–36 month direction', payload?.priorities?.strategicActions || []],
++  ];
++  for (const [heading, items] of blocks) { doc.moveDown().fontSize(16).fillColor('#10364b').text(heading); doc.moveDown(.3).fontSize(10).fillColor('#172b3a'); for (const item of (items.length ? items : ['No specific actions recorded; assign a baseline and owner during planning.'])) doc.text(`• ${String(item)}`, { indent: 12, lineGap: 3 }); }
++  doc.addPage().fontSize(19).fillColor('#10364b').text('Prioritised transformation actions');
++  for (const g of gaps) { doc.moveDown().fontSize(12).fillColor('#10364b').text(`${g.domainCode} · ${g.domainName} — ${g.priority || 'Priority'}`); doc.moveDown(.25).fontSize(10).fillColor('#172b3a').text(`Observed maturity gap: ${g.gap} level(s). ${g.recommendedAction || 'Define a targeted intervention.'}`, { lineGap: 3 }); doc.text('Owner: assign an accountable dean/director or functional lead. Success measure: define a baseline, target, denominator and evidence source before work begins. Review at the next 90-day checkpoint.'); doc.text('Optional specialist support: capability baseline design, process design, faculty development, implementation planning or outcome measurement. Scope and fees are agreed separately.'); }
++  doc.moveDown().fontSize(10).fillColor('#8b4d12').text('Admissions and employment impact must be treated as a hypothesis until measured. Record assumptions and baseline indicators; do not present projected impact as guaranteed. Consultancy is optional.');
++  doc.end();
++}
+diff --git a/arui-backend/src/modules/reports/payload.ts b/arui-backend/src/modules/reports/payload.ts
+index 7fa789b..ab989ca 100644
+--- a/arui-backend/src/modules/reports/payload.ts
++++ b/arui-backend/src/modules/reports/payload.ts
+@@ -20,8 +20,9 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
+   const assessment = aRes.rows[0];
+   const isEcri = assessment.product_code === 'ecri' || assessment.mv_product_code === 'ecri';
+   const productCode = isEcri ? 'ecri' : 'arui';
+-  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'AI-Resilient University Index (ARUI)';
+-  const productAcronym = isEcri ? 'ECRI' : 'ARUI';
++  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'Institutional AI Resilience Index (IAR Index)';
++  // Keep productCode='arui' internally for backward compatibility; IAR is the public brand.
++  const productAcronym = isEcri ? 'ECRI' : 'IAR';
+ 
+   // 1. Fetch Dynamic Brand Configuration (Admin Controlled)
+   const brandRes = await query(
+@@ -32,9 +33,9 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
+   );
+   const brandConfig = brandRes.rows[0] || {
+     logo_url: null,
+-    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'ARUI — AI-Resilient University Index',
+-    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Higher Education Benchmark' : 'Confidential & Proprietary © ARUI Global Higher Education Advisory',
+-    contact_email: isEcri ? 'evaluations@ecri.org' : 'evaluations@arui.org',
++    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'IAR Index — Institutional AI Resilience Index',
++    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Higher Education Benchmark' : 'Institutional AI Resilience Index (IAR Index) · Developmental Assessment',
++    contact_email: isEcri ? 'evaluations@ecri.org' : 'institutional-assessment-contact@example.org',
+     contact_phone: '+1 (800) 555-ARUI',
+   };
+ 
+@@ -198,9 +199,14 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
+       requiredMaturity: d.requiredMaturity ?? 3,
+       gap,
+       priority,
+-      recommendedAction: gap > 0 
+-        ? `Accelerate ${d.name} through dedicated resourcing, faculty development, and verifiable evidence.`
+-        : 'Maintain capability benchmarks and annual calibration reviews.'
++      recommendedAction: gap > 0
++        ? `Define and implement a targeted improvement for ${d.name}, with an accountable owner, a measurable baseline and outcome evidence.`
++        : 'Maintain capability benchmarks and review evidence quality during quarterly check-ins.',
++      ownerRole: 'Assign an accountable dean/director or functional lead',
++      targetHorizon: gap >= 2 ? 'First 90 days: design and begin priority intervention' : gap === 1 ? 'Next 3–12 months: close the documented gap' : 'Quarterly maintenance',
++      successMeasure: 'Set a baseline, target, coverage denominator, reporting period and evidence source before implementation.',
++      reviewCadence: 'Every 90 days',
++      consultancySupport: gap > 0 ? 'Optional specialist support may help with baseline design, process redesign, faculty development, implementation planning or outcome measurement. Define scope and deliverables separately.' : 'No specialist support implied; consider only if the institution identifies a specific need.'
+     };
+   });
+ 
+@@ -341,6 +347,24 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
+     publishedDate: new Date().toISOString()
+   };
+ 
++  // Transformation continuity records are included in the same report payload. They never alter scores.
++  const trackingRes = await query(
++    `SELECT c.id, c.cycle_number, c.started_at, c.due_at, c.status AS cycle_status, c.baseline_score_run_id,
++            a.id AS action_id, a.title AS action_title, a.rationale, a.owner_role, a.due_date,
++            a.success_measure, a.consultancy_support, a.status AS action_status, a.progress_note
++     FROM assessment_reassessment_cycles c
++     LEFT JOIN transformation_actions a ON a.cycle_id = c.id
++     WHERE c.assessment_id = $1
++     ORDER BY c.cycle_number DESC, a.created_at ASC`,
++    [assessmentId]
++  ).catch(() => ({ rows: [] as any[] }));
++  const transformationTracking = trackingRes.rows.reduce((acc: any, row: any) => {
++    let cycle = acc.cycles.find((c: any) => c.id === row.id);
++    if (!cycle) { cycle = { id: row.id, cycleNumber: row.cycle_number, startedAt: row.started_at, dueAt: row.due_at, status: row.cycle_status, baselineScoreRunId: row.baseline_score_run_id, actions: [] }; acc.cycles.push(cycle); }
++    if (row.action_id) cycle.actions.push({ id: row.action_id, title: row.action_title, rationale: row.rationale, ownerRole: row.owner_role, dueDate: row.due_date, successMeasure: row.success_measure, consultancySupport: row.consultancy_support, status: row.action_status, progressNote: row.progress_note });
++    return acc;
++  }, { cycles: [] as any[] });
++
+   const payload = {
+     branding: brandConfig,
+     report: {
+@@ -412,6 +436,7 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
+     vulnerabilities: calculation.vulnerabilities,
+     gapAnalysis,
+     transformationRoadmap,
++    transformationTracking,
+     badges: earnedBadges,
+     publicProfile,
+     priorities: {
+diff --git a/arui-backend/src/modules/reports/pdf.ts b/arui-backend/src/modules/reports/pdf.ts
+index 77dce58..94d4c64 100644
+--- a/arui-backend/src/modules/reports/pdf.ts
++++ b/arui-backend/src/modules/reports/pdf.ts
+@@ -3,10 +3,10 @@ import { EcriVectorReportBuilder, PALETTE, ReportMeta } from './ecriReportBuilde
+ export function generateAssessmentPdfStream(payload: any, res: any) {
+   const isEcri = payload.report?.productCode === 'ecri' || payload.report?.productName?.includes('Employability');
+   const productCode = isEcri ? 'ecri' : 'arui';
+-  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'AI Resilient University Index';
+-  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary ARUI Assessment Report';
+-  const productAcronym = isEcri ? 'ECRI' : 'ARUI';
+-  const institutionName = payload.institution?.name || (isEcri ? 'Metropolitan Apex University' : 'Demonstration University');
++  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'Institutional AI Resilience Index (IAR Index)';
++  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary IAR Index Assessment Report';
++  const productAcronym = isEcri ? 'ECRI' : 'IAR';
++  const institutionName = payload.institution?.name || (isEcri ? 'Metropolitan Apex University' : 'Institutional Assessment');
+   const institutionMeta = payload.institution?.type
+     ? `University · ${payload.institution.type} · ${payload.institution.city || 'Central City'}, ${payload.institution.state || 'Metro'} · Established ${payload.institution.year_established || 1974}`
+     : (isEcri ? 'University · Comprehensive Urban Institution · Established 1974 · Illustrative Demonstration Institution' : 'University · State public university · Mysuru, Karnataka · Established 1962');
+@@ -26,7 +26,7 @@ export function generateAssessmentPdfStream(payload: any, res: any) {
+     assessmentId: payload.assessment?.id || 'asm-demo-2026',
+     reportId: payload.report?.id || `RPT-ASM-${productAcronym}-2026-0001`,
+     assessmentPeriod: payload.assessment?.cycle || '2026-01-12 to 2026-02-27',
+-    methodologyVersion: payload.report?.methodologyVersion || (isEcri ? 'ECRI v6.0 · P0-5 (canonical)' : 'ARUI v4.0 · P0-8'),
++    methodologyVersion: payload.report?.methodologyVersion || (isEcri ? 'ECRI v6.0 · P0-5 (canonical)' : 'IAR Index methodology · version-pinned'),
+     scoreRun: `run-${payload.report?.runNumber || 1}`,
+     assessmentStatus: isPartial ? 'Preliminary' : 'Completed',
+     generatedDate: new Date(payload.report?.generatedAt || Date.now()).toISOString().split('T')[0],
+diff --git a/arui-backend/src/modules/reports/routes.ts b/arui-backend/src/modules/reports/routes.ts
+index 87035a7..bc686de 100644
+--- a/arui-backend/src/modules/reports/routes.ts
++++ b/arui-backend/src/modules/reports/routes.ts
+@@ -11,10 +11,11 @@ import {
+   generateAruiDetailedDiagnosticReport,
+   generateAruiBoardScorecard,
+   generateAruiEvidenceDossier,
+-  generateAruiTransformationRoadmap,
+ } from './generateAllAruiReports.js';
+ import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
+ import path from 'path';
++import { generateAudienceReportHtml, generateAudienceReportPdf, generateTransformationRoadmapHtml, generateTransformationRoadmapPdf, type AudienceKey } from './audienceReports.js';
++import { query } from '../../db/index.js';
+ 
+ const router = Router();
+ 
+@@ -59,7 +60,7 @@ router.get(
+       res.setHeader('Content-Type', 'application/pdf');
+       res.setHeader(
+         'Content-Disposition',
+-        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARUI'}_Assessment_Report_${sanitizedName}.pdf"`
++        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Assessment_Report_${sanitizedName}.pdf"`
+       );
+ 
+       generateAssessmentPdfStream(payload, res);
+@@ -77,7 +78,7 @@ router.get(
+     try {
+       const payload = await buildAssessmentReportPayload(req.params.id as string);
+       res.setHeader('Content-Type', 'application/pdf');
+-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Executive_Intelligence_Report.pdf"');
++      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Executive_Intelligence_Report.pdf"');
+       generateAruiExecutiveReport(payload, res);
+     } catch (err: any) {
+       return res.status(500).json({ error: err.message || 'Failed to generate Executive report' });
+@@ -92,7 +93,7 @@ router.get(
+     try {
+       const payload = await buildAssessmentReportPayload(req.params.id as string);
+       res.setHeader('Content-Type', 'application/pdf');
+-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Detailed_143_Metric_Diagnostic.pdf"');
++      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Detailed_Metric_Diagnostic.pdf"');
+       generateAruiDetailedDiagnosticReport(payload, res);
+     } catch (err: any) {
+       return res.status(500).json({ error: err.message || 'Failed to generate Diagnostic report' });
+@@ -107,7 +108,7 @@ router.get(
+     try {
+       const payload = await buildAssessmentReportPayload(req.params.id as string);
+       res.setHeader('Content-Type', 'application/pdf');
+-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Board_Scorecard.pdf"');
++      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Board_Scorecard.pdf"');
+       generateAruiBoardScorecard(payload, res);
+     } catch (err: any) {
+       return res.status(500).json({ error: err.message || 'Failed to generate Board Scorecard' });
+@@ -122,7 +123,7 @@ router.get(
+     try {
+       const payload = await buildAssessmentReportPayload(req.params.id as string);
+       res.setHeader('Content-Type', 'application/pdf');
+-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Evidence_Integrity_Dossier.pdf"');
++      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Evidence_Integrity_Dossier.pdf"');
+       generateAruiEvidenceDossier(payload, res);
+     } catch (err: any) {
+       return res.status(500).json({ error: err.message || 'Failed to generate Evidence Dossier' });
+@@ -137,8 +138,8 @@ router.get(
+     try {
+       const payload = await buildAssessmentReportPayload(req.params.id as string);
+       res.setHeader('Content-Type', 'application/pdf');
+-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Transformation_Roadmap.pdf"');
+-      generateAruiTransformationRoadmap(payload, res);
++      res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.pdf"`);
++      generateTransformationRoadmapPdf(payload, res);
+     } catch (err: any) {
+       return res.status(500).json({ error: err.message || 'Failed to generate Transformation Roadmap' });
+     }
+@@ -161,4 +162,121 @@ router.get(
+   }
+ );
+ 
++
++router.get('/assessments/:id/transformation/roadmap.html', authenticateReportAccess, async (req, res) => {
++  try {
++    const payload = await buildAssessmentReportPayload(req.params.id as string);
++    res.setHeader('Content-Type', 'text/html; charset=utf-8');
++    res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.html"`);
++    return res.send(generateTransformationRoadmapHtml(payload));
++  } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not generate transformation roadmap' }); }
++});
++
++// Audience reports are derived from the same canonical assessment payload. They are private
++// assessment outputs; use the authenticated report-access middleware, not the public profile route.
++const audienceKeys: AudienceKey[] = ['parents', 'students', 'employers'];
++for (const audience of audienceKeys) {
++  router.get(`/assessments/:id/audience/${audience}.html`, authenticateReportAccess, async (req, res) => {
++    try {
++      const payload = await buildAssessmentReportPayload(req.params.id as string);
++      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
++      res.setHeader('Content-Type', 'text/html; charset=utf-8');
++      res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.html"`);
++      return res.send(generateAudienceReportHtml(payload, audience));
++    } catch (err: any) {
++      return res.status(500).json({ error: err.message || 'Could not generate audience report' });
++    }
++  });
++  router.get(`/assessments/:id/audience/${audience}.pdf`, authenticateReportAccess, async (req, res) => {
++    try {
++      const payload = await buildAssessmentReportPayload(req.params.id as string);
++      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
++      res.setHeader('Content-Type', 'application/pdf');
++      res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.pdf"`);
++      return generateAudienceReportPdf(payload, audience, res);
++    } catch (err: any) {
++      return res.status(500).json({ error: err.message || 'Could not generate audience report' });
++    }
++  });
++}
++
++// Quarterly transformation lifecycle. The baseline score run is locked and referenced by each
++// cycle; each new cycle gets its own row and does not overwrite historical runs.
++router.get('/assessments/:id/transformation/delta', authenticateReportAccess, async (req, res) => {
++  try {
++    const runs = await query(`SELECT id, run_number, overall_score, domain_results_json, metric_results_json, created_at FROM score_runs WHERE assessment_id=$1 ORDER BY run_number DESC, created_at DESC LIMIT 2`, [req.params.id]);
++    if (runs.rows.length < 2) return res.json({ available: false, message: 'A baseline and at least one subsequent score run are required before a transformation delta can be calculated.', runs: runs.rows });
++    const current = runs.rows[0]; const previous = runs.rows[1];
++    const oldDomains = previous.domain_results_json || {}; const newDomains = current.domain_results_json || {};
++    const domainEntries = (obj: any) => Array.isArray(obj) ? obj.map((d: any) => [d.code || d.domainCode, d]) : Object.entries(obj);
++    const oldMap = new Map(domainEntries(oldDomains) as any); const newMap = new Map(domainEntries(newDomains) as any);
++    const domainDelta = [...new Set([...oldMap.keys(), ...newMap.keys()])].map((key: any) => {
++      const a: any = oldMap.get(key) || {}; const b: any = newMap.get(key) || {};
++      const before = Number(a.domainScore ?? a.score); const after = Number(b.domainScore ?? b.score);
++      return { code: key, name: b.name || a.name || key, before: Number.isFinite(before) ? before : null, after: Number.isFinite(after) ? after : null, delta: Number.isFinite(before) && Number.isFinite(after) ? Number((after-before).toFixed(2)) : null };
++    });
++    const oldMetrics = previous.metric_results_json || {}; const newMetrics = current.metric_results_json || {};
++    const metricKeys = new Set([...Object.keys(oldMetrics), ...Object.keys(newMetrics)]);
++    const metricDelta = [...metricKeys].map(key => { const a: any = oldMetrics[key] || {}; const b: any = newMetrics[key] || {}; const before = Number(a.score ?? a.maturity); const after = Number(b.score ?? b.maturity); return { metricCode: key, before: Number.isFinite(before) ? before : null, after: Number.isFinite(after) ? after : null, delta: Number.isFinite(before) && Number.isFinite(after) ? Number((after-before).toFixed(2)) : null }; }).filter(m => m.delta !== null && m.delta !== 0);
++    return res.json({ available: true, previousRun: { id: previous.id, runNumber: previous.run_number, score: previous.overall_score, createdAt: previous.created_at }, currentRun: { id: current.id, runNumber: current.run_number, score: current.overall_score, createdAt: current.created_at }, overallDelta: previous.overall_score === null || current.overall_score === null ? null : Number((Number(current.overall_score)-Number(previous.overall_score)).toFixed(2)), domainDelta, changedMetrics: metricDelta, note: 'A score change is a diagnostic signal, not proof by itself that an intervention caused the change. Review methodology version, evidence confidence, changed evidence and outcome measures before attributing impact.' });
++  } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not calculate transformation delta' }); }
++});
++
++router.get('/assessments/:id/transformation/cycles', authenticateReportAccess, async (req, res) => {
++  try {
++    const assessmentId = req.params.id as string;
++    const cycles = await query('SELECT * FROM assessment_reassessment_cycles WHERE assessment_id=$1 ORDER BY cycle_number DESC', [assessmentId]);
++    const actions = await query('SELECT * FROM transformation_actions WHERE assessment_id=$1 ORDER BY created_at DESC', [assessmentId]);
++    return res.json({ cycles: cycles.rows, actions: actions.rows });
++  } catch (err: any) {
++    return res.status(500).json({ error: err.message || 'Could not load transformation cycles' });
++  }
++});
++
++router.post('/assessments/:id/transformation/cycles', authenticateReportAccess, async (req, res) => {
++  try {
++    const assessmentId = req.params.id as string;
++    const latest = await query('SELECT id, run_number FROM score_runs WHERE assessment_id=$1 ORDER BY run_number DESC, created_at DESC LIMIT 1', [assessmentId]);
++    if (!latest.rows.length) return res.status(409).json({ error: 'A score run is required before a baseline or quarterly cycle can be started.' });
++    const baselineId = latest.rows[0].id;
++    await query('UPDATE score_runs SET is_locked=true, locked_at=COALESCE(locked_at,NOW()) WHERE id=$1', [baselineId]);
++    const cycleCount = await query('SELECT COUNT(*)::int AS n FROM assessment_reassessment_cycles WHERE assessment_id=$1', [assessmentId]);
++    const cycleNumber = Number(cycleCount.rows[0]?.n || 0) + 1;
++    const result = await query(`INSERT INTO assessment_reassessment_cycles (assessment_id, cycle_number, baseline_score_run_id, started_at, due_at, status, notes) VALUES ($1,$2,$3,NOW(),NOW() + INTERVAL '3 months','ACTIVE',$4) RETURNING *`, [assessmentId, cycleNumber, baselineId, typeof req.body?.notes === 'string' ? req.body.notes.slice(0,2000) : null]);
++    return res.status(201).json(result.rows[0]);
++  } catch (err: any) {
++    return res.status(500).json({ error: err.message || 'Could not start transformation cycle' });
++  }
++});
++
++router.post('/assessments/:id/transformation/actions', authenticateReportAccess, async (req, res) => {
++  try {
++    const assessmentId = req.params.id as string;
++    const { cycleId, title, rationale, ownerRole, dueDate, successMeasure, consultancySupport } = req.body || {};
++    if (typeof title !== 'string' || title.trim().length < 4) return res.status(400).json({ error: 'Action title must be at least 4 characters.' });
++    if (dueDate && (typeof dueDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dueDate))) return res.status(400).json({ error: 'Due date must use YYYY-MM-DD format.' });
++    if (cycleId) {
++      const cycle = await query('SELECT id FROM assessment_reassessment_cycles WHERE id=$1 AND assessment_id=$2', [cycleId, assessmentId]);
++      if (!cycle.rows.length) return res.status(400).json({ error: 'Cycle does not belong to this assessment.' });
++    }
++    const result = await query(`INSERT INTO transformation_actions (assessment_id, cycle_id, title, rationale, owner_role, due_date, success_measure, consultancy_support, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'NOT_STARTED') RETURNING *`, [assessmentId, cycleId || null, title.trim().slice(0,300), typeof rationale === 'string' ? rationale.slice(0,3000) : null, typeof ownerRole === 'string' ? ownerRole.slice(0,200) : null, dueDate || null, typeof successMeasure === 'string' ? successMeasure.slice(0,1000) : null, typeof consultancySupport === 'string' ? consultancySupport.slice(0,2000) : null]);
++    return res.status(201).json(result.rows[0]);
++  } catch (err: any) {
++    return res.status(500).json({ error: err.message || 'Could not create transformation action' });
++  }
++});
++
++router.patch('/assessments/:id/transformation/actions/:actionId', authenticateReportAccess, async (req, res) => {
++  try {
++    const { status, progressNote, successMeasure, ownerRole, dueDate } = req.body || {};
++    const allowed = ['NOT_STARTED','IN_PROGRESS','BLOCKED','COMPLETED','CANCELLED'];
++    if (status !== undefined && !allowed.includes(status)) return res.status(400).json({ error: 'Invalid action status.' });
++    const result = await query(`UPDATE transformation_actions SET status=COALESCE($3,status), progress_note=COALESCE($4,progress_note), success_measure=COALESCE($5,success_measure), owner_role=COALESCE($6,owner_role), due_date=COALESCE($7,due_date), updated_at=NOW() WHERE assessment_id=$1 AND id=$2 RETURNING *`, [req.params.id, req.params.actionId, status || null, typeof progressNote === 'string' ? progressNote.slice(0,3000) : null, typeof successMeasure === 'string' ? successMeasure.slice(0,1000) : null, typeof ownerRole === 'string' ? ownerRole.slice(0,200) : null, dueDate || null]);
++    if (!result.rows.length) return res.status(404).json({ error: 'Transformation action not found.' });
++    return res.json(result.rows[0]);
++  } catch (err: any) {
++    return res.status(500).json({ error: err.message || 'Could not update transformation action' });
++  }
++});
++
+ export default router;
+diff --git a/arui-backend/src/tests/evidence_collection_patch_static.test.mjs b/arui-backend/src/tests/evidence_collection_patch_static.test.mjs
+new file mode 100644
+index 0000000..0e5810e
+--- /dev/null
++++ b/arui-backend/src/tests/evidence_collection_patch_static.test.mjs
+@@ -0,0 +1,27 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++
++const root = process.cwd();
++const backend = fs.readFileSync(path.join(root, 'src/modules/evidence/routes.ts'), 'utf8');
++const iar = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/arui.evidence.tsx'), 'utf8');
++const ecri = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/ecri.evidence.tsx'), 'utf8');
++const types = fs.readFileSync(path.resolve(root, '../university-insights-main/src/api/types.ts'), 'utf8');
++
++assert.doesNotMatch(backend, /requests\.slice\(0,\s*12\)/, 'Do not truncate evidence requests to 12');
++assert.match(backend, /requests,\s*coverageAudit,/, 'Return complete request list and coverage audit');
++assert.match(backend, /generatedFallbackMetricLinks/, 'Generate visible fallback requests for metrics missing explicit evidence requirements');
++assert.match(backend, /metricsMissingQuestionMapping/, 'Report missing question-to-metric mappings');
++assert.match(backend, /it\.status === 'accepted'.*r\.metric_link/s, 'Only accepted evidence may fulfil an explicit metric request');
++assert.match(backend, /item\.status === 'accepted'.*fullCode/s, 'Only accepted evidence may fulfil a fallback metric request');
++assert.match(backend, /fulfilsRequestIds: \[\]/, 'Do not fabricate evidence-request links');
++for (const [name, source] of [['ARUI/IAR', iar], ['ECRI', ecri]]) {
++  assert.match(source, /filteredRequests\.map\(\(r\)/, `${name}: render complete filtered request list`);
++  assert.match(source, /Search all evidence requests/, `${name}: searchable collection screen`);
++  assert.match(source, /Filter evidence requests by domain/, `${name}: domain filter`);
++  assert.match(source, /r\.metricLink\)\.filter\(\(code\): code is string => Boolean\(code\)\)/, `${name}: save canonical metric links, not display labels`);
++  assert.match(source, /view\.coverageAudit/, `${name}: show mapping coverage audit`);
++  assert.match(source, /aria-pressed=\{selectedForEvidence\}/, `${name}: accessible selected state`);
++}
++assert.match(types, /interface EvidenceCoverageAudit/, 'Typed coverage audit response');
++console.log('Evidence collection patch static checks: PASS');
+diff --git a/arui-backend/src/tests/iar_index_patch_static.test.mjs b/arui-backend/src/tests/iar_index_patch_static.test.mjs
+new file mode 100644
+index 0000000..41c9533
+--- /dev/null
++++ b/arui-backend/src/tests/iar_index_patch_static.test.mjs
+@@ -0,0 +1,35 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++const root = process.cwd();
++const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
++const routes = read('src/modules/reports/routes.ts');
++const reports = read('src/modules/reports/audienceReports.ts');
++const payload = read('src/modules/reports/payload.ts');
++const migrate = read('src/db/migrate.ts');
++const iarEvidence = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/arui.evidence.tsx'), 'utf8');
++const ecriEvidence = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/ecri.evidence.tsx'), 'utf8');
++const ecriOrientation = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/ecri.orientation.tsx'), 'utf8');
++const ecriAudiencePage = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/ecri.audience-reports.tsx'), 'utf8');
++assert.match(routes, /audience\/\$\{audience\}\.html/);
++assert.match(routes, /audience\/\$\{audience\}\.pdf/);
++assert.doesNotMatch(routes, /Audience-specific IAR reports are available for IAR assessments only/);
++assert.match(routes, /const audienceKeys: AudienceKey\[\] = \['parents', 'students', 'employers'\]/);
++assert.match(routes, /transformation\/roadmap\.html/);
++assert.match(routes, /transformation\/delta/);
++assert.match(routes, /transformation\/cycles/);
++assert.match(routes, /transformation\/actions/);
++assert.match(reports, /Parent Perspective Report/);
++assert.match(reports, /Student Perspective Report/);
++assert.match(reports, /Employer Perspective Report/);
++assert.match(reports, /ECRI_AUDIENCES/);
++assert.match(reports, /d\.isEcri \? 'ECRI Index' : 'IAR Index'/);
++assert.match(reports, /generateTransformationRoadmapPdf/);
++assert.match(payload, /Institutional AI Resilience Index \(IAR Index\)/);
++assert.match(payload, /transformationTracking/);
++assert.match(migrate, /CREATE TABLE IF NOT EXISTS assessment_reassessment_cycles/);
++assert.match(migrate, /CREATE TABLE IF NOT EXISTS transformation_actions/);
++for (const evidence of [iarEvidence, ecriEvidence]) { assert.match(evidence, /selectedForEvidence/); assert.match(evidence, /aria-pressed=\{selectedForEvidence\}/); assert.match(evidence, /Selected/); }
++assert.match(ecriOrientation, /What evidence should I provide\?/);
++assert.match(ecriAudiencePage, /x-engine': 'ecri'/);
++console.log('IAR Index patch static checks: PASS');
+diff --git a/university-insights-main/src/api/types.ts b/university-insights-main/src/api/types.ts
+index 5485eed..9fa523a 100644
+--- a/university-insights-main/src/api/types.ts
++++ b/university-insights-main/src/api/types.ts
+@@ -444,11 +444,23 @@ export interface EvidenceRequest {
+   authorityOwner?: string;
+   confidentiality?: string;
+   metricLink?: string;
++  generatedForCoverage?: boolean;
++}
++
++export interface EvidenceCoverageAudit {
++  canonicalMetrics: number;
++  metricsWithQuestionMapping: number;
++  metricsWithExplicitEvidenceRequirement: number;
++  metricsWithEvidenceRequestAfterFallback: number;
++  metricsMissingQuestionMapping: string[];
++  metricsMissingExplicitEvidenceRequirement: string[];
++  generatedFallbackRequests: number;
+ }
+ 
+ export interface EvidenceView {
+   items: EvidenceItem[];
+   requests: EvidenceRequest[];
++  coverageAudit?: EvidenceCoverageAudit;
+   coreTarget: { min: number; max: number };
+   evidenceTypes: ChoiceOption[];
+   scopes: ChoiceOption[];
+diff --git a/university-insights-main/src/components/ari/workspace-shell.tsx b/university-insights-main/src/components/ari/workspace-shell.tsx
+index 4fa2f65..c7d07db 100644
+--- a/university-insights-main/src/components/ari/workspace-shell.tsx
++++ b/university-insights-main/src/components/ari/workspace-shell.tsx
+@@ -6,6 +6,8 @@ import {
+   ClipboardList,
+   Compass,
+   FolderOpen,
++  FileText,
++  Route,
+   LayoutDashboard,
+   LogOut,
+   Radio,
+@@ -77,6 +79,8 @@ export const aruiNav: NavItem[] = [
+     stage: "assessment",
+   },
+   { to: "/arui/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
++  { to: "/arui/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
++  { to: "/arui/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
+   { to: "/arui/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
+ ];
+ 
+@@ -92,6 +96,8 @@ export const ecriNav: NavItem[] = [
+   { to: "/ecri/pulse", label: "Placement Pulse", icon: Radio, stage: "pulse" },
+   { to: "/ecri/assessment", label: "11 Dimensions Hub", icon: ClipboardList, stage: "assessment" },
+   { to: "/ecri/evidence", label: "WIL Evidence Vault", icon: FolderOpen, stage: "evidence" },
++  { to: "/ecri/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
++  { to: "/ecri/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
+   { to: "/ecri/intelligence", label: "Career Intelligence", icon: Compass, stage: "results" },
+ ];
+ 
+diff --git a/university-insights-main/src/routes/arui.audience-reports.tsx b/university-insights-main/src/routes/arui.audience-reports.tsx
+new file mode 100644
+index 0000000..4183189
+--- /dev/null
++++ b/university-insights-main/src/routes/arui.audience-reports.tsx
+@@ -0,0 +1,44 @@
++import { createFileRoute } from '@tanstack/react-router';
++import { useState } from 'react';
++import { FileText, Users, GraduationCap, BriefcaseBusiness, Download, Globe } from 'lucide-react';
++import { PageContainer } from '@/components/ari/workspace-shell';
++import { PageHeader } from '@/components/ari/page-header';
++import { Panel } from '@/components/ari/panel';
++import { Button } from '@/components/ui/button';
++
++export const Route = createFileRoute('/arui/audience-reports')({ component: IarAudienceReportsPage });
++const reports = [
++  { key: 'parents', title: 'Parent Perspective', audience: 'Parents and prospective families', icon: Users, purpose: 'Learning experience, responsible AI, student support, capability development and future opportunities.' },
++  { key: 'students', title: 'Student Perspective', audience: 'Current and prospective students', icon: GraduationCap, purpose: 'Practical learning, AI literacy, critical thinking, projects, research exposure and career preparation.' },
++  { key: 'employers', title: 'Employer Perspective', audience: 'Employers, recruiters and industry partners', icon: BriefcaseBusiness, purpose: 'Applied capability, adaptability, responsible judgement, practical learning and industry collaboration.' },
++] as const;
++function sessionToken() { try { return JSON.parse(localStorage.getItem('arui.session') || '{}').token as string | undefined; } catch { return undefined; } }
++function IarAudienceReportsPage() {
++  const ctx = Route.useRouteContext();
++  const assessmentId = (ctx as any)?.assessmentId as string | undefined;
++  const [busy, setBusy] = useState<string | null>(null);
++  const [message, setMessage] = useState('');
++  async function openReport(audience: string, format: 'html' | 'pdf') {
++    if (!assessmentId) { setMessage('No active assessment is selected. Open an institutional assessment first.'); return; }
++    setBusy(`${audience}-${format}`); setMessage('');
++    try {
++      const token = sessionToken();
++      const response = await fetch(`${window.location.origin}/api/v1/assessments/${encodeURIComponent(assessmentId)}/audience/${audience}.${format}`, { headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'x-engine': 'arui' } });
++      if (!response.ok) throw new Error(`Report request failed (${response.status}). Please confirm that you are signed in and that the assessment is accessible.`);
++      const blob = await response.blob(); const url = URL.createObjectURL(blob);
++      if (format === 'html') {
++        window.open(url, '_blank', 'noopener,noreferrer');
++      } else {
++        const a = document.createElement('a'); a.href = url; a.download = `IAR_${audience}_perspective.pdf`; document.body.appendChild(a); a.click(); a.remove();
++      }
++      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
++    } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not generate report.'); }
++    finally { setBusy(null); }
++  }
++  return <PageContainer width="wide"><PageHeader eyebrow="IAR Index · Audience Reporting" title="Three perspectives. One institutional assessment." lede="Generate separate, institution-specific reports for parents, students and employers. All are derived from the same canonical assessment result and clearly distinguish current evidence from planned improvements." />
++    {!assessmentId && <p className="mt-5 rounded-lg border p-4 text-sm">No active assessment context was found. Open this page from an institution's assessment workspace.</p>}
++    {message && <p role="alert" className="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{message}</p>}
++    <div className="mt-8 grid gap-5 lg:grid-cols-3">{reports.map(r => { const Icon = r.icon; return <Panel key={r.key} className="p-6"><div className="mb-4 flex size-11 items-center justify-center rounded-lg bg-teal/10 text-teal"><Icon className="size-5" /></div><h2 className="text-lg font-semibold">{r.title}</h2><p className="mt-1 text-xs text-muted-foreground">{r.audience}</p><p className="mt-4 min-h-20 text-sm leading-relaxed">{r.purpose}</p><div className="mt-5 flex flex-wrap gap-2"><Button size="sm" onClick={() => openReport(r.key, 'pdf')} disabled={!assessmentId || !!busy}><Download className="mr-2 size-4" />{busy === `${r.key}-pdf` ? 'Generating…' : 'PDF report'}</Button><Button size="sm" variant="outline" onClick={() => openReport(r.key, 'html')} disabled={!assessmentId || !!busy}><Globe className="mr-2 size-4" />HTML report</Button></div></Panel>; })}</div>
++    <Panel className="mt-6 p-5"><div className="flex items-start gap-3"><FileText className="mt-1 size-5 text-muted-foreground"/><div><h3 className="font-semibold">Reporting integrity</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">These reports are not peer rankings, accreditation decisions or guarantees of admission, employment or individual student outcomes. Institution-specific claims should be supported by evidence; future improvements must remain labelled as planned until implementation and outcomes are demonstrated.</p></div></div></Panel>
++  </PageContainer>;
++}
+diff --git a/university-insights-main/src/routes/arui.evidence.tsx b/university-insights-main/src/routes/arui.evidence.tsx
+index 1d3bdaf..8e686d9 100644
+--- a/university-insights-main/src/routes/arui.evidence.tsx
++++ b/university-insights-main/src/routes/arui.evidence.tsx
+@@ -1,7 +1,7 @@
+ import { useRef, useState } from "react";
+ import { createFileRoute } from "@tanstack/react-router";
+ import { useQuery } from "@tanstack/react-query";
+-import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
++import { Check, FileText, Link2, Plus, Search, StickyNote, UploadCloud } from "lucide-react";
+ import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+ import { PageHeader } from "@/components/ari/page-header";
+ import { EvidenceCard } from "@/components/ari/evidence-card";
+@@ -73,6 +73,8 @@ function AruiEvidencePage() {
+   const [periodEnd, setPeriodEnd] = useState("");
+   const [file, setFile] = useState<File | null>(null);
+   const [requestIds, setRequestIds] = useState<string[]>([]);
++  const [requestSearch, setRequestSearch] = useState("");
++  const [requestDomain, setRequestDomain] = useState("all");
+   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
+   const [selected, setSelected] = useState<string | null>(null);
+   const fileInput = useRef<HTMLInputElement>(null);
+@@ -100,8 +102,16 @@ function AruiEvidencePage() {
+   const submitted = view.items.filter((i) => i.status !== "draft").length;
+   const coverage = Math.min(1, submitted / view.coreTarget.min);
+   const outstanding = view.requests.filter((r) => r.fulfilledByIds.length === 0);
++  const requestDomains = [...new Set(view.requests.map((r) => r.domainCode))].sort();
++  const filteredRequests = view.requests.filter((r) => {
++    const q = requestSearch.trim().toLowerCase();
++    const matchesText = !q || [r.label, r.requirement, r.instruction, r.whyNeeded, r.metricLink, r.domainName]
++      .some((value) => (value || "").toLowerCase().includes(q));
++    return matchesText && (requestDomain === "all" || r.domainCode === requestDomain);
++  });
++  // Persist canonical metric codes, not display-domain names, so uploaded evidence maps to the exact requests selected.
+   const proposed = [
+-    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.domainName)),
++    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.metricLink).filter((code): code is string => Boolean(code))),
+   ];
+ 
+   const reset = () => {
+@@ -158,11 +168,58 @@ function AruiEvidencePage() {
+           <Panel className="mb-8">
+             <PanelHeader
+               eyebrow="What the assessment is asking for"
+-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
++              title={`${outstanding.length} of ${view.requests.length} evidence requests still open`}
+             />
++            <p className="px-4 pb-3 text-sm text-muted-foreground">
++              This is the complete evidence-request list for this assessment version. Review and prepare the applicable items here; the system should not defer an original evidence requirement to a later stage. One suitable artifact may support multiple metrics when the mapping is relevant.
++            </p>
++            {view.coverageAudit && (
++              <div className="mx-4 mb-4 grid gap-2 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:grid-cols-3">
++                <div><span className="block text-muted-foreground">Canonical metrics</span><strong>{view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Metrics linked to questions</span><strong>{view.coverageAudit.metricsWithQuestionMapping} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Explicit evidence mappings</span><strong>{view.coverageAudit.metricsWithExplicitEvidenceRequirement} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                {view.coverageAudit.generatedFallbackRequests > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    {view.coverageAudit.generatedFallbackRequests} metric-specific fallback request(s) were added because the evidence library has no explicit request for those metrics. Review these during methodology QA; fallback wording is a safety net, not a substitute for expert-approved evidence guidance.
++                  </p>
++                )}
++                {view.coverageAudit.metricsMissingQuestionMapping.length > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    Questionnaire mapping review required for: {view.coverageAudit.metricsMissingQuestionMapping.join(", ")}.
++                  </p>
++                )}
++              </div>
++            )}
++            <div className="grid gap-3 px-4 pb-4 md:grid-cols-[minmax(0,1fr)_12rem]">
++              <label className="flex items-center gap-2 rounded-md border border-input bg-background px-3">
++                <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
++                <input
++                  type="search"
++                  value={requestSearch}
++                  onChange={(event) => setRequestSearch(event.target.value)}
++                  placeholder="Search evidence, requirement or metric…"
++                  aria-label="Search all evidence requests"
++                  className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
++                />
++              </label>
++              <select
++                value={requestDomain}
++                onChange={(event) => setRequestDomain(event.target.value)}
++                aria-label="Filter evidence requests by domain"
++                className="h-10 rounded-md border border-input bg-background px-3 text-sm"
++              >
++                <option value="all">All domains</option>
++                {requestDomains.map((domain) => <option key={domain} value={domain}>{domain}</option>)}
++              </select>
++            </div>
++            <div className="px-4 pb-3 text-xs text-muted-foreground" aria-live="polite">
++              Showing {filteredRequests.length} of {view.requests.length} requests · {view.requests.length - outstanding.length} already linked to evidence
++            </div>
+             <ul className="divide-y divide-border">
+-              {view.requests.map((r) => {
++              {filteredRequests.map((r) => {
+                 const done = r.fulfilledByIds.length > 0;
++                const selectedForEvidence = requestIds.includes(r.id);
++                const marked = done || selectedForEvidence;
+                 const isExpanded = expandedReqId === r.id;
+ 
+                 return (
+@@ -174,20 +231,29 @@ function AruiEvidencePage() {
+                       <span
+                         className={cn(
+                           "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
+-                          done ? "border-teal bg-teal text-primary-foreground" : "border-border",
++                          marked ? "border-teal bg-teal text-primary-foreground" : "border-border bg-background",
+                         )}
++                        aria-hidden="true"
+                       >
+-                        {done && <Check className="size-3" strokeWidth={3} />}
++                        {marked && <Check className="size-3" strokeWidth={3} />}
+                       </span>
+                       <div className="min-w-0 flex-1">
+                         <div className="flex flex-wrap items-center justify-between gap-2">
+-                          <span className="block text-sm font-semibold text-foreground">
+-                            {r.label}
+-                          </span>
+-                          <div className="flex items-center gap-2">
++                          <div className="flex flex-wrap items-center gap-2">
+                             <button
+                               type="button"
++                              className="block text-left text-sm font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
++                              aria-expanded={isExpanded}
+                               onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
++                            >
++                              {r.label}
++                            </button>
++                            {r.generatedForCoverage && <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">Coverage fallback — review</span>}
++                          </div>
++                          <div className="flex items-center gap-2">
++                            <button
++                              type="button"
++                              onClick={(event) => { event.stopPropagation(); setExpandedReqId(isExpanded ? null : r.id); }}
+                               className="text-xs text-muted-foreground hover:text-foreground underline"
+                             >
+                               {isExpanded ? "Hide Guidance" : "Document Guidance"}
+@@ -195,12 +261,11 @@ function AruiEvidencePage() {
+                             {!done && (
+                               <button
+                                 type="button"
+-                                onClick={() =>
+-                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
+-                                }
+-                                className="cursor-pointer rounded bg-navy/5 px-2 py-0.5 text-xs font-semibold text-navy hover:bg-navy/10"
++                                onClick={(event) => { event.stopPropagation(); setRequestIds((s) => (s.includes(r.id) ? s.filter((id) => id !== r.id) : [...s, r.id])); }}
++                                aria-pressed={selectedForEvidence}
++                                className={cn("cursor-pointer rounded px-2 py-0.5 text-xs font-semibold transition-colors", selectedForEvidence ? "bg-navy text-white hover:bg-navy/90" : "bg-navy/5 text-navy hover:bg-navy/10")}
+                               >
+-                                Provide Artifact
++                                {selectedForEvidence ? "✓ Selected" : "Provide Artifact"}
+                               </button>
+                             )}
+                           </div>
+@@ -208,9 +273,16 @@ function AruiEvidencePage() {
+                         <p className="mt-0.5 text-xs text-muted-foreground">
+                           {r.domainCode} · {r.quantity} · {r.requirement}
+                         </p>
++                        {selectedForEvidence && !done && (
++                          <p className="mt-1 text-xs font-medium text-emerald-700" role="status">
++                            Selected for the evidence item you are preparing — not yet marked fulfilled.
++                          </p>
++                        )}
+ 
+                         {isExpanded && (
+                           <div className="mt-3 space-y-2.5 rounded-lg border border-navy/15 bg-navy/5 p-3.5 text-xs text-foreground/90">
++                            <div><span className="font-semibold text-navy block">What to provide:</span><span className="text-muted-foreground">{r.instruction || r.requirement}. Use the most recent record that matches the request; include its approval or reporting date and the unit/programme/people covered where relevant.</span></div>
++                            <div><span className="font-semibold text-navy block">What it must demonstrate:</span><span className="text-muted-foreground">{r.whyNeeded || `Evidence that directly supports the capability described by “${r.label}”. The reviewer will check relevance, period, scope and whether the record demonstrates actual practice rather than intention alone.`}</span></div>
+                             {r.whyNeeded && (
+                               <div>
+                                 <span className="font-semibold text-navy block">
+@@ -255,9 +327,7 @@ function AruiEvidencePage() {
+                                 "Redact sensitive student, staff or proprietary system credentials before uploading."}
+                             </div>
+                             <div className="text-[11px] text-muted-foreground">
+-                              <strong>If unavailable:</strong> If your institution does not yet
+-                              produce this specific policy or register, upload an operational
+-                              memorandum explaining current informal controls.
++                              <strong>If unavailable:</strong> Do not upload an unrelated document as a substitute. Explain why this record is unavailable. If another record may demonstrate the same capability, identify the relationship for review; it will not automatically be treated as equivalent evidence.
+                             </div>
+                           </div>
+                         )}
+@@ -266,6 +336,11 @@ function AruiEvidencePage() {
+                   </li>
+                 );
+               })}
++              {filteredRequests.length === 0 && (
++                <li className="px-4 py-8 text-center text-sm text-muted-foreground">
++                  No evidence requests match these filters. Clear the search or choose All domains.
++                </li>
++              )}
+             </ul>
+           </Panel>
+ 
+diff --git a/university-insights-main/src/routes/arui.index.tsx b/university-insights-main/src/routes/arui.index.tsx
+index 7495f06..b3c664a 100644
+--- a/university-insights-main/src/routes/arui.index.tsx
++++ b/university-insights-main/src/routes/arui.index.tsx
+@@ -37,7 +37,7 @@ export const Route = createFileRoute("/arui/")({
+     meta: [
+       {
+         title:
+-          "ARUI — AI-Resilient University Index | Institutional Assessment & Intelligence Instrument",
++          "IAR Index — Institutional AI Resilience Index | Institutional Assessment & Intelligence Instrument",
+       },
+       {
+         name: "description",
+@@ -367,7 +367,7 @@ function AruiPublicExperiencePage() {
+       {/* SYSTEM BAR & VALUE HEADER                                          */}
+       {/* ------------------------------------------------------------------ */}
+       <div className="border-b border-border bg-navy px-4 py-2 text-center text-xs font-semibold text-white">
+-        MIRA · ARUI v4.0 · AI-Resilient University Index · 11 Canonical Domains · 143 Metrics
++        IAR Index · Institutional AI Resilience · 11 Domains · 143 Metrics
+       </div>
+ 
+       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
+@@ -377,7 +377,7 @@ function AruiPublicExperiencePage() {
+             <div className="hidden h-5 w-px bg-border sm:block" />
+             <div className="hidden sm:block">
+               <span className="text-xs font-bold uppercase tracking-wider text-teal">
+-                ARUI Advisory
++                IAR Index Advisory
+               </span>
+               <p className="text-[11px] text-muted-foreground">
+                 Institutional AI Resilience Intelligence
+@@ -420,17 +420,16 @@ function AruiPublicExperiencePage() {
+           <div className="max-w-4xl">
+             <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal mb-4">
+               <Sparkles className="size-3.5 text-teal" />
+-              <span>Higher Education Advisory · Institutional Assessment & Transformation</span>
++              <span>Institutional Assessment · Intelligence & Transformation</span>
+             </div>
+ 
+             <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
+-              AI-Resilient University Index{" "}
+-              <span className="italic font-serif text-teal">(ARUI)</span>
++              Institutional AI Resilience Index{" "}
++              <span className="italic font-serif text-teal">(IAR Index)</span>
+             </h1>
+ 
+             <p className="mt-5 text-lg leading-relaxed text-muted-foreground max-w-3xl">
+-              An authoritative institutional assessment and transformation instrument for higher
+-              education leadership. Evaluates universities across{" "}
++              <strong>What’s your IAR Index?</strong> A practical institutional assessment and transformation instrument for understanding AI resilience, identifying capability gaps and planning measurable improvements. Evaluates universities across{" "}
+               <strong>11 Canonical Domains</strong> and <strong>143 Metrics</strong> spanning
+               institutional strategy, governance, human capability, curriculum resilience, faculty
+               transformation, student agency, authentic assessment, and AI-enabled infrastructure.
+@@ -443,7 +442,7 @@ function AruiPublicExperiencePage() {
+                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-sm font-bold text-white shadow-raised transition-all hover:bg-teal/90 hover:shadow-lg"
+               >
+                 <Eye className="size-4" />
+-                <span>Explore Complete Sample ARUI</span>
++                <span>Explore the IAR Index Sample</span>
+                 <ArrowRight className="size-4" />
+               </Link>
+ 
+@@ -456,7 +455,7 @@ function AruiPublicExperiencePage() {
+                 className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-teal hover:text-teal"
+               >
+                 <Mail className="size-4" />
+-                <span>Discuss ARUI With Our Advisory Team</span>
++                <span>Discuss Your IAR Index With Our Team</span>
+               </button>
+             </div>
+           </div>
+@@ -496,10 +495,10 @@ function AruiPublicExperiencePage() {
+ 
+             <div className="flex items-center gap-3">
+               <span className="text-xs font-semibold text-muted-foreground">
+-                ARUI Benchmark Version:
++                IAR Index Methodology Version:
+               </span>
+               <span className="rounded-md border border-border bg-muted/60 px-2.5 py-1 text-xs font-bold text-foreground">
+-                ARUI v4.0 Calibrated
++                IAR Index methodology version
+               </span>
+             </div>
+           </div>
+@@ -595,7 +594,7 @@ function AruiPublicExperiencePage() {
+                 <div className="rounded-2xl border-2 border-teal/40 bg-teal/[0.04] p-6 flex flex-col justify-between">
+                   <div>
+                     <span className="text-xs font-bold uppercase tracking-wider text-teal">
+-                      Overall ARUI Benchmark Score
++                      Overall IAR Index Score
+                     </span>
+                     <div className="mt-3 flex items-baseline gap-2">
+                       <span className="text-5xl font-serif font-bold text-foreground">75.8</span>
+@@ -916,7 +915,7 @@ function AruiPublicExperiencePage() {
+                       <PieChart className="size-4 text-teal" /> The System–Practice–Evidence Triad
+                     </h4>
+                     <p className="text-xs text-muted-foreground mb-4">
+-                      ARUI evaluates institutional capability across three distinct operational
++                      The IAR Index evaluates institutional capability across three distinct operational
+                       layers.
+                     </p>
+ 
+@@ -1083,7 +1082,7 @@ function AruiPublicExperiencePage() {
+                         partners.
+                       </li>
+                       <li>
+-                        • Maintain annual continuous ARUI reassessments to measure capability
++                        • Maintain annual quarterly IAR Index reassessments to measure capability
+                         transformation.
+                       </li>
+                       <li>
+@@ -1109,7 +1108,7 @@ function AruiPublicExperiencePage() {
+                       The Continuous Living Assessment Model
+                     </h4>
+                     <p className="text-xs text-muted-foreground">
+-                      ARUI is engineered as an active institutional operating cycle — not a static
++                      The IAR Index is designed as an active institutional transformation cycle — not a static
+                       one-time inspection.
+                     </p>
+                   </div>
+@@ -1220,7 +1219,7 @@ function AruiPublicExperiencePage() {
+                       className="inline-flex items-center gap-1.5 rounded-lg border border-teal/40 bg-teal/10 px-3 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal hover:text-white"
+                     >
+                       <Download className="size-3.5" />
+-                      <span>ARUI Sample Assessment Report</span>
++                      <span>IAR Index Sample Assessment Report</span>
+                     </a>
+                     <Link
+                       to="/arui/sample/reports"
+@@ -1371,7 +1370,7 @@ function AruiPublicExperiencePage() {
+               Institutional Engagement
+             </span>
+             <h2 className="mt-2 text-3xl font-serif font-bold text-foreground md:text-4xl">
+-              Initiate an ARUI Assessment for Your Institution
++              Find Your Institution’s IAR Index
+             </h2>
+             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+               Connect with our higher education advisory team to review institutional readiness,
+@@ -1399,7 +1398,7 @@ function AruiPublicExperiencePage() {
+           <div className="flex items-center gap-3">
+             <Wordmark />
+             <span className="text-xs text-muted-foreground">
+-              · AI-Resilient University Index (ARUI v4.0)
++              · Institutional AI Resilience Index (IAR Index)
+             </span>
+           </div>
+ 
+@@ -1419,7 +1418,7 @@ function AruiPublicExperiencePage() {
+           </div>
+ 
+           <p className="text-xs text-muted-foreground">
+-            © {new Date().getFullYear()} MIRA. All rights reserved. Illustrative sample content is
++            © {new Date().getFullYear()} IAR Index. All rights reserved. Illustrative sample content is
+             synthetic.
+           </p>
+         </div>
+@@ -1451,7 +1450,7 @@ function AruiPublicExperiencePage() {
+                   Consultation Request Received
+                 </h3>
+                 <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+-                  Thank you for contacting the ARUI Advisory Directorate. A senior higher education
++                  Thank you for contacting the IAR Index team. A higher education
+                   advisor will review your institution&apos;s request and respond within one
+                   business day.
+                 </p>
+@@ -1473,7 +1472,7 @@ function AruiPublicExperiencePage() {
+                     Advisory Engagement
+                   </span>
+                   <h3 className="font-serif text-2xl font-bold text-foreground mt-1">
+-                    Request an ARUI Institutional Consultation
++                    Discuss an IAR Index Assessment
+                   </h3>
+                   <p className="text-xs text-muted-foreground mt-1.5">
+                     Discuss assessment onboarding, institutional benchmarking, or confidential
+diff --git a/university-insights-main/src/routes/arui.intelligence.tsx b/university-insights-main/src/routes/arui.intelligence.tsx
+index 4685fa8..8e603ba 100644
+--- a/university-insights-main/src/routes/arui.intelligence.tsx
++++ b/university-insights-main/src/routes/arui.intelligence.tsx
+@@ -41,7 +41,7 @@ export const Route = createFileRoute("/arui/intelligence")({
+   pendingComponent: () => <PagePending />,
+   head: () => ({
+     meta: [
+-      { title: "ARUI Strategic Intelligence — Preliminary Analysis" },
++      { title: "IAR Index Strategic Intelligence — Preliminary Analysis" },
+       {
+         name: "description",
+         content:
+diff --git a/university-insights-main/src/routes/arui.orientation.tsx b/university-insights-main/src/routes/arui.orientation.tsx
+index de34b06..88bc597 100644
+--- a/university-insights-main/src/routes/arui.orientation.tsx
++++ b/university-insights-main/src/routes/arui.orientation.tsx
+@@ -19,7 +19,7 @@ export const Route = createFileRoute("/arui/orientation")({
+   pendingComponent: () => <PagePending />,
+   head: () => ({
+     meta: [
+-      { title: "ARUI Orientation — Methodology Scope" },
++      { title: "IAR Index Orientation — How to Complete Your Assessment" },
+       {
+         name: "description",
+         content: "Overview of ARUI assessment methodology, confidentiality, and data handling.",
+@@ -44,11 +44,16 @@ function AruiOrientationPage() {
+   return (
+     <PageContainer width="wide">
+       <PageHeader
+-        eyebrow="ARUI Orientation"
+-        title="Assessment Scope & Methodology."
+-        lede="Understand the 11 domains, the role of institutional evidence, and our rigorous confidentiality protocols."
++        eyebrow="IAR Index Orientation"
++        title="How to complete and interpret your assessment"
++        lede="This guided orientation explains what each question is asking, what evidence can demonstrate a capability, how maturity and evidence confidence differ, and how the results become a practical transformation roadmap."
+       />
+ 
++      <div className="mt-6 grid gap-4 md:grid-cols-3">
++        <Panel className="p-5"><h3 className="font-semibold">What is being assessed?</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">The institution’s current capabilities and how consistently they operate. Answer for current practice, not only what is planned or written in policy.</p></Panel>
++        <Panel className="p-5"><h3 className="font-semibold">What evidence should I submit?</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Use the guidance on each evidence request. It should explain the record needed, why it matters, relevant dates and scope, acceptable examples and what to do if it is unavailable.</p></Panel>
++        <Panel className="p-5"><h3 className="font-semibold">What happens after assessment?</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">You receive a diagnosis and prioritised transformation plan. Improvement is reviewed quarterly against a frozen baseline; a document upload alone does not prove capability has improved.</p></Panel>
++      </div>
+       <div className="mt-10 grid gap-6 md:grid-cols-3">
+         <Panel className="p-6">
+           <ShieldCheck className="size-6 text-navy mb-3" />
+diff --git a/university-insights-main/src/routes/arui.profile.tsx b/university-insights-main/src/routes/arui.profile.tsx
+index 7c74ebf..a8eef71 100644
+--- a/university-insights-main/src/routes/arui.profile.tsx
++++ b/university-insights-main/src/routes/arui.profile.tsx
+@@ -167,7 +167,7 @@ function AruiProfilePage() {
+                 className="h-11 px-6 text-[15px] bg-navy text-white hover:bg-navy-deep"
+               >
+                 <Link to="/arui/orientation" onClick={flush}>
+-                  Continue to ARUI Orientation <ArrowRight />
++                  Continue to IAR Index Orientation <ArrowRight />
+                 </Link>
+               </Button>
+             ) : (
+diff --git a/university-insights-main/src/routes/arui.sample.profile.tsx b/university-insights-main/src/routes/arui.sample.profile.tsx
+index 3286b40..68e069a 100644
+--- a/university-insights-main/src/routes/arui.sample.profile.tsx
++++ b/university-insights-main/src/routes/arui.sample.profile.tsx
+@@ -170,7 +170,7 @@ function AruiSamplePublicProfileView() {
+             </p>
+             <p className="leading-relaxed">
+               This institutional baseline was evaluated against the{" "}
+-              <strong>ARUI v4.2 Methodology</strong> with AI-assisted evidence analysis and
++              <strong>IAR Index methodology Methodology</strong> with AI-assisted evidence analysis and
+               deterministic scoring. All capability claims above Level 2 have been corroborated with
+               audited institutional artifacts under strict anti-gaming governance protocols.
+             </p>
+diff --git a/university-insights-main/src/routes/arui.sample.reports.tsx b/university-insights-main/src/routes/arui.sample.reports.tsx
+index 653aed2..0e13af5 100644
+--- a/university-insights-main/src/routes/arui.sample.reports.tsx
++++ b/university-insights-main/src/routes/arui.sample.reports.tsx
+@@ -81,17 +81,26 @@ function AruiSampleReportsView() {
+       {/* Header */}
+       <div className="space-y-2 pb-6 border-b border-border">
+         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-teal/10 text-teal text-[11px] font-bold uppercase tracking-wider">
+-          <FileText className="size-3.5" /> ARUI Report Centre
++          <FileText className="size-3.5" /> IAR Index Report Centre
+         </div>
+         <h1 className="text-3xl font-serif font-bold text-foreground">
+-          Your ARUI Assessment Package
++          Your IAR Index Assessment Package
+         </h1>
+         <p className="text-xs text-muted-foreground">
+-          Five distinct institutional intelligence outputs generated from the single canonical
+-          assessment for <strong>Metropolitan Apex University (ARUI v4.2 · 78.4 / 100)</strong>.
++          Five institutional intelligence outputs plus audience-specific reports generated from the single canonical
++          assessment for <strong>Metropolitan Apex University (IAR Index methodology · 78.4 / 100)</strong>.
+         </p>
+       </div>
+ 
++      <div className="rounded-xl border border-teal/30 bg-teal/5 p-5 space-y-2">
++        <h2 className="text-lg font-semibold text-foreground">Three audience-specific perspectives</h2>
++        <p className="text-sm text-muted-foreground">Separate reports for parents, students and employers explain what this institution’s findings mean to each audience. Live reports are generated from the active assessment inside the institutional workspace.</p>
++        <div className="flex flex-wrap gap-2">
++          <Link to="/arui/audience-reports" className="inline-flex items-center rounded-lg bg-teal px-4 py-2 text-xs font-semibold text-white">Open Parent, Student & Employer Reports</Link>
++          <Link to="/arui/transformation" className="inline-flex items-center rounded-lg border border-border px-4 py-2 text-xs font-semibold">Open Quarterly Transformation Tracker</Link>
++        </div>
++      </div>
++
+       {/* Reports Grid */}
+       <div className="space-y-4">
+         {reportCards.map((r) => (
+diff --git a/university-insights-main/src/routes/arui.transformation.tsx b/university-insights-main/src/routes/arui.transformation.tsx
+new file mode 100644
+index 0000000..76e69b7
+--- /dev/null
++++ b/university-insights-main/src/routes/arui.transformation.tsx
+@@ -0,0 +1,32 @@
++import { createFileRoute } from '@tanstack/react-router';
++import { useEffect, useState } from 'react';
++import { CalendarClock, CheckCircle2, CirclePlus, Route as RouteIcon } from 'lucide-react';
++import { PageContainer } from '@/components/ari/workspace-shell';
++import { PageHeader } from '@/components/ari/page-header';
++import { Panel } from '@/components/ari/panel';
++import { Button } from '@/components/ui/button';
++
++export const Route = createFileRoute('/arui/transformation')({ component: IarTransformationPage });
++type Cycle = { id: string; cycle_number: number; started_at: string; due_at: string; status: string; baseline_score_run_id?: string };
++type Action = { id: string; title: string; rationale?: string; owner_role?: string; due_date?: string; success_measure?: string; consultancy_support?: string; status: string; progress_note?: string };
++function getToken() { try { return JSON.parse(localStorage.getItem('arui.session') || '{}').token as string | undefined; } catch { return undefined; } }
++function IarTransformationPage() {
++  const ctx = Route.useRouteContext(); const assessmentId = (ctx as any)?.assessmentId as string | undefined;
++  const [cycles, setCycles] = useState<Cycle[]>([]); const [actions, setActions] = useState<Action[]>([]); const [delta, setDelta] = useState<any>(null); const [title, setTitle] = useState(''); const [owner, setOwner] = useState(''); const [measure, setMeasure] = useState(''); const [consultancy, setConsultancy] = useState(''); const [busy, setBusy] = useState(false); const [message, setMessage] = useState('');
++  async function api(path: string, method = 'GET', body?: unknown) { const token = getToken(); const r = await fetch(`${window.location.origin}/api/v1${path}`, { method, headers: { 'content-type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), 'x-engine': 'arui' }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error || `Request failed (${r.status})`); return data; }
++  async function load() { if (!assessmentId) return; try { const data = await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/cycles`); setCycles(data.cycles || []); setActions(data.actions || []); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not load transformation tracker.'); } }
++  useEffect(() => { void load(); }, [assessmentId]);
++  async function loadDelta() { if (!assessmentId) return; try { setDelta(await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/delta`)); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not calculate transformation delta.'); } }
++  async function openRoadmap() { if (!assessmentId) return; try { const token=getToken(); const r=await fetch(`${window.location.origin}/api/v1/assessments/${encodeURIComponent(assessmentId)}/transformation/roadmap.html`, {headers:{...(token?{Authorization:`Bearer ${token}`} : {}),'x-engine':'arui'}}); if(!r.ok) throw new Error(`Roadmap request failed (${r.status})`); const blob=await r.blob(); const url=URL.createObjectURL(blob); window.open(url,'_blank','noopener,noreferrer'); window.setTimeout(()=>URL.revokeObjectURL(url),60000); } catch(e) { setMessage(e instanceof Error?e.message:'Could not open roadmap.'); } }
++  async function startCycle() { setBusy(true); setMessage(''); try { await api(`/assessments/${encodeURIComponent(assessmentId!)}/transformation/cycles`, 'POST', { notes: 'Quarterly transformation review. Establish actions and evidence targets for the next 90 days.' }); await load(); setMessage('Quarterly cycle started. The latest available score run is frozen as the baseline reference.'); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not start cycle.'); } finally { setBusy(false); } }
++  async function addAction(e: import("react").FormEvent) { e.preventDefault(); if (!assessmentId || !title.trim()) return; setBusy(true); setMessage(''); try { await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/actions`, 'POST', { cycleId: cycles[0]?.id, title, ownerRole: owner, successMeasure: measure, consultancySupport: consultancy }); setTitle(''); setOwner(''); setMeasure(''); setConsultancy(''); await load(); setMessage('Transformation action saved.'); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not save action.'); } finally { setBusy(false); } }
++  async function updateAction(action: Action, status: string) { try { await api(`/assessments/${encodeURIComponent(assessmentId!)}/transformation/actions/${action.id}`, 'PATCH', { status }); await load(); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not update action.'); } }
++  return <PageContainer width="wide"><PageHeader eyebrow="IAR Index · Continuous Transformation" title="From assessment to measurable change" lede="Start a 90-day improvement cycle, assign ownership, define success measures and record where specialist support may accelerate implementation. Each cycle references a frozen baseline; it does not overwrite earlier assessment runs." />
++    {message && <p role="status" className="mt-5 rounded-lg border p-3 text-sm">{message}</p>}
++    <div className="mt-7 grid gap-4 md:grid-cols-3"><Panel className="p-5"><CalendarClock className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Quarterly review</h2><p className="mt-2 text-sm text-muted-foreground">Next review date is scheduled three months after the cycle starts.</p><div className="mt-4 flex flex-wrap gap-2"><Button onClick={startCycle} disabled={!assessmentId || busy}>Start 90-day cycle</Button><Button variant="outline" onClick={openRoadmap} disabled={!assessmentId || busy}>Open live roadmap</Button><Button variant="outline" onClick={loadDelta} disabled={!assessmentId || busy}>Compare latest runs</Button></div></Panel><Panel className="p-5"><RouteIcon className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Transformation roadmap</h2><p className="mt-2 text-sm text-muted-foreground">Prioritise gaps, define actions, owners, due dates and measurable evidence.</p><p className="mt-3 text-xs text-muted-foreground">Roadmap actions are plans, not claims of completed improvement.</p></Panel><Panel className="p-5"><CheckCircle2 className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Consultancy pathway</h2><p className="mt-2 text-sm text-muted-foreground">Where specialist support is useful, record the need and intended deliverable. Engagement remains optional.</p></Panel></div>
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Add a transformation action</h2><form className="mt-4 grid gap-3 md:grid-cols-2" onSubmit={addAction}><label className="text-sm">Action title<input required minLength={4} value={title} onChange={e=>setTitle(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="e.g. Establish a faculty AI capability baseline"/></label><label className="text-sm">Accountable role<input value={owner} onChange={e=>setOwner(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="e.g. Dean / HR / IQAC"/></label><label className="text-sm">Success measure<input value={measure} onChange={e=>setMeasure(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="What measurable result will prove progress?"/></label><label className="text-sm">Optional specialist support<input value={consultancy} onChange={e=>setConsultancy(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="Expertise or deliverable that may be needed"/></label><div className="md:col-span-2"><Button type="submit" disabled={!assessmentId || busy}><CirclePlus className="mr-2 size-4"/>Save action</Button></div></form></Panel>
++    {delta && <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Transformation delta</h2>{delta.available ? <><p className="mt-2 text-sm">Score run {delta.previousRun.runNumber} → {delta.currentRun.runNumber} · Overall change: {delta.overallDelta === null ? 'not available' : `${delta.overallDelta > 0 ? '+' : ''}${delta.overallDelta}`}</p><p className="mt-1 text-xs text-muted-foreground">Previous: {new Date(delta.previousRun.createdAt).toLocaleDateString()} · Current: {new Date(delta.currentRun.createdAt).toLocaleDateString()}</p><div className="mt-3 space-y-2">{(delta.domainDelta || []).map((d: any) => <div key={d.code} className="flex flex-wrap justify-between gap-2 rounded border p-2 text-sm"><span>{d.code} · {d.name}</span><span>{d.before ?? '—'} → {d.after ?? '—'} {d.delta !== null ? `(${d.delta > 0 ? '+' : ''}${d.delta})` : ''}</span></div>)}</div><p className="mt-3 text-xs text-muted-foreground">A score change alone does not prove an intervention caused improvement. Review evidence confidence, methodology version and relevant outcomes.</p></> : <p className="mt-2 text-sm text-muted-foreground">{delta.message}</p>}</Panel>}
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Quarterly cycles</h2>{cycles.length ? <div className="mt-3 space-y-3">{cycles.map(c=><div key={c.id} className="rounded-lg border p-3"><div className="font-semibold">Cycle {c.cycle_number} · {c.status}</div><p className="mt-1 text-sm text-muted-foreground">Started {new Date(c.started_at).toLocaleDateString()} · Review due {new Date(c.due_at).toLocaleDateString()}</p><p className="text-xs text-muted-foreground">Baseline score run: {c.baseline_score_run_id || 'Not linked'}</p></div>)}</div>:<p className="mt-2 text-sm text-muted-foreground">No cycle started yet. Start one after the baseline assessment has a saved score run.</p>}</Panel>
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Action register</h2>{actions.length ? <div className="mt-3 space-y-3">{actions.map(a=><div key={a.id} className="rounded-lg border p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-semibold">{a.title}</h3><p className="mt-1 text-sm text-muted-foreground">Owner: {a.owner_role || 'Not assigned'} · Status: {a.status}</p>{a.success_measure && <p className="mt-2 text-sm">Success measure: {a.success_measure}</p>}{a.consultancy_support && <p className="mt-2 text-sm">Optional specialist support: {a.consultancy_support}</p>}</div><select aria-label={`Status for ${a.title}`} value={a.status} onChange={e=>updateAction(a,e.target.value)} className="rounded-md border bg-background p-2 text-sm"><option value="NOT_STARTED">Not started</option><option value="IN_PROGRESS">In progress</option><option value="BLOCKED">Blocked</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option></select></div></div>)}</div>:<p className="mt-2 text-sm text-muted-foreground">No transformation actions have been added yet.</p>}</Panel>
++  </PageContainer>;
++}
+diff --git a/university-insights-main/src/routes/ecri.audience-reports.tsx b/university-insights-main/src/routes/ecri.audience-reports.tsx
+new file mode 100644
+index 0000000..3ae0481
+--- /dev/null
++++ b/university-insights-main/src/routes/ecri.audience-reports.tsx
+@@ -0,0 +1,44 @@
++import { createFileRoute } from '@tanstack/react-router';
++import { useState } from 'react';
++import { FileText, Users, GraduationCap, BriefcaseBusiness, Download, Globe } from 'lucide-react';
++import { PageContainer } from '@/components/ari/workspace-shell';
++import { PageHeader } from '@/components/ari/page-header';
++import { Panel } from '@/components/ari/panel';
++import { Button } from '@/components/ui/button';
++
++export const Route = createFileRoute('/ecri/audience-reports')({ component: EcriAudienceReportsPage });
++const reports = [
++  { key: 'parents', title: 'Parent Perspective', audience: 'Parents and prospective families', icon: Users, purpose: 'Learning experience, responsible AI, student support, capability development and future opportunities.' },
++  { key: 'students', title: 'Student Perspective', audience: 'Current and prospective students', icon: GraduationCap, purpose: 'Practical learning, AI literacy, critical thinking, projects, research exposure and career preparation.' },
++  { key: 'employers', title: 'Employer Perspective', audience: 'Employers, recruiters and industry partners', icon: BriefcaseBusiness, purpose: 'Applied capability, adaptability, responsible judgement, practical learning and industry collaboration.' },
++] as const;
++function sessionToken() { try { return JSON.parse(localStorage.getItem('ecri.session') || '{}').token as string | undefined; } catch { return undefined; } }
++function EcriAudienceReportsPage() {
++  const ctx = Route.useRouteContext();
++  const assessmentId = (ctx as any)?.assessmentId as string | undefined;
++  const [busy, setBusy] = useState<string | null>(null);
++  const [message, setMessage] = useState('');
++  async function openReport(audience: string, format: 'html' | 'pdf') {
++    if (!assessmentId) { setMessage('No active assessment is selected. Open an institutional assessment first.'); return; }
++    setBusy(`${audience}-${format}`); setMessage('');
++    try {
++      const token = sessionToken();
++      const response = await fetch(`${window.location.origin}/api/v1/assessments/${encodeURIComponent(assessmentId)}/audience/${audience}.${format}`, { headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}), 'x-engine': 'ecri' } });
++      if (!response.ok) throw new Error(`Report request failed (${response.status}). Please confirm that you are signed in and that the assessment is accessible.`);
++      const blob = await response.blob(); const url = URL.createObjectURL(blob);
++      if (format === 'html') {
++        window.open(url, '_blank', 'noopener,noreferrer');
++      } else {
++        const a = document.createElement('a'); a.href = url; a.download = `ECRI_${audience}_perspective.pdf`; document.body.appendChild(a); a.click(); a.remove();
++      }
++      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
++    } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not generate report.'); }
++    finally { setBusy(null); }
++  }
++  return <PageContainer width="wide"><PageHeader eyebrow="ECRI · Audience Reporting" title="Three perspectives. One ECRI assessment." lede="Generate separate, institution-specific employability and career-readiness reports for parents, students and employers. Each report uses the same ECRI assessment result and distinguishes current evidence from planned improvements." />
++    {!assessmentId && <p className="mt-5 rounded-lg border p-4 text-sm">No active assessment context was found. Open this page from an institution's assessment workspace.</p>}
++    {message && <p role="alert" className="mt-5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">{message}</p>}
++    <div className="mt-8 grid gap-5 lg:grid-cols-3">{reports.map(r => { const Icon = r.icon; return <Panel key={r.key} className="p-6"><div className="mb-4 flex size-11 items-center justify-center rounded-lg bg-teal/10 text-teal"><Icon className="size-5" /></div><h2 className="text-lg font-semibold">{r.title}</h2><p className="mt-1 text-xs text-muted-foreground">{r.audience}</p><p className="mt-4 min-h-20 text-sm leading-relaxed">{r.purpose}</p><div className="mt-5 flex flex-wrap gap-2"><Button size="sm" onClick={() => openReport(r.key, 'pdf')} disabled={!assessmentId || !!busy}><Download className="mr-2 size-4" />{busy === `${r.key}-pdf` ? 'Generating…' : 'PDF report'}</Button><Button size="sm" variant="outline" onClick={() => openReport(r.key, 'html')} disabled={!assessmentId || !!busy}><Globe className="mr-2 size-4" />HTML report</Button></div></Panel>; })}</div>
++    <Panel className="mt-6 p-5"><div className="flex items-start gap-3"><FileText className="mt-1 size-5 text-muted-foreground"/><div><h3 className="font-semibold">Reporting integrity</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">These reports are not peer rankings, accreditation decisions or guarantees of admission, employment or individual student outcomes. Institution-specific claims should be supported by evidence; future improvements must remain labelled as planned until implementation and outcomes are demonstrated.</p></div></div></Panel>
++  </PageContainer>;
++}
+diff --git a/university-insights-main/src/routes/ecri.evidence.tsx b/university-insights-main/src/routes/ecri.evidence.tsx
+index 3d3560c..59464cd 100644
+--- a/university-insights-main/src/routes/ecri.evidence.tsx
++++ b/university-insights-main/src/routes/ecri.evidence.tsx
+@@ -1,7 +1,7 @@
+ import { useRef, useState } from "react";
+ import { createFileRoute } from "@tanstack/react-router";
+ import { useQuery } from "@tanstack/react-query";
+-import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
++import { Check, FileText, Link2, Plus, Search, StickyNote, UploadCloud } from "lucide-react";
+ import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+ import { PageHeader } from "@/components/ari/page-header";
+ import { EvidenceCard } from "@/components/ari/evidence-card";
+@@ -78,6 +78,8 @@ function EcriEvidencePage() {
+   const [periodEnd, setPeriodEnd] = useState("");
+   const [file, setFile] = useState<File | null>(null);
+   const [requestIds, setRequestIds] = useState<string[]>([]);
++  const [requestSearch, setRequestSearch] = useState("");
++  const [requestDomain, setRequestDomain] = useState("all");
+   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
+   const [selected, setSelected] = useState<string | null>(null);
+   const fileInput = useRef<HTMLInputElement>(null);
+@@ -105,8 +107,16 @@ function EcriEvidencePage() {
+   const submitted = view.items.filter((i) => i.status !== "draft").length;
+   const coverage = Math.min(1, submitted / view.coreTarget.min);
+   const outstanding = view.requests.filter((r) => r.fulfilledByIds.length === 0);
++  const requestDomains = [...new Set(view.requests.map((r) => r.domainCode))].sort();
++  const filteredRequests = view.requests.filter((r) => {
++    const q = requestSearch.trim().toLowerCase();
++    const matchesText = !q || [r.label, r.requirement, r.instruction, r.whyNeeded, r.metricLink, r.domainName]
++      .some((value) => (value || "").toLowerCase().includes(q));
++    return matchesText && (requestDomain === "all" || r.domainCode === requestDomain);
++  });
++  // Persist canonical metric codes, not display-domain names, so uploaded evidence maps to the exact requests selected.
+   const proposed = [
+-    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.domainName)),
++    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.metricLink).filter((code): code is string => Boolean(code))),
+   ];
+ 
+   const reset = () => {
+@@ -163,33 +173,89 @@ function EcriEvidencePage() {
+           <Panel className="mb-8 border-emerald-100 shadow-sm">
+             <PanelHeader
+               eyebrow="What the assessment is asking for"
+-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
++              title={`${outstanding.length} of ${view.requests.length} evidence requests still open`}
+             />
++            <p className="px-4 pb-3 text-sm text-muted-foreground">
++              This is the complete evidence-request list for this assessment version. Review and prepare the applicable items here; the system should not defer an original evidence requirement to a later stage. One suitable artifact may support multiple metrics when the mapping is relevant.
++            </p>
++            {view.coverageAudit && (
++              <div className="mx-4 mb-4 grid gap-2 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:grid-cols-3">
++                <div><span className="block text-muted-foreground">Canonical metrics</span><strong>{view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Metrics linked to questions</span><strong>{view.coverageAudit.metricsWithQuestionMapping} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Explicit evidence mappings</span><strong>{view.coverageAudit.metricsWithExplicitEvidenceRequirement} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                {view.coverageAudit.generatedFallbackRequests > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    {view.coverageAudit.generatedFallbackRequests} metric-specific fallback request(s) were added because the evidence library has no explicit request for those metrics. Review these during methodology QA; fallback wording is a safety net, not a substitute for expert-approved evidence guidance.
++                  </p>
++                )}
++                {view.coverageAudit.metricsMissingQuestionMapping.length > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    Questionnaire mapping review required for: {view.coverageAudit.metricsMissingQuestionMapping.join(", ")}.
++                  </p>
++                )}
++              </div>
++            )}
++            <div className="grid gap-3 px-4 pb-4 md:grid-cols-[minmax(0,1fr)_12rem]">
++              <label className="flex items-center gap-2 rounded-md border border-input bg-background px-3">
++                <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
++                <input
++                  type="search"
++                  value={requestSearch}
++                  onChange={(event) => setRequestSearch(event.target.value)}
++                  placeholder="Search evidence, requirement or metric…"
++                  aria-label="Search all evidence requests"
++                  className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
++                />
++              </label>
++              <select
++                value={requestDomain}
++                onChange={(event) => setRequestDomain(event.target.value)}
++                aria-label="Filter evidence requests by domain"
++                className="h-10 rounded-md border border-input bg-background px-3 text-sm"
++              >
++                <option value="all">All domains</option>
++                {requestDomains.map((domain) => <option key={domain} value={domain}>{domain}</option>)}
++              </select>
++            </div>
++            <div className="px-4 pb-3 text-xs text-muted-foreground" aria-live="polite">
++              Showing {filteredRequests.length} of {view.requests.length} requests · {view.requests.length - outstanding.length} already linked to evidence
++            </div>
+             <ul className="divide-y divide-border">
+-              {view.requests.map((r) => {
++              {filteredRequests.map((r) => {
+                 const done = r.fulfilledByIds.length > 0;
++                const selectedForEvidence = requestIds.includes(r.id);
++                const marked = done || selectedForEvidence;
+                 const isExpanded = expandedReqId === r.id;
+ 
+                 return (
+-                  <li key={r.id} className="p-4 transition-colors hover:bg-muted/10">
++                  <li key={r.id} role="button" tabIndex={0} aria-expanded={isExpanded} onClick={() => setExpandedReqId(isExpanded ? null : r.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setExpandedReqId(isExpanded ? null : r.id); } }} className="cursor-pointer p-4 transition-colors hover:bg-muted/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40">
+                     <div className="flex items-start gap-3">
+                       <span
+                         className={cn(
+                           "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
+-                          done ? "border-emerald-600 bg-emerald-600 text-white" : "border-border",
++                          marked ? "border-emerald-600 bg-emerald-600 text-white" : "border-border bg-background",
+                         )}
++                        aria-hidden="true"
+                       >
+-                        {done && <Check className="size-3" strokeWidth={3} />}
++                        {marked && <Check className="size-3" strokeWidth={3} />}
+                       </span>
+                       <div className="min-w-0 flex-1">
+                         <div className="flex flex-wrap items-center justify-between gap-2">
+-                          <span className="block text-sm font-semibold text-foreground">
+-                            {r.label}
+-                          </span>
+-                          <div className="flex items-center gap-2">
++                          <div className="flex flex-wrap items-center gap-2">
+                             <button
+                               type="button"
++                              className="block text-left text-sm font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
++                              aria-expanded={isExpanded}
+                               onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
++                            >
++                              {r.label}
++                            </button>
++                            {r.generatedForCoverage && <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">Coverage fallback — review</span>}
++                          </div>
++                          <div className="flex items-center gap-2">
++                            <button
++                              type="button"
++                              onClick={(event) => { event.stopPropagation(); setExpandedReqId(isExpanded ? null : r.id); }}
+                               className="text-xs text-muted-foreground hover:text-foreground underline"
+                             >
+                               {isExpanded ? "Hide Guidance" : "Document Guidance"}
+@@ -197,12 +263,11 @@ function EcriEvidencePage() {
+                             {!done && (
+                               <button
+                                 type="button"
+-                                onClick={() =>
+-                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
+-                                }
+-                                className="cursor-pointer rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
++                                onClick={(event) => { event.stopPropagation(); setRequestIds((s) => (s.includes(r.id) ? s.filter((id) => id !== r.id) : [...s, r.id])); }}
++                                aria-pressed={selectedForEvidence}
++                                className={cn("cursor-pointer rounded px-2 py-0.5 text-xs font-semibold transition-colors", selectedForEvidence ? "bg-emerald-700 text-white hover:bg-emerald-800" : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100")}
+                               >
+-                                Provide Artifact
++                                {selectedForEvidence ? "✓ Selected" : "Provide Artifact"}
+                               </button>
+                             )}
+                           </div>
+@@ -210,9 +275,16 @@ function EcriEvidencePage() {
+                         <p className="mt-0.5 text-xs text-muted-foreground">
+                           {r.domainCode} · {r.quantity} · {r.requirement}
+                         </p>
++                        {selectedForEvidence && !done && (
++                          <p className="mt-1 text-xs font-medium text-emerald-700" role="status">
++                            Selected for the evidence item you are preparing — not yet marked fulfilled.
++                          </p>
++                        )}
+ 
+                         {isExpanded && (
+                           <div className="mt-3 space-y-2.5 rounded-lg border border-emerald-100 bg-emerald-50/40 p-3.5 text-xs text-foreground/90">
++                            <div><span className="font-semibold text-emerald-900 block">What to provide:</span><span className="text-muted-foreground">{r.instruction || r.requirement}. Use the most recent record that matches the request; include its approval or reporting date and the unit/programme/people covered where relevant.</span></div>
++                            <div><span className="font-semibold text-emerald-900 block">What it must demonstrate:</span><span className="text-muted-foreground">{r.whyNeeded || `Evidence that directly supports the capability described by “${r.label}”. The reviewer will check relevance, period, scope and whether the record demonstrates actual practice rather than intention alone.`}</span></div>
+                             {r.whyNeeded && (
+                               <div>
+                                 <span className="font-semibold text-emerald-900 block">
+@@ -257,9 +329,7 @@ function EcriEvidencePage() {
+                                 "Redact personally identifiable student/staff details or commercially sensitive fee rates prior to submission."}
+                             </div>
+                             <div className="text-[11px] text-muted-foreground">
+-                              <strong>If unavailable:</strong> If your university does not produce
+-                              this standalone document, upload an explanatory note or advisory
+-                              committee memo detailing your institution's equivalent workflow.
++                              <strong>If unavailable:</strong> Do not upload an unrelated document as a substitute. Explain why this record is unavailable. If another record may demonstrate the same capability, identify the relationship for review; it will not automatically be treated as equivalent evidence.
+                             </div>
+                           </div>
+                         )}
+@@ -268,6 +338,11 @@ function EcriEvidencePage() {
+                   </li>
+                 );
+               })}
++              {filteredRequests.length === 0 && (
++                <li className="px-4 py-8 text-center text-sm text-muted-foreground">
++                  No evidence requests match these filters. Clear the search or choose All domains.
++                </li>
++              )}
+             </ul>
+           </Panel>
+ 
+diff --git a/university-insights-main/src/routes/ecri.orientation.tsx b/university-insights-main/src/routes/ecri.orientation.tsx
+index beb4dfb..0ee89be 100644
+--- a/university-insights-main/src/routes/ecri.orientation.tsx
++++ b/university-insights-main/src/routes/ecri.orientation.tsx
+@@ -19,11 +19,11 @@ export const Route = createFileRoute("/ecri/orientation")({
+   pendingComponent: () => <PagePending />,
+   head: () => ({
+     meta: [
+-      { title: "ECRI Orientation — Employability Methodology Scope" },
++      { title: "ECRI Orientation — Assessment, Evidence & Transformation" },
+       {
+         name: "description",
+         content:
+-          "Overview of ECRI 11 dimensions, employer integration metrics, and accreditation calibration.",
++          "How to answer the ECRI assessment, prepare relevant evidence, interpret maturity and confidence, and use results for quarterly transformation.",
+       },
+     ],
+   }),
+@@ -57,6 +57,34 @@ function EcriOrientationPage() {
+         }
+       />
+ 
++      <div className="mt-6 grid gap-4 md:grid-cols-3">
++        <Panel className="p-5 border-emerald-100 shadow-sm">
++          <h3 className="font-semibold text-foreground">What is being assessed?</h3>
++          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
++            ECRI looks at the institution’s current ability to prepare students for work: employer input,
++            curriculum and skills alignment, work-integrated learning, career support and verified outcomes.
++            Answer for practices currently operating, not only plans or policies.
++          </p>
++        </Panel>
++        <Panel className="p-5 border-emerald-100 shadow-sm">
++          <h3 className="font-semibold text-foreground">What evidence should I provide?</h3>
++          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
++            Open each evidence request for its guidance. Prefer dated, relevant records that show scope,
++            actual implementation and outcomes—such as approved curriculum changes, internship logs,
++            employer feedback and placement datasets. If a record is unavailable, explain the limitation;
++            do not substitute an unrelated document.
++          </p>
++        </Panel>
++        <Panel className="p-5 border-emerald-100 shadow-sm">
++          <h3 className="font-semibold text-foreground">What happens after assessment?</h3>
++          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
++            The results identify strengths, gaps and improvement priorities. The transformation tracker can
++            record owners, success measures and quarterly reviews against a saved baseline. Uploading a
++            document alone does not prove employability outcomes have improved.
++          </p>
++        </Panel>
++      </div>
++
+       {/* Scope Architecture Cards */}
+       <div className="mt-10 grid gap-6 md:grid-cols-3">
+         <Panel className="p-6 border-emerald-100 shadow-sm">
+diff --git a/university-insights-main/src/routes/ecri.sample.reports.tsx b/university-insights-main/src/routes/ecri.sample.reports.tsx
+index 1cdb9a0..0e42600 100644
+--- a/university-insights-main/src/routes/ecri.sample.reports.tsx
++++ b/university-insights-main/src/routes/ecri.sample.reports.tsx
+@@ -92,6 +92,14 @@ function EcriSampleReportsView() {
+         </p>
+       </div>
+ 
++      <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-2">
++        <h2 className="text-lg font-semibold text-foreground">Transformation and quarterly continuity</h2>
++        <p className="text-sm text-muted-foreground">Use the active ECRI workspace to manage 90-day actions, accountable owners, optional specialist support and reassessment cycles.</p>
++        <div className="flex flex-wrap gap-3">
++          <Link to="/ecri/audience-reports" className="inline-flex items-center rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800">Open Parent, Student & Employer Reports</Link>
++          <Link to="/ecri/transformation" className="inline-flex items-center rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white">Open ECRI Transformation Tracker</Link>
++        </div>
++      </div>
+       {/* Reports Grid */}
+       <div className="space-y-4">
+         {reportCards.map((r, idx) => (
+diff --git a/university-insights-main/src/routes/ecri.transformation.tsx b/university-insights-main/src/routes/ecri.transformation.tsx
+new file mode 100644
+index 0000000..88130da
+--- /dev/null
++++ b/university-insights-main/src/routes/ecri.transformation.tsx
+@@ -0,0 +1,32 @@
++import { createFileRoute } from '@tanstack/react-router';
++import { useEffect, useState } from 'react';
++import { CalendarClock, CheckCircle2, CirclePlus, Route as RouteIcon } from 'lucide-react';
++import { PageContainer } from '@/components/ari/workspace-shell';
++import { PageHeader } from '@/components/ari/page-header';
++import { Panel } from '@/components/ari/panel';
++import { Button } from '@/components/ui/button';
++
++export const Route = createFileRoute('/ecri/transformation')({ component: IarTransformationPage });
++type Cycle = { id: string; cycle_number: number; started_at: string; due_at: string; status: string; baseline_score_run_id?: string };
++type Action = { id: string; title: string; rationale?: string; owner_role?: string; due_date?: string; success_measure?: string; consultancy_support?: string; status: string; progress_note?: string };
++function getToken() { try { return JSON.parse(localStorage.getItem('ecri.session') || '{}').token as string | undefined; } catch { return undefined; } }
++function IarTransformationPage() {
++  const ctx = Route.useRouteContext(); const assessmentId = (ctx as any)?.assessmentId as string | undefined;
++  const [cycles, setCycles] = useState<Cycle[]>([]); const [actions, setActions] = useState<Action[]>([]); const [delta, setDelta] = useState<any>(null); const [title, setTitle] = useState(''); const [owner, setOwner] = useState(''); const [measure, setMeasure] = useState(''); const [consultancy, setConsultancy] = useState(''); const [busy, setBusy] = useState(false); const [message, setMessage] = useState('');
++  async function api(path: string, method = 'GET', body?: unknown) { const token = getToken(); const r = await fetch(`${window.location.origin}/api/v1${path}`, { method, headers: { 'content-type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}), 'x-engine': 'ecri' }, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) }); const data = await r.json().catch(() => ({})); if (!r.ok) throw new Error(data.error || `Request failed (${r.status})`); return data; }
++  async function load() { if (!assessmentId) return; try { const data = await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/cycles`); setCycles(data.cycles || []); setActions(data.actions || []); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not load transformation tracker.'); } }
++  useEffect(() => { void load(); }, [assessmentId]);
++  async function loadDelta() { if (!assessmentId) return; try { setDelta(await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/delta`)); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not calculate transformation delta.'); } }
++  async function openRoadmap() { if (!assessmentId) return; try { const token=getToken(); const r=await fetch(`${window.location.origin}/api/v1/assessments/${encodeURIComponent(assessmentId)}/transformation/roadmap.html`, {headers:{...(token?{Authorization:`Bearer ${token}`} : {}),'x-engine':'arui'}}); if(!r.ok) throw new Error(`Roadmap request failed (${r.status})`); const blob=await r.blob(); const url=URL.createObjectURL(blob); window.open(url,'_blank','noopener,noreferrer'); window.setTimeout(()=>URL.revokeObjectURL(url),60000); } catch(e) { setMessage(e instanceof Error?e.message:'Could not open roadmap.'); } }
++  async function startCycle() { setBusy(true); setMessage(''); try { await api(`/assessments/${encodeURIComponent(assessmentId!)}/transformation/cycles`, 'POST', { notes: 'Quarterly transformation review. Establish actions and evidence targets for the next 90 days.' }); await load(); setMessage('Quarterly cycle started. The latest available score run is frozen as the baseline reference.'); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not start cycle.'); } finally { setBusy(false); } }
++  async function addAction(e: import("react").FormEvent) { e.preventDefault(); if (!assessmentId || !title.trim()) return; setBusy(true); setMessage(''); try { await api(`/assessments/${encodeURIComponent(assessmentId)}/transformation/actions`, 'POST', { cycleId: cycles[0]?.id, title, ownerRole: owner, successMeasure: measure, consultancySupport: consultancy }); setTitle(''); setOwner(''); setMeasure(''); setConsultancy(''); await load(); setMessage('Transformation action saved.'); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not save action.'); } finally { setBusy(false); } }
++  async function updateAction(action: Action, status: string) { try { await api(`/assessments/${encodeURIComponent(assessmentId!)}/transformation/actions/${action.id}`, 'PATCH', { status }); await load(); } catch (e) { setMessage(e instanceof Error ? e.message : 'Could not update action.'); } }
++  return <PageContainer width="wide"><PageHeader eyebrow="ECRI · Continuous Transformation" title="From assessment to measurable change" lede="Start a 90-day improvement cycle, assign ownership, define success measures and record where specialist support may accelerate implementation. Each cycle references a frozen baseline; it does not overwrite earlier assessment runs." />
++    {message && <p role="status" className="mt-5 rounded-lg border p-3 text-sm">{message}</p>}
++    <div className="mt-7 grid gap-4 md:grid-cols-3"><Panel className="p-5"><CalendarClock className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Quarterly review</h2><p className="mt-2 text-sm text-muted-foreground">Next review date is scheduled three months after the cycle starts.</p><div className="mt-4 flex flex-wrap gap-2"><Button onClick={startCycle} disabled={!assessmentId || busy}>Start 90-day cycle</Button><Button variant="outline" onClick={openRoadmap} disabled={!assessmentId || busy}>Open live roadmap</Button><Button variant="outline" onClick={loadDelta} disabled={!assessmentId || busy}>Compare latest runs</Button></div></Panel><Panel className="p-5"><RouteIcon className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Transformation roadmap</h2><p className="mt-2 text-sm text-muted-foreground">Prioritise gaps, define actions, owners, due dates and measurable evidence.</p><p className="mt-3 text-xs text-muted-foreground">Roadmap actions are plans, not claims of completed improvement.</p></Panel><Panel className="p-5"><CheckCircle2 className="mb-3 size-5 text-teal"/><h2 className="font-semibold">Consultancy pathway</h2><p className="mt-2 text-sm text-muted-foreground">Where specialist support is useful, record the need and intended deliverable. Engagement remains optional.</p></Panel></div>
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Add a transformation action</h2><form className="mt-4 grid gap-3 md:grid-cols-2" onSubmit={addAction}><label className="text-sm">Action title<input required minLength={4} value={title} onChange={e=>setTitle(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="e.g. Establish a faculty AI capability baseline"/></label><label className="text-sm">Accountable role<input value={owner} onChange={e=>setOwner(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="e.g. Dean / HR / IQAC"/></label><label className="text-sm">Success measure<input value={measure} onChange={e=>setMeasure(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="What measurable result will prove progress?"/></label><label className="text-sm">Optional specialist support<input value={consultancy} onChange={e=>setConsultancy(e.target.value)} className="mt-1 w-full rounded-md border bg-background p-2" placeholder="Expertise or deliverable that may be needed"/></label><div className="md:col-span-2"><Button type="submit" disabled={!assessmentId || busy}><CirclePlus className="mr-2 size-4"/>Save action</Button></div></form></Panel>
++    {delta && <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Transformation delta</h2>{delta.available ? <><p className="mt-2 text-sm">Score run {delta.previousRun.runNumber} → {delta.currentRun.runNumber} · Overall change: {delta.overallDelta === null ? 'not available' : `${delta.overallDelta > 0 ? '+' : ''}${delta.overallDelta}`}</p><p className="mt-1 text-xs text-muted-foreground">Previous: {new Date(delta.previousRun.createdAt).toLocaleDateString()} · Current: {new Date(delta.currentRun.createdAt).toLocaleDateString()}</p><div className="mt-3 space-y-2">{(delta.domainDelta || []).map((d: any) => <div key={d.code} className="flex flex-wrap justify-between gap-2 rounded border p-2 text-sm"><span>{d.code} · {d.name}</span><span>{d.before ?? '—'} → {d.after ?? '—'} {d.delta !== null ? `(${d.delta > 0 ? '+' : ''}${d.delta})` : ''}</span></div>)}</div><p className="mt-3 text-xs text-muted-foreground">A score change alone does not prove an intervention caused improvement. Review evidence confidence, methodology version and relevant outcomes.</p></> : <p className="mt-2 text-sm text-muted-foreground">{delta.message}</p>}</Panel>}
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Quarterly cycles</h2>{cycles.length ? <div className="mt-3 space-y-3">{cycles.map(c=><div key={c.id} className="rounded-lg border p-3"><div className="font-semibold">Cycle {c.cycle_number} · {c.status}</div><p className="mt-1 text-sm text-muted-foreground">Started {new Date(c.started_at).toLocaleDateString()} · Review due {new Date(c.due_at).toLocaleDateString()}</p><p className="text-xs text-muted-foreground">Baseline score run: {c.baseline_score_run_id || 'Not linked'}</p></div>)}</div>:<p className="mt-2 text-sm text-muted-foreground">No cycle started yet. Start one after the baseline assessment has a saved score run.</p>}</Panel>
++    <Panel className="mt-6 p-5"><h2 className="text-lg font-semibold">Action register</h2>{actions.length ? <div className="mt-3 space-y-3">{actions.map(a=><div key={a.id} className="rounded-lg border p-4"><div className="flex flex-wrap items-start justify-between gap-3"><div><h3 className="font-semibold">{a.title}</h3><p className="mt-1 text-sm text-muted-foreground">Owner: {a.owner_role || 'Not assigned'} · Status: {a.status}</p>{a.success_measure && <p className="mt-2 text-sm">Success measure: {a.success_measure}</p>}{a.consultancy_support && <p className="mt-2 text-sm">Optional specialist support: {a.consultancy_support}</p>}</div><select aria-label={`Status for ${a.title}`} value={a.status} onChange={e=>updateAction(a,e.target.value)} className="rounded-md border bg-background p-2 text-sm"><option value="NOT_STARTED">Not started</option><option value="IN_PROGRESS">In progress</option><option value="BLOCKED">Blocked</option><option value="COMPLETED">Completed</option><option value="CANCELLED">Cancelled</option></select></div></div>)}</div>:<p className="mt-2 text-sm text-muted-foreground">No transformation actions have been added yet.</p>}</Panel>
++  </PageContainer>;
++}

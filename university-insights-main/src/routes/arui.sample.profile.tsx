@@ -170,7 +170,7 @@ function AruiSamplePublicProfileView() {
             </p>
             <p className="leading-relaxed">
               This institutional baseline was evaluated against the{" "}
-              <strong>ARUI v4.2 Methodology</strong> with AI-assisted evidence analysis and
+              <strong>IAR Index methodology Methodology</strong> with AI-assisted evidence analysis and
               deterministic scoring. All capability claims above Level 2 have been corroborated with
               audited institutional artifacts under strict anti-gaming governance protocols.
             </p>

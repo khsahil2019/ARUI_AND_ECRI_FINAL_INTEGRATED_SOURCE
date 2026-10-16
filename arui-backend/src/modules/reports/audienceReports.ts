@@ -1,0 +1,141 @@
+import PDFDocument from 'pdfkit';
+
+export type AudienceKey = 'parents' | 'students' | 'employers';
+
+const AUDIENCES: Record<AudienceKey, { title: string; subtitle: string; questions: string[]; lens: string; actions: string[] }> = {
+  parents: {
+    title: 'Parent Perspective Report',
+    subtitle: 'What the institution’s current capabilities mean for families',
+    questions: ['What is the institution currently doing well?', 'Which capability gaps may affect the student experience?', 'What improvements are planned, and how will progress be demonstrated?'],
+    lens: 'Interpret the findings through learning quality, responsible use of AI, student support, capability development, safety and future opportunities. Do not interpret the index as a guarantee of an individual student’s outcome or admission prospects.',
+    actions: ['Review the institution’s published strengths and clearly stated improvement priorities.', 'Look for dated progress updates and evidence of completed changes.', 'Ask the institution how planned changes will be experienced by students and families.'],
+  },
+  students: {
+    title: 'Student Perspective Report',
+    subtitle: 'What the findings mean for learning, skills and future readiness',
+    questions: ['What opportunities are available to students today?', 'Which skills and learning experiences are being strengthened?', 'How can students participate in the transformation?'],
+    lens: 'Interpret the findings through practical learning, AI literacy, critical thinking, responsible decision-making, projects, research exposure, career preparation and student agency. Clearly separate opportunities already operating from planned initiatives.',
+    actions: ['Identify current programmes and practical opportunities available to you.', 'Participate in relevant feedback, skills-baseline and improvement activities.', 'Review future updates for demonstrated outcomes rather than announcements alone.'],
+  },
+  employers: {
+    title: 'Employer Perspective Report',
+    subtitle: 'What institutional capabilities may mean for future talent and collaboration',
+    questions: ['Which capabilities is the institution developing?', 'What evidence exists of practical learning and student outcomes?', 'Where could employers collaborate on projects, internships or curriculum?'],
+    lens: 'Interpret the findings through applied AI capability, critical thinking, adaptability, responsible judgement, practical learning, industry engagement and work-readiness initiatives. An institutional index is not proof that every graduate possesses a particular skill; programme-level and student-outcome evidence should support talent claims.',
+    actions: ['Review demonstrated outcomes and distinguish them from planned programmes.', 'Explore clearly scoped projects, internships, curriculum input or capability assessments.', 'Agree on measurable outcomes and review them with the institution over time.'],
+  },
+};
+
+const ECRI_AUDIENCES: Record<AudienceKey, { title: string; subtitle: string; questions: string[]; lens: string; actions: string[] }> = {
+  parents: {
+    title: 'Parent Perspective Report',
+    subtitle: 'What the institution’s career-readiness capabilities mean for students and families',
+    questions: ['What learning and career-preparation opportunities are operating today?', 'Where are student support or work-readiness capabilities being strengthened?', 'How will the institution show progress and outcomes?'],
+    lens: 'Interpret findings through practical learning, student support, skills development, work-integrated learning, career guidance and verified graduate outcomes. Institutional results do not guarantee an individual student’s placement or career outcome.',
+    actions: ['Ask which work-readiness and career-support opportunities are currently available.', 'Review dated evidence of implementation and student participation.', 'Look for measured outcomes and clearly identified improvement plans.'],
+  },
+  students: {
+    title: 'Student Perspective Report',
+    subtitle: 'What the findings mean for skills, practical experience and career preparation',
+    questions: ['Which skills and experiences can students access now?', 'How can students participate in work-integrated learning and career support?', 'What outcomes are being measured and improved?'],
+    lens: 'Interpret findings through curriculum relevance, practical projects, internships and work-integrated learning, career guidance, digital workplace skills, professional behaviours and graduate outcomes. Separate opportunities already operating from those only planned.',
+    actions: ['Identify current internships, projects, career services and skills-development opportunities.', 'Participate in feedback and skills-baseline activities where offered.', 'Check future progress updates for participation and outcome evidence, not announcements alone.'],
+  },
+  employers: {
+    title: 'Employer Perspective Report',
+    subtitle: 'What institutional capabilities mean for talent development and industry collaboration',
+    questions: ['How does the institution gather and act on employer demand?', 'What evidence demonstrates applied learning and work readiness?', 'Where can employers collaborate on curriculum, projects or internships?'],
+    lens: 'Interpret findings through employer engagement, curriculum co-design, work-integrated learning, applied skills, professional readiness and verified career outcomes. An institutional index is not proof that every graduate has a particular competency; programme-level and student-level evidence should support specific talent claims.',
+    actions: ['Review evidence of implemented curriculum input, projects, internships and student work.', 'Identify a scoped collaboration with named owners and measurable outcomes.', 'Agree how outcomes will be tracked and reviewed with the institution.'],
+  },
+};
+
+const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+const list = (items: unknown[]) => items.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>No findings have been recorded for this section yet.</p>';
+
+function audienceContent(payload: any, audience: AudienceKey) {
+  const isEcri = payload?.report?.productCode === 'ecri';
+  const config = (isEcri ? ECRI_AUDIENCES : AUDIENCES)[audience];
+  const institution = payload?.institution?.name || 'Institution';
+  const domains = Array.isArray(payload?.domains) ? payload.domains : [];
+  const assessed = domains.filter((d: any) => d.assessed);
+  const strengths = Array.isArray(payload?.strengths) ? payload.strengths : [];
+  const vulnerabilities = Array.isArray(payload?.vulnerabilities) ? payload.vulnerabilities : [];
+  const actions = Array.isArray(payload?.priorities?.immediateActions) ? payload.priorities.immediateActions : [];
+  const gaps = domains.filter((d: any) => Number(d.transformationDistance || 0) > 0).sort((a: any, b: any) => Number(b.transformationDistance || 0) - Number(a.transformationDistance || 0));
+  const score = payload?.executiveSummary?.overallIndex;
+  return { config, institution, domains, assessed, strengths, vulnerabilities, actions, gaps, score, isEcri };
+}
+
+export function generateAudienceReportHtml(payload: any, audience: AudienceKey): string {
+  const d = audienceContent(payload, audience);
+  const scoreLabel = d.score === null || d.score === undefined ? 'Not reported for this assessment scope' : `${esc(d.score)} (institutional index; not a ranking)`;
+  const domainCards = d.assessed.map((x: any) => `<article class="domain"><h3>${esc(x.code)} · ${esc(x.name)}</h3><p>${x.domainScore === null || x.domainScore === undefined ? 'Score not reported' : `Current capability indicator: ${esc(x.domainScore)}`}</p><p>${x.transformationDistance > 0 ? `Improvement priority: current maturity is ${esc(x.transformationDistance)} level(s) below the context-calibrated target.` : 'No positive maturity gap is recorded in the current assessment.'}</p></article>`).join('');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.config.title)} — ${esc(d.institution)}</title><meta name="description" content="Institution-specific ${esc(d.config.title)} generated from the canonical assessment result."><style>:root{font-family:Inter,Arial,sans-serif;color:#172b3a;background:#f5f7f8}*{box-sizing:border-box}body{margin:0}.hero{background:#10364b;color:white;padding:42px max(24px,calc((100vw - 1080px)/2))}.hero .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:#a7d9d0;font-weight:700}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:14px 0}.hero p{max-width:780px;line-height:1.65;color:#e2edf0}.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}.score{display:inline-block;background:#e4f4ef;color:#145b4c;border-radius:12px;padding:14px 18px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card,.domain{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin:14px 0}.card h2,.domain h3{margin-top:0}.card p,.domain p,li{line-height:1.65}.muted{color:#526774}.notice{border-left:4px solid #d39b39;background:#fff7e7;padding:16px 18px;border-radius:6px;line-height:1.6}.foot{border-top:1px solid #dce4e8;margin-top:32px;padding-top:16px;font-size:12px;color:#526774}h2{margin-top:34px}a{color:#145b72}@media print{body{background:white}.hero{padding:28px}.wrap{padding:20px}.card,.domain{break-inside:avoid}}</style></head><body><header class="hero"><div class="eyebrow">${d.isEcri ? 'ECRI · Employability & Career Readiness' : 'IAR Index · Institutional AI Resilience'} · Audience Report</div><h1>${esc(d.config.title)}</h1><p>${esc(d.config.subtitle)}</p><p><strong>Institution:</strong> ${esc(d.institution)} &nbsp; · &nbsp; <strong>Assessment:</strong> ${esc(payload?.assessment?.cycle || 'Current assessment')}</p></header><main class="wrap"><div class="score">${d.isEcri ? 'ECRI Index' : 'IAR Index'}: ${scoreLabel}</div><p class="muted">Coverage: ${d.assessed.length} of ${d.domains.length || 11} dimensions currently assessed. Findings below are generated from this institution’s available assessment result, not a peer comparison.</p><section class="card"><h2>How to interpret this report</h2><p>${esc(d.config.lens)}</p><p class="muted">This is a developmental interpretation, not an accreditation, certification, guarantee of employment, guarantee of admission growth or prediction of individual outcomes. Unassessed areas must not be read as evidence of strength or weakness.</p></section><section><h2>Questions this report should answer</h2>${list(d.config.questions)}</section><div class="grid"><section class="card"><h2>Current strengths</h2>${list(d.strengths)}</section><section class="card"><h2>Areas requiring attention</h2>${list(d.vulnerabilities)}</section></div><section><h2>Institution-specific capability picture</h2>${domainCards || '<p>No assessed dimensions are available yet. Complete the assessment before interpreting the institutional profile.</p>'}</section><section><h2>Transformation priorities</h2>${list(d.gaps.map((g: any) => `${g.code} ${g.name}: close the recorded ${g.transformationDistance}-level maturity gap through defined interventions and measurable evidence.`).concat(d.actions))}</section><section class="card"><h2>Practical next steps for this audience</h2>${list(d.config.actions)}</section><section class="notice"><strong>How to read planned improvements:</strong> a roadmap describes intended actions, not completed achievements. Progress should be reported only when the institution can show implementation evidence and relevant outcomes. Any projected admission, employment or student-success impact must be labelled as a scenario with assumptions, then checked against actual results.</section><footer class="foot">Generated from the canonical institutional assessment result. Evidence confidence is distinct from capability. This report is institution-specific and non-comparative. Generated ${esc(new Date().toISOString().slice(0,10))}.</footer></main></body></html>`;
+}
+
+export function generateAudienceReportPdf(payload: any, audience: AudienceKey, res: any) {
+  const d = audienceContent(payload, audience);
+  const doc = new PDFDocument({ size: 'A4', margins: { top: 52, bottom: 52, left: 52, right: 52 }, bufferPages: true });
+  doc.pipe(res);
+  doc.fontSize(10).fillColor('#23766b').text(`${d.isEcri ? 'ECRI · EMPLOYABILITY & CAREER READINESS' : 'INSTITUTIONAL AI RESILIENCE INDEX'} · AUDIENCE REPORT`, { characterSpacing: 1.2 });
+  doc.moveDown(1.5).fontSize(25).fillColor('#10364b').text(d.config.title);
+  doc.moveDown(.5).fontSize(13).fillColor('#344e5c').text(d.config.subtitle);
+  doc.moveDown().fontSize(11).fillColor('#172b3a').text(`Institution: ${d.institution}`);
+  doc.text(`Assessment cycle: ${payload?.assessment?.cycle || 'Current assessment'}`);
+  doc.text(`${d.isEcri ? 'ECRI Index' : 'IAR Index'}: ${d.score === null || d.score === undefined ? 'Not reported for this scope' : `${d.score} (not a ranking)`}`);
+  doc.moveDown().fontSize(15).fillColor('#10364b').text('How to interpret this report');
+  doc.moveDown(.4).fontSize(10).fillColor('#172b3a').text(d.config.lens, { lineGap: 4 });
+  const sections: [string, string[]][] = [
+    ['Questions this report should answer', d.config.questions],
+    ['Current strengths', d.strengths],
+    ['Areas requiring attention', d.vulnerabilities],
+    ['Transformation priorities', d.gaps.map((g: any) => `${g.code} ${g.name}: address the recorded ${g.transformationDistance}-level maturity gap.`).concat(d.actions)],
+    ['Practical next steps', d.config.actions],
+  ];
+  for (const [title, items] of sections) {
+    doc.moveDown().fontSize(15).fillColor('#10364b').text(title);
+    doc.moveDown(.3).fontSize(10).fillColor('#172b3a');
+    for (const item of (items.length ? items : ['No findings recorded in this section yet.'])) doc.text(`• ${String(item)}`, { indent: 12, lineGap: 3 });
+  }
+  doc.moveDown().fontSize(9).fillColor('#526774').text('Developmental and non-comparative report. This is not accreditation or certification. Planned changes are not completed achievements; projected admission, employment and student outcomes are not guaranteed. Unassessed areas must not be interpreted as strengths or weaknesses.', { lineGap: 3 });
+  doc.end();
+}
+
+export function generateTransformationRoadmapHtml(payload: any): string {
+  const isEcri = payload?.report?.productCode === 'ecri';
+  const brand = isEcri ? 'ECRI' : 'IAR Index';
+  const institution = payload?.institution?.name || 'Institution';
+  const gaps = (Array.isArray(payload?.gapAnalysis) ? payload.gapAnalysis : []).filter((g: any) => Number(g.gap || 0) > 0).sort((a: any, b: any) => Number(b.gap || 0) - Number(a.gap || 0));
+  const rows = gaps.map((g: any, i: number) => {
+    const urgency = Number(g.gap) >= 2 ? 'Critical' : 'High';
+    return `<article class="action"><span class="priority">${urgency} priority · ${esc(g.domainCode)}</span><h3>${esc(g.domainName)}</h3><p><strong>Observed gap:</strong> ${esc(g.gap)} maturity level(s) below the context-calibrated target.</p><p><strong>Recommended intervention:</strong> ${esc(g.recommendedAction || `Define and implement a targeted improvement for ${g.domainName}.`)}</p><p><strong>Accountable role:</strong> Institutional leadership to assign an accountable dean/director or functional owner.</p><p><strong>Success measure:</strong> Record a baseline now; define a measurable target, coverage denominator and evidence source before the action starts.</p><p><strong>Potential specialist support:</strong> Where internal capacity is limited, consider optional support for capability baseline design, process design, faculty development, implementation planning or outcome measurement. Scope and cost should be agreed separately.</p><p><strong>Review:</strong> Check action status and supporting evidence at the next 90-day review.</p></article>`;
+  }).join('');
+  const immediate = Array.isArray(payload?.priorities?.immediateActions) ? payload.priorities.immediateActions : [];
+  const medium = Array.isArray(payload?.priorities?.mediumTermActions) ? payload.priorities.mediumTermActions : [];
+  const strategic = Array.isArray(payload?.priorities?.strategicActions) ? payload.priorities.strategicActions : [];
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${brand} Transformation Roadmap — ${esc(institution)}</title><style>body{margin:0;background:#f4f7f8;color:#173042;font:16px/1.6 Arial,sans-serif}.hero{background:#10364b;color:#fff;padding:36px max(20px,calc((100vw - 1000px)/2))}.wrap{max-width:1000px;margin:auto;padding:24px 18px 60px}.hero h1{font-size:34px;line-height:1.15}.hero p{color:#e0ecef}.panel,.action{background:#fff;border:1px solid #d9e3e7;border-radius:12px;padding:20px;margin:16px 0}.action h3{margin:8px 0}.priority{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#8b4d12;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.grid .panel{margin:0}.note{background:#fff7e7;border-left:4px solid #d39b39;padding:16px}.muted{color:#526774}@media print{body{background:white}.hero{padding:24px}.action,.panel{break-inside:avoid}}</style></head><body><header class="hero"><div>${brand} · Transformation Roadmap</div><h1>From capability gaps to a measurable transformation programme</h1><p>${esc(institution)} · ${esc(payload?.assessment?.cycle || 'Current assessment')} · Quarterly review cadence</p><p>Scope: ${esc(payload?.report?.assessedDomainsCount ?? 0)} of 11 dimensions assessed. Roadmap recommendations are prioritised using the current canonical assessment payload.</p></header><main class="wrap"><section class="panel"><h2>How to use this roadmap</h2><p>Assign an accountable owner and target date to each action. Define the baseline, intended result, coverage denominator and evidence source before implementation. Review progress every 90 days. Do not report a planned action as a completed outcome.</p><p class="muted">Consultancy is optional. Where useful, specialist support may be scoped around the specific capability gap, implementation deliverable and success measure.</p></section><div class="grid"><section class="panel"><h2>First 90 days</h2>${list(immediate)}</section><section class="panel"><h2>Next 3–12 months</h2>${list(medium)}</section><section class="panel"><h2>12–36 month direction</h2>${list(strategic)}</section></div><h2>Prioritised transformation actions</h2>${rows || '<section class="panel"><p>No positive maturity gap is recorded in the assessed data. Confirm evidence coverage and define maintenance/improvement actions with institutional owners.</p></section>'}<section class="note"><strong>Impact and admissions:</strong> Potential impact on student experience, parent perception, admissions or employer engagement should be treated as a hypothesis until measured. Define relevant baseline indicators (for example enquiry-to-application conversion, offer acceptance, retention, student feedback or employer satisfaction), document assumptions, and report actual results separately. The IAR Index does not guarantee admission growth or employment outcomes.</section><footer class="muted" style="border-top:1px solid #d9e3e7;margin-top:30px;padding-top:16px;font-size:12px">Generated from the canonical institutional assessment. Evidence confidence is separate from capability. This is a developmental, non-comparative roadmap.</footer></main></body></html>`;
+}
+
+export function generateTransformationRoadmapPdf(payload: any, res: any) {
+  const isEcri = payload?.report?.productCode === 'ecri';
+  const brand = isEcri ? 'ECRI' : 'IAR Index';
+  const institution = payload?.institution?.name || 'Institution';
+  const gaps = (Array.isArray(payload?.gapAnalysis) ? payload.gapAnalysis : []).filter((g: any) => Number(g.gap || 0) > 0).sort((a: any, b: any) => Number(b.gap || 0) - Number(a.gap || 0));
+  const doc = new PDFDocument({ size: 'A4', margins: { top: 48, bottom: 48, left: 48, right: 48 }, bufferPages: true });
+  doc.pipe(res);
+  doc.fontSize(10).fillColor('#23766b').text(`${brand.toUpperCase()} · TRANSFORMATION ROADMAP`, { characterSpacing: 1.1 });
+  doc.moveDown().fontSize(25).fillColor('#10364b').text('From capability gaps to measurable change');
+  doc.moveDown().fontSize(12).fillColor('#344e5c').text(`${institution} · ${payload?.assessment?.cycle || 'Current assessment'}`);
+  doc.moveDown().fontSize(10).fillColor('#172b3a').text(`Assessment coverage: ${payload?.report?.assessedDomainsCount ?? 0} of 11 dimensions. Actions should be assigned owners, dates, success measures and evidence sources. Review every 90 days.`, { lineGap: 4 });
+  const blocks: [string, unknown[]][] = [
+    ['First 90 days', payload?.priorities?.immediateActions || []],
+    ['Next 3–12 months', payload?.priorities?.mediumTermActions || []],
+    ['12–36 month direction', payload?.priorities?.strategicActions || []],
+  ];
+  for (const [heading, items] of blocks) { doc.moveDown().fontSize(16).fillColor('#10364b').text(heading); doc.moveDown(.3).fontSize(10).fillColor('#172b3a'); for (const item of (items.length ? items : ['No specific actions recorded; assign a baseline and owner during planning.'])) doc.text(`• ${String(item)}`, { indent: 12, lineGap: 3 }); }
+  doc.addPage().fontSize(19).fillColor('#10364b').text('Prioritised transformation actions');
+  for (const g of gaps) { doc.moveDown().fontSize(12).fillColor('#10364b').text(`${g.domainCode} · ${g.domainName} — ${g.priority || 'Priority'}`); doc.moveDown(.25).fontSize(10).fillColor('#172b3a').text(`Observed maturity gap: ${g.gap} level(s). ${g.recommendedAction || 'Define a targeted intervention.'}`, { lineGap: 3 }); doc.text('Owner: assign an accountable dean/director or functional lead. Success measure: define a baseline, target, denominator and evidence source before work begins. Review at the next 90-day checkpoint.'); doc.text('Optional specialist support: capability baseline design, process design, faculty development, implementation planning or outcome measurement. Scope and fees are agreed separately.'); }
+  doc.moveDown().fontSize(10).fillColor('#8b4d12').text('Admissions and employment impact must be treated as a hypothesis until measured. Record assumptions and baseline indicators; do not present projected impact as guaranteed. Consultancy is optional.');
+  doc.end();
+}

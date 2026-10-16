@@ -41,7 +41,7 @@ export const Route = createFileRoute("/arui/intelligence")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "ARUI Strategic Intelligence — Preliminary Analysis" },
+      { title: "IAR Index Strategic Intelligence — Preliminary Analysis" },
       {
         name: "description",
         content:

@@ -735,6 +735,38 @@ CREATE TABLE IF NOT EXISTS brand_configs (
   `;
 
   await query(sql);
+  await query(`
+    CREATE TABLE IF NOT EXISTS assessment_reassessment_cycles (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      cycle_number INTEGER NOT NULL,
+      baseline_score_run_id UUID REFERENCES score_runs(id) ON DELETE SET NULL,
+      started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      due_at TIMESTAMPTZ NOT NULL,
+      completed_at TIMESTAMPTZ,
+      status VARCHAR(30) NOT NULL DEFAULT 'ACTIVE',
+      notes TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      UNIQUE (assessment_id, cycle_number)
+    );
+    CREATE TABLE IF NOT EXISTS transformation_actions (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      cycle_id UUID REFERENCES assessment_reassessment_cycles(id) ON DELETE SET NULL,
+      title VARCHAR(300) NOT NULL,
+      rationale TEXT,
+      owner_role VARCHAR(200),
+      due_date DATE,
+      success_measure TEXT,
+      consultancy_support TEXT,
+      status VARCHAR(30) NOT NULL DEFAULT 'NOT_STARTED',
+      progress_note TEXT,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_reassessment_cycles_assessment ON assessment_reassessment_cycles(assessment_id, cycle_number DESC);
+    CREATE INDEX IF NOT EXISTS idx_transformation_actions_assessment ON transformation_actions(assessment_id, status);
+  `);
   console.log('PostgreSQL schema migrations successfully applied.');
 }
 

@@ -19,11 +19,11 @@ export const Route = createFileRoute("/ecri/orientation")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "ECRI Orientation — Employability Methodology Scope" },
+      { title: "ECRI Orientation — Assessment, Evidence & Transformation" },
       {
         name: "description",
         content:
-          "Overview of ECRI 11 dimensions, employer integration metrics, and accreditation calibration.",
+          "How to answer the ECRI assessment, prepare relevant evidence, interpret maturity and confidence, and use results for quarterly transformation.",
       },
     ],
   }),
@@ -56,6 +56,34 @@ function EcriOrientationPage() {
           </div>
         }
       />
+
+      <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <Panel className="p-5 border-emerald-100 shadow-sm">
+          <h3 className="font-semibold text-foreground">What is being assessed?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            ECRI looks at the institution’s current ability to prepare students for work: employer input,
+            curriculum and skills alignment, work-integrated learning, career support and verified outcomes.
+            Answer for practices currently operating, not only plans or policies.
+          </p>
+        </Panel>
+        <Panel className="p-5 border-emerald-100 shadow-sm">
+          <h3 className="font-semibold text-foreground">What evidence should I provide?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Open each evidence request for its guidance. Prefer dated, relevant records that show scope,
+            actual implementation and outcomes—such as approved curriculum changes, internship logs,
+            employer feedback and placement datasets. If a record is unavailable, explain the limitation;
+            do not substitute an unrelated document.
+          </p>
+        </Panel>
+        <Panel className="p-5 border-emerald-100 shadow-sm">
+          <h3 className="font-semibold text-foreground">What happens after assessment?</h3>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            The results identify strengths, gaps and improvement priorities. The transformation tracker can
+            record owners, success measures and quarterly reviews against a saved baseline. Uploading a
+            document alone does not prove employability outcomes have improved.
+          </p>
+        </Panel>
+      </div>
 
       {/* Scope Architecture Cards */}
       <div className="mt-10 grid gap-6 md:grid-cols-3">
