@@ -6,6 +6,8 @@ import {
   ClipboardList,
   Compass,
   FolderOpen,
+  FileText,
+  Route,
   LayoutDashboard,
   LogOut,
   Radio,
@@ -77,6 +79,8 @@ export const aruiNav: NavItem[] = [
     stage: "assessment",
   },
   { to: "/arui/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
+  { to: "/arui/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
+  { to: "/arui/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
   { to: "/arui/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
 ];
 
@@ -92,6 +96,8 @@ export const ecriNav: NavItem[] = [
   { to: "/ecri/pulse", label: "Placement Pulse", icon: Radio, stage: "pulse" },
   { to: "/ecri/assessment", label: "11 Dimensions Hub", icon: ClipboardList, stage: "assessment" },
   { to: "/ecri/evidence", label: "WIL Evidence Vault", icon: FolderOpen, stage: "evidence" },
+  { to: "/ecri/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
+  { to: "/ecri/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
   { to: "/ecri/intelligence", label: "Career Intelligence", icon: Compass, stage: "results" },
 ];
 

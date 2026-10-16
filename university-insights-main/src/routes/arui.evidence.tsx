@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
+import { Check, FileText, Link2, Plus, Search, StickyNote, UploadCloud } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { PageHeader } from "@/components/ari/page-header";
 import { EvidenceCard } from "@/components/ari/evidence-card";
@@ -73,6 +73,8 @@ function AruiEvidencePage() {
   const [periodEnd, setPeriodEnd] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [requestIds, setRequestIds] = useState<string[]>([]);
+  const [requestSearch, setRequestSearch] = useState("");
+  const [requestDomain, setRequestDomain] = useState("all");
   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -100,8 +102,16 @@ function AruiEvidencePage() {
   const submitted = view.items.filter((i) => i.status !== "draft").length;
   const coverage = Math.min(1, submitted / view.coreTarget.min);
   const outstanding = view.requests.filter((r) => r.fulfilledByIds.length === 0);
+  const requestDomains = [...new Set(view.requests.map((r) => r.domainCode))].sort();
+  const filteredRequests = view.requests.filter((r) => {
+    const q = requestSearch.trim().toLowerCase();
+    const matchesText = !q || [r.label, r.requirement, r.instruction, r.whyNeeded, r.metricLink, r.domainName]
+      .some((value) => (value || "").toLowerCase().includes(q));
+    return matchesText && (requestDomain === "all" || r.domainCode === requestDomain);
+  });
+  // Persist canonical metric codes, not display-domain names, so uploaded evidence maps to the exact requests selected.
   const proposed = [
-    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.domainName)),
+    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.metricLink).filter((code): code is string => Boolean(code))),
   ];
 
   const reset = () => {
@@ -158,11 +168,58 @@ function AruiEvidencePage() {
           <Panel className="mb-8">
             <PanelHeader
               eyebrow="What the assessment is asking for"
-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
+              title={`${outstanding.length} of ${view.requests.length} evidence requests still open`}
             />
+            <p className="px-4 pb-3 text-sm text-muted-foreground">
+              This is the complete evidence-request list for this assessment version. Review and prepare the applicable items here; the system should not defer an original evidence requirement to a later stage. One suitable artifact may support multiple metrics when the mapping is relevant.
+            </p>
+            {view.coverageAudit && (
+              <div className="mx-4 mb-4 grid gap-2 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:grid-cols-3">
+                <div><span className="block text-muted-foreground">Canonical metrics</span><strong>{view.coverageAudit.canonicalMetrics}</strong></div>
+                <div><span className="block text-muted-foreground">Metrics linked to questions</span><strong>{view.coverageAudit.metricsWithQuestionMapping} / {view.coverageAudit.canonicalMetrics}</strong></div>
+                <div><span className="block text-muted-foreground">Explicit evidence mappings</span><strong>{view.coverageAudit.metricsWithExplicitEvidenceRequirement} / {view.coverageAudit.canonicalMetrics}</strong></div>
+                {view.coverageAudit.generatedFallbackRequests > 0 && (
+                  <p className="sm:col-span-3 text-amber-800" role="status">
+                    {view.coverageAudit.generatedFallbackRequests} metric-specific fallback request(s) were added because the evidence library has no explicit request for those metrics. Review these during methodology QA; fallback wording is a safety net, not a substitute for expert-approved evidence guidance.
+                  </p>
+                )}
+                {view.coverageAudit.metricsMissingQuestionMapping.length > 0 && (
+                  <p className="sm:col-span-3 text-amber-800" role="status">
+                    Questionnaire mapping review required for: {view.coverageAudit.metricsMissingQuestionMapping.join(", ")}.
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="grid gap-3 px-4 pb-4 md:grid-cols-[minmax(0,1fr)_12rem]">
+              <label className="flex items-center gap-2 rounded-md border border-input bg-background px-3">
+                <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={requestSearch}
+                  onChange={(event) => setRequestSearch(event.target.value)}
+                  placeholder="Search evidence, requirement or metric…"
+                  aria-label="Search all evidence requests"
+                  className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                />
+              </label>
+              <select
+                value={requestDomain}
+                onChange={(event) => setRequestDomain(event.target.value)}
+                aria-label="Filter evidence requests by domain"
+                className="h-10 rounded-md border border-input bg-background px-3 text-sm"
+              >
+                <option value="all">All domains</option>
+                {requestDomains.map((domain) => <option key={domain} value={domain}>{domain}</option>)}
+              </select>
+            </div>
+            <div className="px-4 pb-3 text-xs text-muted-foreground" aria-live="polite">
+              Showing {filteredRequests.length} of {view.requests.length} requests · {view.requests.length - outstanding.length} already linked to evidence
+            </div>
             <ul className="divide-y divide-border">
-              {view.requests.map((r) => {
+              {filteredRequests.map((r) => {
                 const done = r.fulfilledByIds.length > 0;
+                const selectedForEvidence = requestIds.includes(r.id);
+                const marked = done || selectedForEvidence;
                 const isExpanded = expandedReqId === r.id;
 
                 return (
@@ -171,23 +228,44 @@ function AruiEvidencePage() {
                     className="p-4 transition-colors hover:bg-muted/10"
                   >
                     <div className="flex items-start gap-3">
-                      <span
+                      <button
+                        type="button"
+                        disabled={done}
+                        aria-label={done ? `${r.label} already fulfilled` : `Select ${r.label} for evidence`}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          if (!done) {
+                            setRequestIds((s) => (s.includes(r.id) ? s.filter((id) => id !== r.id) : [...s, r.id]));
+                          }
+                        }}
                         className={cn(
-                          "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
-                          done ? "border-teal bg-teal text-primary-foreground" : "border-border",
+                          "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
+                          done
+                            ? "cursor-default border-teal bg-teal text-primary-foreground"
+                            : selectedForEvidence
+                              ? "cursor-pointer border-teal bg-teal text-primary-foreground hover:opacity-90"
+                              : "cursor-pointer border-border bg-background hover:border-teal",
                         )}
                       >
-                        {done && <Check className="size-3" strokeWidth={3} />}
-                      </span>
+                        {marked && <Check className="size-3" strokeWidth={3} />}
+                      </button>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="block text-sm font-semibold text-foreground">
-                            {r.label}
-                          </span>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <button
+                              type="button"
+                              className="block text-left text-sm font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
+                              aria-expanded={isExpanded}
+                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
+                            >
+                              {r.label}
+                            </button>
+                            {r.generatedForCoverage && <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">Coverage fallback — review</span>}
+                          </div>
                           <div className="flex items-center gap-2">
                             <button
                               type="button"
-                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
+                              onClick={(event) => { event.stopPropagation(); setExpandedReqId(isExpanded ? null : r.id); }}
                               className="text-xs text-muted-foreground hover:text-foreground underline"
                             >
                               {isExpanded ? "Hide Guidance" : "Document Guidance"}
@@ -195,12 +273,11 @@ function AruiEvidencePage() {
                             {!done && (
                               <button
                                 type="button"
-                                onClick={() =>
-                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
-                                }
-                                className="cursor-pointer rounded bg-navy/5 px-2 py-0.5 text-xs font-semibold text-navy hover:bg-navy/10"
+                                onClick={(event) => { event.stopPropagation(); setRequestIds((s) => (s.includes(r.id) ? s.filter((id) => id !== r.id) : [...s, r.id])); }}
+                                aria-pressed={selectedForEvidence}
+                                className={cn("cursor-pointer rounded px-2 py-0.5 text-xs font-semibold transition-colors", selectedForEvidence ? "bg-navy text-white hover:bg-navy/90" : "bg-navy/5 text-navy hover:bg-navy/10")}
                               >
-                                Provide Artifact
+                                {selectedForEvidence ? "✓ Selected" : "Provide Artifact"}
                               </button>
                             )}
                           </div>
@@ -208,9 +285,16 @@ function AruiEvidencePage() {
                         <p className="mt-0.5 text-xs text-muted-foreground">
                           {r.domainCode} · {r.quantity} · {r.requirement}
                         </p>
+                        {selectedForEvidence && !done && (
+                          <p className="mt-1 text-xs font-medium text-emerald-700" role="status">
+                            Selected for the evidence item you are preparing — not yet marked fulfilled.
+                          </p>
+                        )}
 
                         {isExpanded && (
                           <div className="mt-3 space-y-2.5 rounded-lg border border-navy/15 bg-navy/5 p-3.5 text-xs text-foreground/90">
+                            <div><span className="font-semibold text-navy block">What to provide:</span><span className="text-muted-foreground">{r.instruction || r.requirement}. Use the most recent record that matches the request; include its approval or reporting date and the unit/programme/people covered where relevant.</span></div>
+                            <div><span className="font-semibold text-navy block">What it must demonstrate:</span><span className="text-muted-foreground">{r.whyNeeded || `Evidence that directly supports the capability described by “${r.label}”. The reviewer will check relevance, period, scope and whether the record demonstrates actual practice rather than intention alone.`}</span></div>
                             {r.whyNeeded && (
                               <div>
                                 <span className="font-semibold text-navy block">
@@ -255,9 +339,7 @@ function AruiEvidencePage() {
                                 "Redact sensitive student, staff or proprietary system credentials before uploading."}
                             </div>
                             <div className="text-[11px] text-muted-foreground">
-                              <strong>If unavailable:</strong> If your institution does not yet
-                              produce this specific policy or register, upload an operational
-                              memorandum explaining current informal controls.
+                              <strong>If unavailable:</strong> Do not upload an unrelated document as a substitute. Explain why this record is unavailable. If another record may demonstrate the same capability, identify the relationship for review; it will not automatically be treated as equivalent evidence.
                             </div>
                           </div>
                         )}
@@ -266,6 +348,11 @@ function AruiEvidencePage() {
                   </li>
                 );
               })}
+              {filteredRequests.length === 0 && (
+                <li className="px-4 py-8 text-center text-sm text-muted-foreground">
+                  No evidence requests match these filters. Clear the search or choose All domains.
+                </li>
+              )}
             </ul>
           </Panel>
 

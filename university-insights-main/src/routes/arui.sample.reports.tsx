@@ -81,15 +81,24 @@ function AruiSampleReportsView() {
       {/* Header */}
       <div className="space-y-2 pb-6 border-b border-border">
         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-teal/10 text-teal text-[11px] font-bold uppercase tracking-wider">
-          <FileText className="size-3.5" /> ARUI Report Centre
+          <FileText className="size-3.5" /> IAR Index Report Centre
         </div>
         <h1 className="text-3xl font-serif font-bold text-foreground">
-          Your ARUI Assessment Package
+          Your IAR Index Assessment Package
         </h1>
         <p className="text-xs text-muted-foreground">
-          Five distinct institutional intelligence outputs generated from the single canonical
-          assessment for <strong>Metropolitan Apex University (ARUI v4.2 · 78.4 / 100)</strong>.
+          Five institutional intelligence outputs plus audience-specific reports generated from the single canonical
+          assessment for <strong>Metropolitan Apex University (IAR Index methodology · 78.4 / 100)</strong>.
         </p>
+      </div>
+
+      <div className="rounded-xl border border-teal/30 bg-teal/5 p-5 space-y-2">
+        <h2 className="text-lg font-semibold text-foreground">Three audience-specific perspectives</h2>
+        <p className="text-sm text-muted-foreground">Separate reports for parents, students and employers explain what this institution’s findings mean to each audience. Live reports are generated from the active assessment inside the institutional workspace.</p>
+        <div className="flex flex-wrap gap-2">
+          <Link to="/arui/audience-reports" className="inline-flex items-center rounded-lg bg-teal px-4 py-2 text-xs font-semibold text-white">Open Parent, Student & Employer Reports</Link>
+          <Link to="/arui/transformation" className="inline-flex items-center rounded-lg border border-border px-4 py-2 text-xs font-semibold">Open Quarterly Transformation Tracker</Link>
+        </div>
       </div>
 
       {/* Reports Grid */}

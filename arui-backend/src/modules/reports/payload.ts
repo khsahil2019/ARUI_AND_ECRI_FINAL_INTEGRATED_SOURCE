@@ -20,8 +20,9 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   const assessment = aRes.rows[0];
   const isEcri = assessment.product_code === 'ecri' || assessment.mv_product_code === 'ecri';
   const productCode = isEcri ? 'ecri' : 'arui';
-  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'AI-Resilient University Index (ARUI)';
-  const productAcronym = isEcri ? 'ECRI' : 'ARUI';
+  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'Institutional AI Resilience Index (IAR Index)';
+  // Keep productCode='arui' internally for backward compatibility; IAR is the public brand.
+  const productAcronym = isEcri ? 'ECRI' : 'IAR';
 
   // 1. Fetch Dynamic Brand Configuration (Admin Controlled)
   const brandRes = await query(
@@ -32,9 +33,9 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   );
   const brandConfig = brandRes.rows[0] || {
     logo_url: null,
-    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'ARUI — AI-Resilient University Index',
-    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Higher Education Benchmark' : 'Confidential & Proprietary © ARUI Global Higher Education Advisory',
-    contact_email: isEcri ? 'evaluations@ecri.org' : 'evaluations@arui.org',
+    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'IAR Index — Institutional AI Resilience Index',
+    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Higher Education Benchmark' : 'Institutional AI Resilience Index (IAR Index) · Developmental Assessment',
+    contact_email: isEcri ? 'evaluations@ecri.org' : 'institutional-assessment-contact@example.org',
     contact_phone: '+1 (800) 555-ARUI',
   };
 
@@ -198,9 +199,14 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
       requiredMaturity: d.requiredMaturity ?? 3,
       gap,
       priority,
-      recommendedAction: gap > 0 
-        ? `Accelerate ${d.name} through dedicated resourcing, faculty development, and verifiable evidence.`
-        : 'Maintain capability benchmarks and annual calibration reviews.'
+      recommendedAction: gap > 0
+        ? `Define and implement a targeted improvement for ${d.name}, with an accountable owner, a measurable baseline and outcome evidence.`
+        : 'Maintain capability benchmarks and review evidence quality during quarterly check-ins.',
+      ownerRole: 'Assign an accountable dean/director or functional lead',
+      targetHorizon: gap >= 2 ? 'First 90 days: design and begin priority intervention' : gap === 1 ? 'Next 3–12 months: close the documented gap' : 'Quarterly maintenance',
+      successMeasure: 'Set a baseline, target, coverage denominator, reporting period and evidence source before implementation.',
+      reviewCadence: 'Every 90 days',
+      consultancySupport: gap > 0 ? 'Optional specialist support may help with baseline design, process redesign, faculty development, implementation planning or outcome measurement. Define scope and deliverables separately.' : 'No specialist support implied; consider only if the institution identifies a specific need.'
     };
   });
 
@@ -341,6 +347,24 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     publishedDate: new Date().toISOString()
   };
 
+  // Transformation continuity records are included in the same report payload. They never alter scores.
+  const trackingRes = await query(
+    `SELECT c.id, c.cycle_number, c.started_at, c.due_at, c.status AS cycle_status, c.baseline_score_run_id,
+            a.id AS action_id, a.title AS action_title, a.rationale, a.owner_role, a.due_date,
+            a.success_measure, a.consultancy_support, a.status AS action_status, a.progress_note
+     FROM assessment_reassessment_cycles c
+     LEFT JOIN transformation_actions a ON a.cycle_id = c.id
+     WHERE c.assessment_id = $1
+     ORDER BY c.cycle_number DESC, a.created_at ASC`,
+    [assessmentId]
+  ).catch(() => ({ rows: [] as any[] }));
+  const transformationTracking = trackingRes.rows.reduce((acc: any, row: any) => {
+    let cycle = acc.cycles.find((c: any) => c.id === row.id);
+    if (!cycle) { cycle = { id: row.id, cycleNumber: row.cycle_number, startedAt: row.started_at, dueAt: row.due_at, status: row.cycle_status, baselineScoreRunId: row.baseline_score_run_id, actions: [] }; acc.cycles.push(cycle); }
+    if (row.action_id) cycle.actions.push({ id: row.action_id, title: row.action_title, rationale: row.rationale, ownerRole: row.owner_role, dueDate: row.due_date, successMeasure: row.success_measure, consultancySupport: row.consultancy_support, status: row.action_status, progressNote: row.progress_note });
+    return acc;
+  }, { cycles: [] as any[] });
+
   const payload = {
     branding: brandConfig,
     report: {
@@ -412,6 +436,7 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     vulnerabilities: calculation.vulnerabilities,
     gapAnalysis,
     transformationRoadmap,
+    transformationTracking,
     badges: earnedBadges,
     publicProfile,
     priorities: {

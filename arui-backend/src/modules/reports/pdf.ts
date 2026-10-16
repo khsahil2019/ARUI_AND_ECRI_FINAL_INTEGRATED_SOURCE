@@ -3,10 +3,10 @@ import { EcriVectorReportBuilder, PALETTE, ReportMeta } from './ecriReportBuilde
 export function generateAssessmentPdfStream(payload: any, res: any) {
   const isEcri = payload.report?.productCode === 'ecri' || payload.report?.productName?.includes('Employability');
   const productCode = isEcri ? 'ecri' : 'arui';
-  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'AI Resilient University Index';
-  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary ARUI Assessment Report';
-  const productAcronym = isEcri ? 'ECRI' : 'ARUI';
-  const institutionName = payload.institution?.name || (isEcri ? 'Metropolitan Apex University' : 'Demonstration University');
+  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'Institutional AI Resilience Index (IAR Index)';
+  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary IAR Index Assessment Report';
+  const productAcronym = isEcri ? 'ECRI' : 'IAR';
+  const institutionName = payload.institution?.name || (isEcri ? 'Metropolitan Apex University' : 'Institutional Assessment');
   const institutionMeta = payload.institution?.type
     ? `University · ${payload.institution.type} · ${payload.institution.city || 'Central City'}, ${payload.institution.state || 'Metro'} · Established ${payload.institution.year_established || 1974}`
     : (isEcri ? 'University · Comprehensive Urban Institution · Established 1974 · Illustrative Demonstration Institution' : 'University · State public university · Mysuru, Karnataka · Established 1962');
@@ -26,7 +26,7 @@ export function generateAssessmentPdfStream(payload: any, res: any) {
     assessmentId: payload.assessment?.id || 'asm-demo-2026',
     reportId: payload.report?.id || `RPT-ASM-${productAcronym}-2026-0001`,
     assessmentPeriod: payload.assessment?.cycle || '2026-01-12 to 2026-02-27',
-    methodologyVersion: payload.report?.methodologyVersion || (isEcri ? 'ECRI v6.0 · P0-5 (canonical)' : 'ARUI v4.0 · P0-8'),
+    methodologyVersion: payload.report?.methodologyVersion || (isEcri ? 'ECRI v6.0 · P0-5 (canonical)' : 'IAR Index methodology · version-pinned'),
     scoreRun: `run-${payload.report?.runNumber || 1}`,
     assessmentStatus: isPartial ? 'Preliminary' : 'Completed',
     generatedDate: new Date(payload.report?.generatedAt || Date.now()).toISOString().split('T')[0],

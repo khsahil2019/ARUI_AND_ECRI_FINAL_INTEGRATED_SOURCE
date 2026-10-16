@@ -92,6 +92,14 @@ function EcriSampleReportsView() {
         </p>
       </div>
 
+      <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-2">
+        <h2 className="text-lg font-semibold text-foreground">Transformation and quarterly continuity</h2>
+        <p className="text-sm text-muted-foreground">Use the active ECRI workspace to manage 90-day actions, accountable owners, optional specialist support and reassessment cycles.</p>
+        <div className="flex flex-wrap gap-3">
+          <Link to="/ecri/audience-reports" className="inline-flex items-center rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800">Open Parent, Student & Employer Reports</Link>
+          <Link to="/ecri/transformation" className="inline-flex items-center rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white">Open ECRI Transformation Tracker</Link>
+        </div>
+      </div>
       {/* Reports Grid */}
       <div className="space-y-4">
         {reportCards.map((r, idx) => (

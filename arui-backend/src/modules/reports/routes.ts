@@ -11,10 +11,11 @@ import {
   generateAruiDetailedDiagnosticReport,
   generateAruiBoardScorecard,
   generateAruiEvidenceDossier,
-  generateAruiTransformationRoadmap,
 } from './generateAllAruiReports.js';
 import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
 import path from 'path';
+import { generateAudienceReportHtml, generateAudienceReportPdf, generateTransformationRoadmapHtml, generateTransformationRoadmapPdf, type AudienceKey } from './audienceReports.js';
+import { query } from '../../db/index.js';
 
 const router = Router();
 
@@ -59,7 +60,7 @@ router.get(
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader(
         'Content-Disposition',
-        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARUI'}_Assessment_Report_${sanitizedName}.pdf"`
+        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Assessment_Report_${sanitizedName}.pdf"`
       );
 
       generateAssessmentPdfStream(payload, res);
@@ -77,7 +78,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Executive_Intelligence_Report.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Executive_Intelligence_Report.pdf"');
       generateAruiExecutiveReport(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Executive report' });
@@ -92,7 +93,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Detailed_143_Metric_Diagnostic.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Detailed_Metric_Diagnostic.pdf"');
       generateAruiDetailedDiagnosticReport(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Diagnostic report' });
@@ -107,7 +108,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Board_Scorecard.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Board_Scorecard.pdf"');
       generateAruiBoardScorecard(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Board Scorecard' });
@@ -122,7 +123,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Evidence_Integrity_Dossier.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Evidence_Integrity_Dossier.pdf"');
       generateAruiEvidenceDossier(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Evidence Dossier' });
@@ -137,8 +138,8 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="ARUI_Transformation_Roadmap.pdf"');
-      generateAruiTransformationRoadmap(payload, res);
+      res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.pdf"`);
+      generateTransformationRoadmapPdf(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Transformation Roadmap' });
     }
@@ -160,5 +161,122 @@ router.get(
     }
   }
 );
+
+
+router.get('/assessments/:id/transformation/roadmap.html', authenticateReportAccess, async (req, res) => {
+  try {
+    const payload = await buildAssessmentReportPayload(req.params.id as string);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.html"`);
+    return res.send(generateTransformationRoadmapHtml(payload));
+  } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not generate transformation roadmap' }); }
+});
+
+// Audience reports are derived from the same canonical assessment payload. They are private
+// assessment outputs; use the authenticated report-access middleware, not the public profile route.
+const audienceKeys: AudienceKey[] = ['parents', 'students', 'employers'];
+for (const audience of audienceKeys) {
+  router.get(`/assessments/:id/audience/${audience}.html`, authenticateReportAccess, async (req, res) => {
+    try {
+      const payload = await buildAssessmentReportPayload(req.params.id as string);
+      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.html"`);
+      return res.send(generateAudienceReportHtml(payload, audience));
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message || 'Could not generate audience report' });
+    }
+  });
+  router.get(`/assessments/:id/audience/${audience}.pdf`, authenticateReportAccess, async (req, res) => {
+    try {
+      const payload = await buildAssessmentReportPayload(req.params.id as string);
+      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.pdf"`);
+      return generateAudienceReportPdf(payload, audience, res);
+    } catch (err: any) {
+      return res.status(500).json({ error: err.message || 'Could not generate audience report' });
+    }
+  });
+}
+
+// Quarterly transformation lifecycle. The baseline score run is locked and referenced by each
+// cycle; each new cycle gets its own row and does not overwrite historical runs.
+router.get('/assessments/:id/transformation/delta', authenticateReportAccess, async (req, res) => {
+  try {
+    const runs = await query(`SELECT id, run_number, overall_score, domain_results_json, metric_results_json, created_at FROM score_runs WHERE assessment_id=$1 ORDER BY run_number DESC, created_at DESC LIMIT 2`, [req.params.id]);
+    if (runs.rows.length < 2) return res.json({ available: false, message: 'A baseline and at least one subsequent score run are required before a transformation delta can be calculated.', runs: runs.rows });
+    const current = runs.rows[0]; const previous = runs.rows[1];
+    const oldDomains = previous.domain_results_json || {}; const newDomains = current.domain_results_json || {};
+    const domainEntries = (obj: any) => Array.isArray(obj) ? obj.map((d: any) => [d.code || d.domainCode, d]) : Object.entries(obj);
+    const oldMap = new Map(domainEntries(oldDomains) as any); const newMap = new Map(domainEntries(newDomains) as any);
+    const domainDelta = [...new Set([...oldMap.keys(), ...newMap.keys()])].map((key: any) => {
+      const a: any = oldMap.get(key) || {}; const b: any = newMap.get(key) || {};
+      const before = Number(a.domainScore ?? a.score); const after = Number(b.domainScore ?? b.score);
+      return { code: key, name: b.name || a.name || key, before: Number.isFinite(before) ? before : null, after: Number.isFinite(after) ? after : null, delta: Number.isFinite(before) && Number.isFinite(after) ? Number((after-before).toFixed(2)) : null };
+    });
+    const oldMetrics = previous.metric_results_json || {}; const newMetrics = current.metric_results_json || {};
+    const metricKeys = new Set([...Object.keys(oldMetrics), ...Object.keys(newMetrics)]);
+    const metricDelta = [...metricKeys].map(key => { const a: any = oldMetrics[key] || {}; const b: any = newMetrics[key] || {}; const before = Number(a.score ?? a.maturity); const after = Number(b.score ?? b.maturity); return { metricCode: key, before: Number.isFinite(before) ? before : null, after: Number.isFinite(after) ? after : null, delta: Number.isFinite(before) && Number.isFinite(after) ? Number((after-before).toFixed(2)) : null }; }).filter(m => m.delta !== null && m.delta !== 0);
+    return res.json({ available: true, previousRun: { id: previous.id, runNumber: previous.run_number, score: previous.overall_score, createdAt: previous.created_at }, currentRun: { id: current.id, runNumber: current.run_number, score: current.overall_score, createdAt: current.created_at }, overallDelta: previous.overall_score === null || current.overall_score === null ? null : Number((Number(current.overall_score)-Number(previous.overall_score)).toFixed(2)), domainDelta, changedMetrics: metricDelta, note: 'A score change is a diagnostic signal, not proof by itself that an intervention caused the change. Review methodology version, evidence confidence, changed evidence and outcome measures before attributing impact.' });
+  } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not calculate transformation delta' }); }
+});
+
+router.get('/assessments/:id/transformation/cycles', authenticateReportAccess, async (req, res) => {
+  try {
+    const assessmentId = req.params.id as string;
+    const cycles = await query('SELECT * FROM assessment_reassessment_cycles WHERE assessment_id=$1 ORDER BY cycle_number DESC', [assessmentId]);
+    const actions = await query('SELECT * FROM transformation_actions WHERE assessment_id=$1 ORDER BY created_at DESC', [assessmentId]);
+    return res.json({ cycles: cycles.rows, actions: actions.rows });
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Could not load transformation cycles' });
+  }
+});
+
+router.post('/assessments/:id/transformation/cycles', authenticateReportAccess, async (req, res) => {
+  try {
+    const assessmentId = req.params.id as string;
+    const latest = await query('SELECT id, run_number FROM score_runs WHERE assessment_id=$1 ORDER BY run_number DESC, created_at DESC LIMIT 1', [assessmentId]);
+    if (!latest.rows.length) return res.status(409).json({ error: 'A score run is required before a baseline or quarterly cycle can be started.' });
+    const baselineId = latest.rows[0].id;
+    await query('UPDATE score_runs SET is_locked=true, locked_at=COALESCE(locked_at,NOW()) WHERE id=$1', [baselineId]);
+    const cycleCount = await query('SELECT COUNT(*)::int AS n FROM assessment_reassessment_cycles WHERE assessment_id=$1', [assessmentId]);
+    const cycleNumber = Number(cycleCount.rows[0]?.n || 0) + 1;
+    const result = await query(`INSERT INTO assessment_reassessment_cycles (assessment_id, cycle_number, baseline_score_run_id, started_at, due_at, status, notes) VALUES ($1,$2,$3,NOW(),NOW() + INTERVAL '3 months','ACTIVE',$4) RETURNING *`, [assessmentId, cycleNumber, baselineId, typeof req.body?.notes === 'string' ? req.body.notes.slice(0,2000) : null]);
+    return res.status(201).json(result.rows[0]);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Could not start transformation cycle' });
+  }
+});
+
+router.post('/assessments/:id/transformation/actions', authenticateReportAccess, async (req, res) => {
+  try {
+    const assessmentId = req.params.id as string;
+    const { cycleId, title, rationale, ownerRole, dueDate, successMeasure, consultancySupport } = req.body || {};
+    if (typeof title !== 'string' || title.trim().length < 4) return res.status(400).json({ error: 'Action title must be at least 4 characters.' });
+    if (dueDate && (typeof dueDate !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dueDate))) return res.status(400).json({ error: 'Due date must use YYYY-MM-DD format.' });
+    if (cycleId) {
+      const cycle = await query('SELECT id FROM assessment_reassessment_cycles WHERE id=$1 AND assessment_id=$2', [cycleId, assessmentId]);
+      if (!cycle.rows.length) return res.status(400).json({ error: 'Cycle does not belong to this assessment.' });
+    }
+    const result = await query(`INSERT INTO transformation_actions (assessment_id, cycle_id, title, rationale, owner_role, due_date, success_measure, consultancy_support, status) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,'NOT_STARTED') RETURNING *`, [assessmentId, cycleId || null, title.trim().slice(0,300), typeof rationale === 'string' ? rationale.slice(0,3000) : null, typeof ownerRole === 'string' ? ownerRole.slice(0,200) : null, dueDate || null, typeof successMeasure === 'string' ? successMeasure.slice(0,1000) : null, typeof consultancySupport === 'string' ? consultancySupport.slice(0,2000) : null]);
+    return res.status(201).json(result.rows[0]);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Could not create transformation action' });
+  }
+});
+
+router.patch('/assessments/:id/transformation/actions/:actionId', authenticateReportAccess, async (req, res) => {
+  try {
+    const { status, progressNote, successMeasure, ownerRole, dueDate } = req.body || {};
+    const allowed = ['NOT_STARTED','IN_PROGRESS','BLOCKED','COMPLETED','CANCELLED'];
+    if (status !== undefined && !allowed.includes(status)) return res.status(400).json({ error: 'Invalid action status.' });
+    const result = await query(`UPDATE transformation_actions SET status=COALESCE($3,status), progress_note=COALESCE($4,progress_note), success_measure=COALESCE($5,success_measure), owner_role=COALESCE($6,owner_role), due_date=COALESCE($7,due_date), updated_at=NOW() WHERE assessment_id=$1 AND id=$2 RETURNING *`, [req.params.id, req.params.actionId, status || null, typeof progressNote === 'string' ? progressNote.slice(0,3000) : null, typeof successMeasure === 'string' ? successMeasure.slice(0,1000) : null, typeof ownerRole === 'string' ? ownerRole.slice(0,200) : null, dueDate || null]);
+    if (!result.rows.length) return res.status(404).json({ error: 'Transformation action not found.' });
+    return res.json(result.rows[0]);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Could not update transformation action' });
+  }
+});
 
 export default router;

@@ -37,7 +37,7 @@ export const Route = createFileRoute("/arui/")({
     meta: [
       {
         title:
-          "ARUI — AI-Resilient University Index | Institutional Assessment & Intelligence Instrument",
+          "IAR Index — Institutional AI Resilience Index | Institutional Assessment & Intelligence Instrument",
       },
       {
         name: "description",
@@ -367,7 +367,7 @@ function AruiPublicExperiencePage() {
       {/* SYSTEM BAR & VALUE HEADER                                          */}
       {/* ------------------------------------------------------------------ */}
       <div className="border-b border-border bg-navy px-4 py-2 text-center text-xs font-semibold text-white">
-        MIRA · ARUI v4.0 · AI-Resilient University Index · 11 Canonical Domains · 143 Metrics
+        IAR Index · Institutional AI Resilience · 11 Domains · 143 Metrics
       </div>
 
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
@@ -377,7 +377,7 @@ function AruiPublicExperiencePage() {
             <div className="hidden h-5 w-px bg-border sm:block" />
             <div className="hidden sm:block">
               <span className="text-xs font-bold uppercase tracking-wider text-teal">
-                ARUI Advisory
+                IAR Index Advisory
               </span>
               <p className="text-[11px] text-muted-foreground">
                 Institutional AI Resilience Intelligence
@@ -420,17 +420,16 @@ function AruiPublicExperiencePage() {
           <div className="max-w-4xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal mb-4">
               <Sparkles className="size-3.5 text-teal" />
-              <span>Higher Education Advisory · Institutional Assessment & Transformation</span>
+              <span>Institutional Assessment · Intelligence & Transformation</span>
             </div>
 
             <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              AI-Resilient University Index{" "}
-              <span className="italic font-serif text-teal">(ARUI)</span>
+              Institutional AI Resilience Index{" "}
+              <span className="italic font-serif text-teal">(IAR Index)</span>
             </h1>
 
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground max-w-3xl">
-              An authoritative institutional assessment and transformation instrument for higher
-              education leadership. Evaluates universities across{" "}
+              <strong>What’s your IAR Index?</strong> A practical institutional assessment and transformation instrument for understanding AI resilience, identifying capability gaps and planning measurable improvements. Evaluates universities across{" "}
               <strong>11 Canonical Domains</strong> and <strong>143 Metrics</strong> spanning
               institutional strategy, governance, human capability, curriculum resilience, faculty
               transformation, student agency, authentic assessment, and AI-enabled infrastructure.
@@ -443,7 +442,7 @@ function AruiPublicExperiencePage() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-sm font-bold text-white shadow-raised transition-all hover:bg-teal/90 hover:shadow-lg"
               >
                 <Eye className="size-4" />
-                <span>Explore Complete Sample ARUI</span>
+                <span>Explore the IAR Index Sample</span>
                 <ArrowRight className="size-4" />
               </Link>
 
@@ -456,7 +455,7 @@ function AruiPublicExperiencePage() {
                 className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-teal hover:text-teal"
               >
                 <Mail className="size-4" />
-                <span>Discuss ARUI With Our Advisory Team</span>
+                <span>Discuss Your IAR Index With Our Team</span>
               </button>
             </div>
           </div>
@@ -496,10 +495,10 @@ function AruiPublicExperiencePage() {
 
             <div className="flex items-center gap-3">
               <span className="text-xs font-semibold text-muted-foreground">
-                ARUI Benchmark Version:
+                IAR Index Methodology Version:
               </span>
               <span className="rounded-md border border-border bg-muted/60 px-2.5 py-1 text-xs font-bold text-foreground">
-                ARUI v4.0 Calibrated
+                IAR Index methodology version
               </span>
             </div>
           </div>
@@ -595,7 +594,7 @@ function AruiPublicExperiencePage() {
                 <div className="rounded-2xl border-2 border-teal/40 bg-teal/[0.04] p-6 flex flex-col justify-between">
                   <div>
                     <span className="text-xs font-bold uppercase tracking-wider text-teal">
-                      Overall ARUI Benchmark Score
+                      Overall IAR Index Score
                     </span>
                     <div className="mt-3 flex items-baseline gap-2">
                       <span className="text-5xl font-serif font-bold text-foreground">75.8</span>
@@ -916,7 +915,7 @@ function AruiPublicExperiencePage() {
                       <PieChart className="size-4 text-teal" /> The System–Practice–Evidence Triad
                     </h4>
                     <p className="text-xs text-muted-foreground mb-4">
-                      ARUI evaluates institutional capability across three distinct operational
+                      The IAR Index evaluates institutional capability across three distinct operational
                       layers.
                     </p>
 
@@ -1083,7 +1082,7 @@ function AruiPublicExperiencePage() {
                         partners.
                       </li>
                       <li>
-                        • Maintain annual continuous ARUI reassessments to measure capability
+                        • Maintain annual quarterly IAR Index reassessments to measure capability
                         transformation.
                       </li>
                       <li>
@@ -1109,7 +1108,7 @@ function AruiPublicExperiencePage() {
                       The Continuous Living Assessment Model
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      ARUI is engineered as an active institutional operating cycle — not a static
+                      The IAR Index is designed as an active institutional transformation cycle — not a static
                       one-time inspection.
                     </p>
                   </div>
@@ -1220,7 +1219,7 @@ function AruiPublicExperiencePage() {
                       className="inline-flex items-center gap-1.5 rounded-lg border border-teal/40 bg-teal/10 px-3 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal hover:text-white"
                     >
                       <Download className="size-3.5" />
-                      <span>ARUI Sample Assessment Report</span>
+                      <span>IAR Index Sample Assessment Report</span>
                     </a>
                     <Link
                       to="/arui/sample/reports"
@@ -1371,7 +1370,7 @@ function AruiPublicExperiencePage() {
               Institutional Engagement
             </span>
             <h2 className="mt-2 text-3xl font-serif font-bold text-foreground md:text-4xl">
-              Initiate an ARUI Assessment for Your Institution
+              Find Your Institution’s IAR Index
             </h2>
             <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
               Connect with our higher education advisory team to review institutional readiness,
@@ -1399,7 +1398,7 @@ function AruiPublicExperiencePage() {
           <div className="flex items-center gap-3">
             <Wordmark />
             <span className="text-xs text-muted-foreground">
-              · AI-Resilient University Index (ARUI v4.0)
+              · Institutional AI Resilience Index (IAR Index)
             </span>
           </div>
 
@@ -1419,7 +1418,7 @@ function AruiPublicExperiencePage() {
           </div>
 
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} MIRA. All rights reserved. Illustrative sample content is
+            © {new Date().getFullYear()} IAR Index. All rights reserved. Illustrative sample content is
             synthetic.
           </p>
         </div>
@@ -1451,7 +1450,7 @@ function AruiPublicExperiencePage() {
                   Consultation Request Received
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-                  Thank you for contacting the ARUI Advisory Directorate. A senior higher education
+                  Thank you for contacting the IAR Index team. A higher education
                   advisor will review your institution&apos;s request and respond within one
                   business day.
                 </p>
@@ -1473,7 +1472,7 @@ function AruiPublicExperiencePage() {
                     Advisory Engagement
                   </span>
                   <h3 className="font-serif text-2xl font-bold text-foreground mt-1">
-                    Request an ARUI Institutional Consultation
+                    Discuss an IAR Index Assessment
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1.5">
                     Discuss assessment onboarding, institutional benchmarking, or confidential

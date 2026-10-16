@@ -24,6 +24,7 @@ import { Route as WorkspaceOverviewRouteImport } from './routes/_workspace.overv
 import { Route as WorkspaceProfileRouteImport } from './routes/_workspace.profile'
 import { Route as WorkspacePulseRouteImport } from './routes/_workspace.pulse'
 import { Route as AruiIndexRouteImport } from './routes/arui.index'
+import { Route as AruiAudienceReportsRouteImport } from './routes/arui.audience-reports'
 import { Route as AruiEvidenceRouteImport } from './routes/arui.evidence'
 import { Route as AruiForgotPasswordRouteImport } from './routes/arui.forgot-password'
 import { Route as AruiIntelligenceRouteImport } from './routes/arui.intelligence'
@@ -36,9 +37,11 @@ import { Route as AruiRegisterRouteImport } from './routes/arui.register'
 import { Route as AruiRequestAccessRouteImport } from './routes/arui.request-access'
 import { Route as AruiResetPasswordRouteImport } from './routes/arui.reset-password'
 import { Route as AruiSampleRouteImport } from './routes/arui.sample'
+import { Route as AruiTransformationRouteImport } from './routes/arui.transformation'
 import { Route as AssessorIndexRouteImport } from './routes/assessor.index'
 import { Route as AssessorIdRouteImport } from './routes/assessor.$id'
 import { Route as EcriIndexRouteImport } from './routes/ecri.index'
+import { Route as EcriAudienceReportsRouteImport } from './routes/ecri.audience-reports'
 import { Route as EcriEngagementRouteImport } from './routes/ecri.engagement'
 import { Route as EcriEvidenceRouteImport } from './routes/ecri.evidence'
 import { Route as EcriIntelligenceRouteImport } from './routes/ecri.intelligence'
@@ -48,6 +51,7 @@ import { Route as EcriOverviewRouteImport } from './routes/ecri.overview'
 import { Route as EcriProfileRouteImport } from './routes/ecri.profile'
 import { Route as EcriPulseRouteImport } from './routes/ecri.pulse'
 import { Route as EcriSampleRouteImport } from './routes/ecri.sample'
+import { Route as EcriTransformationRouteImport } from './routes/ecri.transformation'
 import { Route as WorkspaceAssessmentIndexRouteImport } from './routes/_workspace.assessment.index'
 import { Route as WorkspaceAssessmentDomainRouteImport } from './routes/_workspace.assessment.$domain'
 import { Route as AruiAssessmentIndexRouteImport } from './routes/arui.assessment.index'
@@ -153,6 +157,11 @@ const AruiIndexRoute = AruiIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AruiRoute,
 } as any)
+const AruiAudienceReportsRoute = AruiAudienceReportsRouteImport.update({
+  id: '/audience-reports',
+  path: '/audience-reports',
+  getParentRoute: () => AruiRoute,
+} as any)
 const AruiEvidenceRoute = AruiEvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
@@ -213,6 +222,11 @@ const AruiSampleRoute = AruiSampleRouteImport.update({
   path: '/sample',
   getParentRoute: () => AruiRoute,
 } as any)
+const AruiTransformationRoute = AruiTransformationRouteImport.update({
+  id: '/transformation',
+  path: '/transformation',
+  getParentRoute: () => AruiRoute,
+} as any)
 const AssessorIndexRoute = AssessorIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -226,6 +240,11 @@ const AssessorIdRoute = AssessorIdRouteImport.update({
 const EcriIndexRoute = EcriIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => EcriRoute,
+} as any)
+const EcriAudienceReportsRoute = EcriAudienceReportsRouteImport.update({
+  id: '/audience-reports',
+  path: '/audience-reports',
   getParentRoute: () => EcriRoute,
 } as any)
 const EcriEngagementRoute = EcriEngagementRouteImport.update({
@@ -271,6 +290,11 @@ const EcriPulseRoute = EcriPulseRouteImport.update({
 const EcriSampleRoute = EcriSampleRouteImport.update({
   id: '/sample',
   path: '/sample',
+  getParentRoute: () => EcriRoute,
+} as any)
+const EcriTransformationRoute = EcriTransformationRouteImport.update({
+  id: '/transformation',
+  path: '/transformation',
   getParentRoute: () => EcriRoute,
 } as any)
 const WorkspaceAssessmentIndexRoute =
@@ -440,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
+  '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
@@ -452,7 +477,9 @@ export interface FileRoutesByFullPath {
   '/arui/request-access': typeof AruiRequestAccessRoute
   '/arui/reset-password': typeof AruiResetPasswordRoute
   '/arui/sample': typeof AruiSampleRouteWithChildren
+  '/arui/transformation': typeof AruiTransformationRoute
   '/assessor/$id': typeof AssessorIdRouteWithChildren
+  '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
   '/ecri/evidence': typeof EcriEvidenceRoute
   '/ecri/intelligence': typeof EcriIntelligenceRoute
@@ -462,6 +489,7 @@ export interface FileRoutesByFullPath {
   '/ecri/profile': typeof EcriProfileRoute
   '/ecri/pulse': typeof EcriPulseRoute
   '/ecri/sample': typeof EcriSampleRouteWithChildren
+  '/ecri/transformation': typeof EcriTransformationRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
   '/ecri/': typeof EcriIndexRoute
@@ -507,6 +535,7 @@ export interface FileRoutesByTo {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
+  '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
@@ -518,6 +547,8 @@ export interface FileRoutesByTo {
   '/arui/register': typeof AruiRegisterRoute
   '/arui/request-access': typeof AruiRequestAccessRoute
   '/arui/reset-password': typeof AruiResetPasswordRoute
+  '/arui/transformation': typeof AruiTransformationRoute
+  '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
   '/ecri/evidence': typeof EcriEvidenceRoute
   '/ecri/intelligence': typeof EcriIntelligenceRoute
@@ -526,6 +557,7 @@ export interface FileRoutesByTo {
   '/ecri/overview': typeof EcriOverviewRoute
   '/ecri/profile': typeof EcriProfileRoute
   '/ecri/pulse': typeof EcriPulseRoute
+  '/ecri/transformation': typeof EcriTransformationRoute
   '/arui': typeof AruiIndexRoute
   '/assessor': typeof AssessorIndexRoute
   '/ecri': typeof EcriIndexRoute
@@ -576,6 +608,7 @@ export interface FileRoutesById {
   '/_workspace/overview': typeof WorkspaceOverviewRoute
   '/_workspace/profile': typeof WorkspaceProfileRoute
   '/_workspace/pulse': typeof WorkspacePulseRoute
+  '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
@@ -588,7 +621,9 @@ export interface FileRoutesById {
   '/arui/request-access': typeof AruiRequestAccessRoute
   '/arui/reset-password': typeof AruiResetPasswordRoute
   '/arui/sample': typeof AruiSampleRouteWithChildren
+  '/arui/transformation': typeof AruiTransformationRoute
   '/assessor/$id': typeof AssessorIdRouteWithChildren
+  '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
   '/ecri/evidence': typeof EcriEvidenceRoute
   '/ecri/intelligence': typeof EcriIntelligenceRoute
@@ -598,6 +633,7 @@ export interface FileRoutesById {
   '/ecri/profile': typeof EcriProfileRoute
   '/ecri/pulse': typeof EcriPulseRoute
   '/ecri/sample': typeof EcriSampleRouteWithChildren
+  '/ecri/transformation': typeof EcriTransformationRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
   '/ecri/': typeof EcriIndexRoute
@@ -648,6 +684,7 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
+    | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
@@ -660,7 +697,9 @@ export interface FileRouteTypes {
     | '/arui/request-access'
     | '/arui/reset-password'
     | '/arui/sample'
+    | '/arui/transformation'
     | '/assessor/$id'
+    | '/ecri/audience-reports'
     | '/ecri/engagement'
     | '/ecri/evidence'
     | '/ecri/intelligence'
@@ -670,6 +709,7 @@ export interface FileRouteTypes {
     | '/ecri/profile'
     | '/ecri/pulse'
     | '/ecri/sample'
+    | '/ecri/transformation'
     | '/arui/'
     | '/assessor/'
     | '/ecri/'
@@ -715,6 +755,7 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
+    | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
@@ -726,6 +767,8 @@ export interface FileRouteTypes {
     | '/arui/register'
     | '/arui/request-access'
     | '/arui/reset-password'
+    | '/arui/transformation'
+    | '/ecri/audience-reports'
     | '/ecri/engagement'
     | '/ecri/evidence'
     | '/ecri/intelligence'
@@ -734,6 +777,7 @@ export interface FileRouteTypes {
     | '/ecri/overview'
     | '/ecri/profile'
     | '/ecri/pulse'
+    | '/ecri/transformation'
     | '/arui'
     | '/assessor'
     | '/ecri'
@@ -783,6 +827,7 @@ export interface FileRouteTypes {
     | '/_workspace/overview'
     | '/_workspace/profile'
     | '/_workspace/pulse'
+    | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
@@ -795,7 +840,9 @@ export interface FileRouteTypes {
     | '/arui/request-access'
     | '/arui/reset-password'
     | '/arui/sample'
+    | '/arui/transformation'
     | '/assessor/$id'
+    | '/ecri/audience-reports'
     | '/ecri/engagement'
     | '/ecri/evidence'
     | '/ecri/intelligence'
@@ -805,6 +852,7 @@ export interface FileRouteTypes {
     | '/ecri/profile'
     | '/ecri/pulse'
     | '/ecri/sample'
+    | '/ecri/transformation'
     | '/arui/'
     | '/assessor/'
     | '/ecri/'
@@ -958,6 +1006,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AruiIndexRouteImport
       parentRoute: typeof AruiRoute
     }
+    '/arui/audience-reports': {
+      id: '/arui/audience-reports'
+      path: '/audience-reports'
+      fullPath: '/arui/audience-reports'
+      preLoaderRoute: typeof AruiAudienceReportsRouteImport
+      parentRoute: typeof AruiRoute
+    }
     '/arui/evidence': {
       id: '/arui/evidence'
       path: '/evidence'
@@ -1042,6 +1097,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AruiSampleRouteImport
       parentRoute: typeof AruiRoute
     }
+    '/arui/transformation': {
+      id: '/arui/transformation'
+      path: '/transformation'
+      fullPath: '/arui/transformation'
+      preLoaderRoute: typeof AruiTransformationRouteImport
+      parentRoute: typeof AruiRoute
+    }
     '/assessor/': {
       id: '/assessor/'
       path: '/'
@@ -1061,6 +1123,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/ecri/'
       preLoaderRoute: typeof EcriIndexRouteImport
+      parentRoute: typeof EcriRoute
+    }
+    '/ecri/audience-reports': {
+      id: '/ecri/audience-reports'
+      path: '/audience-reports'
+      fullPath: '/ecri/audience-reports'
+      preLoaderRoute: typeof EcriAudienceReportsRouteImport
       parentRoute: typeof EcriRoute
     }
     '/ecri/engagement': {
@@ -1124,6 +1193,13 @@ declare module '@tanstack/react-router' {
       path: '/sample'
       fullPath: '/ecri/sample'
       preLoaderRoute: typeof EcriSampleRouteImport
+      parentRoute: typeof EcriRoute
+    }
+    '/ecri/transformation': {
+      id: '/ecri/transformation'
+      path: '/transformation'
+      fullPath: '/ecri/transformation'
+      preLoaderRoute: typeof EcriTransformationRouteImport
       parentRoute: typeof EcriRoute
     }
     '/_workspace/assessment/': {
@@ -1400,6 +1476,7 @@ const AruiSampleRouteWithChildren = AruiSampleRoute._addFileChildren(
 )
 
 interface AruiRouteChildren {
+  AruiAudienceReportsRoute: typeof AruiAudienceReportsRoute
   AruiEvidenceRoute: typeof AruiEvidenceRoute
   AruiForgotPasswordRoute: typeof AruiForgotPasswordRoute
   AruiIntelligenceRoute: typeof AruiIntelligenceRoute
@@ -1412,12 +1489,14 @@ interface AruiRouteChildren {
   AruiRequestAccessRoute: typeof AruiRequestAccessRoute
   AruiResetPasswordRoute: typeof AruiResetPasswordRoute
   AruiSampleRoute: typeof AruiSampleRouteWithChildren
+  AruiTransformationRoute: typeof AruiTransformationRoute
   AruiIndexRoute: typeof AruiIndexRoute
   AruiAssessmentDomainRoute: typeof AruiAssessmentDomainRoute
   AruiAssessmentIndexRoute: typeof AruiAssessmentIndexRoute
 }
 
 const AruiRouteChildren: AruiRouteChildren = {
+  AruiAudienceReportsRoute: AruiAudienceReportsRoute,
   AruiEvidenceRoute: AruiEvidenceRoute,
   AruiForgotPasswordRoute: AruiForgotPasswordRoute,
   AruiIntelligenceRoute: AruiIntelligenceRoute,
@@ -1430,6 +1509,7 @@ const AruiRouteChildren: AruiRouteChildren = {
   AruiRequestAccessRoute: AruiRequestAccessRoute,
   AruiResetPasswordRoute: AruiResetPasswordRoute,
   AruiSampleRoute: AruiSampleRouteWithChildren,
+  AruiTransformationRoute: AruiTransformationRoute,
   AruiIndexRoute: AruiIndexRoute,
   AruiAssessmentDomainRoute: AruiAssessmentDomainRoute,
   AruiAssessmentIndexRoute: AruiAssessmentIndexRoute,
@@ -1496,6 +1576,7 @@ const EcriSampleRouteWithChildren = EcriSampleRoute._addFileChildren(
 )
 
 interface EcriRouteChildren {
+  EcriAudienceReportsRoute: typeof EcriAudienceReportsRoute
   EcriEngagementRoute: typeof EcriEngagementRoute
   EcriEvidenceRoute: typeof EcriEvidenceRoute
   EcriIntelligenceRoute: typeof EcriIntelligenceRoute
@@ -1505,12 +1586,14 @@ interface EcriRouteChildren {
   EcriProfileRoute: typeof EcriProfileRoute
   EcriPulseRoute: typeof EcriPulseRoute
   EcriSampleRoute: typeof EcriSampleRouteWithChildren
+  EcriTransformationRoute: typeof EcriTransformationRoute
   EcriIndexRoute: typeof EcriIndexRoute
   EcriAssessmentDomainRoute: typeof EcriAssessmentDomainRoute
   EcriAssessmentIndexRoute: typeof EcriAssessmentIndexRoute
 }
 
 const EcriRouteChildren: EcriRouteChildren = {
+  EcriAudienceReportsRoute: EcriAudienceReportsRoute,
   EcriEngagementRoute: EcriEngagementRoute,
   EcriEvidenceRoute: EcriEvidenceRoute,
   EcriIntelligenceRoute: EcriIntelligenceRoute,
@@ -1520,6 +1603,7 @@ const EcriRouteChildren: EcriRouteChildren = {
   EcriProfileRoute: EcriProfileRoute,
   EcriPulseRoute: EcriPulseRoute,
   EcriSampleRoute: EcriSampleRouteWithChildren,
+  EcriTransformationRoute: EcriTransformationRoute,
   EcriIndexRoute: EcriIndexRoute,
   EcriAssessmentDomainRoute: EcriAssessmentDomainRoute,
   EcriAssessmentIndexRoute: EcriAssessmentIndexRoute,

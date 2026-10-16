@@ -1,0 +1,467 @@
+diff --git a/arui-backend/package.json b/arui-backend/package.json
+index b709512..8adcd5e 100644
+--- a/arui-backend/package.json
++++ b/arui-backend/package.json
+@@ -25,7 +25,8 @@
+     "generate:all": "tsx src/modules/reports/generateAllAruiReports.ts && tsx src/modules/reports/generateAllEcriReports.ts",
+     "test:corrections": "tsx src/tests/arui_corrections_verification.test.ts",
+     "test:all": "npm run test:corrections && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility",
+-    "test:iar-patch": "node src/tests/iar_index_patch_static.test.mjs"
++    "test:iar-patch": "node src/tests/iar_index_patch_static.test.mjs",
++    "test:evidence-collection-patch": "node src/tests/evidence_collection_patch_static.test.mjs"
+   },
+   "keywords": [],
+   "author": "",
+diff --git a/arui-backend/src/modules/evidence/routes.ts b/arui-backend/src/modules/evidence/routes.ts
+index 2e0694a..2e2d6d1 100644
+--- a/arui-backend/src/modules/evidence/routes.ts
++++ b/arui-backend/src/modules/evidence/routes.ts
+@@ -82,7 +82,8 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+         scope: 'Institution-wide',
+         proposedSupports: links,
+         confirmedSupports: row.status === 'REVIEWED' ? links : [],
+-        fulfilsRequestIds: ['req-01'],
++        // Request fulfilment is derived from verified metric links below; never fabricate a request link.
++        fulfilsRequestIds: [],
+         status: row.status ? (['VERIFIED', 'REVIEWED', 'ACCEPTED'].includes(row.status.toUpperCase()) ? 'accepted' : row.status.toLowerCase()) : 'draft',
+         addedAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString(),
+       });
+@@ -100,7 +101,7 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+       [id]
+     );
+ 
+-    const requests = reqsRes.rows.map((r: any) => {
++    const requests: any[] = reqsRes.rows.map((r: any) => {
+       const cleanMetricName = (r.metric_name || r.title || '').replace(/^Dated Operational Evidence for\s+/i, '');
+       const docLabel = r.display_title || (cleanMetricName ? `${cleanMetricName} Operational Record & Report` : r.title);
+       const examples = Array.isArray(r.examples_json) && r.examples_json.length > 0
+@@ -121,12 +122,79 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+         authorityOwner: 'Designated Faculty Dean / Academic Affairs',
+         confidentiality: 'Redact individual student, staff or commercially sensitive pricing details before uploading.',
+         metricLink: r.metric_link || r.code,
+-        fulfilledByIds: items.filter((it) => it.proposedSupports.includes(r.domain_code)).map((it) => it.id),
++        // A domain-level link is too broad: only evidence linked to this exact metric can fulfil this request.
++        fulfilledByIds: items
++          .filter((it) => it.status === 'accepted' && r.metric_link && it.proposedSupports.includes(r.metric_link))
++          .map((it) => it.id),
+       };
+     });
+ 
+-    // Pinned representative queue
+-    const visibleRequests = requests.slice(0, 12);
++    // Add a clearly-labelled, metric-specific fallback request for any canonical metric
++    // that has no explicit evidence requirement in the methodology library. This prevents
++    // a representative queue from hiding a missing request during the first collection.
++    const metricsRes = await query(
++      `SELECT m.full_code, m.domain_code, m.name, m.explanation, m.what_measured,
++              d.name AS domain_name
++       FROM metrics m
++       LEFT JOIN domains d ON d.code = m.domain_code
++         AND d.methodology_version_id = m.methodology_version_id
++       WHERE m.methodology_version_id = (SELECT methodology_version_id FROM assessments WHERE id = $1)
++       ORDER BY m.domain_code, m.sort_order, m.full_code`,
++      [id]
++    );
++    const questionsRes = await query(
++      `SELECT DISTINCT metric_link FROM questions
++       WHERE methodology_version_id = (SELECT methodology_version_id FROM assessments WHERE id = $1)
++         AND metric_link IS NOT NULL AND BTRIM(metric_link) <> ''`,
++      [id]
++    );
++    const questionMetricLinks = new Set(questionsRes.rows.map((row: any) => String(row.metric_link)));
++    const explicitlyCoveredMetricLinks = new Set(
++      reqsRes.rows.map((row: any) => String(row.metric_link || '')).filter(Boolean)
++    );
++    const generatedFallbackMetricLinks: string[] = [];
++    for (const metric of metricsRes.rows as any[]) {
++      const fullCode = String(metric.full_code || '');
++      if (!fullCode || explicitlyCoveredMetricLinks.has(fullCode)) continue;
++      generatedFallbackMetricLinks.push(fullCode);
++      requests.push({
++        id: `metric-evidence-${fullCode}`,
++        domainCode: metric.domain_code,
++        domainName: metric.domain_name || `Domain ${metric.domain_code}`,
++        label: `Evidence for ${metric.name || fullCode}`,
++        quantity: '1 suitable record, dataset or source (where applicable)',
++        requirement: 'Address this metric; explain if no documentary evidence is applicable',
++        whyNeeded: metric.explanation || `This evidence request is linked to canonical metric ${fullCode}.`,
++        instruction: metric.what_measured
++          ? `Provide a dated record, dataset, work sample, independent source or other appropriate material that demonstrates: ${metric.what_measured}. If the metric is answered through a direct response or system-generated measure, identify the source and method instead of uploading an unrelated file.`
++          : `Provide the most relevant dated record, dataset, work sample or independent source for metric ${fullCode}. If documentary evidence is not applicable, explain the reason and identify how the claim can be checked.`,
++        examples: [
++          'Dated operational record or implementation artefact',
++          'Relevant dataset or system export with reporting period and denominator where applicable',
++          'Work sample, evaluation, stakeholder feedback or independent corroboration, where relevant',
++        ],
++        periodRequirement: 'Use the period required by the metric; state the reporting period clearly',
++        authorityOwner: 'Owner of the relevant metric or institutional function',
++        confidentiality: 'Redact personal, confidential, security-sensitive and commercially sensitive information.',
++        metricLink: fullCode,
++        generatedForCoverage: true,
++        fulfilledByIds: items.filter((item) => item.status === 'accepted' && item.proposedSupports.includes(fullCode)).map((item) => item.id),
++      });
++    }
++
++    // Return the complete methodology-version request set in one consolidated collection stage.
++    // The UI provides search and domain filters; do not truncate the list to a representative sample.
++    const metricCodes = (metricsRes.rows as any[]).map((m) => String(m.full_code || '')).filter(Boolean);
++    const evidenceMetricLinks = new Set([...explicitlyCoveredMetricLinks, ...generatedFallbackMetricLinks]);
++    const coverageAudit = {
++      canonicalMetrics: metricCodes.length,
++      metricsWithQuestionMapping: metricCodes.filter((code) => questionMetricLinks.has(code)).length,
++      metricsWithExplicitEvidenceRequirement: metricCodes.filter((code) => explicitlyCoveredMetricLinks.has(code)).length,
++      metricsWithEvidenceRequestAfterFallback: metricCodes.filter((code) => evidenceMetricLinks.has(code)).length,
++      metricsMissingQuestionMapping: metricCodes.filter((code) => !questionMetricLinks.has(code)),
++      metricsMissingExplicitEvidenceRequirement: metricCodes.filter((code) => !explicitlyCoveredMetricLinks.has(code)),
++      generatedFallbackRequests: generatedFallbackMetricLinks.length,
++    };
+ 
+     // Query the 16 structured Evidence Families
+     const famsRes = await query(
+@@ -139,7 +207,8 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess,
+ 
+     return res.json({
+       items,
+-      requests: visibleRequests,
++      requests,
++      coverageAudit,
+       evidenceFamilies: famsRes.rows,
+       coreTarget: { min: 8, max: 12 },
+       evidenceTypes: [
+diff --git a/arui-backend/src/tests/evidence_collection_patch_static.test.mjs b/arui-backend/src/tests/evidence_collection_patch_static.test.mjs
+new file mode 100644
+index 0000000..0e5810e
+--- /dev/null
++++ b/arui-backend/src/tests/evidence_collection_patch_static.test.mjs
+@@ -0,0 +1,27 @@
++import fs from 'node:fs';
++import path from 'node:path';
++import assert from 'node:assert/strict';
++
++const root = process.cwd();
++const backend = fs.readFileSync(path.join(root, 'src/modules/evidence/routes.ts'), 'utf8');
++const iar = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/arui.evidence.tsx'), 'utf8');
++const ecri = fs.readFileSync(path.resolve(root, '../university-insights-main/src/routes/ecri.evidence.tsx'), 'utf8');
++const types = fs.readFileSync(path.resolve(root, '../university-insights-main/src/api/types.ts'), 'utf8');
++
++assert.doesNotMatch(backend, /requests\.slice\(0,\s*12\)/, 'Do not truncate evidence requests to 12');
++assert.match(backend, /requests,\s*coverageAudit,/, 'Return complete request list and coverage audit');
++assert.match(backend, /generatedFallbackMetricLinks/, 'Generate visible fallback requests for metrics missing explicit evidence requirements');
++assert.match(backend, /metricsMissingQuestionMapping/, 'Report missing question-to-metric mappings');
++assert.match(backend, /it\.status === 'accepted'.*r\.metric_link/s, 'Only accepted evidence may fulfil an explicit metric request');
++assert.match(backend, /item\.status === 'accepted'.*fullCode/s, 'Only accepted evidence may fulfil a fallback metric request');
++assert.match(backend, /fulfilsRequestIds: \[\]/, 'Do not fabricate evidence-request links');
++for (const [name, source] of [['ARUI/IAR', iar], ['ECRI', ecri]]) {
++  assert.match(source, /filteredRequests\.map\(\(r\)/, `${name}: render complete filtered request list`);
++  assert.match(source, /Search all evidence requests/, `${name}: searchable collection screen`);
++  assert.match(source, /Filter evidence requests by domain/, `${name}: domain filter`);
++  assert.match(source, /r\.metricLink\)\.filter\(\(code\): code is string => Boolean\(code\)\)/, `${name}: save canonical metric links, not display labels`);
++  assert.match(source, /view\.coverageAudit/, `${name}: show mapping coverage audit`);
++  assert.match(source, /aria-pressed=\{selectedForEvidence\}/, `${name}: accessible selected state`);
++}
++assert.match(types, /interface EvidenceCoverageAudit/, 'Typed coverage audit response');
++console.log('Evidence collection patch static checks: PASS');
+diff --git a/university-insights-main/src/api/types.ts b/university-insights-main/src/api/types.ts
+index 5485eed..9fa523a 100644
+--- a/university-insights-main/src/api/types.ts
++++ b/university-insights-main/src/api/types.ts
+@@ -444,11 +444,23 @@ export interface EvidenceRequest {
+   authorityOwner?: string;
+   confidentiality?: string;
+   metricLink?: string;
++  generatedForCoverage?: boolean;
++}
++
++export interface EvidenceCoverageAudit {
++  canonicalMetrics: number;
++  metricsWithQuestionMapping: number;
++  metricsWithExplicitEvidenceRequirement: number;
++  metricsWithEvidenceRequestAfterFallback: number;
++  metricsMissingQuestionMapping: string[];
++  metricsMissingExplicitEvidenceRequirement: string[];
++  generatedFallbackRequests: number;
+ }
+ 
+ export interface EvidenceView {
+   items: EvidenceItem[];
+   requests: EvidenceRequest[];
++  coverageAudit?: EvidenceCoverageAudit;
+   coreTarget: { min: number; max: number };
+   evidenceTypes: ChoiceOption[];
+   scopes: ChoiceOption[];
+diff --git a/university-insights-main/src/routes/arui.evidence.tsx b/university-insights-main/src/routes/arui.evidence.tsx
+index 05d3357..8e686d9 100644
+--- a/university-insights-main/src/routes/arui.evidence.tsx
++++ b/university-insights-main/src/routes/arui.evidence.tsx
+@@ -1,7 +1,7 @@
+ import { useRef, useState } from "react";
+ import { createFileRoute } from "@tanstack/react-router";
+ import { useQuery } from "@tanstack/react-query";
+-import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
++import { Check, FileText, Link2, Plus, Search, StickyNote, UploadCloud } from "lucide-react";
+ import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+ import { PageHeader } from "@/components/ari/page-header";
+ import { EvidenceCard } from "@/components/ari/evidence-card";
+@@ -73,6 +73,8 @@ function AruiEvidencePage() {
+   const [periodEnd, setPeriodEnd] = useState("");
+   const [file, setFile] = useState<File | null>(null);
+   const [requestIds, setRequestIds] = useState<string[]>([]);
++  const [requestSearch, setRequestSearch] = useState("");
++  const [requestDomain, setRequestDomain] = useState("all");
+   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
+   const [selected, setSelected] = useState<string | null>(null);
+   const fileInput = useRef<HTMLInputElement>(null);
+@@ -100,8 +102,16 @@ function AruiEvidencePage() {
+   const submitted = view.items.filter((i) => i.status !== "draft").length;
+   const coverage = Math.min(1, submitted / view.coreTarget.min);
+   const outstanding = view.requests.filter((r) => r.fulfilledByIds.length === 0);
++  const requestDomains = [...new Set(view.requests.map((r) => r.domainCode))].sort();
++  const filteredRequests = view.requests.filter((r) => {
++    const q = requestSearch.trim().toLowerCase();
++    const matchesText = !q || [r.label, r.requirement, r.instruction, r.whyNeeded, r.metricLink, r.domainName]
++      .some((value) => (value || "").toLowerCase().includes(q));
++    return matchesText && (requestDomain === "all" || r.domainCode === requestDomain);
++  });
++  // Persist canonical metric codes, not display-domain names, so uploaded evidence maps to the exact requests selected.
+   const proposed = [
+-    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.domainName)),
++    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.metricLink).filter((code): code is string => Boolean(code))),
+   ];
+ 
+   const reset = () => {
+@@ -158,10 +168,55 @@ function AruiEvidencePage() {
+           <Panel className="mb-8">
+             <PanelHeader
+               eyebrow="What the assessment is asking for"
+-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
++              title={`${outstanding.length} of ${view.requests.length} evidence requests still open`}
+             />
++            <p className="px-4 pb-3 text-sm text-muted-foreground">
++              This is the complete evidence-request list for this assessment version. Review and prepare the applicable items here; the system should not defer an original evidence requirement to a later stage. One suitable artifact may support multiple metrics when the mapping is relevant.
++            </p>
++            {view.coverageAudit && (
++              <div className="mx-4 mb-4 grid gap-2 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:grid-cols-3">
++                <div><span className="block text-muted-foreground">Canonical metrics</span><strong>{view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Metrics linked to questions</span><strong>{view.coverageAudit.metricsWithQuestionMapping} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Explicit evidence mappings</span><strong>{view.coverageAudit.metricsWithExplicitEvidenceRequirement} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                {view.coverageAudit.generatedFallbackRequests > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    {view.coverageAudit.generatedFallbackRequests} metric-specific fallback request(s) were added because the evidence library has no explicit request for those metrics. Review these during methodology QA; fallback wording is a safety net, not a substitute for expert-approved evidence guidance.
++                  </p>
++                )}
++                {view.coverageAudit.metricsMissingQuestionMapping.length > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    Questionnaire mapping review required for: {view.coverageAudit.metricsMissingQuestionMapping.join(", ")}.
++                  </p>
++                )}
++              </div>
++            )}
++            <div className="grid gap-3 px-4 pb-4 md:grid-cols-[minmax(0,1fr)_12rem]">
++              <label className="flex items-center gap-2 rounded-md border border-input bg-background px-3">
++                <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
++                <input
++                  type="search"
++                  value={requestSearch}
++                  onChange={(event) => setRequestSearch(event.target.value)}
++                  placeholder="Search evidence, requirement or metric…"
++                  aria-label="Search all evidence requests"
++                  className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
++                />
++              </label>
++              <select
++                value={requestDomain}
++                onChange={(event) => setRequestDomain(event.target.value)}
++                aria-label="Filter evidence requests by domain"
++                className="h-10 rounded-md border border-input bg-background px-3 text-sm"
++              >
++                <option value="all">All domains</option>
++                {requestDomains.map((domain) => <option key={domain} value={domain}>{domain}</option>)}
++              </select>
++            </div>
++            <div className="px-4 pb-3 text-xs text-muted-foreground" aria-live="polite">
++              Showing {filteredRequests.length} of {view.requests.length} requests · {view.requests.length - outstanding.length} already linked to evidence
++            </div>
+             <ul className="divide-y divide-border">
+-              {view.requests.map((r) => {
++              {filteredRequests.map((r) => {
+                 const done = r.fulfilledByIds.length > 0;
+                 const selectedForEvidence = requestIds.includes(r.id);
+                 const marked = done || selectedForEvidence;
+@@ -170,12 +225,7 @@ function AruiEvidencePage() {
+                 return (
+                   <li
+                     key={`${r.domainCode}-${r.id}`}
+-                    role="button"
+-                    tabIndex={0}
+-                    aria-expanded={isExpanded}
+-                    onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
+-                    onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setExpandedReqId(isExpanded ? null : r.id); } }}
+-                    className="cursor-pointer p-4 transition-colors hover:bg-muted/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
++                    className="p-4 transition-colors hover:bg-muted/10"
+                   >
+                     <div className="flex items-start gap-3">
+                       <span
+@@ -189,9 +239,17 @@ function AruiEvidencePage() {
+                       </span>
+                       <div className="min-w-0 flex-1">
+                         <div className="flex flex-wrap items-center justify-between gap-2">
+-                          <span className="block text-sm font-semibold text-foreground">
+-                            {r.label}
+-                          </span>
++                          <div className="flex flex-wrap items-center gap-2">
++                            <button
++                              type="button"
++                              className="block text-left text-sm font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
++                              aria-expanded={isExpanded}
++                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
++                            >
++                              {r.label}
++                            </button>
++                            {r.generatedForCoverage && <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">Coverage fallback — review</span>}
++                          </div>
+                           <div className="flex items-center gap-2">
+                             <button
+                               type="button"
+@@ -278,6 +336,11 @@ function AruiEvidencePage() {
+                   </li>
+                 );
+               })}
++              {filteredRequests.length === 0 && (
++                <li className="px-4 py-8 text-center text-sm text-muted-foreground">
++                  No evidence requests match these filters. Clear the search or choose All domains.
++                </li>
++              )}
+             </ul>
+           </Panel>
+ 
+diff --git a/university-insights-main/src/routes/ecri.evidence.tsx b/university-insights-main/src/routes/ecri.evidence.tsx
+index 1a21f59..59464cd 100644
+--- a/university-insights-main/src/routes/ecri.evidence.tsx
++++ b/university-insights-main/src/routes/ecri.evidence.tsx
+@@ -1,7 +1,7 @@
+ import { useRef, useState } from "react";
+ import { createFileRoute } from "@tanstack/react-router";
+ import { useQuery } from "@tanstack/react-query";
+-import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
++import { Check, FileText, Link2, Plus, Search, StickyNote, UploadCloud } from "lucide-react";
+ import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+ import { PageHeader } from "@/components/ari/page-header";
+ import { EvidenceCard } from "@/components/ari/evidence-card";
+@@ -78,6 +78,8 @@ function EcriEvidencePage() {
+   const [periodEnd, setPeriodEnd] = useState("");
+   const [file, setFile] = useState<File | null>(null);
+   const [requestIds, setRequestIds] = useState<string[]>([]);
++  const [requestSearch, setRequestSearch] = useState("");
++  const [requestDomain, setRequestDomain] = useState("all");
+   const [expandedReqId, setExpandedReqId] = useState<string | null>(null);
+   const [selected, setSelected] = useState<string | null>(null);
+   const fileInput = useRef<HTMLInputElement>(null);
+@@ -105,8 +107,16 @@ function EcriEvidencePage() {
+   const submitted = view.items.filter((i) => i.status !== "draft").length;
+   const coverage = Math.min(1, submitted / view.coreTarget.min);
+   const outstanding = view.requests.filter((r) => r.fulfilledByIds.length === 0);
++  const requestDomains = [...new Set(view.requests.map((r) => r.domainCode))].sort();
++  const filteredRequests = view.requests.filter((r) => {
++    const q = requestSearch.trim().toLowerCase();
++    const matchesText = !q || [r.label, r.requirement, r.instruction, r.whyNeeded, r.metricLink, r.domainName]
++      .some((value) => (value || "").toLowerCase().includes(q));
++    return matchesText && (requestDomain === "all" || r.domainCode === requestDomain);
++  });
++  // Persist canonical metric codes, not display-domain names, so uploaded evidence maps to the exact requests selected.
+   const proposed = [
+-    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.domainName)),
++    ...new Set(view.requests.filter((r) => requestIds.includes(r.id)).map((r) => r.metricLink).filter((code): code is string => Boolean(code))),
+   ];
+ 
+   const reset = () => {
+@@ -163,10 +173,55 @@ function EcriEvidencePage() {
+           <Panel className="mb-8 border-emerald-100 shadow-sm">
+             <PanelHeader
+               eyebrow="What the assessment is asking for"
+-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
++              title={`${outstanding.length} of ${view.requests.length} evidence requests still open`}
+             />
++            <p className="px-4 pb-3 text-sm text-muted-foreground">
++              This is the complete evidence-request list for this assessment version. Review and prepare the applicable items here; the system should not defer an original evidence requirement to a later stage. One suitable artifact may support multiple metrics when the mapping is relevant.
++            </p>
++            {view.coverageAudit && (
++              <div className="mx-4 mb-4 grid gap-2 rounded-lg border border-border bg-muted/20 p-3 text-xs sm:grid-cols-3">
++                <div><span className="block text-muted-foreground">Canonical metrics</span><strong>{view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Metrics linked to questions</span><strong>{view.coverageAudit.metricsWithQuestionMapping} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                <div><span className="block text-muted-foreground">Explicit evidence mappings</span><strong>{view.coverageAudit.metricsWithExplicitEvidenceRequirement} / {view.coverageAudit.canonicalMetrics}</strong></div>
++                {view.coverageAudit.generatedFallbackRequests > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    {view.coverageAudit.generatedFallbackRequests} metric-specific fallback request(s) were added because the evidence library has no explicit request for those metrics. Review these during methodology QA; fallback wording is a safety net, not a substitute for expert-approved evidence guidance.
++                  </p>
++                )}
++                {view.coverageAudit.metricsMissingQuestionMapping.length > 0 && (
++                  <p className="sm:col-span-3 text-amber-800" role="status">
++                    Questionnaire mapping review required for: {view.coverageAudit.metricsMissingQuestionMapping.join(", ")}.
++                  </p>
++                )}
++              </div>
++            )}
++            <div className="grid gap-3 px-4 pb-4 md:grid-cols-[minmax(0,1fr)_12rem]">
++              <label className="flex items-center gap-2 rounded-md border border-input bg-background px-3">
++                <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
++                <input
++                  type="search"
++                  value={requestSearch}
++                  onChange={(event) => setRequestSearch(event.target.value)}
++                  placeholder="Search evidence, requirement or metric…"
++                  aria-label="Search all evidence requests"
++                  className="h-10 min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
++                />
++              </label>
++              <select
++                value={requestDomain}
++                onChange={(event) => setRequestDomain(event.target.value)}
++                aria-label="Filter evidence requests by domain"
++                className="h-10 rounded-md border border-input bg-background px-3 text-sm"
++              >
++                <option value="all">All domains</option>
++                {requestDomains.map((domain) => <option key={domain} value={domain}>{domain}</option>)}
++              </select>
++            </div>
++            <div className="px-4 pb-3 text-xs text-muted-foreground" aria-live="polite">
++              Showing {filteredRequests.length} of {view.requests.length} requests · {view.requests.length - outstanding.length} already linked to evidence
++            </div>
+             <ul className="divide-y divide-border">
+-              {view.requests.map((r) => {
++              {filteredRequests.map((r) => {
+                 const done = r.fulfilledByIds.length > 0;
+                 const selectedForEvidence = requestIds.includes(r.id);
+                 const marked = done || selectedForEvidence;
+@@ -186,9 +241,17 @@ function EcriEvidencePage() {
+                       </span>
+                       <div className="min-w-0 flex-1">
+                         <div className="flex flex-wrap items-center justify-between gap-2">
+-                          <span className="block text-sm font-semibold text-foreground">
+-                            {r.label}
+-                          </span>
++                          <div className="flex flex-wrap items-center gap-2">
++                            <button
++                              type="button"
++                              className="block text-left text-sm font-semibold text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40"
++                              aria-expanded={isExpanded}
++                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
++                            >
++                              {r.label}
++                            </button>
++                            {r.generatedForCoverage && <span className="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900">Coverage fallback — review</span>}
++                          </div>
+                           <div className="flex items-center gap-2">
+                             <button
+                               type="button"
+@@ -275,6 +338,11 @@ function EcriEvidencePage() {
+                   </li>
+                 );
+               })}
++              {filteredRequests.length === 0 && (
++                <li className="px-4 py-8 text-center text-sm text-muted-foreground">
++                  No evidence requests match these filters. Clear the search or choose All domains.
++                </li>
++              )}
+             </ul>
+           </Panel>
+ 
