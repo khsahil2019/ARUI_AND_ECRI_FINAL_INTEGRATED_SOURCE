@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
@@ -16,7 +16,7 @@ import { queries, useCreateEvidence, useSubmitEvidence } from "@/api/hooks";
 
 export const Route = createFileRoute("/arui/evidence")({
   loader: async ({ context }) => {
-    const assessmentId = (context as any)?.assessmentId;
+    const assessmentId = (context as any)?.assessmentId || (context as any)?.session?.assessmentId;
     if (assessmentId) {
       await context.queryClient
         .ensureQueryData(queries.evidence(assessmentId))
@@ -55,7 +55,7 @@ const kinds: { value: EvidenceKind; label: string; icon: typeof FileText; hint: 
 
 function AruiEvidencePage() {
   const ctx = Route.useRouteContext();
-  const assessmentId = (ctx as any)?.assessmentId;
+  const assessmentId = (ctx as any)?.assessmentId || (ctx as any)?.session?.assessmentId;
   const { data: view, isError, error, refetch } = useQuery({
     ...queries.evidence(assessmentId || ""),
     enabled: !!assessmentId,
@@ -79,7 +79,7 @@ function AruiEvidencePage() {
 
   if (isError) {
     return (
-      <PageContainer>
+      <PageContainer width="wide">
         <div className="mx-auto max-w-lg py-16 text-center">
           <p className="text-sm font-semibold text-rose-600">Failed to load evidence vault</p>
           <p className="mt-2 text-xs text-muted-foreground">
@@ -88,6 +88,25 @@ function AruiEvidencePage() {
           <Button onClick={() => refetch()} className="mt-4" size="sm" variant="outline">
             Retry
           </Button>
+        </div>
+      </PageContainer>
+    );
+  }
+
+  if (!assessmentId) {
+    return (
+      <PageContainer width="wide">
+        <div className="mx-auto max-w-lg py-16 text-center">
+          <p className="text-sm font-semibold text-rose-600">No active assessment selected</p>
+          <p className="mt-2 text-xs text-muted-foreground">
+            Please select an active assessment from the overview to view or submit evidence items.
+          </p>
+          <Link
+            to="/arui/overview"
+            className="mt-4 inline-flex h-9 items-center justify-center rounded-md bg-blue-600 px-4 text-xs font-medium text-white hover:bg-blue-700"
+          >
+            Go to ARUI Overview
+          </Link>
         </div>
       </PageContainer>
     );
