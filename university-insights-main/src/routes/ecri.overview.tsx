@@ -75,6 +75,7 @@ function EcriOverviewPage() {
           nextStage && (
             <Link
               to={ecriStageLinks[nextStage.id]}
+              search={{ assessmentId: assessmentId || "" }}
               className="inline-flex h-10 items-center gap-2 rounded-md bg-teal px-4 text-sm font-medium text-white shadow-raised hover:bg-teal/90"
             >
               Continue · {nextStage.label} <ArrowRight className="size-4" />
@@ -91,6 +92,7 @@ function EcriOverviewPage() {
               <li key={step.id}>
                 <Link
                   to={ecriStageLinks[step.id]}
+                  search={{ assessmentId: assessmentId || "" }}
                   className="group flex items-center gap-5 px-6 py-4 transition-colors hover:bg-teal/5"
                 >
                   <span

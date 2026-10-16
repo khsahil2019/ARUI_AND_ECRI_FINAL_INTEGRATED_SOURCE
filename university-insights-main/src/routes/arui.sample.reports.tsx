@@ -81,24 +81,15 @@ function AruiSampleReportsView() {
       {/* Header */}
       <div className="space-y-2 pb-6 border-b border-border">
         <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-teal/10 text-teal text-[11px] font-bold uppercase tracking-wider">
-          <FileText className="size-3.5" /> IAR Index Report Centre
+          <FileText className="size-3.5" /> ARUI Report Centre
         </div>
         <h1 className="text-3xl font-serif font-bold text-foreground">
-          Your IAR Index Assessment Package
+          Your ARUI Assessment Package
         </h1>
         <p className="text-xs text-muted-foreground">
-          Five institutional intelligence outputs plus audience-specific reports generated from the single canonical
-          assessment for <strong>Metropolitan Apex University (IAR Index methodology · 78.4 / 100)</strong>.
+          Five distinct institutional intelligence outputs generated from the single canonical
+          assessment for <strong>Metropolitan Apex University (ARUI v4.2 · 78.4 / 100)</strong>.
         </p>
-      </div>
-
-      <div className="rounded-xl border border-teal/30 bg-teal/5 p-5 space-y-2">
-        <h2 className="text-lg font-semibold text-foreground">Three audience-specific perspectives</h2>
-        <p className="text-sm text-muted-foreground">Separate reports for parents, students and employers explain what this institution’s findings mean to each audience. Live reports are generated from the active assessment inside the institutional workspace.</p>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/arui/audience-reports" className="inline-flex items-center rounded-lg bg-teal px-4 py-2 text-xs font-semibold text-white">Open Parent, Student & Employer Reports</Link>
-          <Link to="/arui/transformation" className="inline-flex items-center rounded-lg border border-border px-4 py-2 text-xs font-semibold">Open Quarterly Transformation Tracker</Link>
-        </div>
       </div>
 
       {/* Reports Grid */}
@@ -199,6 +190,89 @@ function AruiSampleReportsView() {
                 <Download className="size-3.5 text-teal" /> Website Package (.zip)
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Stakeholder Reports & Transformation Deliverables */}
+        <div className="pt-6 border-t border-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="text-xl font-serif font-bold text-foreground">Stakeholder Intelligence & Transformation Packs</h2>
+              <p className="text-xs text-muted-foreground mt-0.5">Illustrative multi-audience briefs and action blueprints (available in interactive HTML and PDF).</p>
+            </div>
+            <a
+              href="/samples/index.html"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline"
+            >
+              <Globe className="size-3.5" /> Full Samples Library Index →
+            </a>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Parent Interpretation Brief",
+                desc: "Explains curriculum safety, AI literacy, tuition value, and career safeguards for prospective parents.",
+                html: "/samples/ARUI_Parent_Sample.html",
+                pdf: "/samples/ARUI_Parent_Sample.pdf",
+              },
+              {
+                title: "Student Capability & Action Guide",
+                desc: "Actionable roadmap helping students build verifiable AI fluency, critical agency, and workplace edge.",
+                html: "/samples/ARUI_Student_Sample.html",
+                pdf: "/samples/ARUI_Student_Sample.pdf",
+              },
+              {
+                title: "Employer Capability Brief",
+                desc: "Demonstrates graduate cognitive readiness, ethical governance, and tech adaptability to industry recruiters.",
+                html: "/samples/ARUI_Employer_Sample.html",
+                pdf: "/samples/ARUI_Employer_Sample.pdf",
+              },
+              {
+                title: "Transformation Roadmap",
+                desc: "Phased milestone execution blueprint (Horizon 1–3) with designated owners and measurable KPIs.",
+                html: "/samples/ARUI_Transformation_Roadmap_Sample.html",
+                pdf: "/samples/ARUI_Roadmap_Sample.pdf",
+              },
+              {
+                title: "Transformation Report",
+                desc: "Deep-dive diagnostic analysis with prioritisation rationale, risk management, and governance controls.",
+                html: "/samples/ARUI_Transformation_Report_Sample.html",
+                pdf: "/samples/ARUI_Transformation_Sample.pdf",
+              },
+              {
+                title: "Canonical Metric Coverage",
+                desc: "Structured registry manifest of all 143 evaluated metrics and evidentiary collection mapping.",
+                html: "/samples/ARUI_Canonical_Metric_Coverage.json",
+                isJson: true,
+              },
+            ].map((s, idx) => (
+              <div key={idx} className="p-4 rounded-xl border border-border bg-card/60 flex flex-col justify-between hover:border-teal/50 transition-colors">
+                <div>
+                  <h4 className="font-semibold text-sm text-foreground">{s.title}</h4>
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
+                </div>
+                <div className="mt-4 pt-2.5 border-t border-border flex items-center gap-3 text-xs">
+                  {s.isJson ? (
+                    <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline">
+                      View JSON Manifest →
+                    </a>
+                  ) : (
+                    <>
+                      <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline flex items-center gap-1">
+                        <Eye className="size-3" /> View HTML
+                      </a>
+                      <span className="text-muted-foreground">•</span>
+                      <a href={s.pdf} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground font-semibold flex items-center gap-1">
+                        <Download className="size-3" /> PDF
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

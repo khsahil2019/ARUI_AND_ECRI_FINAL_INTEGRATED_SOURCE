@@ -106,7 +106,7 @@ export const authenticateReportAccess = async (req: Request, res: Response, next
         engine: decoded.engine || decoded.productCode || 'arui',
         productCode: decoded.productCode || decoded.engine || 'arui',
       };
-      return next();
+      return requireInstitutionAccess(req, res, next);
     } catch {
       // If token expired or invalid, fall through to assessment existence verification
     }

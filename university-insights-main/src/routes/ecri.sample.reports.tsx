@@ -92,14 +92,6 @@ function EcriSampleReportsView() {
         </p>
       </div>
 
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-2">
-        <h2 className="text-lg font-semibold text-foreground">Transformation and quarterly continuity</h2>
-        <p className="text-sm text-muted-foreground">Use the active ECRI workspace to manage 90-day actions, accountable owners, optional specialist support and reassessment cycles.</p>
-        <div className="flex flex-wrap gap-3">
-          <Link to="/ecri/audience-reports" className="inline-flex items-center rounded-lg border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-800">Open Parent, Student & Employer Reports</Link>
-          <Link to="/ecri/transformation" className="inline-flex items-center rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold text-white">Open ECRI Transformation Tracker</Link>
-        </div>
-      </div>
       {/* Reports Grid */}
       <div className="space-y-4">
         {reportCards.map((r, idx) => (
@@ -198,6 +190,89 @@ function EcriSampleReportsView() {
                 <Download className="size-3.5 text-teal" /> Website Package (.zip)
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Stakeholder Reports & Transformation Deliverables */}
+        <div className="pt-6 border-t border-border">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 className="text-xl font-serif font-bold text-foreground">Stakeholder Intelligence & Transformation Packs</h2>
+              <p className="text-xs text-muted-foreground mt-0.5">Illustrative multi-audience briefs and action blueprints (available in interactive HTML and PDF).</p>
+            </div>
+            <a
+              href="/samples/index.html"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal hover:underline"
+            >
+              <Globe className="size-3.5" /> Full Samples Library Index →
+            </a>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Parent Employability Guide",
+                desc: "Explains graduate career trajectories, industry credentials, and placement outcomes for families.",
+                html: "/samples/ECRI_Parent_Sample.html",
+                pdf: "/samples/ECRI_Parent_Sample.pdf",
+              },
+              {
+                title: "Student Career Action Roadmap",
+                desc: "Actionable roadmap guiding students through industry micro-credentials, portfolios, and internships.",
+                html: "/samples/ECRI_Student_Sample.html",
+                pdf: "/samples/ECRI_Student_Sample.pdf",
+              },
+              {
+                title: "Employer Partnership Brief",
+                desc: "Demonstrates university co-op pipelines, curriculum co-design, and job-ready talent benchmarks.",
+                html: "/samples/ECRI_Employer_Sample.html",
+                pdf: "/samples/ECRI_Employer_Sample.pdf",
+              },
+              {
+                title: "Transformation Roadmap",
+                desc: "Phased milestone execution blueprint (Horizon 1–3) for institutional career services and WIL scale.",
+                html: "/samples/ECRI_Transformation_Roadmap_Sample.html",
+                pdf: "/samples/ECRI_Roadmap_Sample.pdf",
+              },
+              {
+                title: "Transformation Report",
+                desc: "Deep-dive diagnostic analysis with employer engagement rationale, governance, and career outcomes.",
+                html: "/samples/ECRI_Transformation_Report_Sample.html",
+                pdf: "/samples/ECRI_Transformation_Sample.pdf",
+              },
+              {
+                title: "Canonical Metric Coverage",
+                desc: "Structured registry manifest of all 132 evaluated metrics and evidentiary collection mapping.",
+                html: "/samples/ECRI_Canonical_Metric_Coverage.json",
+                isJson: true,
+              },
+            ].map((s, idx) => (
+              <div key={idx} className="p-4 rounded-xl border border-border bg-card/60 flex flex-col justify-between hover:border-teal/50 transition-colors">
+                <div>
+                  <h4 className="font-semibold text-sm text-foreground">{s.title}</h4>
+                  <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
+                </div>
+                <div className="mt-4 pt-2.5 border-t border-border flex items-center gap-3 text-xs">
+                  {s.isJson ? (
+                    <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline">
+                      View JSON Manifest →
+                    </a>
+                  ) : (
+                    <>
+                      <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline flex items-center gap-1">
+                        <Eye className="size-3" /> View HTML
+                      </a>
+                      <span className="text-muted-foreground">•</span>
+                      <a href={s.pdf} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground font-semibold flex items-center gap-1">
+                        <Download className="size-3" /> PDF
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

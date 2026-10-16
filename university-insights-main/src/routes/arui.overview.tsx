@@ -100,6 +100,7 @@ function AruiOverviewPage() {
           nextStage && (
             <Link
               to={aruiStageLinks[nextStage.id]}
+              search={{ assessmentId: assessmentId || "" }}
               className="inline-flex h-10 items-center gap-2 rounded-md bg-navy px-4 text-sm font-medium text-white shadow-raised hover:bg-navy-deep"
             >
               Continue · {nextStage.label} <ArrowRight className="size-4" />
@@ -117,6 +118,7 @@ function AruiOverviewPage() {
               <li key={step.id}>
                 <Link
                   to={aruiStageLinks[step.id]}
+                  search={{ assessmentId: assessmentId || "" }}
                   className="group flex items-center gap-5 px-6 py-4 transition-colors hover:bg-ivory-deep/50"
                 >
                   <span

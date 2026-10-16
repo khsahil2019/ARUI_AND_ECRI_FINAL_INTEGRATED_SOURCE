@@ -1,0 +1,723 @@
+{
+  "engine": "ARUI",
+  "canonicalMetricCount": 143,
+  "canonicalMetrics": [
+    {
+      "fullCode": "D01-I01",
+      "name": "Strategic AI Integration",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I02",
+      "name": "Future Foresight Maturity",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I03",
+      "name": "Strategic Translation Rate",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I04",
+      "name": "Programme Future-Review Coverage",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I05",
+      "name": "Strategic Differentiation Clarity",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I06",
+      "name": "Foresight Response Architecture",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I07",
+      "name": "Resource Alignment",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I08",
+      "name": "Leadership Alignment",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I09",
+      "name": "Experimentation Effectiveness",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I10",
+      "name": "Strategic Learning Rate",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D02-I01",
+      "name": "Governance Ownership",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I02",
+      "name": "Decision Architecture",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I03",
+      "name": "Responsible AI Maturity",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I04",
+      "name": "Data Governance Readiness",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I05",
+      "name": "Academic Integrity Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I06",
+      "name": "Assessment Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I07",
+      "name": "AI Risk Management",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I08",
+      "name": "Incident Responsiveness",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I09",
+      "name": "Human Accountability",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I10",
+      "name": "Vendor/Tool Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I11",
+      "name": "IP Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I12",
+      "name": "Research AI Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I13",
+      "name": "Governance Review Adaptability",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I14",
+      "name": "Governance Effectiveness",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D03-I01",
+      "name": "Foundational Knowledge Depth",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I02",
+      "name": "Critical Reasoning Development",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I03",
+      "name": "Question Formulation",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I04",
+      "name": "Analytical Reasoning",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I05",
+      "name": "Problem Formulation",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I06",
+      "name": "Creativity & Originality",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I07",
+      "name": "Judgement Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I08",
+      "name": "AI Verification Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I09",
+      "name": "Metacognitive Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I10",
+      "name": "Human-AI Collaboration",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I11",
+      "name": "Communication & Defence",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I12",
+      "name": "Collaboration Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I13",
+      "name": "Practical Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I14",
+      "name": "Ethical/Social Judgement",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I15",
+      "name": "Intellectual Agency",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I16",
+      "name": "Transfer Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I17",
+      "name": "Non-Technical Discipline AI Capability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D04-I01",
+      "name": "Curriculum Sensing Maturity",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I02",
+      "name": "Future Learning Outcome Alignment",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I03",
+      "name": "Programme Review Effectiveness",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I04",
+      "name": "Disciplinary AI Integration Depth",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I05",
+      "name": "Content Obsolescence Response",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I06",
+      "name": "Experiential Learning Strength",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I07",
+      "name": "Interdisciplinary Flexibility",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I08",
+      "name": "Programme Agility",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I09",
+      "name": "External Validation Strength",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I10",
+      "name": "External Learning Ecosystem",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I11",
+      "name": "Transfer Capability",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I12",
+      "name": "Portfolio Foresight",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D05-I01",
+      "name": "Faculty AI Literacy Maturity",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I02",
+      "name": "Discipline-Specific AI Practice",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I03",
+      "name": "AI-Enhanced Pedagogy",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I04",
+      "name": "Assessment Redesign Capability",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I05",
+      "name": "Faculty Learning & Development Effectiveness",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I06",
+      "name": "Peer Learning & Communities",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I07",
+      "name": "AI Research & Knowledge Creation",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I08",
+      "name": "Academic Role Redesign",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I09",
+      "name": "Workload & Workflow Transformation",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I10",
+      "name": "Faculty Support Infrastructure",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I11",
+      "name": "Academic Leadership for AI",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I12",
+      "name": "Faculty Adoption Learning Loop",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D06-I01",
+      "name": "Student AI Literacy",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I02",
+      "name": "Critical AI Evaluation",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I03",
+      "name": "Learning Agency",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I04",
+      "name": "Independent Intellectual Agency",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I05",
+      "name": "Communication & Defence",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I06",
+      "name": "Collaboration Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I07",
+      "name": "Practical Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I08",
+      "name": "Career Adaptability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I09",
+      "name": "Portfolio & Capability Signalling",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I10",
+      "name": "Problem Solving & Transfer",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I11",
+      "name": "Creator & Entrepreneurial Agency",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I12",
+      "name": "Digital Citizenship & Responsible Use",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I13",
+      "name": "Equitable AI Access",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I14",
+      "name": "Student Voice & Feedback Loop",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D07-I01",
+      "name": "Assessment Design Maturity",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I02",
+      "name": "Cognitive Demonstration Depth",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I03",
+      "name": "Authenticity of Demonstration",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I04",
+      "name": "AI-Aware Assessment Maturity",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I05",
+      "name": "Verification & Defence",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I06",
+      "name": "Feedback Intelligence",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I07",
+      "name": "Evidence of Learning",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I08",
+      "name": "Capability Outcome Measurement",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I09",
+      "name": "Assessment Equity & Access",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I10",
+      "name": "Assessment Governance",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I11",
+      "name": "Assessment Innovation",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I12",
+      "name": "Learning Evidence Analytics",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D08-I01",
+      "name": "Digital Environment Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I02",
+      "name": "Institutional Data Architecture",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I03",
+      "name": "Data Quality & Integrity",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I04",
+      "name": "System Interoperability",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I05",
+      "name": "Decision Intelligence",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I06",
+      "name": "AI Enablement Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I07",
+      "name": "Cyber & Information Security",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I08",
+      "name": "Data Privacy Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I09",
+      "name": "Digital Equity & Access",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I10",
+      "name": "Technology Decision Governance",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I11",
+      "name": "Digital Process Maturity",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I12",
+      "name": "Institutional Intelligence Capability",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D09-I01",
+      "name": "Employer Demand Sensing",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I02",
+      "name": "Employability Capability Architecture",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I03",
+      "name": "Industry-Validated Curriculum",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I04",
+      "name": "Practice-Based Learning",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I05",
+      "name": "Recruiter Confidence",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I06",
+      "name": "Placement Outcome Quality",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I07",
+      "name": "Career Adaptability",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I08",
+      "name": "AI-Era Employability Readiness",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I09",
+      "name": "Capability Signalling",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I10",
+      "name": "Industry Co-Creation",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I11",
+      "name": "Regional/Economic Relevance",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I12",
+      "name": "Alumni Career Intelligence",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D10-I01",
+      "name": "Research Strategy Maturity",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I02",
+      "name": "Research Portfolio Balance",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I03",
+      "name": "Interdisciplinary Research Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I04",
+      "name": "AI-Enabled Research Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I05",
+      "name": "Research Infrastructure Readiness",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I06",
+      "name": "Researcher Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I07",
+      "name": "Research Funding Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I08",
+      "name": "Knowledge Translation Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I09",
+      "name": "Industry-Linked Research",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I10",
+      "name": "Research-to-Innovation Pipeline",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I11",
+      "name": "IP & Knowledge Assets",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I12",
+      "name": "Research Integrity & Responsible AI",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I13",
+      "name": "Research Impact Evidence",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I14",
+      "name": "Student Research Capability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D11-I01",
+      "name": "External Change Sensing",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I02",
+      "name": "Strategic Response Agility",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I03",
+      "name": "Adaptive Decision Architecture",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I04",
+      "name": "Resource Reallocation Agility",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I05",
+      "name": "Institutional Experimentation",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I06",
+      "name": "Failure-to-Learning Capability",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I07",
+      "name": "Change Management Capacity",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I08",
+      "name": "Adaptive Leadership Alignment",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I09",
+      "name": "Learner Signal Responsiveness",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I10",
+      "name": "Economic & Workforce Responsiveness",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I11",
+      "name": "Scenario Planning Capability",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I12",
+      "name": "Institutional Resilience",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I13",
+      "name": "Institutional Learning System",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I14",
+      "name": "Future Transformation Capacity",
+      "domainCode": "D11"
+    }
+  ],
+  "existingEvidenceRequirementCount": 18,
+  "note": "Coverage mapping must be explicitly validated before claiming complete 25-pack coverage. A request cap is not proof of complete coverage."
+}

@@ -444,23 +444,16 @@ export interface EvidenceRequest {
   authorityOwner?: string;
   confidentiality?: string;
   metricLink?: string;
+  whatToProvide?: string;
+  suggestedFileName?: string;
+  whereToFind?: string;
+  purpose?: string;
   generatedForCoverage?: boolean;
-}
-
-export interface EvidenceCoverageAudit {
-  canonicalMetrics: number;
-  metricsWithQuestionMapping: number;
-  metricsWithExplicitEvidenceRequirement: number;
-  metricsWithEvidenceRequestAfterFallback: number;
-  metricsMissingQuestionMapping: string[];
-  metricsMissingExplicitEvidenceRequirement: string[];
-  generatedFallbackRequests: number;
 }
 
 export interface EvidenceView {
   items: EvidenceItem[];
   requests: EvidenceRequest[];
-  coverageAudit?: EvidenceCoverageAudit;
   coreTarget: { min: number; max: number };
   evidenceTypes: ChoiceOption[];
   scopes: ChoiceOption[];
