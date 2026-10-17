@@ -454,6 +454,7 @@ export interface EvidenceRequest {
 export interface EvidenceView {
   items: EvidenceItem[];
   requests: EvidenceRequest[];
+  evidenceSelections?: string[];
   coreTarget: { min: number; max: number };
   evidenceTypes: ChoiceOption[];
   scopes: ChoiceOption[];

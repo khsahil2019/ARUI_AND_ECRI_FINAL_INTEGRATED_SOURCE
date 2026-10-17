@@ -728,6 +728,9 @@ CREATE TABLE IF NOT EXISTS brand_configs (
       IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='score_runs' AND column_name='metadata_json') THEN
         ALTER TABLE score_runs ADD COLUMN metadata_json JSONB DEFAULT '{}';
       END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='assessments' AND column_name='evidence_selections') THEN
+        ALTER TABLE assessments ADD COLUMN evidence_selections JSONB DEFAULT '[]';
+      END IF;
     END $$;
 
     ALTER TABLE benchmark_dataset_snapshots DROP CONSTRAINT IF EXISTS benchmark_dataset_snapshots_assessment_id_fkey;

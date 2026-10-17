@@ -85,6 +85,7 @@ export interface ArUiApi {
   ): Promise<NextPromptResponse>;
   saveResponse(assessmentId: string, input: SaveResponseInput): Promise<PromptResponse>;
   getEvidence(assessmentId: string): Promise<EvidenceView>;
+  saveEvidenceSelections(assessmentId: string, selectedIds: string[]): Promise<{ success: boolean; evidenceSelections: string[] }>;
   createEvidence(assessmentId: string, input: CreateEvidenceInput): Promise<EvidenceItem>;
   submitEvidence(assessmentId: string, evidenceId: string): Promise<EvidenceItem>;
   getPreliminaryResults(assessmentId: string): Promise<PreliminaryResults | null>;

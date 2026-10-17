@@ -191,6 +191,10 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
         : call("GET", `${a(id)}/evidence`),
+    saveEvidenceSelections: (id, selectedIds) =>
+      !id || id === "undefined"
+        ? Promise.reject(new Error("Missing assessment ID"))
+        : call("POST", `${a(id)}/evidence/selections`, { selectedIds }),
     createEvidence: (id, input) =>
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))

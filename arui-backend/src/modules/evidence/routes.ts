@@ -177,7 +177,6 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
     };
     const visibleRequests = selectedRequests.slice(0, 20).map((r: any) => ({ ...r, ...guidanceFor(r) }));
 
-    // Query the 16 structured Evidence Families
     const famsRes = await query(
       `SELECT ef.* FROM evidence_families ef
        JOIN assessments a ON a.id = $1
@@ -186,10 +185,17 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
       [id]
     );
 
+    // Query evidence_selections from assessment record
+    const assessRes = await query(`SELECT evidence_selections FROM assessments WHERE id = $1`, [id]);
+    const evidenceSelections = Array.isArray(assessRes.rows[0]?.evidence_selections)
+      ? assessRes.rows[0].evidence_selections
+      : [];
+
     return res.json({
       items,
       requests: visibleRequests,
       evidenceFamilies: famsRes.rows,
+      evidenceSelections,
       coreTarget: { min: 15, max: 20 },
       evidenceTypes: [
         { value: 'policy', label: 'Policy / approved framework' },
@@ -224,6 +230,55 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
     return res.status(500).json({ error: 'Failed to fetch evidence' });
   }
 });
+
+// Route: Save Evidence Pack Selections (Intentions to provide)
+router.post(
+  '/assessments/:id/evidence/selections',
+  authenticate,
+  requireInstitutionAccess,
+  requireAssessmentEngineAccess(),
+  async (req, res) => {
+    const { id } = req.params;
+    const { selectedIds } = req.body;
+    if (!Array.isArray(selectedIds)) {
+      return res.status(400).json({ error: 'selectedIds must be an array of evidence pack IDs' });
+    }
+    try {
+      await query(
+        `UPDATE assessments SET evidence_selections = $1, updated_at = NOW() WHERE id = $2`,
+        [JSON.stringify(selectedIds), id]
+      );
+      return res.json({ success: true, evidenceSelections: selectedIds });
+    } catch (err: any) {
+      console.error('Error saving evidence selections:', err);
+      return res.status(500).json({ error: err.message || 'Failed to save evidence selections' });
+    }
+  }
+);
+
+router.put(
+  '/assessments/:id/evidence/selections',
+  authenticate,
+  requireInstitutionAccess,
+  requireAssessmentEngineAccess(),
+  async (req, res) => {
+    const { id } = req.params;
+    const { selectedIds } = req.body;
+    if (!Array.isArray(selectedIds)) {
+      return res.status(400).json({ error: 'selectedIds must be an array of evidence pack IDs' });
+    }
+    try {
+      await query(
+        `UPDATE assessments SET evidence_selections = $1, updated_at = NOW() WHERE id = $2`,
+        [JSON.stringify(selectedIds), id]
+      );
+      return res.json({ success: true, evidenceSelections: selectedIds });
+    } catch (err: any) {
+      console.error('Error saving evidence selections:', err);
+      return res.status(500).json({ error: err.message || 'Failed to save evidence selections' });
+    }
+  }
+);
 
 // Route: Create / Upload Evidence Item (Supports real multipart file uploads and structured JSON)
 router.post(

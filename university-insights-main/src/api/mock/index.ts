@@ -1112,6 +1112,10 @@ export function createMockApi(): ArUiApi {
         ],
       };
     },
+    async saveEvidenceSelections(_id, selectedIds) {
+      await wait(100);
+      return { success: true, evidenceSelections: selectedIds };
+    },
     async createEvidence(_id, input) {
       await wait(250);
       const s = load();

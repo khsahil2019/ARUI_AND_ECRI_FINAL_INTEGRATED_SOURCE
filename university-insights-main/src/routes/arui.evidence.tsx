@@ -5,6 +5,7 @@ import { Check, FileText, Link2, Plus, StickyNote, UploadCloud } from "lucide-re
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { PageHeader } from "@/components/ari/page-header";
 import { EvidenceCard } from "@/components/ari/evidence-card";
+import { EvidenceCollectionPanel } from "@/components/ari/EvidenceCollectionPanel";
 import { Panel, PanelHeader } from "@/components/ari/panel";
 import { Field, SelectField, ShortText, TextInput } from "@/components/ari/form-field";
 import { StatusBadge } from "@/components/ari/status-badge";
@@ -12,7 +13,7 @@ import { CoverageBar } from "@/components/ari/progress";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { EvidenceKind } from "@/api/types";
-import { queries, useCreateEvidence, useSubmitEvidence } from "@/api/hooks";
+import { queries, useCreateEvidence, useSubmitEvidence, useSaveEvidenceSelections } from "@/api/hooks";
 
 export const Route = createFileRoute("/arui/evidence")({
   loader: async ({ context }) => {
@@ -62,6 +63,7 @@ function AruiEvidencePage() {
   });
   const create = useCreateEvidence(assessmentId || "");
   const submit = useSubmitEvidence(assessmentId || "");
+  const saveSelections = useSaveEvidenceSelections(assessmentId || "");
 
   const [kind, setKind] = useState<EvidenceKind>("document");
   const [title, setTitle] = useState("");
@@ -179,139 +181,18 @@ function AruiEvidencePage() {
 
       <div className="mt-10 grid gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <section>
-          <Panel className="mb-8">
-            <PanelHeader
-              eyebrow="What the assessment is asking for"
-              title={`${outstanding.length} of ${view.requests.length} requests still open`}
-            />
-            <ul className="divide-y divide-border">
-              {view.requests.map((r) => {
-                const done = r.fulfilledByIds.length > 0;
-                const isExpanded = expandedReqId === r.id;
-
-                return (
-                  <li
-                    key={`${r.domainCode}-${r.id}`}
-                    className="p-4 transition-colors hover:bg-muted/10"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span
-                        className={cn(
-                          "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border",
-                          done ? "border-teal bg-teal text-primary-foreground" : "border-border",
-                        )}
-                      >
-                        {done && <Check className="size-3" strokeWidth={3} />}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="block text-sm font-semibold text-foreground">
-                            {r.label}
-                          </span>
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setExpandedReqId(isExpanded ? null : r.id)}
-                              className="text-xs text-muted-foreground hover:text-foreground underline"
-                            >
-                              {isExpanded ? "Hide Guidance" : "Document Guidance"}
-                            </button>
-                            {!done && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setRequestIds((s) => (s.includes(r.id) ? s : [...s, r.id]))
-                                }
-                                className="cursor-pointer rounded bg-navy/5 px-2 py-0.5 text-xs font-semibold text-navy hover:bg-navy/10"
-                              >
-                                Provide Artifact
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                        <p className="mt-0.5 text-xs text-muted-foreground">
-                          {r.domainCode} · {r.quantity} · {r.requirement}
-                        </p>
-
-                        {isExpanded && (
-                          <div className="mt-3 space-y-2.5 rounded-lg border border-navy/15 bg-navy/5 p-3.5 text-xs text-foreground/90">
-                            {r.whatToProvide && (
-                              <div>
-                                <span className="font-semibold text-navy block">What to provide:</span>
-                                <span className="text-muted-foreground">{r.whatToProvide}</span>
-                              </div>
-                            )}
-                            {(r.purpose || r.whyNeeded) && (
-                              <div>
-                                <span className="font-semibold text-navy block">
-                                  Why it is needed / Purpose:
-                                </span>
-                                <span className="text-muted-foreground">{r.purpose || r.whyNeeded}</span>
-                              </div>
-                            )}
-                            {r.suggestedFileName && (
-                              <div>
-                                <span className="font-semibold text-navy block">Suggested file name:</span>
-                                <code className="rounded bg-navy/10 px-1.5 py-0.5 font-mono text-[11px] text-navy">
-                                  {r.suggestedFileName}
-                                </code>
-                              </div>
-                            )}
-                            {r.whereToFind && (
-                              <div>
-                                <span className="font-semibold text-navy block">Where to find:</span>
-                                <span className="text-muted-foreground">{r.whereToFind}</span>
-                              </div>
-                            )}
-                            {r.examples && r.examples.length > 0 && (
-                              <div>
-                                <span className="font-semibold text-navy block">
-                                  Acceptable document examples:
-                                </span>
-                                <ul className="list-disc pl-4 text-muted-foreground space-y-0.5">
-                                  {r.examples.map((ex, i) => (
-                                    <li key={i}>{ex}</li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1 border-t border-border">
-                              {r.periodRequirement && (
-                                <div>
-                                  <span className="font-semibold text-navy">Period:</span>{" "}
-                                  <span className="text-muted-foreground">
-                                    {r.periodRequirement}
-                                  </span>
-                                </div>
-                              )}
-                              {r.authorityOwner && (
-                                <div>
-                                  <span className="font-semibold text-navy">
-                                    Responsible Owner:
-                                  </span>{" "}
-                                  <span className="text-muted-foreground">{r.authorityOwner}</span>
-                                </div>
-                              )}
-                            </div>
-                            <div className="text-[11px] text-muted-foreground pt-1 border-t border-border">
-                              <strong>Confidentiality:</strong>{" "}
-                              {r.confidentiality ||
-                                "Redact sensitive student, staff or proprietary system credentials before uploading."}
-                            </div>
-                            <div className="text-[11px] text-muted-foreground">
-                              <strong>If unavailable:</strong> If your institution does not yet
-                              produce this specific policy or register, upload an operational
-                              memorandum explaining current informal controls.
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </Panel>
+          <EvidenceCollectionPanel
+            engine="ARUI"
+            selectedIds={view.evidenceSelections || []}
+            onSelectionChange={(ids) => saveSelections.mutate(ids)}
+            onProvidePack={(pack) => {
+              setTitle(pack.suggested_filename.replace(/\.[^.]+$/, ""));
+              setDescription(`Evidence pack ${pack.id}: ${pack.title}. Minimum contents: ${pack.minimum_contents}`);
+              setPeriodStart("2024");
+              setPeriodEnd("2026");
+            }}
+            className="mb-8"
+          />
 
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">

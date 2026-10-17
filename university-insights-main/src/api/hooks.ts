@@ -175,6 +175,15 @@ export function useCreateEvidence(assessmentId: string) {
   });
 }
 
+export function useSaveEvidenceSelections(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (selectedIds: string[]) => getApi().saveEvidenceSelections(assessmentId, selectedIds),
+    onSuccess: () =>
+      invalidate(["assessment", assessmentId, "evidence"]),
+  });
+}
+
 export function useSubmitEvidence(assessmentId: string) {
   const invalidate = useInvalidate();
   return useMutation({

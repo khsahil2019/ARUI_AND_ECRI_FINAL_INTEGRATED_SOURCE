@@ -172,6 +172,85 @@ router.get('/assessments/:id/transformation/roadmap.html', authenticateReportAcc
   } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not generate transformation roadmap' }); }
 });
 
+// Unified production report endpoint: GET /api/assessments/:id/reports/:reportType?format=html|pdf
+router.get(
+  ['/assessments/:id/reports/:reportType', '/api/assessments/:id/reports/:reportType'],
+  authenticateReportAccess,
+  async (req, res) => {
+    const id = String(req.params.id);
+    const reportType = String(req.params.reportType).toLowerCase();
+    const format = String(req.query.format || (req.headers.accept?.includes('text/html') ? 'html' : 'pdf')).toLowerCase();
+    
+    try {
+      const payload = await buildAssessmentReportPayload(id);
+      const isEcri = payload.report?.productCode === 'ecri';
+      const brand = isEcri ? 'ECRI' : 'IAR';
+
+      if (format === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        if (reportType === 'parents' || reportType === 'parent') {
+          return res.send(generateAudienceReportHtml(payload, 'parents'));
+        }
+        if (reportType === 'students' || reportType === 'student') {
+          return res.send(generateAudienceReportHtml(payload, 'students'));
+        }
+        if (reportType === 'employers' || reportType === 'employer') {
+          return res.send(generateAudienceReportHtml(payload, 'employers'));
+        }
+        if (reportType === 'roadmap' || reportType === 'transformation-roadmap') {
+          return res.send(generateTransformationRoadmapHtml(payload));
+        }
+        if (reportType === 'public-profile' || reportType === 'profile') {
+          return res.send(generateAruiPublicProfileHtml(payload));
+        }
+        return res.send(generateAudienceReportHtml(payload, 'parents'));
+      }
+
+      // PDF format
+      res.setHeader('Content-Type', 'application/pdf');
+      if (reportType === 'parents' || reportType === 'parent') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Parents_Perspective.pdf"`);
+        return generateAudienceReportPdf(payload, 'parents', res);
+      }
+      if (reportType === 'students' || reportType === 'student') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Students_Perspective.pdf"`);
+        return generateAudienceReportPdf(payload, 'students', res);
+      }
+      if (reportType === 'employers' || reportType === 'employer') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Employers_Perspective.pdf"`);
+        return generateAudienceReportPdf(payload, 'employers', res);
+      }
+      if (reportType === 'roadmap' || reportType === 'transformation-roadmap') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Transformation_Roadmap.pdf"`);
+        return generateTransformationRoadmapPdf(payload, res);
+      }
+      if (reportType === 'executive') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Executive_Intelligence_Report.pdf"`);
+        return generateAruiExecutiveReport(payload, res);
+      }
+      if (reportType === 'diagnostic') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Detailed_Metric_Diagnostic.pdf"`);
+        return generateAruiDetailedDiagnosticReport(payload, res);
+      }
+      if (reportType === 'board') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Board_Scorecard.pdf"`);
+        return generateAruiBoardScorecard(payload, res);
+      }
+      if (reportType === 'dossier') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Evidence_Integrity_Dossier.pdf"`);
+        return generateAruiEvidenceDossier(payload, res);
+      }
+
+      const sanitizedName = (payload.institution?.name || 'Institution').replace(/[^a-zA-Z0-9_-]/g, '_');
+      res.setHeader('Content-Disposition', `inline; filename="${brand}_Assessment_Report_${sanitizedName}.pdf"`);
+      return generateAssessmentPdfStream(payload, res);
+    } catch (err: any) {
+      console.error(`Error generating report ${reportType}:`, err);
+      return res.status(500).json({ error: err.message || `Failed to generate ${reportType} report` });
+    }
+  }
+);
+
 // Audience reports are derived from the same canonical assessment payload. They are private
 // assessment outputs; use the authenticated report-access middleware, not the public profile route.
 const audienceKeys: AudienceKey[] = ['parents', 'students', 'employers'];

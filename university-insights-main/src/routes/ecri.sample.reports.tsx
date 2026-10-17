@@ -213,60 +213,80 @@ function EcriSampleReportsView() {
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
+                buttonLabel: "For Parents",
                 title: "Parent Employability Guide",
-                desc: "Explains graduate career trajectories, industry credentials, and placement outcomes for families.",
-                html: "/samples/ECRI_Parent_Sample.html",
-                pdf: "/samples/ECRI_Parent_Sample.pdf",
+                desc: "Explains graduate career trajectories, industry credentials, and placement outcomes for families and supporters.",
+                html: "/samples/ecri-parent.html",
+                pdf: "/samples/ecri-parent.pdf",
               },
               {
+                buttonLabel: "For Students",
                 title: "Student Career Action Roadmap",
-                desc: "Actionable roadmap guiding students through industry micro-credentials, portfolios, and internships.",
-                html: "/samples/ECRI_Student_Sample.html",
-                pdf: "/samples/ECRI_Student_Sample.pdf",
+                desc: "Actionable roadmap guiding students through industry micro-credentials, portfolios, and accredited WIL internships.",
+                html: "/samples/ecri-student.html",
+                pdf: "/samples/ecri-student.pdf",
               },
               {
+                buttonLabel: "For Employers",
                 title: "Employer Partnership Brief",
-                desc: "Demonstrates university co-op pipelines, curriculum co-design, and job-ready talent benchmarks.",
-                html: "/samples/ECRI_Employer_Sample.html",
-                pdf: "/samples/ECRI_Employer_Sample.pdf",
+                desc: "Demonstrates university co-op pipelines, curriculum co-design, and job-ready talent benchmarks to industry recruiters.",
+                html: "/samples/ecri-employer.html",
+                pdf: "/samples/ecri-employer.pdf",
               },
               {
-                title: "Transformation Roadmap",
-                desc: "Phased milestone execution blueprint (Horizon 1–3) for institutional career services and WIL scale.",
-                html: "/samples/ECRI_Transformation_Roadmap_Sample.html",
-                pdf: "/samples/ECRI_Roadmap_Sample.pdf",
+                buttonLabel: "Transformation Roadmap",
+                title: "Institutional Transformation Roadmap",
+                desc: "Phased milestone execution blueprint (Horizon 1–3) for institutional career services and accredited WIL scale.",
+                html: "/samples/ecri-roadmap.html",
+                pdf: "/samples/ecri-roadmap.pdf",
               },
               {
-                title: "Transformation Report",
-                desc: "Deep-dive diagnostic analysis with employer engagement rationale, governance, and career outcomes.",
-                html: "/samples/ECRI_Transformation_Report_Sample.html",
-                pdf: "/samples/ECRI_Transformation_Sample.pdf",
+                buttonLabel: "Transformation Report",
+                title: "Institutional Transformation Report",
+                desc: "Deep-dive diagnostic analysis with employer engagement rationale, governance, and career outcomes audit.",
+                html: "/samples/ecri-transformation.html",
+                pdf: "/samples/ecri-transformation.pdf",
               },
               {
-                title: "Canonical Metric Coverage",
-                desc: "Structured registry manifest of all 132 evaluated metrics and evidentiary collection mapping.",
+                buttonLabel: "Metric Coverage",
+                title: "Canonical Metric Coverage (132 Metrics)",
+                desc: "Row-per-metric structured audit matrix verifying full 100% coverage across all 11 dimensions and 25 evidence packs.",
                 html: "/samples/ECRI_Canonical_Metric_Coverage.json",
                 isJson: true,
               },
             ].map((s, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-border bg-card/60 flex flex-col justify-between hover:border-teal/50 transition-colors">
+              <div key={idx} className="p-4 rounded-xl border border-border bg-card/60 flex flex-col justify-between hover:border-teal/50 transition-colors shadow-sm">
                 <div>
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span className="px-2 py-0.5 rounded bg-teal/10 text-teal font-bold text-[10px] uppercase tracking-wider">
+                      {s.buttonLabel}
+                    </span>
+                  </div>
                   <h4 className="font-semibold text-sm text-foreground">{s.title}</h4>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
                 </div>
-                <div className="mt-4 pt-2.5 border-t border-border flex items-center gap-3 text-xs">
+                <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2 text-xs">
                   {s.isJson ? (
-                    <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline">
-                      View JSON Manifest →
+                    <a href={s.html} target="_blank" rel="noreferrer" className="w-full inline-flex items-center justify-center rounded-lg bg-teal/10 text-teal hover:bg-teal/20 px-3 py-1.5 text-xs font-semibold transition-colors">
+                      View 132-Metric JSON Matrix →
                     </a>
                   ) : (
                     <>
-                      <a href={s.html} target="_blank" rel="noreferrer" className="text-teal font-semibold hover:underline flex items-center gap-1">
-                        <Eye className="size-3" /> View HTML
+                      <a
+                        href={s.html}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-1.5 text-xs font-semibold transition-colors shadow-sm"
+                      >
+                        <Eye className="size-3.5" /> Open HTML
                       </a>
-                      <span className="text-muted-foreground">•</span>
-                      <a href={s.pdf} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground font-semibold flex items-center gap-1">
-                        <Download className="size-3" /> PDF
+                      <a
+                        href={s.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition-colors"
+                      >
+                        <Download className="size-3.5" /> PDF
                       </a>
                     </>
                   )}
