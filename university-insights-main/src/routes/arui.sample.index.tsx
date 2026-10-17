@@ -26,6 +26,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SampleReportsPage } from "@/components/ari/SampleReportsPage";
 
 export const Route = createFileRoute("/arui/sample/")({
   component: AruiSampleOverviewPage,
@@ -901,6 +902,11 @@ function AruiSampleOverviewPage() {
               </div>
             );
           })}
+        </div>
+
+        {/* 9 Canonical Reports V2 Showcase */}
+        <div className="pt-6 border-t border-border">
+          <SampleReportsPage engine="arui" />
         </div>
 
         {/* CTAs */}

@@ -1,0 +1,117 @@
+.sample-reports {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  color: #1e293b;
+}
+
+.sample-reports header {
+  max-width: 800px;
+  margin-bottom: 32px;
+}
+
+.sample-reports .eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #086c73;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.sample-reports h1 {
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  margin: 8px 0 12px;
+}
+
+.sample-reports header p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.report-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+  background: #ffffff;
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+}
+
+.report-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  transform: translateY(-2px);
+}
+
+.report-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.report-card nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.report-card a {
+  color: #086c73;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  transition: all 0.15s ease;
+}
+
+.report-card a:hover {
+  background: #086c73;
+  color: #ffffff;
+  border-color: #086c73;
+  text-decoration: none;
+}
+
+.report-card a.btn-download-pdf {
+  background: #f8fafc;
+  color: #334155;
+  border-color: #e2e8f0;
+}
+
+.report-card a.btn-download-pdf:hover {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+@media (max-width: 600px) {
+  .sample-reports {
+    padding: 24px 16px;
+  }
+  .report-card {
+    padding: 18px;
+  }
+}

@@ -14,7 +14,21 @@ import {
 } from './generateAllAruiReports.js';
 import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
 import path from 'path';
-import { generateAudienceReportHtml, generateAudienceReportPdf, generateTransformationRoadmapHtml, generateTransformationRoadmapPdf, type AudienceKey } from './audienceReports.js';
+import {
+  generateAudienceReportHtml,
+  generateAudienceReportPdf,
+  generateTransformationRoadmapHtml,
+  generateTransformationRoadmapPdf,
+  type AudienceKey
+} from './audienceReports.js';
+import {
+  generateV2DiagnosticHtml,
+  generateV2ExecutiveHtml,
+  generateV2BoardHtml,
+  generateV2EvidenceDossierHtml,
+  generateV2TransformationReportHtml,
+} from './v2ReportGenerators.js';
+import { assertReportable } from './report-contract.js';
 import { query } from '../../db/index.js';
 
 const router = Router();
@@ -200,10 +214,25 @@ router.get(
         if (reportType === 'roadmap' || reportType === 'transformation-roadmap') {
           return res.send(generateTransformationRoadmapHtml(payload));
         }
+        if (reportType === 'diagnostic' || reportType === 'detailed') {
+          return res.send(generateV2DiagnosticHtml(payload));
+        }
+        if (reportType === 'executive') {
+          return res.send(generateV2ExecutiveHtml(payload));
+        }
+        if (reportType === 'board') {
+          return res.send(generateV2BoardHtml(payload));
+        }
+        if (reportType === 'evidence' || reportType === 'dossier') {
+          return res.send(generateV2EvidenceDossierHtml(payload));
+        }
+        if (reportType === 'transformation') {
+          return res.send(generateV2TransformationReportHtml(payload));
+        }
         if (reportType === 'public-profile' || reportType === 'profile') {
           return res.send(generateAruiPublicProfileHtml(payload));
         }
-        return res.send(generateAudienceReportHtml(payload, 'parents'));
+        return res.send(generateV2DiagnosticHtml(payload));
       }
 
       // PDF format
@@ -228,7 +257,7 @@ router.get(
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Executive_Intelligence_Report.pdf"`);
         return generateAruiExecutiveReport(payload, res);
       }
-      if (reportType === 'diagnostic') {
+      if (reportType === 'diagnostic' || reportType === 'detailed') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Detailed_Metric_Diagnostic.pdf"`);
         return generateAruiDetailedDiagnosticReport(payload, res);
       }
@@ -236,9 +265,13 @@ router.get(
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Board_Scorecard.pdf"`);
         return generateAruiBoardScorecard(payload, res);
       }
-      if (reportType === 'dossier') {
+      if (reportType === 'evidence' || reportType === 'dossier') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Evidence_Integrity_Dossier.pdf"`);
         return generateAruiEvidenceDossier(payload, res);
+      }
+      if (reportType === 'transformation') {
+        res.setHeader('Content-Disposition', `inline; filename="${brand}_Transformation_Report.pdf"`);
+        return generateTransformationRoadmapPdf(payload, res);
       }
 
       const sanitizedName = (payload.institution?.name || 'Institution').replace(/[^a-zA-Z0-9_-]/g, '_');

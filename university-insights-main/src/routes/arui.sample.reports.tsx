@@ -12,6 +12,7 @@ import {
   BarChart3,
   Globe,
 } from "lucide-react";
+import { SampleReportsPage } from "@/components/ari/SampleReportsPage";
 
 export const Route = createFileRoute("/arui/sample/reports")({
   component: AruiSampleReportsView,
@@ -87,10 +88,12 @@ function AruiSampleReportsView() {
           Your ARUI Assessment Package
         </h1>
         <p className="text-xs text-muted-foreground">
-          Five distinct institutional intelligence outputs generated from the single canonical
-          assessment for <strong>Metropolitan Apex University (ARUI v4.2 · 78.4 / 100)</strong>.
+          Canonical institutional intelligence outputs generated from the assessment for <strong>Metropolitan Apex University (ARUI v4.0 · 78.4 / 100)</strong>.
         </p>
       </div>
+
+      {/* Canonical Report Library v2 (9 Reports: Executive, Diagnostic, Board, Evidence, Transformation, Roadmap, Parent, Student, Employer) */}
+      <SampleReportsPage engine="arui" />
 
       {/* Reports Grid */}
       <div className="space-y-4">

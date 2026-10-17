@@ -27,6 +27,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SampleReportsPage } from "@/components/ari/SampleReportsPage";
 
 export const Route = createFileRoute("/ecri/sample/")({
   component: EcriSampleOverviewPage,
@@ -899,6 +900,11 @@ function EcriSampleOverviewPage() {
               </div>
             );
           })}
+        </div>
+
+        {/* 9 Canonical Reports V2 Showcase */}
+        <div className="pt-6 border-t border-border">
+          <SampleReportsPage engine="ecri" />
         </div>
 
         {/* CTAs */}

@@ -1,0 +1,1326 @@
+{
+  "version": "ECRI v6.0",
+  "metrics": [
+    {
+      "id": "D01-I01",
+      "domain": "Employer Demand Intelligence",
+      "name": "Employer Demand Coverage",
+      "definition": "Observable institutional condition or result for employer demand coverage within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I02",
+      "domain": "Employer Demand Intelligence",
+      "name": "Employer Intelligence Recency",
+      "definition": "Observable institutional condition or result for employer intelligence recency within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Recency/currency/refresh interval + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I03",
+      "domain": "Employer Demand Intelligence",
+      "name": "Occupational Demand Mapping",
+      "definition": "Observable institutional condition or result for occupational demand mapping within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I04",
+      "domain": "Employer Demand Intelligence",
+      "name": "Emerging Skill Detection",
+      "definition": "Observable institutional condition or result for emerging skill detection within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I05",
+      "domain": "Employer Demand Intelligence",
+      "name": "Regional Labour-Market Relevance",
+      "definition": "Observable institutional condition or result for regional labour-market relevance within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I06",
+      "domain": "Employer Demand Intelligence",
+      "name": "Sector Demand Diversity",
+      "definition": "Observable institutional condition or result for sector demand diversity within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I07",
+      "domain": "Employer Demand Intelligence",
+      "name": "Employer Signal Reliability",
+      "definition": "Observable institutional condition or result for employer signal reliability within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I08",
+      "domain": "Employer Demand Intelligence",
+      "name": "Demand-to-Programme Translation",
+      "definition": "Observable institutional condition or result for demand-to-programme translation within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I09",
+      "domain": "Employer Demand Intelligence",
+      "name": "Future Demand Scenario Use",
+      "definition": "Observable institutional condition or result for future demand scenario use within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I10",
+      "domain": "Employer Demand Intelligence",
+      "name": "Employer Intelligence Decision Use",
+      "definition": "Observable institutional condition or result for employer intelligence decision use within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I11",
+      "domain": "Employer Demand Intelligence",
+      "name": "Demand Data Governance",
+      "definition": "Observable institutional condition or result for demand data governance within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D01-I12",
+      "domain": "Employer Demand Intelligence",
+      "name": "Demand Intelligence Improvement Rate",
+      "definition": "Observable institutional condition or result for demand intelligence improvement rate within employer demand intelligence.",
+      "owner": "Career Services / Industry Relations / Institutional Planning",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I01",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Taxonomy Completeness",
+      "definition": "Observable institutional condition or result for capability taxonomy completeness within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I02",
+      "domain": "Employability Capability Framework",
+      "name": "Capability-to-Occupation Mapping",
+      "definition": "Observable institutional condition or result for capability-to-occupation mapping within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I03",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Proficiency Definition",
+      "definition": "Observable institutional condition or result for capability proficiency definition within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I04",
+      "domain": "Employability Capability Framework",
+      "name": "Programme Capability Mapping Coverage",
+      "definition": "Observable institutional condition or result for programme capability mapping coverage within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I05",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Assessment Coverage",
+      "definition": "Observable institutional condition or result for capability assessment coverage within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I06",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Gap Detection",
+      "definition": "Observable institutional condition or result for capability gap detection within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I07",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Progression Design",
+      "definition": "Observable institutional condition or result for capability progression design within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I08",
+      "domain": "Employability Capability Framework",
+      "name": "Employability Credential Coverage",
+      "definition": "Observable institutional condition or result for employability credential coverage within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I09",
+      "domain": "Employability Capability Framework",
+      "name": "Employer Validation of Capabilities",
+      "definition": "Observable institutional condition or result for employer validation of capabilities within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I10",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Equity Coverage",
+      "definition": "Observable institutional condition or result for capability equity coverage within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I11",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Governance",
+      "definition": "Observable institutional condition or result for capability governance within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D02-I12",
+      "domain": "Employability Capability Framework",
+      "name": "Capability Framework Refresh Rate",
+      "definition": "Observable institutional condition or result for capability framework refresh rate within employability capability framework.",
+      "owner": "Academic Affairs / Curriculum Office / Career Services",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I01",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Industry-Informed Learning Outcomes",
+      "definition": "Observable institutional condition or result for industry-informed learning outcomes within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I02",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Occupational Curriculum Alignment",
+      "definition": "Observable institutional condition or result for occupational curriculum alignment within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I03",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Curriculum Currency",
+      "definition": "Observable institutional condition or result for curriculum currency within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Recency/currency/refresh interval + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I04",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Professional Content Relevance",
+      "definition": "Observable institutional condition or result for professional content relevance within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I05",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Industry Validation Coverage",
+      "definition": "Observable institutional condition or result for industry validation coverage within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I06",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Future Skills Integration",
+      "definition": "Observable institutional condition or result for future skills integration within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I07",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Programme Review Effectiveness",
+      "definition": "Observable institutional condition or result for programme review effectiveness within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I08",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Curriculum Flexibility",
+      "definition": "Observable institutional condition or result for curriculum flexibility within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I09",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Professional Standards Alignment",
+      "definition": "Observable institutional condition or result for professional standards alignment within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Defined coverage/completeness/traceability test + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I10",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Work-Context Learning Coherence",
+      "definition": "Observable institutional condition or result for work-context learning coherence within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I11",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Programme Employability Accountability",
+      "definition": "Observable institutional condition or result for programme employability accountability within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D03-I12",
+      "domain": "Industry-Aligned Curriculum",
+      "name": "Curriculum Change Responsiveness",
+      "definition": "Observable institutional condition or result for curriculum change responsiveness within industry-aligned curriculum.",
+      "owner": "Academic Affairs / Deans / Programme Heads",
+      "measurement_type": "Recency/currency/refresh interval + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I01",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Authentic Project Coverage",
+      "definition": "Observable institutional condition or result for authentic project coverage within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I02",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Work-Integrated Learning Coverage",
+      "definition": "Observable institutional condition or result for work-integrated learning coverage within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I03",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Internship/Placement Quality",
+      "definition": "Observable institutional condition or result for internship/placement quality within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I04",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Live Industry Brief Coverage",
+      "definition": "Observable institutional condition or result for live industry brief coverage within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I05",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Practice Environment Quality",
+      "definition": "Observable institutional condition or result for practice environment quality within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I06",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Experiential Supervision Quality",
+      "definition": "Observable institutional condition or result for experiential supervision quality within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I07",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Practice-Based Assessment",
+      "definition": "Observable institutional condition or result for practice-based assessment within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I08",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Reflection and Transfer Quality",
+      "definition": "Observable institutional condition or result for reflection and transfer quality within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I09",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Project Employer Relevance",
+      "definition": "Observable institutional condition or result for project employer relevance within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I10",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Equitable Access to Experience",
+      "definition": "Observable institutional condition or result for equitable access to experience within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I11",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Employer Participation in Learning",
+      "definition": "Observable institutional condition or result for employer participation in learning within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D04-I12",
+      "domain": "Experiential & Practice-Based Learning",
+      "name": "Experiential Learning Outcome Quality",
+      "definition": "Observable institutional condition or result for experiential learning outcome quality within experiential & practice-based learning.",
+      "owner": "Academic Affairs / Experiential Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I01",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Service Capacity",
+      "definition": "Observable institutional condition or result for career service capacity within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I02",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Guidance Coverage",
+      "definition": "Observable institutional condition or result for career guidance coverage within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I03",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Coaching Access",
+      "definition": "Observable institutional condition or result for career coaching access within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I04",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Exploration Coverage",
+      "definition": "Observable institutional condition or result for career exploration coverage within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I05",
+      "domain": "Career Development Infrastructure",
+      "name": "Job-Search Readiness",
+      "definition": "Observable institutional condition or result for job-search readiness within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I06",
+      "domain": "Career Development Infrastructure",
+      "name": "Selection/Interview Readiness",
+      "definition": "Observable institutional condition or result for selection/interview readiness within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I07",
+      "domain": "Career Development Infrastructure",
+      "name": "Placement Preparation",
+      "definition": "Observable institutional condition or result for placement preparation within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I08",
+      "domain": "Career Development Infrastructure",
+      "name": "Occupational Information Quality",
+      "definition": "Observable institutional condition or result for occupational information quality within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I09",
+      "domain": "Career Development Infrastructure",
+      "name": "Employer Exposure Access",
+      "definition": "Observable institutional condition or result for employer exposure access within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I10",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Support Equity",
+      "definition": "Observable institutional condition or result for career support equity within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I11",
+      "domain": "Career Development Infrastructure",
+      "name": "Career Service Utilisation",
+      "definition": "Observable institutional condition or result for career service utilisation within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D05-I12",
+      "domain": "Career Development Infrastructure",
+      "name": "Transition Support Effectiveness",
+      "definition": "Observable institutional condition or result for transition support effectiveness within career development infrastructure.",
+      "owner": "Career Services / Student Affairs",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I01",
+      "domain": "Professional & Human Capabilities",
+      "name": "Communication Capability",
+      "definition": "Observable institutional condition or result for communication capability within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I02",
+      "domain": "Professional & Human Capabilities",
+      "name": "Teamwork Capability",
+      "definition": "Observable institutional condition or result for teamwork capability within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I03",
+      "domain": "Professional & Human Capabilities",
+      "name": "Problem-Solving Capability",
+      "definition": "Observable institutional condition or result for problem-solving capability within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I04",
+      "domain": "Professional & Human Capabilities",
+      "name": "Critical-Thinking Capability",
+      "definition": "Observable institutional condition or result for critical-thinking capability within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I05",
+      "domain": "Professional & Human Capabilities",
+      "name": "Professional Judgement",
+      "definition": "Observable institutional condition or result for professional judgement within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I06",
+      "domain": "Professional & Human Capabilities",
+      "name": "Leadership and Initiative",
+      "definition": "Observable institutional condition or result for leadership and initiative within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I07",
+      "domain": "Professional & Human Capabilities",
+      "name": "Adaptability and Learning Agility",
+      "definition": "Observable institutional condition or result for adaptability and learning agility within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I08",
+      "domain": "Professional & Human Capabilities",
+      "name": "Professional Work Behaviour",
+      "definition": "Observable institutional condition or result for professional work behaviour within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I09",
+      "domain": "Professional & Human Capabilities",
+      "name": "Creativity and Innovation",
+      "definition": "Observable institutional condition or result for creativity and innovation within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I10",
+      "domain": "Professional & Human Capabilities",
+      "name": "Ethical Judgement",
+      "definition": "Observable institutional condition or result for ethical judgement within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I11",
+      "domain": "Professional & Human Capabilities",
+      "name": "Self-Management and Resilience",
+      "definition": "Observable institutional condition or result for self-management and resilience within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D06-I12",
+      "domain": "Professional & Human Capabilities",
+      "name": "Interpersonal Effectiveness",
+      "definition": "Observable institutional condition or result for interpersonal effectiveness within professional & human capabilities.",
+      "owner": "Academic Affairs / Faculty / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I01",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Digital Work Literacy",
+      "definition": "Observable institutional condition or result for digital work literacy within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I02",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "AI Work Literacy",
+      "definition": "Observable institutional condition or result for ai work literacy within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I03",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "AI Productivity Capability",
+      "definition": "Observable institutional condition or result for ai productivity capability within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I04",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "AI Verification and Judgement",
+      "definition": "Observable institutional condition or result for ai verification and judgement within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I05",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Digital Collaboration",
+      "definition": "Observable institutional condition or result for digital collaboration within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I06",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Workplace Data Literacy",
+      "definition": "Observable institutional condition or result for workplace data literacy within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I07",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Digital Problem Solving",
+      "definition": "Observable institutional condition or result for digital problem solving within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I08",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Cyber/Privacy Work Readiness",
+      "definition": "Observable institutional condition or result for cyber/privacy work readiness within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I09",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Tool Adaptability",
+      "definition": "Observable institutional condition or result for tool adaptability within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I10",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Human-AI Collaboration",
+      "definition": "Observable institutional condition or result for human-ai collaboration within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I11",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "AI-Era Role Awareness",
+      "definition": "Observable institutional condition or result for ai-era role awareness within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D07-I12",
+      "domain": "Digital & AI-Era Work Readiness",
+      "name": "Digital/AI Capability Validation",
+      "definition": "Observable institutional condition or result for digital/ai capability validation within digital & ai-era work readiness.",
+      "owner": "Academic Affairs / Digital Learning / Career Services",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I01",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Portfolio Coverage",
+      "definition": "Observable institutional condition or result for portfolio coverage within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I02",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Work-Sample Quality",
+      "definition": "Observable institutional condition or result for work-sample quality within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I03",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Project Evidence Quality",
+      "definition": "Observable institutional condition or result for project evidence quality within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I04",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Capability Narrative Quality",
+      "definition": "Observable institutional condition or result for capability narrative quality within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I05",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "CV/Resume Readiness",
+      "definition": "Observable institutional condition or result for cv/resume readiness within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I06",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Interview Evidence Readiness",
+      "definition": "Observable institutional condition or result for interview evidence readiness within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I07",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Professional Digital Presence",
+      "definition": "Observable institutional condition or result for professional digital presence within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I08",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Credential Signal Strength",
+      "definition": "Observable institutional condition or result for credential signal strength within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I09",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Employer-Facing Signal Quality",
+      "definition": "Observable institutional condition or result for employer-facing signal quality within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I10",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Student Evidence Ownership",
+      "definition": "Observable institutional condition or result for student evidence ownership within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I11",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Evidence Authenticity",
+      "definition": "Observable institutional condition or result for evidence authenticity within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D08-I12",
+      "domain": "Portfolio & Capability Signalling",
+      "name": "Capability Signal Effectiveness",
+      "definition": "Observable institutional condition or result for capability signal effectiveness within portfolio & capability signalling.",
+      "owner": "Career Services / Academic Affairs / Student Development",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I01",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Employer Network Breadth",
+      "definition": "Observable institutional condition or result for employer network breadth within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I02",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Employer Relationship Depth",
+      "definition": "Observable institutional condition or result for employer relationship depth within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I03",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Advisory Engagement Effectiveness",
+      "definition": "Observable institutional condition or result for advisory engagement effectiveness within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I04",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Industry Co-Creation",
+      "definition": "Observable institutional condition or result for industry co-creation within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I05",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Recruiter Engagement",
+      "definition": "Observable institutional condition or result for recruiter engagement within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I06",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Recruitment Ecosystem Strength",
+      "definition": "Observable institutional condition or result for recruitment ecosystem strength within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I07",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Internship Partnership Strength",
+      "definition": "Observable institutional condition or result for internship partnership strength within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I08",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Mentoring/Networking Access",
+      "definition": "Observable institutional condition or result for mentoring/networking access within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I09",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Employer Confidence",
+      "definition": "Observable institutional condition or result for employer confidence within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I10",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Repeat Employer Engagement",
+      "definition": "Observable institutional condition or result for repeat employer engagement within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I11",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Employer Diversity",
+      "definition": "Observable institutional condition or result for employer diversity within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D09-I12",
+      "domain": "Employer Engagement & Recruitment Ecosystem",
+      "name": "Employer Ecosystem Governance",
+      "definition": "Observable institutional condition or result for employer ecosystem governance within employer engagement & recruitment ecosystem.",
+      "owner": "Industry Relations / Career Services / Placement Office",
+      "measurement_type": "Structured quality/effectiveness rubric using multiple evidence sources + 0–5 implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I01",
+      "domain": "Employment Outcome Quality",
+      "name": "Employment Outcome Coverage",
+      "definition": "Observable institutional condition or result for employment outcome coverage within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I02",
+      "domain": "Employment Outcome Quality",
+      "name": "Relevant Employment Rate",
+      "definition": "Observable institutional condition or result for relevant employment rate within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I03",
+      "domain": "Employment Outcome Quality",
+      "name": "Role Quality",
+      "definition": "Observable institutional condition or result for role quality within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I04",
+      "domain": "Employment Outcome Quality",
+      "name": "Compensation Quality",
+      "definition": "Observable institutional condition or result for compensation quality within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Median/percentile compensation for relevant outcomes + 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I05",
+      "domain": "Employment Outcome Quality",
+      "name": "Employer Quality",
+      "definition": "Observable institutional condition or result for employer quality within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I06",
+      "domain": "Employment Outcome Quality",
+      "name": "Sector/Role Distribution",
+      "definition": "Observable institutional condition or result for sector/role distribution within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I07",
+      "domain": "Employment Outcome Quality",
+      "name": "Time-to-Employment",
+      "definition": "Observable institutional condition or result for time-to-employment within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Median days/months to first relevant outcome + distribution + 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I08",
+      "domain": "Employment Outcome Quality",
+      "name": "Outcome Transparency",
+      "definition": "Observable institutional condition or result for outcome transparency within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I09",
+      "domain": "Employment Outcome Quality",
+      "name": "Underemployment/Mismatch Rate",
+      "definition": "Observable institutional condition or result for underemployment/mismatch rate within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I10",
+      "domain": "Employment Outcome Quality",
+      "name": "Further Study and Entrepreneurship Outcomes",
+      "definition": "Observable institutional condition or result for further study and entrepreneurship outcomes within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I11",
+      "domain": "Employment Outcome Quality",
+      "name": "Outcome Durability",
+      "definition": "Observable institutional condition or result for outcome durability within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D10-I12",
+      "domain": "Employment Outcome Quality",
+      "name": "Outcome Equity",
+      "definition": "Observable institutional condition or result for outcome equity within employment outcome quality.",
+      "owner": "Career Services / Registrar / Institutional Research",
+      "measurement_type": "Outcome indicator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I01",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Career Adaptability",
+      "definition": "Observable institutional condition or result for career adaptability within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I02",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Career Self-Management",
+      "definition": "Observable institutional condition or result for career self-management within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I03",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Lifelong Learning Readiness",
+      "definition": "Observable institutional condition or result for lifelong learning readiness within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I04",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Occupational Mobility",
+      "definition": "Observable institutional condition or result for occupational mobility within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I05",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Transition Readiness",
+      "definition": "Observable institutional condition or result for transition readiness within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Direct learner capability evidence using rubric/work sample/observation + 0–5 institutional implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I06",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Alumni Career Intelligence",
+      "definition": "Observable institutional condition or result for alumni career intelligence within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I07",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Graduate Trajectory Coverage",
+      "definition": "Observable institutional condition or result for graduate trajectory coverage within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Coverage/access/utilisation rate (%) + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I08",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Outcome Feedback Loop",
+      "definition": "Observable institutional condition or result for outcome feedback loop within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I09",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Employability Intelligence Use",
+      "definition": "Observable institutional condition or result for employability intelligence use within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I10",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Post-Graduation Support",
+      "definition": "Observable institutional condition or result for post-graduation support within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Process/capability demonstration + evidence-coded 0–5 rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I11",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Institutional Learning Rate",
+      "definition": "Observable institutional condition or result for institutional learning rate within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Rate (%) with validated denominator + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "D11-I12",
+      "domain": "Career Adaptability, Lifelong Readiness & Employability Intelligence",
+      "name": "Continuous Employability Improvement",
+      "definition": "Observable institutional condition or result for continuous employability improvement within career adaptability, lifelong readiness & employability intelligence.",
+      "owner": "Alumni Relations / Career Services / Institutional Research",
+      "measurement_type": "Recency/currency/refresh interval + 0–5 maturity/implementation rubric",
+      "calculation_rule": "",
+      "evidence_requirement": ""
+    }
+  ],
+  "expected": 132
+}

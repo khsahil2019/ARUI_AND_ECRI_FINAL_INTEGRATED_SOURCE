@@ -12,6 +12,7 @@ import {
   BarChart3,
   Globe,
 } from "lucide-react";
+import { SampleReportsPage } from "@/components/ari/SampleReportsPage";
 
 export const Route = createFileRoute("/ecri/sample/reports")({
   component: EcriSampleReportsView,
@@ -87,10 +88,12 @@ function EcriSampleReportsView() {
           Your ECRI Assessment Package
         </h1>
         <p className="text-xs text-muted-foreground">
-          Five distinct institutional intelligence outputs generated from the single canonical
-          assessment for <strong>Metropolitan Apex University (ECRI v6.0 · 74.8 / 100)</strong>.
+          Canonical institutional intelligence outputs generated from the assessment for <strong>Metropolitan Apex University (ECRI v6.0 · 74.8 / 100)</strong>.
         </p>
       </div>
+
+      {/* Canonical Report Library v2 (9 Reports: Executive, Diagnostic, Board, Evidence, Transformation, Roadmap, Parent, Student, Employer) */}
+      <SampleReportsPage engine="ecri" />
 
       {/* Reports Grid */}
       <div className="space-y-4">

@@ -61,7 +61,7 @@ const sampleNavItems: SampleNavGroup[] = [
   {
     group: "SAMPLE OUTPUTS",
     items: [
-      { to: "/arui/sample/reports", label: "Report Centre (All 5 Outputs)", icon: FileText },
+      { to: "/arui/sample/reports", label: "Report Library (All 9 Canonical Outputs)", icon: FileText },
       {
         to: "/samples/ARUI_Sample_Executive_Intelligence_Report.pdf",
         label: "Executive Intelligence Report",

@@ -63,7 +63,7 @@ const sampleNavItems: SampleNavGroup[] = [
   {
     group: "SAMPLE OUTPUTS",
     items: [
-      { to: "/ecri/sample/reports", label: "Report Centre (All 5 Outputs)", icon: FileText },
+      { to: "/ecri/sample/reports", label: "Report Library (All 9 Canonical Outputs)", icon: FileText },
       {
         to: "/samples/ECRI_Sample_Executive_Report.pdf",
         label: "Executive Intelligence Report",
