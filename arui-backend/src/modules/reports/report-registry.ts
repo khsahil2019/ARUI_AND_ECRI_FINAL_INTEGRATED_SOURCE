@@ -1,7 +1,7 @@
 /** Stable report registry for ARUI/ECRI sample libraries. Keep engine-specific IDs and routes separate. */
 export const REPORTS = [
   { id: "executive", title: "Executive Intelligence Report", pages: 20 },
-  { id: "diagnostic", title: "Detailed Metric Diagnostic", pages: 14 },
+  { id: "diagnostic", title: "Detailed Metric Diagnostic", pages: 8 },
   { id: "board", title: "Board & Leadership Scorecard", pages: 4 },
   { id: "evidence", title: "Evidence & Integrity Dossier", pages: 4 },
   { id: "transformation", title: "Transformation Report", pages: 9 },

@@ -36,13 +36,20 @@ export function SampleReportsPage({ engine }: Props) {
                 Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.
               </p>
             </div>
-            <nav aria-label={`${r.title} formats`} className="mt-4 pt-3 border-t border-slate-100">
+            <nav aria-label={`${r.title} formats`} className="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-2">
               <a
                 href={sampleHref(engine, r.id, "pdf")}
                 download
                 className="btn-download-pdf w-full flex items-center justify-center gap-2"
               >
                 <Download className="size-4" /> Download PDF ({r.pages} Pages)
+              </a>
+              <a
+                href={sampleHref(engine, r.id, "html")}
+                download={`${engine}-${r.id}.html`}
+                className="btn-download-html w-full flex items-center justify-center gap-2"
+              >
+                <Download className="size-4 text-teal" /> Download HTML File
               </a>
             </nav>
           </article>

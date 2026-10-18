@@ -28,18 +28,20 @@ const reportCards = [
       "Comprehensive executive briefing detailing institutional AI resilience positioning, strengths, priority gaps, cross-domain pathways, and 3-horizon action roadmap.",
     audience: "Vice-Chancellor, Executive Board & Academic Council",
     url: "/samples/ARUI_Sample_Executive_Intelligence_Report.pdf",
+    htmlUrl: "/samples/arui/arui-executive.html",
     badge: "20-Page Full Dossier",
   },
   {
     id: "RPT-ARUI-DET-002",
     title: "2. Detailed 143-Metric Taxonomy Diagnostic",
     filename: "ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf",
-    pageCount: "14 Pages (Exact Physical Count)",
+    pageCount: "8 Pages (Exact Physical Count)",
     purpose:
       "Exhaustive rubric-level audit documenting all 11 Domains × Canonical Metrics (143 total metrics) with implementation scores and evidence levels.",
     audience: "Deans of Faculty, Heads of Department & Academic Integrity Committees",
     url: "/samples/ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf",
-    badge: "143 Canonical Metrics",
+    htmlUrl: "/samples/arui/arui-diagnostic.html",
+    badge: "8-Page Canonical Audit",
   },
   {
     id: "RPT-ARUI-BRD-003",
@@ -50,6 +52,7 @@ const reportCards = [
       "High-level governance summary synthesizing AI resilience radar balance, transformation distance matrix, and strategic board risk decisions.",
     audience: "University Council, Board of Governors & Trustees",
     url: "/samples/ARUI_Sample_Board_Scorecard.pdf",
+    htmlUrl: "/samples/arui/arui-board.html",
     badge: "Board Briefing",
   },
   {
@@ -61,6 +64,7 @@ const reportCards = [
       "Audit trail report demonstrating multi-source artifact corroboration, cryptographic verification hashes, and anti-gaming safeguards.",
     audience: "Quality Assurance Units, Accreditation Teams & Institutional Leadership",
     url: "/samples/ARUI_Sample_Evidence_Integrity_Dossier.pdf",
+    htmlUrl: "/samples/arui/arui-evidence.html",
     badge: "Audit & Traceability",
   },
   {
@@ -72,6 +76,7 @@ const reportCards = [
       "Actionable management blueprint phasing AI capability interventions across Now (90 days), Next (12 months), and Future (24 months) horizons.",
     audience: "Transformation Taskforces & Academic Leadership",
     url: "/samples/ARUI_Sample_Transformation_Roadmap.pdf",
+    htmlUrl: "/samples/arui/arui-roadmap.html",
     badge: "Action Blueprint",
   },
 ];
@@ -125,14 +130,22 @@ function AruiSampleReportsView() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                 <a
                   href={r.url}
                   target="_blank"
                   rel="noreferrer"
+                  download
                   className="px-4 py-2 rounded-lg bg-teal text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-teal/90 transition-colors shadow-sm"
                 >
                   <Download className="size-3.5" /> Download PDF
+                </a>
+                <a
+                  href={r.htmlUrl}
+                  download
+                  className="px-4 py-2 rounded-lg bg-card border border-border hover:border-teal/50 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                >
+                  <Download className="size-3.5 text-teal" /> Download HTML File
                 </a>
               </div>
             </div>
@@ -268,21 +281,30 @@ function AruiSampleReportsView() {
                   <h4 className="font-semibold text-sm text-foreground">{s.title}</h4>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2 text-xs">
+                <div className="mt-4 pt-3 border-t border-border flex flex-col gap-2 text-xs">
                   {s.isJson ? (
                     <a href={s.html} target="_blank" rel="noreferrer" className="w-full inline-flex items-center justify-center rounded-lg bg-teal/10 text-teal hover:bg-teal/20 px-3 py-1.5 text-xs font-semibold transition-colors">
                       View 143-Metric JSON Matrix →
                     </a>
                   ) : (
-                    <a
-                      href={s.pdf}
-                      target="_blank"
-                      rel="noreferrer"
-                      download
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
-                    >
-                      <Download className="size-3.5" /> Download Full PDF
-                    </a>
+                    <>
+                      <a
+                        href={s.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        download
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
+                      >
+                        <Download className="size-3.5" /> Download PDF
+                      </a>
+                      <a
+                        href={s.html}
+                        download
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-card border border-border hover:border-teal/50 px-3 py-1.5 text-xs font-semibold transition-colors"
+                      >
+                        <Download className="size-3.5 text-teal" /> Download HTML File
+                      </a>
+                    </>
                   )}
                 </div>
               </div>

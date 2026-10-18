@@ -28,18 +28,20 @@ const reportCards = [
       "Comprehensive executive briefing detailing institutional employability positioning, strengths, priority gaps, cross-domain pathways, and 3-horizon action roadmap.",
     audience: "Vice-Chancellor, Executive Board & Academic Council",
     url: "/samples/ECRI_Sample_Executive_Report.pdf",
+    htmlUrl: "/samples/ecri/ecri-executive.html",
     badge: "20-Page Full Dossier",
   },
   {
     id: "RPT-ECRI-DET-002",
     title: "2. Detailed 132-Metric Taxonomy Diagnostic",
     filename: "ECRI_Sample_Detailed_132_Metric_Report.pdf",
-    pageCount: "14 Pages (Exact Physical Count)",
+    pageCount: "8 Pages (Exact Physical Count)",
     purpose:
       "Exhaustive rubric-level audit documenting all 11 Dimensions × 12 Canonical Metrics (132 total metrics) with implementation scores and evidence levels.",
     audience: "Deans of Faculty, Heads of Department & Curriculum Committees",
     url: "/samples/ECRI_Sample_Detailed_132_Metric_Report.pdf",
-    badge: "132 Canonical Metrics",
+    htmlUrl: "/samples/ecri/ecri-diagnostic.html",
+    badge: "8-Page Canonical Audit",
   },
   {
     id: "RPT-ECRI-BRD-003",
@@ -50,6 +52,7 @@ const reportCards = [
       "High-level governance summary synthesizing capability radar balance, transformation distance matrix, and strategic board decisions.",
     audience: "University Council, Board of Governors & Trustees",
     url: "/samples/ECRI_Sample_Board_Scorecard.pdf",
+    htmlUrl: "/samples/ecri/ecri-board.html",
     badge: "Board Briefing",
   },
   {
@@ -61,6 +64,7 @@ const reportCards = [
       "Audit trail report demonstrating multi-source artifact corroboration, cryptographic verification hashes, and anti-gaming safeguards.",
     audience: "Quality Assurance Units, Accreditation Teams & Institutional Leadership",
     url: "/samples/ECRI_Sample_Evidence_Integrity_Dossier.pdf",
+    htmlUrl: "/samples/ecri/ecri-evidence.html",
     badge: "Audit & Traceability",
   },
   {
@@ -72,6 +76,7 @@ const reportCards = [
       "Actionable management blueprint phasing capability interventions across Now (90 days), Next (12 months), and Future (24 months) horizons.",
     audience: "Transformation Taskforces & Academic Leadership",
     url: "/samples/ECRI_Sample_Transformation_Roadmap.pdf",
+    htmlUrl: "/samples/ecri/ecri-roadmap.html",
     badge: "Action Blueprint",
   },
 ];
@@ -125,14 +130,22 @@ function EcriSampleReportsView() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
                 <a
                   href={r.url}
                   target="_blank"
                   rel="noreferrer"
+                  download
                   className="px-4 py-2 rounded-lg bg-teal text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-teal/90 transition-colors shadow-sm"
                 >
                   <Download className="size-3.5" /> Download PDF
+                </a>
+                <a
+                  href={r.htmlUrl}
+                  download
+                  className="px-4 py-2 rounded-lg bg-card border border-border hover:border-teal/50 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                >
+                  <Download className="size-3.5 text-teal" /> Download HTML File
                 </a>
               </div>
             </div>
@@ -268,21 +281,30 @@ function EcriSampleReportsView() {
                   <h4 className="font-semibold text-sm text-foreground">{s.title}</h4>
                   <p className="text-xs text-muted-foreground mt-1 leading-relaxed">{s.desc}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-border flex flex-wrap items-center gap-2 text-xs">
+                <div className="mt-4 pt-3 border-t border-border flex flex-col gap-2 text-xs">
                   {s.isJson ? (
                     <a href={s.html} target="_blank" rel="noreferrer" className="w-full inline-flex items-center justify-center rounded-lg bg-teal/10 text-teal hover:bg-teal/20 px-3 py-1.5 text-xs font-semibold transition-colors">
                       View 132-Metric JSON Matrix →
                     </a>
                   ) : (
-                    <a
-                      href={s.pdf}
-                      target="_blank"
-                      rel="noreferrer"
-                      download
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
-                    >
-                      <Download className="size-3.5" /> Download Full PDF
-                    </a>
+                    <>
+                      <a
+                        href={s.pdf}
+                        target="_blank"
+                        rel="noreferrer"
+                        download
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
+                      >
+                        <Download className="size-3.5" /> Download PDF
+                      </a>
+                      <a
+                        href={s.html}
+                        download
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-card border border-border hover:border-teal/50 px-3 py-1.5 text-xs font-semibold transition-colors"
+                      >
+                        <Download className="size-3.5 text-teal" /> Download HTML File
+                      </a>
+                    </>
                   )}
                 </div>
               </div>
