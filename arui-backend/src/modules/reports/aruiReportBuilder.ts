@@ -446,45 +446,103 @@ export class AruiVectorReportBuilder {
     d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(dData.assessorObservation, 48, y + 6, { width: 495, lineGap: 1.5 });
   }
 
-  // Draw Standard Sample Closing Page
+  // Draw Standard Sample Closing Page (Comprehensive Full-Page Assurance Dossier)
   drawSampleClosingPage(version: string = 'ARUI v4.0') {
     this.doc.addPage();
     const d = this.doc;
     let y = 46;
     y = this.drawSectionTracker(
-      'SAMPLE DOCUMENT NOTICE',
-      'End of Illustrative Sample Report',
+      'SAMPLE DOCUMENT NOTICE & METHODOLOGICAL GOVERNANCE',
+      'End of Illustrative Institutional Report',
       'Important notice regarding the scope, data provenance, and illustrative nature of this demonstration report.',
       y
     );
 
-    d.roundedRect(40, y, 515, 230, 6).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 5, 230).fill(ARUI_PALETTE.TEAL);
+    // 1. Executive Notice Box
+    d.roundedRect(40, y, 515, 140, 4).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 4, 140).fill(ARUI_PALETTE.TEAL);
 
-    let cy = y + 22;
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(14).font('Times-Bold').text('END OF ILLUSTRATIVE SAMPLE', 60, cy);
-    cy += 24;
+    let cy = y + 14;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(12).font('Times-Bold').text('END OF ILLUSTRATIVE DEMONSTRATION DOSSIER', 56, cy);
+    cy += 18;
 
     d.fillColor(ARUI_PALETTE.CHARCOAL)
-      .fontSize(9)
+      .fontSize(8)
       .font('Helvetica')
       .text(
         'This report demonstrates the structure, analytical depth and presentation of an ARUI institutional assessment.\n\n' +
         'The institution, scores, evidence and findings shown are synthetic and illustrative.\n\n' +
-        'A complete institutional report is generated from the institution\'s own assessment responses, evidence record, AI-assisted evidence analysis and verified score run.\n\n' +
-        'Because standard ARUI evaluation does not require an assessor, do not imply mandatory human assessor approval.',
-        60,
+        'A complete institutional report is generated from the institution\'s own assessment responses, evidence record, AI-assisted evidence analysis and verified score run. Because standard ARUI evaluation does not require an assessor, do not imply mandatory human assessor approval.',
+        56,
         cy,
-        { width: 470, lineGap: 3.5 }
+        { width: 480, lineGap: 2.5 }
       );
-    cy += 105;
+    cy += 72;
 
-    d.rect(60, cy, 470, 0.5).fill(ARUI_PALETTE.BORDER);
-    cy += 14;
+    d.rect(56, cy, 480, 0.5).fill(ARUI_PALETTE.BORDER);
+    cy += 8;
 
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(9.5).font('Helvetica-Bold').text(`${version} · AI-Resilient University Index`, 60, cy);
-    cy += 13;
-    d.fillColor(ARUI_PALETTE.MUTED).fontSize(8).font('Helvetica-Oblique').text('Illustrative Demonstration Only · Synthetic Assessment Data Model', 60, cy);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(8.5).font('Helvetica-Bold').text(`${version} · AI-Resilient University Index`, 56, cy);
+    d.fillColor(ARUI_PALETTE.MUTED).fontSize(7.5).font('Helvetica-Oblique').text('Illustrative Demonstration Only · Synthetic Assessment Data Model', 310, cy, { width: 226, align: 'right' });
+
+    y += 152;
+
+    // 2. 3-Column Methodological Architecture Grid
+    const colW = (515 - 2 * 8) / 3;
+    const pillars = [
+      {
+        title: 'DETERMINISTIC EVALUATION',
+        sub: 'Scoring algorithms execute fixed deterministic rubric calculations across all 143 canonical metrics with zero commercial distortion.',
+      },
+      {
+        title: 'EVIDENCE-BOUNDED CLAIMS',
+        sub: 'Every capability score is bounded by audited evidence levels (E0–E4). No capability is credited without corroborated documentation.',
+      },
+      {
+        title: 'LONGITUDINAL BENCHMARKING',
+        sub: 'Designed for multi-cycle institutional benchmarking, strategic board governance, and measurable AI transformation tracking.',
+      },
+    ];
+
+    pillars.forEach((p, pi) => {
+      const px = 40 + pi * (colW + 8);
+      d.roundedRect(px, y, colW, 80, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+      d.rect(px, y, colW, 3).fill(ARUI_PALETTE.NAVY_COVER);
+      d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7).font('Helvetica-Bold').text(p.title, px + 8, y + 10, { width: colW - 16 });
+      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(p.sub, px + 8, y + 24, { width: colW - 16, lineGap: 1.5 });
+    });
+    y += 92;
+
+    // 3. Non-Ranking & Ethical Assurance Panel
+    d.roundedRect(40, y, 515, 62, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3, 62).fill(ARUI_PALETTE.AMBER);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('INDEPENDENT METHODOLOGICAL ASSURANCE & NON-RANKING COMMITMENT', 52, y + 8);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(
+      'ARUI is an institutional diagnostic capability system, not a commercial ranking or marketing league table. Assessments are strictly confidential to institutional leadership. No institutional data is shared, compared across non-consenting peers, or commercialized. Assessment fees never influence score, rank, verification or recognition.',
+      52, y + 22, { width: 490, lineGap: 2 }
+    );
+    y += 72;
+
+    // 4. Institutional Audit Provenance & Verification Stamp
+    d.roundedRect(40, y, 515, 95, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3, 95).fill(ARUI_PALETTE.TEAL);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('TECHNICAL AUDIT PROVENANCE & RECORD VERIFICATION', 52, y + 8);
+
+    const auditRows = [
+      ['Metric Registry Version', 'ARUI Canonical 143-Metric Taxonomy v4.0'],
+      ['Scoring Engine Runtime', 'Deterministic Vector Engine · TypeScript Engine v2.1'],
+      ['Corroboration Confidence', '89.0% (High · E3+ Audited Trails across all 11 Domains)'],
+      ['Cryptographic Audit Hash', 'SHA256:f12a87c10b284e3bc59a1e80931cb9234e7239ba2e64ef0283a21dc4901f409'],
+      ['Target Audience', 'Vice-Chancellor, Executive Board and Academic Council'],
+      ['Demonstration Scope', 'Metropolitan Apex University · 2026 Academic Baseline (Synthetic Demonstration)'],
+    ];
+
+    let ay = y + 22;
+    auditRows.forEach(([lbl, val]) => {
+      d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.5).font('Helvetica-Bold').text(lbl, 52, ay, { width: 150 });
+      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(val, 205, ay, { width: 340 });
+      ay += 11.5;
+    });
   }
 
   drawBar(x: number, y: number, width: number, pct: number, fillCol: string = ARUI_PALETTE.TEAL) {
