@@ -1,5 +1,6 @@
 import React from "react";
 import { REPORTS, sampleHref } from "@/lib/report-registry";
+import { Download, FileText, CheckCircle2 } from "lucide-react";
 import "@/styles/sample-reports.css";
 
 type Props = {
@@ -7,39 +8,41 @@ type Props = {
 };
 
 export function SampleReportsPage({ engine }: Props) {
-  const engineTitle = engine === "ecri" ? "ECRI" : "ARUI";
+  const isEcri = engine === "ecri";
+  const engineTitle = isEcri ? "ECRI" : "ARUI";
+  const metricsCount = isEcri ? "132 ECRI Canonical Metrics" : "143 ARUI Canonical Metrics";
 
   return (
     <section className="sample-reports">
       <header>
-        <p className="eyebrow">{engineTitle} · CANONICAL REPORT LIBRARY V2</p>
+        <p className="eyebrow">{engineTitle} · CANONICAL REPORT LIBRARY</p>
         <h1>Explore the Reports</h1>
         <p>
-          Illustrative examples only. Institutional reports are generated from a frozen assessment run and its canonical metric registry ({engine === "ecri" ? "132 ECRI Canonical Metrics" : "143 ARUI Canonical Metrics"}).
+          Illustrative examples only. Institutional reports are generated from a frozen assessment run and its canonical metric registry ({metricsCount}).
         </p>
       </header>
       <div className="report-grid">
         {REPORTS.map((r) => (
           <article className="report-card" key={r.id}>
             <div>
+              <div className="flex items-center gap-1.5 mb-2">
+                <span className="px-2 py-0.5 rounded bg-teal/10 text-teal text-[10px] font-bold uppercase tracking-wider">
+                  Full Dossier
+                </span>
+                <span className="text-[11px] font-mono text-muted-foreground">{r.pages} Pages</span>
+              </div>
               <h2>{r.title}</h2>
-              <p className="text-sm text-slate-500 mt-1">{r.pages} pages · PDF and HTML</p>
+              <p className="text-xs text-slate-500 mt-2 leading-relaxed">
+                Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.
+              </p>
             </div>
-            <nav aria-label={`${r.title} formats`}>
-              <a
-                href={sampleHref(engine, r.id, "html")}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-read-html"
-              >
-                Read HTML
-              </a>
+            <nav aria-label={`${r.title} formats`} className="mt-4 pt-3 border-t border-slate-100">
               <a
                 href={sampleHref(engine, r.id, "pdf")}
                 download
-                className="btn-download-pdf"
+                className="btn-download-pdf w-full flex items-center justify-center gap-2"
               >
-                Download PDF
+                <Download className="size-4" /> Download PDF ({r.pages} Pages)
               </a>
             </nav>
           </article>

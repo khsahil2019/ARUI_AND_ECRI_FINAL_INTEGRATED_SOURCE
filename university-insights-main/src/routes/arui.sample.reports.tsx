@@ -274,24 +274,15 @@ function AruiSampleReportsView() {
                       View 143-Metric JSON Matrix →
                     </a>
                   ) : (
-                    <>
-                      <a
-                        href={s.html}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-1.5 text-xs font-semibold transition-colors shadow-sm"
-                      >
-                        <Eye className="size-3.5" /> Open HTML
-                      </a>
-                      <a
-                        href={s.pdf}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted text-foreground px-3 py-1.5 text-xs font-semibold transition-colors"
-                      >
-                        <Download className="size-3.5" /> PDF
-                      </a>
-                    </>
+                    <a
+                      href={s.pdf}
+                      target="_blank"
+                      rel="noreferrer"
+                      download
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
+                    >
+                      <Download className="size-3.5" /> Download Full PDF
+                    </a>
                   )}
                 </div>
               </div>
