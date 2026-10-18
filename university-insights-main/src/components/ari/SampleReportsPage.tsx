@@ -44,13 +44,6 @@ export function SampleReportsPage({ engine }: Props) {
               >
                 <Download className="size-4" /> Download PDF ({r.pages} Pages)
               </a>
-              <a
-                href={sampleHref(engine, r.id, "html")}
-                download={`${engine}-${r.id}.html`}
-                className="btn-download-html w-full flex items-center justify-center gap-2"
-              >
-                <Download className="size-4 text-teal" /> Download HTML File
-              </a>
             </nav>
           </article>
         ))}

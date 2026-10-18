@@ -223,6 +223,99 @@ const htmlContent = `<!DOCTYPE html>
       color: var(--teal-light);
       font-weight: 800;
     }
+    .reports-card {
+      margin-top: 24px;
+    }
+    .reports-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    @media (min-width: 640px) {
+      .reports-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 860px) {
+      .reports-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .report-card-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: all 0.2s ease;
+    }
+    .report-card-item:hover {
+      border-color: rgba(13, 148, 136, 0.5);
+      background: rgba(255, 255, 255, 0.04);
+      transform: translateY(-2px);
+    }
+    .report-card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .report-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--teal-glow);
+      color: var(--teal-light);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .report-pages {
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: monospace;
+    }
+    .report-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .report-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+    .report-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--teal);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+    }
+    .report-btn:hover {
+      background: var(--teal-light);
+      color: #070b14;
+    }
+    .report-btn svg {
+      width: 14px;
+      height: 14px;
+    }
     .footer {
       text-align: center;
       font-size: 12px;
@@ -370,6 +463,155 @@ const htmlContent = `<!DOCTYPE html>
         <span>Assessment ID: ECRI-2026-MAU-001</span>
         <span>Lead Adjudicator: Dr. Robert Sterling</span>
         <span>Status: Corroborated & Certified</span>
+      </div>
+    </div>
+
+    <!-- ECRI Canonical Report Library Card -->
+    <div class="card reports-card">
+      <div class="header-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        ECRI · CANONICAL REPORT LIBRARY
+      </div>
+      <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Explore the Reports</h2>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+        Illustrative examples only. Institutional reports are generated from a frozen assessment run and its canonical metric registry (132 ECRI Canonical Metrics).
+      </p>
+
+      <div class="reports-grid">
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">20 Pages</span>
+            </div>
+            <div class="report-title">Executive Intelligence Report</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-executive.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (20 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">8 Pages</span>
+            </div>
+            <div class="report-title">Detailed Metric Diagnostic</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-diagnostic.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (8 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">4 Pages</span>
+            </div>
+            <div class="report-title">Board & Leadership Scorecard</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-board.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (4 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">4 Pages</span>
+            </div>
+            <div class="report-title">Evidence & Integrity Dossier</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-evidence.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (4 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">9 Pages</span>
+            </div>
+            <div class="report-title">Transformation Report</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-transformation.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (9 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">4 Pages</span>
+            </div>
+            <div class="report-title">Transformation Roadmap</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-roadmap.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (4 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">7 Pages</span>
+            </div>
+            <div class="report-title">Parent Interpretation Report</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-parent.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (7 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">7 Pages</span>
+            </div>
+            <div class="report-title">Student Interpretation Report</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-student.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (7 Pages)
+          </a>
+        </div>
+
+        <div class="report-card-item">
+          <div>
+            <div class="report-card-header">
+              <span class="report-badge">Full Dossier</span>
+              <span class="report-pages">7 Pages</span>
+            </div>
+            <div class="report-title">Employer Interpretation Report</div>
+            <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+          </div>
+          <a href="https://influnero.in/samples/ecri/ecri-employer.pdf" target="_blank" download class="report-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download PDF (7 Pages)
+          </a>
+        </div>
       </div>
     </div>
 

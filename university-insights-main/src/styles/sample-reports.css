@@ -117,26 +117,6 @@
   transform: translateY(-1px);
 }
 
-.report-card a.btn-download-html {
-  background: #f8fafc;
-  color: #0f766e;
-  border-color: #cbd5e1;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  width: 100%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.report-card a.btn-download-html:hover {
-  background: #f0fdfa;
-  border-color: #0d9488;
-  color: #0f766e;
-}
-
 @media (max-width: 600px) {
   .sample-reports {
     padding: 24px 16px;

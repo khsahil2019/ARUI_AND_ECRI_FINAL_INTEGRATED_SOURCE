@@ -130,7 +130,7 @@ function EcriSampleReportsView() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0">
                 <a
                   href={r.url}
                   target="_blank"
@@ -139,13 +139,6 @@ function EcriSampleReportsView() {
                   className="px-4 py-2 rounded-lg bg-teal text-white text-xs font-semibold flex items-center gap-1.5 hover:bg-teal/90 transition-colors shadow-sm"
                 >
                   <Download className="size-3.5" /> Download PDF
-                </a>
-                <a
-                  href={r.htmlUrl}
-                  download
-                  className="px-4 py-2 rounded-lg bg-card border border-border hover:border-teal/50 text-xs font-semibold flex items-center gap-1.5 transition-colors"
-                >
-                  <Download className="size-3.5 text-teal" /> Download HTML File
                 </a>
               </div>
             </div>
@@ -287,24 +280,15 @@ function EcriSampleReportsView() {
                       View 132-Metric JSON Matrix →
                     </a>
                   ) : (
-                    <>
-                      <a
-                        href={s.pdf}
-                        target="_blank"
-                        rel="noreferrer"
-                        download
-                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
-                      >
-                        <Download className="size-3.5" /> Download PDF
-                      </a>
-                      <a
-                        href={s.html}
-                        download
-                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-card border border-border hover:border-teal/50 px-3 py-1.5 text-xs font-semibold transition-colors"
-                      >
-                        <Download className="size-3.5 text-teal" /> Download HTML File
-                      </a>
-                    </>
+                    <a
+                      href={s.pdf}
+                      target="_blank"
+                      rel="noreferrer"
+                      download
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-teal text-white hover:bg-teal/90 px-3 py-2 text-xs font-semibold transition-colors shadow-sm"
+                    >
+                      <Download className="size-3.5" /> Download Full PDF
+                    </a>
                   )}
                 </div>
               </div>
