@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-11,arui,Partial implementation extract,partial,D10-I05,Research Infrastructure Readiness,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,arui,Partial implementation extract,partial,D10-I08,Knowledge Translation Capability,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,arui,Partial implementation extract,partial,D10-I11,IP & Knowledge Assets,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,arui,Partial implementation extract,partial,D10-I14,Student Research Capability,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.

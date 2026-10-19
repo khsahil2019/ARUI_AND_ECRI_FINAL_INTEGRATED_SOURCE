@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-02,arui,Dated operating record with corroboration,credible,D07-I08,Capability Outcome Measurement,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-02,arui,Dated operating record with corroboration,credible,D07-I11,Assessment Innovation,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-02,arui,Dated operating record with corroboration,credible,D04-I02,Future Learning Outcome Alignment,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

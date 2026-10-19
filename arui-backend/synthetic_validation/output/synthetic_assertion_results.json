@@ -1,0 +1,81 @@
+{
+  "suite": "IAR/ECRI Synthetic Validation Suite v1",
+  "generatedAt": "2026-10-19T09:33:58.859Z",
+  "assessmentCount": 40,
+  "checks": [
+    {
+      "test": "40 assessment runs present",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "actual=40"
+    },
+    {
+      "test": "Both engines have 20 runs",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "ARUI/ECRI run count"
+    },
+    {
+      "test": "All runs pinned to expected metric count",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Expected 143 ARUI / 132 ECRI metric inputs"
+    },
+    {
+      "test": "Each run has at least one evidence file",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Evidence rows inserted"
+    },
+    {
+      "test": "Missing evidence scenarios inserted",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Manifest gaps preserved as absent files"
+    },
+    {
+      "test": "Contradiction evidence is recorded",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Reconciliation rows exist for expected contradiction cases"
+    },
+    {
+      "test": "Scoring engine holds material contradiction cases",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "20/20 contradiction cases held; investigate if not all are held"
+    },
+    {
+      "test": "Stale evidence affects confidence/flags",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "20/20 stale-evidence assessments flagged"
+    },
+    {
+      "test": "Policy-only evidence does not substantiate implementation",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "10/10 policy-only assessments flagged"
+    },
+    {
+      "test": "Byte-identical duplicate evidence is detected",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "2/2 duplicate-artifact assessments flagged"
+    },
+    {
+      "test": "Report scoring path matches evidence-guarded score",
+      "status": "PASS",
+      "classification": "REPORT_TRACEABILITY_GATE",
+      "detail": "0/40 runs have guarded-vs-default score differences"
+    },
+    {
+      "test": "Report payloads generated and marked synthetic",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "40 report payload snapshots"
+    }
+  ],
+  "releaseGatePassed": true,
+  "criticalFailures": []
+}

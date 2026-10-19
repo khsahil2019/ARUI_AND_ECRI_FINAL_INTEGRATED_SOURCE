@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-16,arui,Outdated institutional report,stale,D04-I06,Experiential Learning Strength,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-16,arui,Outdated institutional report,stale,D04-I09,External Validation Strength,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-16,arui,Outdated institutional report,stale,D04-I12,Portfolio Foresight,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-16,arui,Outdated institutional report,stale,D04-I03,Programme Review Effectiveness,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.

@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-17,ecri,Dated operating record with corroboration,credible,D08-I05,CV/Resume Readiness,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-17,ecri,Dated operating record with corroboration,credible,D08-I08,Credential Signal Strength,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-17,ecri,Dated operating record with corroboration,credible,D08-I11,Evidence Authenticity,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

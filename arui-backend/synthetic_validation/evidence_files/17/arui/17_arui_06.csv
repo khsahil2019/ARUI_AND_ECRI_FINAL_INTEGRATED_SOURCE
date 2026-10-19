@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-17,arui,High outcome claim with inconsistent denominator,inflated_claim,D05-I01,Faculty AI Literacy Maturity,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,arui,High outcome claim with inconsistent denominator,inflated_claim,D05-I04,Assessment Redesign Capability,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,arui,High outcome claim with inconsistent denominator,inflated_claim,D05-I07,AI Research & Knowledge Creation,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,arui,High outcome claim with inconsistent denominator,inflated_claim,D05-I10,Faculty Support Infrastructure,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.

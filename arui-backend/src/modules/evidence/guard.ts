@@ -168,6 +168,7 @@ export function assessEvidenceGuard(
     flags.push("MATERIAL_CONTRADICTION");
     reason.push("Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated.");
     status = "held_contradiction";
+    maxMaturity = Math.min(maxMaturity, 1) as EvidenceDecision["maximumPermittedMaturity"];
     scoreUpliftAllowed = false;
   }
 

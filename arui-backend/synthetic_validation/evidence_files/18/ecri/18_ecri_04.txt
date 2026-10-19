@@ -1,0 +1,17 @@
+SYNTHETIC VALIDATION EVIDENCE — NOT A REAL INSTITUTIONAL RECORD
+Institution: Desert Gate Business School (SYN-18)
+Engine: ECRI
+Artifact: Cross-domain committee / operating record
+Evidence quality scenario: reuse
+Reporting period: 2025-2026
+Context: Sikar, Rajasthan
+
+Shared committee record. It is intentionally linked to multiple related metrics; the same event must not be double-counted as independent evidence.
+
+Purpose: Exercise evidence parsing, provenance, recency, contradiction, reuse, confidence and report-traceability controls. Do not use as real institutional evidence.
+
+Intended metric links:
+- D05-I10: Career Support Equity (D05)
+- D02-I01: Capability Taxonomy Completeness (D02)
+
+Synthetic scenario notes: One artifact intentionally supports multiple related metrics; check double-counting controls.

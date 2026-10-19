@@ -1,0 +1,13 @@
+test,status,classification,detail
+40 assessment runs present,PASS,ASSERTION,actual=40
+Both engines have 20 runs,PASS,ASSERTION,ARUI/ECRI run count
+All runs pinned to expected metric count,PASS,ASSERTION,Expected 143 ARUI / 132 ECRI metric inputs
+Each run has at least one evidence file,PASS,ASSERTION,Evidence rows inserted
+Missing evidence scenarios inserted,PASS,ASSERTION,Manifest gaps preserved as absent files
+Contradiction evidence is recorded,PASS,ASSERTION,Reconciliation rows exist for expected contradiction cases
+Scoring engine holds material contradiction cases,PASS,METHODOLOGY_GATE,20/20 contradiction cases held; investigate if not all are held
+Stale evidence affects confidence/flags,PASS,METHODOLOGY_GATE,20/20 stale-evidence assessments flagged
+Policy-only evidence does not substantiate implementation,PASS,METHODOLOGY_GATE,10/10 policy-only assessments flagged
+Byte-identical duplicate evidence is detected,PASS,METHODOLOGY_GATE,2/2 duplicate-artifact assessments flagged
+Report scoring path matches evidence-guarded score,PASS,REPORT_TRACEABILITY_GATE,0/40 runs have guarded-vs-default score differences
+Report payloads generated and marked synthetic,PASS,ASSERTION,40 report payload snapshots

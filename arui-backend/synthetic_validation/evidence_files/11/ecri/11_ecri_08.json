@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Rural Technology Institute",
+  "institution_code": "SYN-11",
+  "engine": "ecri",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D03-I05",
+      "name": "Industry Validation Coverage",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I08",
+      "name": "Curriculum Flexibility",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I11",
+      "name": "Programme Employability Accountability",
+      "domainCode": "D03"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

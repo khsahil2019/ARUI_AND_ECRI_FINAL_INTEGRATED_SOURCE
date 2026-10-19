@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Nagpur Central Engineering University",
+  "institution_code": "SYN-15",
+  "engine": "ecri",
+  "artifact": "Narrative self-report without corroboration",
+  "quality": "narrative",
+  "period": "2025-2026",
+  "claim": "Narrative self-report: the institution states that the practice is fully established. No supporting sample is attached.",
+  "linked_metrics": [
+    {
+      "code": "D07-I09",
+      "name": "Tool Adaptability",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I12",
+      "name": "Digital/AI Capability Validation",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I03",
+      "name": "AI Productivity Capability",
+      "domainCode": "D07"
+    }
+  ],
+  "notes": "Narrative assertion without independent corroboration."
+}

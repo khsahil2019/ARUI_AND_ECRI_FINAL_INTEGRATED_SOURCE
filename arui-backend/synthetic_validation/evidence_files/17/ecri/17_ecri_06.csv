@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-17,ecri,High outcome claim with inconsistent denominator,inflated_claim,D05-I01,Career Service Capacity,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,ecri,High outcome claim with inconsistent denominator,inflated_claim,D05-I04,Career Exploration Coverage,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,ecri,High outcome claim with inconsistent denominator,inflated_claim,D05-I07,Placement Preparation,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.
+SYN-17,ecri,High outcome claim with inconsistent denominator,inflated_claim,D05-I10,Career Support Equity,2025-2026,38,140,96%,Headline rate is materially higher than recomputed numerator/denominator.

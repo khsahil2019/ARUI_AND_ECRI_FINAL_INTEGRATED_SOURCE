@@ -1,0 +1,17 @@
+SYNTHETIC VALIDATION EVIDENCE — NOT A REAL INSTITUTIONAL RECORD
+Institution: North Star Institute of Technology (SYN-17)
+Engine: ARUI
+Artifact: Cross-domain committee / operating record
+Evidence quality scenario: reuse
+Reporting period: 2025-2026
+Context: Lucknow, Uttar Pradesh
+
+Shared committee record. It is intentionally linked to multiple related metrics; the same event must not be double-counted as independent evidence.
+
+Purpose: Exercise evidence parsing, provenance, recency, contradiction, reuse, confidence and report-traceability controls. Do not use as real institutional evidence.
+
+Intended metric links:
+- D01-I03: Strategic Translation Rate (D01)
+- D01-I06: Foresight Response Architecture (D01)
+
+Synthetic scenario notes: One artifact intentionally supports multiple related metrics; check double-counting controls.

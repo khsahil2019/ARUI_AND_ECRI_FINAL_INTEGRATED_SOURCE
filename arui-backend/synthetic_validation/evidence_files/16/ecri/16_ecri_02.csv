@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-16,ecri,Dated operating record with corroboration,credible,D10-I10,Further Study and Entrepreneurship Outcomes,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-16,ecri,Dated operating record with corroboration,credible,D07-I01,Digital Work Literacy,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-16,ecri,Dated operating record with corroboration,credible,D07-I04,AI Verification and Judgement,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

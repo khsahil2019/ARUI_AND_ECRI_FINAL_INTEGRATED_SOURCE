@@ -1,0 +1,17 @@
+SYNTHETIC VALIDATION EVIDENCE — NOT A REAL INSTITUTIONAL RECORD
+Institution: Mahanadi Rural Technology Institute (SYN-11)
+Engine: ECRI
+Artifact: Cross-domain committee / operating record
+Evidence quality scenario: reuse
+Reporting period: 2025-2026
+Context: Kalahandi, Odisha
+
+Shared committee record. It is intentionally linked to multiple related metrics; the same event must not be double-counted as independent evidence.
+
+Purpose: Exercise evidence parsing, provenance, recency, contradiction, reuse, confidence and report-traceability controls. Do not use as real institutional evidence.
+
+Intended metric links:
+- D09-I09: Employer Confidence (D09)
+- D09-I12: Employer Ecosystem Governance (D09)
+
+Synthetic scenario notes: One artifact intentionally supports multiple related metrics; check double-counting controls.

@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-04,arui,Dated operating record with corroboration,credible,D06-I08,Career Adaptability,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-04,arui,Dated operating record with corroboration,credible,D06-I11,Creator & Entrepreneurial Agency,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-04,arui,Dated operating record with corroboration,credible,D06-I14,Student Voice & Feedback Loop,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

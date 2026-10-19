@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-03,arui,Dated operating record with corroboration,credible,D05-I03,AI-Enhanced Pedagogy,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-03,arui,Dated operating record with corroboration,credible,D05-I06,Peer Learning & Communities,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-03,arui,Dated operating record with corroboration,credible,D05-I09,Workload & Workflow Transformation,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

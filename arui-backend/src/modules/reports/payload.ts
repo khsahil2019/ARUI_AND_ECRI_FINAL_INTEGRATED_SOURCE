@@ -47,7 +47,7 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   const pValues = profRes.rows[0]?.values_json || {};
 
   // 3. Calculate Server-Side Scoring & Diagnostics
-  const calculation = await calculateScoreRun(assessmentId, assessment.methodology_version_id);
+  const calculation = await calculateScoreRun(assessmentId, assessment.methodology_version_id, { enforceEvidenceGuard: true });
 
   // 4. Fetch Metrics, Capabilities & Evidence Links for Metric Traceability pinned to methodology version
   const metricsRes = await query(

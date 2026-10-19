@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Eastern Corridor Engineering College",
+  "institution_code": "SYN-06",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D10-I05",
+      "name": "Employer Quality",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D10-I08",
+      "name": "Outcome Transparency",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D10-I11",
+      "name": "Outcome Durability",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D02-I02",
+      "name": "Capability-to-Occupation Mapping",
+      "domainCode": "D02"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

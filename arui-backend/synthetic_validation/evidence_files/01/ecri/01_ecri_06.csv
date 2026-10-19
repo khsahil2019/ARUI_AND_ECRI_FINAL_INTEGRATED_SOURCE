@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-01,ecri,Partial implementation extract,partial,D11-I09,Employability Intelligence Use,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-01,ecri,Partial implementation extract,partial,D11-I12,Continuous Employability Improvement,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-01,ecri,Partial implementation extract,partial,D11-I03,Lifelong Learning Readiness,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-01,ecri,Partial implementation extract,partial,D11-I06,Alumni Career Intelligence,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.

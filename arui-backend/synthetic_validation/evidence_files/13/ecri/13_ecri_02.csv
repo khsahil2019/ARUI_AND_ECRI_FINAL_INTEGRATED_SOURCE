@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-13,ecri,Dated operating record with corroboration,credible,D04-I01,Authentic Project Coverage,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-13,ecri,Dated operating record with corroboration,credible,D04-I04,Live Industry Brief Coverage,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-13,ecri,Dated operating record with corroboration,credible,D04-I07,Practice-Based Assessment,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

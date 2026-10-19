@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Rural Technology Institute",
+  "institution_code": "SYN-11",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D07-I04",
+      "name": "AI Verification and Judgement",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I07",
+      "name": "Digital Problem Solving",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I10",
+      "name": "Human-AI Collaboration",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D04-I01",
+      "name": "Authentic Project Coverage",
+      "domainCode": "D04"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

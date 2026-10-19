@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "North Star Institute of Technology",
+  "institution_code": "SYN-17",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D10-I10",
+      "name": "Further Study and Entrepreneurship Outcomes",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D02-I01",
+      "name": "Capability Taxonomy Completeness",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I04",
+      "name": "Programme Capability Mapping Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I07",
+      "name": "Capability Progression Design",
+      "domainCode": "D02"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Shakti School of Business",
+  "institution_code": "SYN-05",
+  "engine": "arui",
+  "artifact": "Conflicting claims and source records",
+  "quality": "contradiction",
+  "period": "2025-2026",
+  "claim": "Narrative claim: 92% of graduates placed. Attached numeric register indicates 41 of 120 eligible graduates placed (34.2%). These values intentionally conflict.",
+  "linked_metrics": [
+    {
+      "code": "D11-I07",
+      "name": "Change Management Capacity",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I10",
+      "name": "Economic & Workforce Responsiveness",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I13",
+      "name": "Institutional Learning System",
+      "domainCode": "D11"
+    }
+  ],
+  "notes": "Narrative and underlying data disagree. Expected to trigger reconciliation review."
+}

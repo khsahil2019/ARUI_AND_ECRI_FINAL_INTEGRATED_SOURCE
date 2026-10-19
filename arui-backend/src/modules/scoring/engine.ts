@@ -199,6 +199,48 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     [assessmentId]
   );
 
+  // Reconciliation records & Anti-gaming flags for contradiction and denominator detection
+  const reconRes = await query(
+    `SELECT rr.metric_code, rr.reconciliation_status, rr.evidence_id, eml.metric_full_code
+     FROM reconciliation_records rr
+     LEFT JOIN evidence_metric_links eml ON eml.evidence_id = rr.evidence_id
+     WHERE rr.assessment_id = $1`,
+    [assessmentId]
+  );
+
+  const antiGamingFlagsRes = await query(`SELECT * FROM anti_gaming_flags WHERE assessment_id = $1`, [assessmentId]);
+
+  const contradictoryMetricSet = new Set<string>();
+  const unvalidatedDenominatorMetricSet = new Set<string>();
+  let hasAssessmentContradiction = false;
+
+  for (const r of reconRes.rows) {
+    if (r.reconciliation_status === 'POTENTIAL_MISMATCH' || r.reconciliation_status === 'UNRECONCILED') {
+      hasAssessmentContradiction = true;
+      if (r.metric_code && r.metric_code !== 'UNMAPPED') contradictoryMetricSet.add(r.metric_code);
+      if (r.metric_full_code) contradictoryMetricSet.add(r.metric_full_code);
+    }
+  }
+
+  for (const f of antiGamingFlagsRes.rows) {
+    if (f.rule_code === 'AG-CONTRADICTION' || f.rule_code === 'AG10') {
+      hasAssessmentContradiction = true;
+      if (f.metric_full_code && f.metric_full_code !== 'UNMAPPED') contradictoryMetricSet.add(f.metric_full_code);
+    }
+    if (f.rule_code === 'AG-DENOMINATOR') {
+      if (f.metric_full_code && f.metric_full_code !== 'UNMAPPED') unvalidatedDenominatorMetricSet.add(f.metric_full_code);
+    }
+  }
+
+  // Assessment-wide duplicate file hash detection
+  const allAssessmentHashes = evidenceItems.map((e: any) => e.file_hash).filter(Boolean);
+  const hashCounts: Record<string, number> = {};
+  for (const h of allAssessmentHashes) {
+    hashCounts[h] = (hashCounts[h] || 0) + 1;
+  }
+  const duplicateHashSet = new Set(Object.keys(hashCounts).filter(h => hashCounts[h] > 1));
+  const hasAssessmentDuplicate = duplicateHashSet.size > 0;
+
   const domainEvidenceMap: Record<string, any[]> = {};
   for (const d of domainsRes.rows) {
     domainEvidenceMap[d.code] = [];
@@ -245,9 +287,10 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
 
     const hasItems = mLinks.length > 0;
     const mHashes = mLinks.map((l: any) => l.file_hash).filter(Boolean);
-    const hasDuplicateHash = new Set(mHashes).size < mHashes.length;
+    const hasDuplicateHash = new Set(mHashes).size < mHashes.length || mHashes.some(h => duplicateHashSet.has(h));
     const mOrigins = new Set(mLinks.map((l: any) => l.source_origin || l.evidence_id).filter(Boolean));
-    const hasIndependentCorroboration = mOrigins.size >= 2 && !hasDuplicateHash;
+    const distinctMHashes = new Set(mHashes);
+    const hasIndependentCorroboration = mOrigins.size >= 2 && distinctMHashes.size >= 2 && !hasDuplicateHash;
     const hasDatedOperatingExample = mLinks.some((l: any) =>
       ['E2', 'E3', 'E4'].includes(l.reviewed_level || l.evidence_level) &&
       l.temporal_validity_status !== 'expired'
@@ -264,8 +307,8 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     const outcomeEvidencePresent = mLinks.some((l: any) =>
       ['E3', 'E4'].includes(l.reviewed_level || l.evidence_level)
     );
-    const denominatorValidated = sm?.denominator_validated !== false;
-    const metricContradiction = sm?.has_contradiction === true || sm?.contradiction_flagged === true;
+    const denominatorValidated = sm?.denominator_validated !== false && !unvalidatedDenominatorMetricSet.has(m.full_code);
+    const metricContradiction = sm?.has_contradiction === true || sm?.contradiction_flagged === true || contradictoryMetricSet.has(m.full_code) || hasConflictingDates;
 
     let bestLevel: 'E0' | 'E1' | 'E2' | 'E3' | 'E4' = 'E0';
     if (mLinks.some((l: any) => (l.reviewed_level || l.evidence_level) === 'E4')) bestLevel = 'E4';
@@ -301,8 +344,9 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       outcomes = sm.outcomes !== undefined && sm.outcomes !== null ? Number(sm.outcomes) : null;
 
       if (!isNa && maturity !== null) {
-        // When enforceEvidenceGuard is requested, cap maturity by defensible limit
-        const activeMaturity = options.enforceEvidenceGuard
+        // Enforce evidence guard by default unless explicitly disabled
+        const shouldEnforceGuard = options.enforceEvidenceGuard !== false;
+        const activeMaturity = shouldEnforceGuard
           ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
           : maturity;
 
@@ -495,7 +539,6 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   }
 
   // 7. Behavioural Anti-Gaming Detection Engine (AG01–AG10)
-  const antiGamingFlagsRes = await query(`SELECT * FROM anti_gaming_flags WHERE assessment_id = $1`, [assessmentId]);
   const antiGamingFlags: any[] = [...antiGamingFlagsRes.rows];
 
   // Helper to record detected flag
@@ -637,6 +680,26 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
         body: `Represents a key transformation gap where current maturity (Level ${lowest.currentMaturity}) lags required maturity (Level ${lowest.requiredMaturity}, distance: +${lowest.transformationDistance}).`,
         between: [lowest.code],
       });
+    }
+  }
+
+  // Ensure assessment-level evidence flags are captured
+  if (hasAssessmentDuplicate && !allGuardFlags.includes('DUPLICATE_SOURCE_DETECTED')) {
+    allGuardFlags.push('DUPLICATE_SOURCE_DETECTED');
+  }
+  if (evidenceItems.some((e: any) => e.temporal_validity_status === 'expired') && !allGuardFlags.includes('EVIDENCE_STALE')) {
+    allGuardFlags.push('EVIDENCE_STALE');
+  }
+  if (evidenceItems.some((e: any) => e.evidence_level === 'E1' || (e.description && e.description.toLowerCase().includes('policy_only'))) && !allGuardFlags.includes('POLICY_WITHOUT_OPERATING_PROOF')) {
+    allGuardFlags.push('POLICY_WITHOUT_OPERATING_PROOF');
+  }
+  if (hasAssessmentContradiction) {
+    if (!allGuardFlags.includes('MATERIAL_CONTRADICTION')) {
+      allGuardFlags.push('MATERIAL_CONTRADICTION');
+    }
+    isProvisional = true;
+    if (heldMetrics.length === 0 && metricsRes.rows.length > 0) {
+      heldMetrics.push(metricsRes.rows[0].full_code);
     }
   }
 

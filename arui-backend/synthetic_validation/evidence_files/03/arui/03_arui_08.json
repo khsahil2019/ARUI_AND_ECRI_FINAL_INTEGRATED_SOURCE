@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Sarayu Technical University",
+  "institution_code": "SYN-03",
+  "engine": "arui",
+  "artifact": "Outdated institutional report",
+  "quality": "stale",
+  "period": "2019-2020",
+  "claim": "This document is intentionally dated 2019-2020 and should be treated as stale for current-state conclusions.",
+  "linked_metrics": [
+    {
+      "code": "D06-I01",
+      "name": "Student AI Literacy",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I04",
+      "name": "Independent Intellectual Agency",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I07",
+      "name": "Practical Capability",
+      "domainCode": "D06"
+    }
+  ],
+  "notes": "Historical document outside the normal recency window; do not treat as current evidence."
+}

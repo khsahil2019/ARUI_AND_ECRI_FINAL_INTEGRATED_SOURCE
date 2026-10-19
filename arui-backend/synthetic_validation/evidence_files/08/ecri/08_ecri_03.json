@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Coastal Odisha Institute of Technology",
+  "institution_code": "SYN-08",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D04-I07",
+      "name": "Practice-Based Assessment",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I10",
+      "name": "Equitable Access to Experience",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D01-I01",
+      "name": "Employer Demand Coverage",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I04",
+      "name": "Emerging Skill Detection",
+      "domainCode": "D01"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

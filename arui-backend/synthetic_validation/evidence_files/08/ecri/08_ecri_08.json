@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Coastal Odisha Institute of Technology",
+  "institution_code": "SYN-08",
+  "engine": "ecri",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D11-I08",
+      "name": "Outcome Feedback Loop",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I11",
+      "name": "Institutional Learning Rate",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I02",
+      "name": "Career Self-Management",
+      "domainCode": "D11"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

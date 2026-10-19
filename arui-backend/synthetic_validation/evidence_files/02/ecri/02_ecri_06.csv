@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-02,ecri,Approved policy without operating proof,policy_only,D04-I04,Live Industry Brief Coverage,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,ecri,Approved policy without operating proof,policy_only,D04-I07,Practice-Based Assessment,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,ecri,Approved policy without operating proof,policy_only,D04-I10,Equitable Access to Experience,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,ecri,Approved policy without operating proof,policy_only,D01-I01,Employer Demand Coverage,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.

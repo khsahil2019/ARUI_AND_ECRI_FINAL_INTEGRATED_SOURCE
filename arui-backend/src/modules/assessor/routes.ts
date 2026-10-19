@@ -387,7 +387,7 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
     const versionId = asm?.methodology_version_id || mvRes.rows[0]?.id;
     const versionStr = asm?.version || mvRes.rows[0]?.version || 'v4.0';
 
-    const calculation = await calculateScoreRun(id, versionId, { enforceEvidenceGuard: req.body?.enforceEvidenceGuard === true });
+    const calculation = await calculateScoreRun(id, versionId, { enforceEvidenceGuard: req.body?.enforceEvidenceGuard !== false });
 
     // Deterministic input hash
     const inputHash = crypto

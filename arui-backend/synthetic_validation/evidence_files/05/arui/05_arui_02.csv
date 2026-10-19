@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-05,arui,Dated operating record with corroboration,credible,D10-I03,Interdisciplinary Research Capability,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-05,arui,Dated operating record with corroboration,credible,D10-I06,Researcher Capability,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-05,arui,Dated operating record with corroboration,credible,D10-I09,Industry-Linked Research,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

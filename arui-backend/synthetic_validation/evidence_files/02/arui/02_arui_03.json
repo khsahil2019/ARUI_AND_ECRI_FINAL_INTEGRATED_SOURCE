@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Gomti Valley School of Management",
+  "institution_code": "SYN-02",
+  "engine": "arui",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D09-I11",
+      "name": "Regional/Economic Relevance",
+      "domainCode": "D09"
+    },
+    {
+      "code": "D06-I02",
+      "name": "Critical AI Evaluation",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I05",
+      "name": "Communication & Defence",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I08",
+      "name": "Career Adaptability",
+      "domainCode": "D06"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-04,arui,Unverified internal summary,weak_source,D03-I03,Question Formulation,2025-2026,0,0,,Internal summary with no independent source attached.
+SYN-04,arui,Unverified internal summary,weak_source,D03-I06,Creativity & Originality,2025-2026,0,0,,Internal summary with no independent source attached.
+SYN-04,arui,Unverified internal summary,weak_source,D03-I09,Metacognitive Capability,2025-2026,0,0,,Internal summary with no independent source attached.
+SYN-04,arui,Unverified internal summary,weak_source,D03-I12,Collaboration Capability,2025-2026,0,0,,Internal summary with no independent source attached.

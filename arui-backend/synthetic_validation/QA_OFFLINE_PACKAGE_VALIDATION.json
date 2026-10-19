@@ -1,0 +1,148 @@
+{
+  "package": "IAR/ECRI Synthetic Validation Suite v1",
+  "offline_only": true,
+  "checks": [
+    {
+      "check": "20 unique institution profiles",
+      "pass": true,
+      "detail": "20"
+    },
+    {
+      "check": "320 evidence manifest rows",
+      "pass": true,
+      "detail": "320"
+    },
+    {
+      "check": "Missing evidence placeholders included",
+      "pass": true,
+      "detail": "24"
+    },
+    {
+      "check": "At least 250 evidence files",
+      "pass": true,
+      "detail": "296"
+    },
+    {
+      "check": "All evidence paths exist",
+      "pass": true,
+      "detail": "296"
+    },
+    {
+      "check": "PDFs present",
+      "pass": true,
+      "detail": "106"
+    },
+    {
+      "check": "CSVs present",
+      "pass": true,
+      "detail": "72"
+    },
+    {
+      "check": "JSONs present",
+      "pass": true,
+      "detail": "78"
+    },
+    {
+      "check": "TXTs present",
+      "pass": true,
+      "detail": "40"
+    },
+    {
+      "check": "Byte-identical duplicate scenario",
+      "pass": true,
+      "detail": "2"
+    },
+    {
+      "check": "Canonical matrix 275 rows",
+      "pass": true,
+      "detail": "275"
+    },
+    {
+      "check": "ARUI 143 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "ECRI 132 rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Both engines per institution",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality credible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality partial",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality stale",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality missing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality reuse",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality numeric",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality narrative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality contradiction",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality policy_only",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality weak_source",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality inflated_claim",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Quality duplicate_like",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "evidence_type_counts": {
+    ".pdf": 106,
+    ".csv": 72,
+    ".json": 78,
+    ".txt": 40
+  },
+  "institutions": 20,
+  "manifest_rows": 320,
+  "actual_files": 296,
+  "missing_placeholders": 24,
+  "metric_matrix_rows": 275
+}
