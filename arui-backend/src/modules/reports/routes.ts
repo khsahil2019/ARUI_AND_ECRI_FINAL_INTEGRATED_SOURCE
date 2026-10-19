@@ -11,7 +11,23 @@ import {
   generateAruiDetailedDiagnosticReport,
   generateAruiBoardScorecard,
   generateAruiEvidenceDossier,
+  generateAruiTransformationReport,
+  generateAruiTransformationRoadmap,
+  generateAruiParentReport,
+  generateAruiStudentReport,
+  generateAruiEmployerReport,
 } from './generateAllAruiReports.js';
+import {
+  generateEcriExecutiveReport,
+  generateEcriDetailedDiagnosticReport,
+  generateEcriBoardScorecard,
+  generateEcriEvidenceDossier,
+  generateEcriTransformationReport,
+  generateEcriTransformationRoadmap,
+  generateEcriParentReport,
+  generateEcriStudentReport,
+  generateEcriEmployerReport,
+} from './generateAllEcriReports.js';
 import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
 import path from 'path';
 import {
@@ -151,9 +167,10 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      const isEcri = payload.report?.productCode === 'ecri';
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.pdf"`);
-      generateTransformationRoadmapPdf(payload, res);
+      res.setHeader('Content-Disposition', `inline; filename="${isEcri ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.pdf"`);
+      return isEcri ? generateEcriTransformationRoadmap(payload, res) : generateAruiTransformationRoadmap(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Transformation Roadmap' });
     }
@@ -239,39 +256,39 @@ router.get(
       res.setHeader('Content-Type', 'application/pdf');
       if (reportType === 'parents' || reportType === 'parent') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Parents_Perspective.pdf"`);
-        return generateAudienceReportPdf(payload, 'parents', res);
+        return isEcri ? generateEcriParentReport(payload, res) : generateAruiParentReport(payload, res);
       }
       if (reportType === 'students' || reportType === 'student') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Students_Perspective.pdf"`);
-        return generateAudienceReportPdf(payload, 'students', res);
+        return isEcri ? generateEcriStudentReport(payload, res) : generateAruiStudentReport(payload, res);
       }
       if (reportType === 'employers' || reportType === 'employer') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Employers_Perspective.pdf"`);
-        return generateAudienceReportPdf(payload, 'employers', res);
+        return isEcri ? generateEcriEmployerReport(payload, res) : generateAruiEmployerReport(payload, res);
       }
       if (reportType === 'roadmap' || reportType === 'transformation-roadmap') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Transformation_Roadmap.pdf"`);
-        return generateTransformationRoadmapPdf(payload, res);
+        return isEcri ? generateEcriTransformationRoadmap(payload, res) : generateAruiTransformationRoadmap(payload, res);
       }
       if (reportType === 'executive') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Executive_Intelligence_Report.pdf"`);
-        return generateAruiExecutiveReport(payload, res);
+        return isEcri ? generateEcriExecutiveReport(payload, res) : generateAruiExecutiveReport(payload, res);
       }
       if (reportType === 'diagnostic' || reportType === 'detailed') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Detailed_Metric_Diagnostic.pdf"`);
-        return generateAruiDetailedDiagnosticReport(payload, res);
+        return isEcri ? generateEcriDetailedDiagnosticReport(payload, res) : generateAruiDetailedDiagnosticReport(payload, res);
       }
       if (reportType === 'board') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Board_Scorecard.pdf"`);
-        return generateAruiBoardScorecard(payload, res);
+        return isEcri ? generateEcriBoardScorecard(payload, res) : generateAruiBoardScorecard(payload, res);
       }
       if (reportType === 'evidence' || reportType === 'dossier') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Evidence_Integrity_Dossier.pdf"`);
-        return generateAruiEvidenceDossier(payload, res);
+        return isEcri ? generateEcriEvidenceDossier(payload, res) : generateAruiEvidenceDossier(payload, res);
       }
       if (reportType === 'transformation') {
         res.setHeader('Content-Disposition', `inline; filename="${brand}_Transformation_Report.pdf"`);
-        return generateTransformationRoadmapPdf(payload, res);
+        return isEcri ? generateEcriTransformationReport(payload, res) : generateAruiTransformationReport(payload, res);
       }
 
       const sanitizedName = (payload.institution?.name || 'Institution').replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -302,10 +319,13 @@ for (const audience of audienceKeys) {
   router.get(`/assessments/:id/audience/${audience}.pdf`, authenticateReportAccess, async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
-      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
+      const isEcri = payload.report?.productCode === 'ecri';
+      const brand = isEcri ? 'ECRI' : 'IAR';
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.pdf"`);
-      return generateAudienceReportPdf(payload, audience, res);
+      if (audience === 'parents') return isEcri ? generateEcriParentReport(payload, res) : generateAruiParentReport(payload, res);
+      if (audience === 'students') return isEcri ? generateEcriStudentReport(payload, res) : generateAruiStudentReport(payload, res);
+      if (audience === 'employers') return isEcri ? generateEcriEmployerReport(payload, res) : generateAruiEmployerReport(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Could not generate audience report' });
     }

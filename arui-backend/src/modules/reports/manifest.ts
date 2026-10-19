@@ -79,11 +79,39 @@ export function buildReportManifest(samplesDir: string, institutionName: string 
       audience: 'Adcreditation Teams, Quality Assurance & Lead Adjudicators',
     },
     {
-      reportId: 'RPT-ECRI-RDM-005',
+      reportId: 'RPT-ECRI-TRF-005',
+      reportType: 'TRANSFORMATION_REPORT',
+      title: 'Institutional Transformation Report',
+      filename: 'ECRI_Sample_Transformation_Report.pdf',
+      audience: 'Vice-Chancellor, Steering Committee & Faculty Deans',
+    },
+    {
+      reportId: 'RPT-ECRI-RDM-006',
       reportType: 'TRANSFORMATION_ROADMAP',
       title: 'Strategic 3-Horizon Transformation Roadmap',
       filename: 'ECRI_Sample_Transformation_Roadmap.pdf',
       audience: 'Transformation Taskforce & Institutional Leadership',
+    },
+    {
+      reportId: 'RPT-ECRI-PAR-007',
+      reportType: 'PARENT_REPORT',
+      title: 'Parent Interpretation Report',
+      filename: 'ECRI_Sample_Parent_Report.pdf',
+      audience: 'Prospective & Current Students, Parents & Families',
+    },
+    {
+      reportId: 'RPT-ECRI-STU-008',
+      reportType: 'STUDENT_REPORT',
+      title: 'Student Interpretation Report',
+      filename: 'ECRI_Sample_Student_Report.pdf',
+      audience: 'Undergraduate & Postgraduate Student Cohorts',
+    },
+    {
+      reportId: 'RPT-ECRI-EMP-009',
+      reportType: 'EMPLOYER_REPORT',
+      title: 'Employer Interpretation Report',
+      filename: 'ECRI_Sample_Employer_Report.pdf',
+      audience: 'Corporate Partners, Industry Advisory & Recruiters',
     },
   ];
 

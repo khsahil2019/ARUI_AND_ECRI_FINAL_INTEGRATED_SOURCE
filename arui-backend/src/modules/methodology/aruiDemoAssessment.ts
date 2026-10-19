@@ -367,6 +367,7 @@ export const ARUI_DEMO_ASSESSMENT = {
     assessmentMode: 'Institutional Self-Assessment with AI-Assisted Evidence Intelligence',
   },
   dimensionsList,
+  domainsList: dimensionsList,
   metrics: allMetrics,
   crossDomainIntelligence: {
     pathway: 'Systemic AI Resilience Lifecycle: Strategy & Risk (D01, D02) → Human Agency & Curriculum (D03, D04) → Teaching Transformation (D05, D06) → Authentic Assessment (D07) → Digital Core (D08, D10) → Longitudinal Agility (D09, D11).',
