@@ -871,35 +871,35 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
   builder.drawScoreCard(y, ARUI_DEMO_ASSESSMENT.overallScore, ARUI_DEMO_ASSESSMENT.overallMaturityLabel, 'Top Quartile Positioning in 2026 Academic Baseline (86th Percentile).');
   y += 72;
 
-  // 11 Domains Table
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6).font('Helvetica-Bold').text('CODE', 45, y + 3);
-  d.text('DOMAIN', 80, y + 3);
-  d.text('SCORE', 260, y + 3);
-  d.text('CURRENT', 320, y + 3);
-  d.text('REQUIRED', 380, y + 3);
-  d.text('DISTANCE', 440, y + 3);
-  d.text('STATUS', 490, y + 3);
-  y += 13.5;
+  // 11 Domains Table with comfortable row heights
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('CODE', 45, y + 4.5);
+  d.text('DOMAIN', 80, y + 4.5);
+  d.text('SCORE', 260, y + 4.5);
+  d.text('CURRENT', 320, y + 4.5);
+  d.text('REQUIRED', 380, y + 4.5);
+  d.text('DISTANCE', 440, y + 4.5);
+  d.text('STATUS', 490, y + 4.5);
+  y += 18;
 
   ARUI_DEMO_ASSESSMENT.domainsList.forEach((dim) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7).font('Helvetica-Bold').text(dim.code, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(dim.name, 80, y + 1.5, { width: 175, lineBreak: false });
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7).font('Helvetica-Bold').text(`${dim.score.toFixed(1)} / 100`, 260, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(`Level ${dim.currentMaturity}`, 320, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(`Level ${dim.requiredMaturity}`, 380, y + 1.5);
-    d.fillColor(dim.transformationDistance.startsWith('+') ? ARUI_PALETTE.AMBER : ARUI_PALETTE.TEAL).fontSize(7).font('Helvetica-Bold').text(dim.transformationDistance, 440, y + 1.5);
-    d.fillColor(dim.status === 'INTEGRATED' ? ARUI_PALETTE.TEAL : ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica-Bold').text(dim.status, 490, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.4).font('Helvetica-Bold').text(dim.code, 45, y + 3);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(dim.name, 80, y + 3, { width: 175, lineBreak: false });
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.4).font('Helvetica-Bold').text(`${dim.score.toFixed(1)} / 100`, 260, y + 3);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(`Level ${dim.currentMaturity}`, 320, y + 3);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(`Level ${dim.requiredMaturity}`, 380, y + 3);
+    d.fillColor(dim.transformationDistance.startsWith('+') ? ARUI_PALETTE.AMBER : ARUI_PALETTE.TEAL).fontSize(7.4).font('Helvetica-Bold').text(dim.transformationDistance, 440, y + 3);
+    d.fillColor(dim.status === 'INTEGRATED' ? ARUI_PALETTE.TEAL : ARUI_PALETTE.CHARCOAL).fontSize(7.0).font('Helvetica-Bold').text(dim.status, 490, y + 3);
+    d.rect(40, y + 15, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 17;
   });
-  y += 10;
+  y += 12;
 
-  // Governance & Risk Breakdown Panel (filling Page 2 down to bottom)
+  // Governance & Risk Breakdown Panel with standard professional gapping
   const panelW = 252;
-  d.roundedRect(40, y, panelW, 110, 3).fillAndStroke(ARUI_PALETTE.TEAL_LIGHT, ARUI_PALETTE.TEAL_BORDER);
-  d.rect(40, y, 3, 110).fill(ARUI_PALETTE.TEAL);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text('KEY INSTITUTIONAL STRENGTHS (BOARD ASSURANCE)', 48, y + 6);
+  d.roundedRect(40, y, panelW, 135, 3.5).fillAndStroke(ARUI_PALETTE.TEAL_LIGHT, ARUI_PALETTE.TEAL_BORDER);
+  d.rect(40, y, 3.5, 135).fill(ARUI_PALETTE.TEAL);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.8).font('Helvetica-Bold').text('KEY INSTITUTIONAL STRENGTHS (BOARD ASSURANCE)', 48, y + 8);
   const boardStrengths = [
     '• D03 Student Cognitive Readiness (79.6): Universal critical prompt literacy active.',
     '• D06 Teaching & Assessment Agility (78.2): 92% assessments redesigned against AI gaming.',
@@ -907,12 +907,12 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
     '• D08 Workforce Readiness (77.0): Strategic partnerships across 450+ verified employers.',
   ];
   boardStrengths.forEach((bs, bi) => {
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.2).font('Helvetica').text(bs, 48, y + 20 + bi * 21, { width: panelW - 14, lineGap: 1.2 });
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(bs, 48, y + 25 + bi * 26, { width: panelW - 14, lineGap: 2.2 });
   });
 
-  d.roundedRect(40 + panelW + 11, y, panelW, 110, 3).fillAndStroke(ARUI_PALETTE.AMBER_LIGHT, ARUI_PALETTE.AMBER_BORDER);
-  d.rect(40 + panelW + 11, y, 3, 110).fill(ARUI_PALETTE.AMBER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text('TRANSFORMATION RISKS (GOVERNANCE FOCUS)', 40 + panelW + 19, y + 6);
+  d.roundedRect(40 + panelW + 11, y, panelW, 135, 3.5).fillAndStroke(ARUI_PALETTE.AMBER_LIGHT, ARUI_PALETTE.AMBER_BORDER);
+  d.rect(40 + panelW + 11, y, 3.5, 135).fill(ARUI_PALETTE.AMBER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.8).font('Helvetica-Bold').text('TRANSFORMATION RISKS (GOVERNANCE FOCUS)', 40 + panelW + 19, y + 8);
   const boardRisks = [
     '• D07 Sovereign Compute (69.4, Dist +1): Compute capacity constraints in non-STEM.',
     '• D04 Research Innovation & Enterprise (67.2): Commercialization pipeline needs scaling.',
@@ -920,7 +920,7 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
     '• Capital Allocation: Reserve funds earmarked for hybrid sovereign cloud infrastructure.',
   ];
   boardRisks.forEach((br, bi) => {
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.2).font('Helvetica').text(br, 40 + panelW + 19, y + 20 + bi * 21, { width: panelW - 14, lineGap: 1.2 });
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(br, 40 + panelW + 19, y + 25 + bi * 26, { width: panelW - 14, lineGap: 2.2 });
   });
 
   // PAGE 3: STRATEGIC PRIORITIES, KPI TOLERANCE & BOARD RESOLUTION
@@ -929,25 +929,25 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
   y = builder.drawSectionTracker('BOARD ACTION', 'Strategic Priorities & Governance Decisions', 'Critical transformation actions and risk mitigation requirements recommended for Board endorsement.', y);
 
   ARUI_DEMO_ASSESSMENT.roadmap.slice(0, 4).forEach((act: any) => {
-    d.roundedRect(40, y, 515, 42, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 3, 42).fill(act.priority === 'CRITICAL' ? ARUI_PALETTE.ROSE : ARUI_PALETTE.AMBER);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(`${act.id} · ${act.dimensionName} [Priority: ${act.priority}]`, 50, y + 5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(`Recommended Decision: ${act.action}\nOwner: ${act.owner} | Target: ${act.reviewDate} | Success Measure: ${act.successMeasure}`, 50, y + 16, { width: 495, lineGap: 1.2 });
-    y += 46;
+    d.roundedRect(40, y, 515, 52, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3.5, 52).fill(act.priority === 'CRITICAL' ? ARUI_PALETTE.ROSE : ARUI_PALETTE.AMBER);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.2).font('Helvetica-Bold').text(`${act.id} · ${act.dimensionName} [Priority: ${act.priority}]`, 50, y + 6);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(`Recommended Decision: ${act.action}\nOwner: ${act.owner} | Target: ${act.reviewDate} | Success Measure: ${act.successMeasure}`, 50, y + 20, { width: 495, lineGap: 2.5 });
+    y += 62;
   });
-  y += 6;
+  y += 4;
 
   // Board Key Performance Indicator & Risk Appetite Tolerance Table
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('Board Risk Appetite & Institutional Tolerance Thresholds', 40, y);
-  y += 10;
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('Board Risk Appetite & Institutional Tolerance Thresholds', 40, y);
+  y += 13;
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('GOVERNANCE METRIC', 45, y + 3);
-  d.text('CURRENT BASELINE', 180, y + 3);
-  d.text('RISK TOLERANCE', 280, y + 3);
-  d.text('2028 TARGET', 380, y + 3);
-  d.text('GOVERNANCE ACTION', 455, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('GOVERNANCE METRIC', 48, y + 4.5);
+  d.text('CURRENT BASELINE', 180, y + 4.5);
+  d.text('RISK TOLERANCE', 285, y + 4.5);
+  d.text('2028 TARGET', 385, y + 4.5);
+  d.text('GOVERNANCE ACTION', 460, y + 4.5);
+  y += 19;
 
   const toleranceRows = [
     { met: 'Academic AI Misconduct Rate', cur: '2.4% of Submissions', tol: 'Max 3.5%', tgt: '<0.8%', act: 'Authentic Assessment' },
@@ -957,23 +957,50 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
   ];
 
   toleranceRows.forEach((tr) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(tr.met, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(tr.cur, 180, y + 1.5);
-    d.fillColor(ARUI_PALETTE.AMBER).fontSize(6.5).font('Helvetica-Bold').text(tr.tol, 280, y + 1.5);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.8).font('Helvetica-Bold').text(tr.tgt, 380, y + 1.5);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.5).font('Helvetica-Bold').text(tr.act, 455, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(tr.met, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(tr.cur, 180, y + 3.5);
+    d.fillColor(ARUI_PALETTE.AMBER).fontSize(7.2).font('Helvetica-Bold').text(tr.tol, 285, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.5).font('Helvetica-Bold').text(tr.tgt, 385, y + 3.5);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text(tr.act, 460, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
-  y += 10;
+  y += 8;
+
+  // Strategic Capital Allocation & Resource Commitments Ledger
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('Strategic Capital Allocation & Resource Commitments Ledger', 40, y);
+  y += 13;
+
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('TRANSFORMATION INITIATIVE', 48, y + 4.5);
+  d.text('CAPITAL COMMITTED', 230, y + 4.5);
+  d.text('APPROVAL AUTHORITY', 350, y + 4.5);
+  d.text('DEPLOYMENT HORIZON', 455, y + 4.5);
+  y += 19;
+
+  const capRows = [
+    { init: 'Campus Sovereign Compute Cloud & Hybrid AI Tier', cap: '$870,000 Allocation', auth: 'Academic Council Approved', hor: 'M01–M03 (Immediate)' },
+    { init: 'W3C Open Badging v3.0 Credential Infrastructure', cap: '$450,000 Allocation', auth: 'Registrar & DVC Ratified', hor: 'M03–M06 (Horizon 1)' },
+    { init: 'Responsible AI Consortium Model Audit Governance', cap: '$320,000 Allocation', auth: 'Faculty Deans Council', hor: 'M06–M12 (Horizon 2)' },
+  ];
+
+  capRows.forEach((cr) => {
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(cr.init, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.4).font('Helvetica-Bold').text(cr.cap, 230, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(cr.auth, 350, y + 3.5);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica').text(cr.hor, 455, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
+  });
+  y += 8;
 
   // Board Oversight & Governance Resolution Callout (filling Page 3 down to bottom)
-  d.roundedRect(40, y, 515, 68, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('BOARD OVERSIGHT & GOVERNANCE ENDORSEMENT MANDATE', 52, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 85, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 85).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('BOARD OVERSIGHT & GOVERNANCE ENDORSEMENT MANDATE', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
     'The Executive Board resolves to adopt the ARUI v4.0 Baseline Diagnostic findings as the institutional benchmark for the 2026–2028 Strategic Digital Plan. Executive progress reports against the critical transformation priorities shall be tabled biannually at Academic Council. Resource allocations of $870k for sovereign compute infrastructure and faculty AI technology transfer are formally ratified.',
-    52, y + 18, { width: 490, lineGap: 1.8 }
+    52, y + 22, { width: 490, lineGap: 2.8 }
   );
 
   // PAGE 4: SAMPLE CLOSING PAGE
@@ -1006,51 +1033,88 @@ export async function generateAruiEvidenceDossier(target: any, resStream?: any):
   builder.drawScoreCard(y, 89.0, 'Evidence Confidence: High (E3+)', '38 audited institutional artifacts with verifiable cryptographic audit hashes.');
   y += 72;
 
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('All 11 Domains Evidence Corroboration Summary', 40, y);
-  y += 10;
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('All 11 Domains Evidence Corroboration Summary', 40, y);
+  y += 12;
 
   ARUI_DEMO_ASSESSMENT.domainsList.forEach((dim) => {
-    d.roundedRect(40, y, 515, 18, 2.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 3, 18).fill(ARUI_PALETTE.TEAL);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(`${dim.code} · ${dim.name}`, 48, y + 3);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.2).font('Helvetica').text(`Confidence: ${dim.evidenceConfidence}% | ${dim.metrics.length} Metrics Corroborated | Audit Status: VERIFIED | Provenance: E3+`, 260, y + 3);
-    y += 20.5;
+    d.roundedRect(40, y, 515, 22, 2.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3, 22).fill(ARUI_PALETTE.TEAL);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(`${dim.code} · ${dim.name}`, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.0).font('Helvetica-Bold').text(`Confidence: ${dim.evidenceConfidence}%`, 450, y + 3.5, { width: 95, align: 'right' });
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(`12 of 12 Metrics Corroborated   |   Audit Status: VERIFIED   |   Provenance Level: E3+ (Audited Artifacts)`, 48, y + 12.5);
+    y += 25;
   });
   y += 8;
 
   // AI Triangulation Protocol & Evidence Corroboration Matrix
-  d.roundedRect(40, y, 515, 68, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('ANTI-GAMING SAFEGUARDS & TRIANGULATION METHODOLOGY', 50, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 74, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 74).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.2).font('Times-Bold').text('ANTI-GAMING SAFEGUARDS & TRIANGULATION METHODOLOGY', 50, y + 7);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(
     'ARUI enforces multi-layered evidentiary cross-examination. Self-asserted claims (E0) receive zero score weight without independent corroborated documentation. AI evidence triangulation analyzes compute cluster logs, syllabus repositories, and model safety registers to ensure complete integrity. Claims above Level 2 require operational evidence (E2) and claims above Level 3 require verified outcome data (E3+).',
-    50, y + 18, { width: 495, lineGap: 1.6 }
+    50, y + 21, { width: 495, lineGap: 2.8 }
   );
+  y += 82;
+
+  // Evidentiary Hierarchy & Tier Definitions Standard Table
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.0).font('Times-Bold').text('Evidentiary Hierarchy & Confidence Classification Tiers', 40, y);
+  y += 12;
+
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('TIER', 48, y + 4.5);
+  d.text('CLASSIFICATION LEVEL', 95, y + 4.5);
+  d.text('MINIMUM CORROBORATING EVIDENCE ARTIFACTS REQUIRED', 240, y + 4.5);
+  d.text('CONFIDENCE', 470, y + 4.5);
+  y += 18;
+
+  const tierRows = [
+    { tier: 'E0', name: 'Self-Asserted Baseline', req: 'Uncorroborated institutional claim (0% weighting applied)', conf: '0% Weight' },
+    { tier: 'E1', name: 'Internal Policy & Charters', req: 'Senate-approved policies, committee charters, drafted frameworks', conf: '30% Weight' },
+    { tier: 'E2', name: 'Operational Implementation', req: 'Active LMS syllabi, course rubric configs, faculty meeting minutes', conf: '70% Weight' },
+    { tier: 'E3', name: 'Audited Outcome Data', req: 'Verified employment surveys, external auditor reports, verified WIL deeds', conf: '90% Weight' },
+    { tier: 'E4', name: 'Statutory Registry Linkage', req: 'Direct tax registry linkage, W3C digital credential ledger, agency audit', conf: '100% Weight' },
+  ];
+
+  tierRows.forEach((tr) => {
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text(tr.tier, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica-Bold').text(tr.name, 95, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.0).font('Helvetica').text(tr.req, 240, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.2).font('Helvetica-Bold').text(tr.conf, 470, y + 3.5);
+    d.rect(40, y + 16, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 17.5;
+  });
 
   // PAGE 3: TRACEABILITY MATRIX & VERIFIED ARTIFACTS
   builder.doc.addPage();
   y = 46;
   y = builder.drawSectionTracker('TRACEABILITY MATRIX', 'Traceability & Verification Registry', 'End-to-end provenance mapping from institutional evidence to scored capability positions.', y);
 
+  // 4 Evidence Cards with generous professional spacing
   ARUI_DEMO_ASSESSMENT.evidenceDossier.forEach((ev: any) => {
-    d.roundedRect(40, y, 515, 38, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 3, 38).fill(ARUI_PALETTE.TEAL);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text(`${ev.id} · ${ev.title} [Level: ${ev.level}]`, 50, y + 4);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(`Source: ${ev.sourceType} | Traceability: ${ev.traceability}\nCryptographic Audit Hash: ${ev.verificationHash}`, 50, y + 14, { width: 495, lineGap: 1.2 });
-    y += 42;
+    d.roundedRect(40, y, 515, 56, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3.5, 56).fill(ARUI_PALETTE.TEAL);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Helvetica-Bold').text(`${ev.id} · ${ev.title}`, 50, y + 6);
+    
+    // Level status badge on right
+    d.roundedRect(440, y + 5, 105, 14, 2.5).fill(ARUI_PALETTE.TEAL_LIGHT);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.2).font('Helvetica-Bold').text(`LEVEL ${ev.level} · VERIFIED`, 440, y + 8.5, { width: 105, align: 'center' });
+
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(`Primary Source: ${ev.sourceType}   |   Traceability: ${ev.traceability}`, 50, y + 24, { width: 495 });
+    d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Courier').text(`Cryptographic Proof Hash: ${ev.verificationHash}`, 50, y + 40, { width: 495 });
+    y += 66;
   });
-  y += 6;
+  y += 4;
 
   // Independent Third-Party Verification Table
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('Independent External Verification & Technical Accreditations', 40, y);
-  y += 10;
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('Independent External Verification & Technical Accreditations', 40, y);
+  y += 13;
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('EXTERNAL BODY', 45, y + 3);
-  d.text('EVALUATED REGISTRY', 160, y + 3);
-  d.text('VERIFICATION SCOPE', 280, y + 3);
-  d.text('AUDIT STATUS', 450, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('EXTERNAL BODY', 48, y + 4.5);
+  d.text('EVALUATED REGISTRY', 175, y + 4.5);
+  d.text('VERIFICATION SCOPE', 305, y + 4.5);
+  d.text('AUDIT STATUS', 455, y + 4.5);
+  y += 19;
 
   const extAudits = [
     { body: 'National Cyber Security Agency', reg: 'Campus Sovereign Compute Cloud', sc: 'Sovereignty & Isolation Verified', st: 'Full Compliance' },
@@ -1060,30 +1124,61 @@ export async function generateAruiEvidenceDossier(target: any, resStream?: any):
   ];
 
   extAudits.forEach((ea) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(ea.body, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(ea.reg, 160, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(ea.sc, 280, y + 1.5);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.8).font('Helvetica-Bold').text(ea.st, 450, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.6).font('Helvetica-Bold').text(ea.body, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(ea.reg, 175, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(ea.sc, 305, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.6).font('Helvetica-Bold').text(ea.st, 455, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
-  y += 10;
+  y += 8;
 
-  // Evidence Provenance Certification Box (filling Page 3 down to bottom)
-  d.roundedRect(40, y, 515, 68, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('INSTITUTIONAL EVIDENCE INTEGRITY CERTIFICATE', 52, y + 6);
-  const certDetails = [
-    ['Artifact Count Audited', '38 Primary Evidence Documents, Policy Charters, and LMS Data Logs'],
-    ['Uncorroborated High Claims', '0 Detected (100% of Level 4+ claims corroborated with E3+ documentation)'],
-    ['Independent Corroboration', 'National cyber audits, Senate minutes, and Graduate Outcomes Surveys'],
-    ['Verification Timestamp', '2026-10-08T14:30:00Z · Frozen Evaluation Run run-1 (baseline)'],
+  // Institutional Evidence Triangulation & Telemetry Stream Ledger
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('Institutional Evidence Triangulation & Telemetry Stream Ledger', 40, y);
+  y += 13;
+
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('TELEMETRY INGEST STREAM', 48, y + 4.5);
+  d.text('RECORD VOLUME / FREQUENCY', 215, y + 4.5);
+  d.text('EVIDENTIARY DOMAIN TARGET', 360, y + 4.5);
+  d.text('INTEGRITY STATUS', 465, y + 4.5);
+  y += 19;
+
+  const telemetryRows = [
+    { stream: 'SIS Student Progression & Enrolment', vol: '28,500 Student Cohort (Daily Sync)', dom: 'D01–D03 Governance', stat: 'Cryptographically Verified' },
+    { stream: 'LMS Curricular Rubrics & Syllabus Store', vol: '412 Course Outlines (Real-Time)', dom: 'D04–D06 Practice & WIL', stat: '100% Corroborated' },
+    { stream: 'Employer Partnership Deeds & Tax API', vol: '450+ Active Employer Charters', dom: 'D07–D11 Outcomes & Impact', stat: 'Statutory Verified' },
   ];
-  let cey = y + 18;
+
+  telemetryRows.forEach((tr) => {
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(tr.stream, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(tr.vol, 215, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(tr.dom, 360, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.4).font('Helvetica-Bold').text(tr.stat, 465, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
+  });
+  y += 8;
+
+  // Institutional Evidence Integrity Certificate (Generous, professional spacing filling Page 3)
+  d.roundedRect(40, y, 515, 118, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 118).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('INSTITUTIONAL EVIDENCE INTEGRITY & COMPLIANCE CERTIFICATE', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.2).font('Helvetica-Bold').text('STATUS: 100% CORROBORATED · E3+ RATIFIED', 320, y + 8, { width: 225, align: 'right' });
+  d.rect(52, y + 22, 493, 0.5).fill(ARUI_PALETTE.BORDER);
+
+  const certDetails = [
+    ['Artifact Count Audited', '38 Primary Evidence Documents, Policy Charters, LMS Event Logs & Security Certs'],
+    ['Uncorroborated High Claims', '0 Detected (100% of Level 4+ claims independently corroborated with E3+ documentation)'],
+    ['Independent Corroboration', 'National cyber audits, Senate minutes, and Graduate Outcomes Surveys'],
+    ['Anti-Gaming Triangulation', 'Automated cross-examination verified against synthetic distortion & self-reporting bias'],
+    ['Verification Root Hash', 'sha256:7f83b1657ff1fc53b92dc18148a1d65d1c2d4b1fa3d677284addd200126d9069 · Baseline'],
+  ];
+  let cey = y + 28;
   certDetails.forEach(([lbl, val]) => {
-    d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.2).font('Helvetica-Bold').text(lbl, 52, cey, { width: 140 });
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.2).font('Helvetica').text(val, 195, cey, { width: 350 });
-    cey += 11.5;
+    d.fillColor(ARUI_PALETTE.MUTED).fontSize(7.0).font('Helvetica-Bold').text(lbl, 52, cey, { width: 155 });
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.0).font('Helvetica').text(val, 210, cey, { width: 335 });
+    cey += 16;
   });
 
   // PAGE 4: SAMPLE CLOSING PAGE
@@ -1115,25 +1210,25 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
 
   const nowActs = ARUI_DEMO_ASSESSMENT.roadmap.filter((r: any) => r.horizon === 'NOW_90_DAYS');
   nowActs.forEach((act: any) => {
-    d.roundedRect(40, y, 515, 48, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 3, 48).fill(act.priority === 'CRITICAL' ? ARUI_PALETTE.ROSE : ARUI_PALETTE.AMBER);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(`${act.id} · ${act.dimensionName} [Priority: ${act.priority}]`, 50, y + 5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(`Gap: ${act.gap}\nAction: ${act.action}\nOwner: ${act.owner} | Target: ${act.reviewDate} | Domain Ref: ${act.dimensionCode}`, 50, y + 16, { width: 495, lineGap: 1.2 });
-    y += 54;
+    d.roundedRect(40, y, 515, 54, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3.5, 54).fill(act.priority === 'CRITICAL' ? ARUI_PALETTE.ROSE : ARUI_PALETTE.AMBER);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.2).font('Helvetica-Bold').text(`${act.id} · ${act.dimensionName} [Priority: ${act.priority}]`, 50, y + 6);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(`Capability Gap: ${act.gap}\nImmediate Action: ${act.action}\nOwner: ${act.owner} | Target Horizon: ${act.reviewDate} | Domain Ref: ${act.dimensionCode}`, 50, y + 20, { width: 495, lineGap: 2.5 });
+    y += 64;
   });
-  y += 6;
+  y += 4;
 
   // Horizon 1 RACI Table
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('Horizon 1 RACI Executive Governance Table', 40, y);
-  y += 10;
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('Horizon 1 RACI Executive Governance Table', 40, y);
+  y += 13;
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('ACTION CODE', 45, y + 3);
-  d.text('RESPONSIBLE (R)', 130, y + 3);
-  d.text('ACCOUNTABLE (A)', 240, y + 3);
-  d.text('CONSULTED (C)', 350, y + 3);
-  d.text('INFORMED (I)', 455, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('ACTION CODE', 48, y + 4.5);
+  d.text('RESPONSIBLE (R)', 140, y + 4.5);
+  d.text('ACCOUNTABLE (A)', 250, y + 4.5);
+  d.text('CONSULTED (C)', 360, y + 4.5);
+  d.text('INFORMED (I)', 465, y + 4.5);
+  y += 19;
 
   const raciRows = [
     { code: 'ACT-ARUI-01 (Assessments)', r: 'Teaching Director', a: 'DVC (Academic)', c: 'Faculty Deans', i: 'Academic Council' },
@@ -1142,24 +1237,24 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
   ];
 
   raciRows.forEach((rr) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(rr.code, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(rr.r, 130, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica-Bold').text(rr.a, 240, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(rr.c, 350, y + 1.5);
-    d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.5).font('Helvetica').text(rr.i, 455, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(rr.code, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(rr.r, 140, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica-Bold').text(rr.a, 250, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(rr.c, 360, y + 3.5);
+    d.fillColor(ARUI_PALETTE.MUTED).fontSize(7.0).font('Helvetica').text(rr.i, 465, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
   y += 10;
 
   // Horizon 1 Leadership & Resource Allocation Panel (filling Page 2 down to bottom)
-  d.roundedRect(40, y, 515, 78, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 78).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('HORIZON 1 RESOURCE ALLOCATION & QUICK-WIN GOVERNANCE', 52, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 105, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 105).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('HORIZON 1 RESOURCE ALLOCATION & QUICK-WIN GOVERNANCE', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
     'Horizon 1 actions focus on immediate structural alignments that remove AI operational friction across faculties without requiring major core curriculum amendments. Executive sponsorship has been established under the Deputy Vice-Chancellor (Academic) and Pro Vice-Chancellor (Digital Innovation).\n\n' +
     'Key Capital Commitments: $280k initial allocation for assessment redesign workshops and sessional instructor compensation; deployment of centralized AI sandbox environments; and formalization of algorithmic safety guidelines in university handbooks.',
-    52, y + 18, { width: 490, lineGap: 1.6 }
+    52, y + 24, { width: 490, lineGap: 2.8 }
   );
 
   // PAGE 3: HORIZON 2 & 3 (3–24 MONTHS)
@@ -1169,25 +1264,25 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
 
   const laterActs = ARUI_DEMO_ASSESSMENT.roadmap.filter((r: any) => r.horizon !== 'NOW_90_DAYS');
   laterActs.forEach((act: any) => {
-    d.roundedRect(40, y, 515, 48, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 3, 48).fill(ARUI_PALETTE.TEAL);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(`${act.id} · ${act.horizonLabel} — ${act.dimensionName}`, 50, y + 5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(`Action: ${act.action}\nOwner: ${act.owner} | Success Measure: ${act.successMeasure}\nTarget Timeline: ${act.reviewDate} | Strategic Focus: Longitudinal Capability`, 50, y + 16, { width: 495, lineGap: 1.2 });
-    y += 54;
+    d.roundedRect(40, y, 515, 54, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+    d.rect(40, y, 3.5, 54).fill(ARUI_PALETTE.TEAL);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.2).font('Helvetica-Bold').text(`${act.id} · ${act.horizonLabel} — ${act.dimensionName}`, 50, y + 6);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(`Transformation Action: ${act.action}\nLead Executive: ${act.owner} | Measured Milestone: ${act.successMeasure}\nTarget Timeline: ${act.reviewDate} | Long-Term Strategic Focus: Longitudinal Institutional Capability`, 50, y + 20, { width: 495, lineGap: 2.5 });
+    y += 64;
   });
-  y += 6;
+  y += 4;
 
   // 24-Month Capability Maturity Projection Table across all 11 domains
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('24-Month Projected Capability Lift across Strategic Clusters', 40, y);
-  y += 10;
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9.5).font('Times-Bold').text('24-Month Projected Capability Lift across Strategic Clusters', 40, y);
+  y += 13;
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('CAPABILITY CLUSTER', 45, y + 3);
-  d.text('CURRENT BASELINE', 180, y + 3);
-  d.text('HORIZON 2 (M12)', 280, y + 3);
-  d.text('HORIZON 3 (M24)', 380, y + 3);
-  d.text('LONG-TERM OUTCOME', 455, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('CAPABILITY CLUSTER', 48, y + 4.5);
+  d.text('CURRENT BASELINE', 180, y + 4.5);
+  d.text('HORIZON 2 (M12)', 285, y + 4.5);
+  d.text('HORIZON 3 (M24)', 385, y + 4.5);
+  d.text('LONG-TERM OUTCOME', 460, y + 4.5);
+  y += 19;
 
   const projRows = [
     { clus: 'AI Strategy & Ethics (D01, D02)', cur: 'Score 75.1 (L4)', h2: 'Score 81.0 (L4)', h3: 'Score 87.0 (L5)', out: 'Sector Benchmark' },
@@ -1197,24 +1292,24 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
   ];
 
   projRows.forEach((pr) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(pr.clus, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(pr.cur, 180, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(pr.h2, 280, y + 1.5);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.8).font('Helvetica-Bold').text(pr.h3, 380, y + 1.5);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.5).font('Helvetica-Bold').text(pr.out, 455, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(pr.clus, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(pr.cur, 180, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(pr.h2, 285, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.5).font('Helvetica-Bold').text(pr.h3, 385, y + 3.5);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text(pr.out, 460, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
   y += 10;
 
   // Longitudinal Transformation Impact Panel (filling Page 3 down to bottom)
-  d.roundedRect(40, y, 515, 78, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 78).fill(ARUI_PALETTE.TEAL);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('LONGITUDINAL TRANSFORMATION IMPACT & VALUE REALIZATION', 52, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 105, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 105).fill(ARUI_PALETTE.TEAL);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('LONGITUDINAL TRANSFORMATION IMPACT & VALUE REALIZATION', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
     'Medium and long-term milestones embed AI resilience permanently into university operations and research. By Horizon 3 (Month 24), Metropolitan Apex University projects achieving Level 5 Transformative maturity in 8 of 11 domains.\n\n' +
     'Projected Institutional Outcomes: 100% of academic degree curricula validated against AI labor-market disruptions; campus-wide hybrid sovereign cloud infrastructure operational for teaching and PhD research; and automated AI ethics auditing integrated directly into faculty procurement.',
-    52, y + 18, { width: 490, lineGap: 1.6 }
+    52, y + 24, { width: 490, lineGap: 2.8 }
   );
 
   // PAGE 4: SAMPLE CLOSING PAGE
@@ -1401,13 +1496,13 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   y = 46;
   y = builder.drawSectionTracker('FACULTY CAPACITY', 'Cross-Faculty Transformation Capacity Matrix', 'Evaluation of transformation readiness, compute allocations, and capital distribution across faculties.', y);
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('FACULTY CLUSTER', 45, y + 3);
-  d.text('READINESS', 180, y + 3);
-  d.text('COMPUTE SHARE', 260, y + 3);
-  d.text('CAPITAL SHARE', 360, y + 3);
-  d.text('FACULTY SRO', 450, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('FACULTY CLUSTER', 48, y + 4.5);
+  d.text('READINESS', 180, y + 4.5);
+  d.text('COMPUTE SHARE', 265, y + 4.5);
+  d.text('CAPITAL SHARE', 365, y + 4.5);
+  d.text('FACULTY SRO', 455, y + 4.5);
+  y += 19;
 
   const facRows = [
     { fac: 'Engineering & Technology', r: 'High (89%)', wil: 'Dedicated Sandbox (95%)', cap: '$360,000 (25%)', sro: 'Prof. J. Vance' },
@@ -1418,23 +1513,23 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   ];
 
   facRows.forEach((fr) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(fr.fac, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(fr.r, 180, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(fr.wil, 260, y + 1.5);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.8).font('Helvetica-Bold').text(fr.cap, 360, y + 1.5);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.5).font('Helvetica-Bold').text(fr.sro, 450, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(fr.fac, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(fr.r, 180, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(fr.wil, 265, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.5).font('Helvetica-Bold').text(fr.cap, 365, y + 3.5);
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Helvetica-Bold').text(fr.sro, 455, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
   y += 10;
 
   // Workload Allocation & Sessional Compensation Protocol
-  d.roundedRect(40, y, 515, 78, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 78).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('FACULTY WORKLOAD ALLOCATION & COMPUTE PROVISIONING PROTOCOL', 52, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 105, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 105).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('FACULTY WORKLOAD ALLOCATION & COMPUTE PROVISIONING PROTOCOL', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
     'A central policy amendment formalizes course redesign credits across all academic appointments. Academic staff redesigning major coursework for AI resilience receive 15% dedicated workload relief. Sessional instructors receive direct professional development stipends. Dedicated compute credits ensure zero out-of-pocket costs for classroom software use.',
-    52, y + 20, { width: 490, lineGap: 1.6 }
+    52, y + 24, { width: 490, lineGap: 2.8 }
   );
 
   // PAGE 8: RISK MANAGEMENT, CHANGE GOVERNANCE & STEERING PROTOCOLS
@@ -1442,13 +1537,13 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   y = 46;
   y = builder.drawSectionTracker('RISK & GOVERNANCE', 'Risk Management & Change Steering Protocols', 'Comprehensive institutional risk register, mitigation protocols, and Academic Council gates.', y);
 
-  d.rect(40, y, 515, 12).fill(ARUI_PALETTE.LIGHT_BG);
-  d.fillColor(ARUI_PALETTE.MUTED).fontSize(5.8).font('Helvetica-Bold').text('RISK CATEGORY', 45, y + 3);
-  d.text('IDENTIFIED THREAT', 150, y + 3);
-  d.text('SEVERITY', 300, y + 3);
-  d.text('MITIGATION CONTROLS', 360, y + 3);
-  d.text('STATUS', 470, y + 3);
-  y += 13.5;
+  d.rect(40, y, 515, 16).fill(ARUI_PALETTE.LIGHT_BG);
+  d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica-Bold').text('RISK CATEGORY', 48, y + 4.5);
+  d.text('IDENTIFIED THREAT', 150, y + 4.5);
+  d.text('SEVERITY', 300, y + 4.5);
+  d.text('MITIGATION CONTROLS', 365, y + 4.5);
+  d.text('STATUS', 475, y + 4.5);
+  y += 19;
 
   const riskRows = [
     { cat: 'Model Drift & Bias', threat: 'Algorithmic bias in commercial admissions bots', sev: 'HIGH', mit: 'Mandatory Quarterly Bias Audits & Kill-Switch', st: 'Mitigated' },
@@ -1458,23 +1553,23 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   ];
 
   riskRows.forEach((rr) => {
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(6.8).font('Helvetica-Bold').text(rr.cat, 45, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.8).font('Helvetica').text(rr.threat, 150, y + 1.5);
-    d.fillColor(rr.sev === 'CRITICAL' ? ARUI_PALETTE.ROSE : rr.sev === 'HIGH' ? ARUI_PALETTE.AMBER : ARUI_PALETTE.TEAL).fontSize(6.5).font('Helvetica-Bold').text(rr.sev, 300, y + 1.5);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(rr.mit, 360, y + 1.5);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.5).font('Helvetica-Bold').text(rr.st, 470, y + 1.5);
-    d.rect(40, y + 11.5, 515, 0.4).fill(ARUI_PALETTE.BORDER);
-    y += 12.5;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(rr.cat, 48, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(rr.threat, 150, y + 3.5);
+    d.fillColor(rr.sev === 'CRITICAL' ? ARUI_PALETTE.ROSE : rr.sev === 'HIGH' ? ARUI_PALETTE.AMBER : ARUI_PALETTE.TEAL).fontSize(7.2).font('Helvetica-Bold').text(rr.sev, 300, y + 3.5);
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(rr.mit, 365, y + 3.5);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.4).font('Helvetica-Bold').text(rr.st, 475, y + 3.5);
+    d.rect(40, y + 17, 515, 0.4).fill(ARUI_PALETTE.BORDER);
+    y += 19.5;
   });
   y += 10;
 
   // Change Governance & Review Cadence Box (filling Page 8 down to bottom)
-  d.roundedRect(40, y, 515, 78, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-  d.rect(40, y, 3, 78).fill(ARUI_PALETTE.NAVY_COVER);
-  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Times-Bold').text('CHANGE GOVERNANCE ARCHITECTURE & REVIEW CADENCE', 52, y + 6);
-  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
+  d.roundedRect(40, y, 515, 105, 3.5).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+  d.rect(40, y, 3.5, 105).fill(ARUI_PALETTE.NAVY_COVER);
+  d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('CHANGE GOVERNANCE ARCHITECTURE & REVIEW CADENCE', 52, y + 8);
+  d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
     'Formal AI steering operates at three tiers: (1) Bi-weekly Implementation Working Group addressing operational hurdles; (2) Monthly Executive Transformation Board reviewing milestone delivery and capital disbursements; and (3) Biannual Academic Council Assurance Gate ratifying formal score advances. All progress is audited independently under ARUI continuous telemetry protocols.',
-    52, y + 20, { width: 490, lineGap: 1.6 }
+    52, y + 24, { width: 490, lineGap: 2.8 }
   );
 
   // PAGE 9: SAMPLE CLOSING PAGE
