@@ -17,6 +17,7 @@ import adminRoutes from './modules/admin/routes.js';
 import benchmarkingRoutes from './modules/benchmarking/routes.js';
 import entitlementRoutes from './modules/entitlements/routes.js';
 import aiRoutes from './modules/ai/routes.js';
+import syntheticValidationRoutes from './modules/synthetic-validation/routes.js';
 import { getJwtSecret } from './middleware/auth.js';
 
 dotenv.config();
@@ -158,6 +159,9 @@ app.use('/entitlements', entitlementRoutes);
 
 app.use('/api/v1', aiRoutes);
 app.use('/', aiRoutes);
+
+app.use('/api/v1/synthetic-validation', syntheticValidationRoutes);
+app.use('/synthetic-validation', syntheticValidationRoutes);
 
 // Global error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

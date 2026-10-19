@@ -17,6 +17,7 @@ import { Route as AssessorRouteImport } from './routes/assessor'
 import { Route as EcriRouteImport } from './routes/ecri'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as SyntheticValidationRouteImport } from './routes/synthetic-validation'
 import { Route as WorkspaceEvidenceRouteImport } from './routes/_workspace.evidence'
 import { Route as WorkspaceIntelligenceRouteImport } from './routes/_workspace.intelligence'
 import { Route as WorkspaceOrientationRouteImport } from './routes/_workspace.orientation'
@@ -120,6 +121,11 @@ const LoginRoute = LoginRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SyntheticValidationRoute = SyntheticValidationRouteImport.update({
+  id: '/synthetic-validation',
+  path: '/synthetic-validation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkspaceEvidenceRoute = WorkspaceEvidenceRouteImport.update({
@@ -458,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/ecri': typeof EcriRouteWithChildren
   '/login': typeof LoginRoute
   '/portfolio': typeof PortfolioRoute
+  '/synthetic-validation': typeof SyntheticValidationRoute
   '/evidence': typeof WorkspaceEvidenceRoute
   '/intelligence': typeof WorkspaceIntelligenceRoute
   '/orientation': typeof WorkspaceOrientationRoute
@@ -529,6 +536,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/login': typeof LoginRoute
   '/portfolio': typeof PortfolioRoute
+  '/synthetic-validation': typeof SyntheticValidationRoute
   '/evidence': typeof WorkspaceEvidenceRoute
   '/intelligence': typeof WorkspaceIntelligenceRoute
   '/orientation': typeof WorkspaceOrientationRoute
@@ -602,6 +610,7 @@ export interface FileRoutesById {
   '/ecri': typeof EcriRouteWithChildren
   '/login': typeof LoginRoute
   '/portfolio': typeof PortfolioRoute
+  '/synthetic-validation': typeof SyntheticValidationRoute
   '/_workspace/evidence': typeof WorkspaceEvidenceRoute
   '/_workspace/intelligence': typeof WorkspaceIntelligenceRoute
   '/_workspace/orientation': typeof WorkspaceOrientationRoute
@@ -678,6 +687,7 @@ export interface FileRouteTypes {
     | '/ecri'
     | '/login'
     | '/portfolio'
+    | '/synthetic-validation'
     | '/evidence'
     | '/intelligence'
     | '/orientation'
@@ -749,6 +759,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/login'
     | '/portfolio'
+    | '/synthetic-validation'
     | '/evidence'
     | '/intelligence'
     | '/orientation'
@@ -821,6 +832,7 @@ export interface FileRouteTypes {
     | '/ecri'
     | '/login'
     | '/portfolio'
+    | '/synthetic-validation'
     | '/_workspace/evidence'
     | '/_workspace/intelligence'
     | '/_workspace/orientation'
@@ -897,6 +909,7 @@ export interface RootRouteChildren {
   EcriRoute: typeof EcriRouteWithChildren
   LoginRoute: typeof LoginRoute
   PortfolioRoute: typeof PortfolioRoute
+  SyntheticValidationRoute: typeof SyntheticValidationRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -955,6 +968,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/synthetic-validation': {
+      id: '/synthetic-validation'
+      path: '/synthetic-validation'
+      fullPath: '/synthetic-validation'
+      preLoaderRoute: typeof SyntheticValidationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_workspace/evidence': {
@@ -1620,6 +1640,7 @@ const rootRouteChildren: RootRouteChildren = {
   EcriRoute: EcriRouteWithChildren,
   LoginRoute: LoginRoute,
   PortfolioRoute: PortfolioRoute,
+  SyntheticValidationRoute: SyntheticValidationRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

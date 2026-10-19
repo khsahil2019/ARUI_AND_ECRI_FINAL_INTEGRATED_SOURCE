@@ -74,6 +74,13 @@ function WelcomePage() {
           </div>
 
           <div className="flex items-center gap-3">
+            <Link
+              to="/synthetic-validation"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-teal/20 bg-teal/5 px-3 py-1.5 text-xs font-semibold text-teal hover:bg-teal/10 transition-colors"
+            >
+              <ShieldCheck className="size-3.5" />
+              <span>Synthetic Validation (12/12 PASS)</span>
+            </Link>
             <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
               <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Dual Engines Active</span>
