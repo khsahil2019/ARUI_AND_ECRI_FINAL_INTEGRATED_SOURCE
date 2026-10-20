@@ -141,8 +141,9 @@ export function assessEvidenceGuard(
 
   // Freshness check: Stale evidence reduces confidence (V06)
   if (!input.evidenceIsCurrent) {
+    maxMaturity = Math.min(maxMaturity, 2) as EvidenceDecision["maximumPermittedMaturity"];
     flags.push("EVIDENCE_STALE");
-    reason.push("Evidence may support historical context but is not sufficient by itself to establish current operation.");
+    reason.push("Evidence may support historical context but is not sufficient by itself to establish current operation; maturity capped at Level 2.");
     status = "request_more_evidence";
     scoreUpliftAllowed = false;
   }

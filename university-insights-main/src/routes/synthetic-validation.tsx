@@ -697,32 +697,62 @@ export function SyntheticValidationPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {/* Deliverable 1: ZIP of all 40 report payloads */}
+              {/* Deliverable 1: Complete Validated Source Code ZIP */}
+              <div className="rounded-2xl border border-navy/30 bg-navy/5 p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <FileCode className="size-6 text-navy" />
+                    <span className="text-[11px] font-bold text-navy bg-navy/10 px-2.5 py-0.5 rounded-full border border-navy/20">
+                      Validated Source Code
+                    </span>
+                  </div>
+                  <h3 className="font-serif font-bold text-base text-foreground">
+                    arui_ecri_source_code_validated.zip
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
+                    Complete, current ARUI/IAR and ECRI source code (backend scoring engine, report payloads, methodology
+                    question banks, validation test harness, and frontend workspace) exactly as used to run the 40 synthetic assessments.
+                  </p>
+                </div>
+                <div className="mt-5 pt-3 border-t border-navy/20 flex items-center justify-between">
+                  <span className="font-mono text-xs text-muted-foreground">Size: ~9.1 MB</span>
+                  <a
+                    href="/samples/arui_ecri_source_code_validated.zip"
+                    download
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 text-xs font-bold text-white hover:bg-navy/90"
+                  >
+                    <Download className="size-3.5" />
+                    <span>Download Source Code ZIP</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Deliverable 2: Complete Synthetic Test Outputs ZIP */}
               <div className="rounded-2xl border border-teal/30 bg-teal/5 p-5 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <FolderArchive className="size-6 text-teal" />
                     <span className="text-[11px] font-bold text-teal bg-teal/10 px-2.5 py-0.5 rounded-full border border-teal/20">
-                      Complete ZIP Package
+                      All 40 Scored Outputs
                     </span>
                   </div>
                   <h3 className="font-serif font-bold text-base text-foreground">
-                    synthetic_validation_artifacts.zip
+                    synthetic_test_outputs.zip
                   </h3>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                    Contains all 40 complete report JSON payloads (20 ARUI and 20 ECRI), run summaries, verification
-                    checklists, and assertion audit sheets.
+                    Contains all 40 individual report JSON payloads (20 ARUI and 20 ECRI), run_summary.json, verification_summary.json,
+                    synthetic_assertion_results (JSON & CSV), assessment_results.csv, and expected_vs_actual_comparison.csv.
                   </p>
                 </div>
                 <div className="mt-5 pt-3 border-t border-teal/20 flex items-center justify-between">
-                  <span className="font-mono text-xs text-muted-foreground">Size: ~376 KB</span>
+                  <span className="font-mono text-xs text-muted-foreground">Size: ~370 KB</span>
                   <a
-                    href="/samples/synthetic_validation_artifacts.zip"
+                    href="/samples/synthetic_test_outputs.zip"
                     download
                     className="inline-flex items-center gap-1.5 rounded-lg bg-teal px-3 py-1.5 text-xs font-bold text-white hover:bg-teal/90"
                   >
                     <Download className="size-3.5" />
-                    <span>Download ZIP</span>
+                    <span>Download Outputs ZIP</span>
                   </a>
                 </div>
               </div>

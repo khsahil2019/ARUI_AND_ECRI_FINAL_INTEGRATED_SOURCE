@@ -1,6 +1,6 @@
 {
   "branding": {
-    "id": "33b8e8de-eb3e-474a-9f56-a3c287792876",
+    "id": "ceac8837-3bbb-44aa-9969-df23f5207183",
     "product_code": "arui",
     "institution_id": null,
     "logo_url": null,
@@ -9,27 +9,29 @@
     "contact_email": "evaluations@arui.org",
     "contact_phone": "+1 (800) 555-ARUI",
     "contact_whatsapp": null,
-    "created_at": "2026-09-16T16:51:43.678Z",
-    "updated_at": "2026-09-16T16:51:43.678Z"
+    "created_at": "2026-10-20T12:56:29.694Z",
+    "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-F6787C2C",
+    "id": "IAR-REP-8CCEE671",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
-    "kind": "final",
+    "kind": "provisional",
     "isPartial": false,
+    "isProvisional": true,
+    "heldMetricsCount": 5,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-19T09:33:58.503Z",
+    "generatedAt": "2026-10-20T16:29:08.510Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-f6787c2c",
+    "scoreRunId": "SR-8ccee671",
     "templateVersion": "4.2.0",
-    "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
+    "statusBanner": "Provisional Assessment Report — Withheld / Under Review (5 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "bfd63789-b5d8-4a46-b403-2467c8b57f05",
+    "id": "7ba82a8e-33b4-44b4-ab17-6fd3658bc938",
     "name": "Desert Gate Business School",
     "state": 3.4,
     "district": "Rajasthan",
@@ -183,29 +185,30 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "f6787c2c-60d8-46c7-bbaf-f4226bfd8eae",
+    "id": "8ccee671-92a1-4476-9314-bf5d9a4d79f1",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
     "status": "ASSESSOR_REVIEW"
   },
   "executiveSummary": {
-    "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
-    "narrative": "Desert Gate Business School has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
-    "overallIndex": 39.9,
+    "headline": "Institutional IAR Assessment — Provisional Diagnostic Report (Held Under Review)",
+    "narrative": "This assessment has been flagged with an unresolved material contradiction (5 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallIndex": null,
     "isPartial": false,
+    "isProvisional": true,
     "currentMaturityLevel": 2.9,
     "requiredMaturityLevel": 3.2,
     "transformationDistance": 0.3,
-    "evidenceConfidence": "corroborated"
+    "evidenceConfidence": "unverified"
   },
   "overall": {
     "currentMaturity": 2.9,
     "requiredMaturity": 3.2,
     "transformationDistance": 0.3,
-    "domainScore": 39.9,
+    "domainScore": 39.99,
     "isPartial": false,
-    "evidenceConfidence": "corroborated"
+    "evidenceConfidence": "unverified"
   },
   "domains": [
     {
@@ -228,16 +231,16 @@
       "code": "D02",
       "name": "Governance, Responsible AI & Institutional Risk",
       "assessed": true,
-      "domainScore": 31.79,
-      "currentMaturity": 2.14,
+      "domainScore": 32.55,
+      "currentMaturity": 2.09,
       "requiredMaturity": 4,
       "transformationDistance": 1.9,
       "evidenceConfidence": "preliminary",
-      "assessedMetricsCount": 14,
+      "assessedMetricsCount": 11,
       "totalMetricsCount": 14,
       "strengths": [],
       "gaps": [
-        "Domain capability requires acceleration (Score: 31.79%, Level 2.14 vs Required Level 4)."
+        "Domain capability requires acceleration (Score: 32.55%, Level 2.09 vs Required Level 4)."
       ]
     },
     {
@@ -324,16 +327,16 @@
       "code": "D08",
       "name": "Digital, Data & Institutional Intelligence",
       "assessed": true,
-      "domainScore": 43.83,
-      "currentMaturity": 3.08,
+      "domainScore": 43.8,
+      "currentMaturity": 2.9,
       "requiredMaturity": 3,
-      "transformationDistance": -0.1,
+      "transformationDistance": 0.1,
       "evidenceConfidence": "preliminary",
-      "assessedMetricsCount": 12,
+      "assessedMetricsCount": 10,
       "totalMetricsCount": 12,
       "strengths": [],
       "gaps": [
-        "Domain capability requires acceleration (Score: 43.83%, Level 3.08 vs Required Level 3)."
+        "Domain capability requires acceleration (Score: 43.8%, Level 2.9 vs Required Level 3)."
       ]
     },
     {
@@ -424,8 +427,8 @@
   },
   "evidence": {
     "submittedCount": 8,
-    "verifiedCount": 4,
-    "guidelineCompliance": "Moderate"
+    "verifiedCount": 12,
+    "guidelineCompliance": "High"
   },
   "strengths": [
     {
@@ -470,7 +473,7 @@
     {
       "domainCode": "D02",
       "domainName": "Governance, Responsible AI & Institutional Risk",
-      "observedMaturity": 2.14,
+      "observedMaturity": 2.09,
       "requiredMaturity": 4,
       "gap": 1.9,
       "priority": "Low",
@@ -554,16 +557,16 @@
     {
       "domainCode": "D08",
       "domainName": "Digital, Data & Institutional Intelligence",
-      "observedMaturity": 3.08,
+      "observedMaturity": 2.9,
       "requiredMaturity": 3,
-      "gap": -0.1,
+      "gap": 0.1,
       "priority": "Low",
-      "recommendedAction": "Maintain capability benchmarks and review evidence quality during quarterly check-ins.",
+      "recommendedAction": "Define and implement a targeted improvement for Digital, Data & Institutional Intelligence, with an accountable owner, a measurable baseline and outcome evidence.",
       "ownerRole": "Assign an accountable dean/director or functional lead",
       "targetHorizon": "Quarterly maintenance",
       "successMeasure": "Set a baseline, target, coverage denominator, reporting period and evidence source before implementation.",
       "reviewCadence": "Every 90 days",
-      "consultancySupport": "No specialist support implied; consider only if the institution identifies a specific need."
+      "consultancySupport": "Optional specialist support may help with baseline design, process redesign, faculty development, implementation planning or outcome measurement. Define scope and deliverables separately."
     },
     {
       "domainCode": "D09",
@@ -646,18 +649,18 @@
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "assessmentYear": 2026,
-    "overallScore": 39.9,
+    "overallScore": null,
     "maturityTier": "Structured",
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
     "badges": [],
-    "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-19T09:33:58.503Z"
+    "verificationStatus": "Withheld Pending Resolution",
+    "publishedDate": "2026-10-20T16:29:08.510Z"
   },
   "priorities": {
     "observedFindings": [
-      "Observed capability lag in Governance, Responsible AI & Institutional Risk (D02) where evaluated maturity (Level 2.14) lags context-calibrated target (Level 4) by +1.9 levels.",
+      "Observed capability lag in Governance, Responsible AI & Institutional Risk (D02) where evaluated maturity (Level 2.09) lags context-calibrated target (Level 4) by +1.9 levels.",
       "Secondary transformation requirement identified in Learning, Assessment & Evidence of Capability (D07) with a target maturity gap of +1.7 levels."
     ],
     "diagnostics": [],
@@ -698,7 +701,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -714,7 +719,9 @@
       "score": "41%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -730,7 +737,9 @@
       "score": "53%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -746,7 +755,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -762,7 +773,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -778,7 +791,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -794,7 +809,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -810,7 +827,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -826,7 +845,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D01",
@@ -842,7 +863,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-2-18_arui_02.csv (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -858,7 +881,9 @@
       "score": "32%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -874,7 +899,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -890,7 +917,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -906,7 +935,9 @@
       "score": "43%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -922,7 +953,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -938,7 +971,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -954,7 +989,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -963,14 +1000,16 @@
       "capabilityName": "Capability I08",
       "metricCode": "D02-I08",
       "metricName": "Incident Responsiveness",
-      "applicable": true,
+      "applicable": false,
       "maturity": 2,
       "implementation": 1,
       "outcomes": 1,
-      "score": "20%",
-      "status": "Assessed",
+      "score": "Held",
+      "status": "Held",
       "evidenceReference": "synthetic-v3-18-arui-8-18_arui_08.json (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "held",
+      "isHeld": true,
+      "heldReason": "The operating example has not been corroborated by a genuinely independent source.; An outcome claim needs appropriate outcome evidence; capability evidence alone cannot prove the outcome.; The outcome denominator or eligible population is not validated; the claimed rate remains provisional.; Document contains conflicting or suspicious operational dates; flagged for review.; Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated."
     },
     {
       "domainCode": "D02",
@@ -986,7 +1025,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -1002,7 +1043,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -1011,14 +1054,16 @@
       "capabilityName": "Capability I11",
       "metricCode": "D02-I11",
       "metricName": "IP Governance",
-      "applicable": true,
+      "applicable": false,
       "maturity": 2,
       "implementation": 2,
       "outcomes": 3,
-      "score": "36%",
-      "status": "Assessed",
+      "score": "Held",
+      "status": "Held",
       "evidenceReference": "synthetic-v3-18-arui-8-18_arui_08.json (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "held",
+      "isHeld": true,
+      "heldReason": "The operating example has not been corroborated by a genuinely independent source.; An outcome claim needs appropriate outcome evidence; capability evidence alone cannot prove the outcome.; The outcome denominator or eligible population is not validated; the claimed rate remains provisional.; Document contains conflicting or suspicious operational dates; flagged for review.; Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated."
     },
     {
       "domainCode": "D02",
@@ -1034,7 +1079,9 @@
       "score": "41%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-4-18_arui_04.txt (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -1050,7 +1097,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D02",
@@ -1059,14 +1108,16 @@
       "capabilityName": "Capability I14",
       "metricCode": "D02-I14",
       "metricName": "Governance Effectiveness",
-      "applicable": true,
+      "applicable": false,
       "maturity": 3,
       "implementation": 2,
       "outcomes": 2,
-      "score": "31%",
-      "status": "Assessed",
+      "score": "Held",
+      "status": "Held",
       "evidenceReference": "synthetic-v3-18-arui-8-18_arui_08.json (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "held",
+      "isHeld": true,
+      "heldReason": "The operating example has not been corroborated by a genuinely independent source.; An outcome claim needs appropriate outcome evidence; capability evidence alone cannot prove the outcome.; The outcome denominator or eligible population is not validated; the claimed rate remains provisional.; Document contains conflicting or suspicious operational dates; flagged for review.; Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated."
     },
     {
       "domainCode": "D03",
@@ -1082,7 +1133,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1098,7 +1151,9 @@
       "score": "51%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-3-18_arui_03.json (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1114,7 +1169,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1130,7 +1187,9 @@
       "score": "43%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1146,7 +1205,9 @@
       "score": "62%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-3-18_arui_03.json (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1162,7 +1223,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1178,7 +1241,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1194,7 +1259,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-3-18_arui_03.json (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1210,7 +1277,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1226,7 +1295,9 @@
       "score": "41%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1242,7 +1313,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1258,7 +1331,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1274,7 +1349,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1290,7 +1367,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1306,7 +1385,9 @@
       "score": "41%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1322,7 +1403,9 @@
       "score": "53%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D03",
@@ -1338,7 +1421,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1354,7 +1439,9 @@
       "score": "32%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1370,7 +1457,9 @@
       "score": "32%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1386,7 +1475,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-5-18_arui_05.pdf (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1402,7 +1493,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1418,7 +1511,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1434,7 +1529,9 @@
       "score": "34%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-5-18_arui_05.pdf (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1450,7 +1547,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1466,7 +1565,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1482,7 +1583,9 @@
       "score": "51%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-5-18_arui_05.pdf (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1498,7 +1601,9 @@
       "score": "32%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1514,7 +1619,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D04",
@@ -1530,7 +1637,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1546,7 +1655,9 @@
       "score": "62%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-4-18_arui_04.txt (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1562,7 +1673,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1578,7 +1691,9 @@
       "score": "59%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1594,7 +1709,9 @@
       "score": "58%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1610,7 +1727,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1626,7 +1745,9 @@
       "score": "59%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1642,7 +1763,9 @@
       "score": "59%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1658,7 +1781,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1674,7 +1799,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1690,7 +1817,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1706,7 +1835,9 @@
       "score": "58%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D05",
@@ -1722,7 +1853,9 @@
       "score": "64%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1738,7 +1871,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-6-18_arui_06.csv (E1)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1754,7 +1889,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1770,7 +1907,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1786,7 +1925,9 @@
       "score": "62%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-6-18_arui_06.csv (E1)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1802,7 +1943,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1818,7 +1961,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1834,7 +1979,9 @@
       "score": "62%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-6-18_arui_06.csv (E1)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1850,7 +1997,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1866,7 +2015,9 @@
       "score": "41%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1882,7 +2033,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1898,7 +2051,9 @@
       "score": "53%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1914,7 +2069,9 @@
       "score": "51%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-6-18_arui_06.csv (E1)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1930,7 +2087,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D06",
@@ -1946,7 +2105,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -1962,7 +2123,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -1978,7 +2141,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -1994,7 +2159,9 @@
       "score": "32%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2010,7 +2177,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2026,7 +2195,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2042,7 +2213,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2058,7 +2231,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2074,7 +2249,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2090,7 +2267,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2106,7 +2285,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2122,7 +2303,9 @@
       "score": "26%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D07",
@@ -2138,7 +2321,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2147,14 +2332,16 @@
       "capabilityName": "Capability I01",
       "metricCode": "D08-I01",
       "metricName": "Digital Environment Readiness",
-      "applicable": true,
+      "applicable": false,
       "maturity": 5,
       "implementation": 4,
       "outcomes": "—",
-      "score": "44%",
-      "status": "Assessed",
+      "score": "Held",
+      "status": "Held",
       "evidenceReference": "synthetic-v3-18-arui-7-18_arui_07.pdf (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "held",
+      "isHeld": true,
+      "heldReason": "The operating example has not been corroborated by a genuinely independent source.; Document contains conflicting or suspicious operational dates; flagged for review.; Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated."
     },
     {
       "domainCode": "D08",
@@ -2170,7 +2357,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2186,7 +2375,9 @@
       "score": "43%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2195,14 +2386,16 @@
       "capabilityName": "Capability I04",
       "metricCode": "D08-I04",
       "metricName": "System Interoperability",
-      "applicable": true,
+      "applicable": false,
       "maturity": 3,
       "implementation": 4,
       "outcomes": "—",
-      "score": "44%",
-      "status": "Assessed",
+      "score": "Held",
+      "status": "Held",
       "evidenceReference": "synthetic-v3-18-arui-7-18_arui_07.pdf (E2)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "held",
+      "isHeld": true,
+      "heldReason": "The operating example has not been corroborated by a genuinely independent source.; Document contains conflicting or suspicious operational dates; flagged for review.; Credible sources materially disagree. Preserve both sources and hold the affected metric until adjudicated."
     },
     {
       "domainCode": "D08",
@@ -2218,7 +2411,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2234,7 +2429,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2250,7 +2447,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2266,7 +2465,9 @@
       "score": "53%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2282,7 +2483,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2298,7 +2501,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2314,7 +2519,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D08",
@@ -2330,7 +2537,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2346,7 +2555,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2362,7 +2573,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2378,7 +2591,9 @@
       "score": "45%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-2-18_arui_02.csv (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2394,7 +2609,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2410,7 +2627,9 @@
       "score": "26%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2426,7 +2645,9 @@
       "score": "35%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-2-18_arui_02.csv (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2442,7 +2663,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2458,7 +2681,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2474,7 +2699,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2490,7 +2717,9 @@
       "score": "42%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2506,7 +2735,9 @@
       "score": "31%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D09",
@@ -2522,7 +2753,9 @@
       "score": "20%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2538,7 +2771,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2554,7 +2789,9 @@
       "score": "54%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2570,7 +2807,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2586,7 +2825,9 @@
       "score": "47%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2602,7 +2843,9 @@
       "score": "48%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2618,7 +2861,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2634,7 +2879,9 @@
       "score": "52%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2650,7 +2897,9 @@
       "score": "58%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2666,7 +2915,9 @@
       "score": "53%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2682,7 +2933,9 @@
       "score": "44%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2698,7 +2951,9 @@
       "score": "64%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-1-18_arui_01.pdf (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2714,7 +2969,9 @@
       "score": "54%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2730,7 +2987,9 @@
       "score": "58%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D10",
@@ -2746,7 +3005,9 @@
       "score": "63%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-1-18_arui_01.pdf (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2762,7 +3023,9 @@
       "score": "26%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2778,7 +3041,9 @@
       "score": "43%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2794,7 +3059,9 @@
       "score": "28%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2810,7 +3077,9 @@
       "score": "37%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2826,7 +3095,9 @@
       "score": "26%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2842,7 +3113,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2858,7 +3131,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2874,7 +3149,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2890,7 +3167,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2906,7 +3185,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2922,7 +3203,9 @@
       "score": "30%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2938,7 +3221,9 @@
       "score": "25%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2954,7 +3239,9 @@
       "score": "34%",
       "status": "Assessed",
       "evidenceReference": "synthetic-v3-18-arui-3-18_arui_03.json (E3)",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "evidence-supported",
+      "isHeld": false,
+      "heldReason": null
     },
     {
       "domainCode": "D11",
@@ -2970,7 +3257,9 @@
       "score": "36%",
       "status": "Assessed",
       "evidenceReference": "None submitted",
-      "assessorStatus": "Scored & Verified"
+      "assessorStatus": "scored",
+      "isHeld": false,
+      "heldReason": null
     }
   ],
   "methodologyNote": {
@@ -2992,8 +3281,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-18",
-    "guardedScore": 39.9,
-    "defaultScore": 39.9,
+    "guardedScore": 39.99,
+    "defaultScore": 39.99,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "OUTCOME_EVIDENCE_MISSING",

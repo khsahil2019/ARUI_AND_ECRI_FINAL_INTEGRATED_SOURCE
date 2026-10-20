@@ -64,9 +64,13 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   const evidenceItems = evidenceRes.rows;
 
   const evLinksRes = await query(
-    `SELECT el.metric_full_code, e.title, e.file_name, e.evidence_level, e.status
+    `SELECT el.metric_full_code, e.title, e.file_name, e.evidence_level, e.status,
+            COALESCE(er.temporal_validity_status, 'valid') as temporal_validity_status,
+            COALESCE(er.authenticity_status, 'verified') as authenticity_status,
+            e.source_origin, e.id as evidence_id
      FROM evidence_metric_links el
      JOIN evidence_items e ON e.id = el.evidence_id
+     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
      WHERE e.assessment_id = $1`,
     [assessmentId]
   );
@@ -82,9 +86,34 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     const evLinks = metricEvidenceMap[m.full_code] || [];
     const evSummary = evLinks.length > 0 ? evLinks.map((e) => `${e.file_name} (${e.evidence_level || 'E2'})`).join(', ') : 'None submitted';
 
-    let assessorStatus = 'Unscored';
-    if (calc?.isNa) assessorStatus = 'N/A Accepted';
-    else if (calc?.score !== null && calc?.score !== undefined) assessorStatus = 'Scored & Verified';
+    const isHeld = calc?.isHeld || (calculation.heldMetrics || []).includes(m.full_code) || calc?.evidenceGuard?.status === 'held_contradiction';
+    const isNa = !!calc?.isNa;
+    const hasScore = calc?.score !== null && calc?.score !== undefined;
+    const hasMaturity = calc?.maturity !== null && calc?.maturity !== undefined;
+
+    const validEv = evLinks.filter((e: any) =>
+      e.temporal_validity_status !== 'expired' &&
+      e.temporal_validity_status !== 'invalid' &&
+      e.authenticity_status !== 'conflicting_dates'
+    );
+    const hasE2PlusValid = validEv.some((e: any) => ['E2', 'E3', 'E4'].includes(e.evidence_level));
+
+    let assessorStatus = 'not assessed';
+    if (isHeld) {
+      assessorStatus = 'held';
+    } else if (isNa) {
+      assessorStatus = 'N/A accepted';
+    } else if (hasScore) {
+      if (hasE2PlusValid) {
+        assessorStatus = 'evidence-supported';
+      } else {
+        assessorStatus = 'scored';
+      }
+    } else if (hasMaturity) {
+      assessorStatus = 'needs-more-evidence';
+    } else {
+      assessorStatus = 'not assessed';
+    }
 
     return {
       domainCode: m.domain_code,
@@ -93,14 +122,16 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
       capabilityName: m.capability_name || `Capability ${m.code}`,
       metricCode: m.full_code,
       metricName: m.name,
-      applicable: !calc?.isNa,
+      applicable: !isNa && !isHeld,
       maturity: calc?.maturity ?? '—',
       implementation: calc?.implementation ?? '—',
       outcomes: calc?.outcomes ?? '—',
-      score: calc?.score !== null && calc?.score !== undefined ? `${calc.score}%` : 'Pending',
-      status: calc?.isNa ? 'N/A' : calc?.score !== null ? 'Assessed' : 'Not Assessed',
+      score: hasScore ? `${calc.score}%` : (isHeld ? 'Held' : 'Pending'),
+      status: isNa ? 'N/A' : (isHeld ? 'Held' : (hasScore ? 'Assessed' : 'Not Assessed')),
       evidenceReference: evSummary,
       assessorStatus,
+      isHeld,
+      heldReason: calc?.heldReason || null,
     };
   });
 
@@ -317,19 +348,33 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     },
   ];
 
-  // Derive evidence confidence
-  const verifiedCount = evidenceItems.filter((e) => e.status === 'REVIEWED' || e.status === 'CORROBORATED').length;
+  // Derive evidence confidence strictly from relevant, valid, metric-linked evidence
+  const validLinkedEv = evLinksRes.rows.filter((e: any) =>
+    e.temporal_validity_status !== 'expired' &&
+    e.temporal_validity_status !== 'invalid' &&
+    e.authenticity_status !== 'conflicting_dates'
+  );
+  const reviewedValidLinked = validLinkedEv.filter((e: any) => e.status === 'REVIEWED' || e.status === 'CORROBORATED');
+  const distinctValidOrigins = new Set(validLinkedEv.map((e: any) => e.source_origin || e.evidence_id)).size;
+  const e2PlusValidCount = validLinkedEv.filter((e: any) => ['E2', 'E3', 'E4'].includes(e.evidence_level)).length;
   const submittedCount = evidenceItems.length;
-  const e2PlusCount = evidenceItems.filter((e) => ['E2', 'E3', 'E4'].includes(e.evidence_level)).length;
+  const verifiedCount = reviewedValidLinked.length;
+  const hasContradictionOrHold = (calculation.heldMetrics || []).length > 0 || (calculation.flags || []).includes('MATERIAL_CONTRADICTION');
 
   let computedConfidence: 'unverified' | 'preliminary' | 'corroborated' = 'unverified';
-  if (e2PlusCount >= 4 || verifiedCount >= 6) {
+  if (hasContradictionOrHold) {
+    // Unresolved contradiction or release-blocking condition must not be presented as corroborated
+    computedConfidence = 'unverified';
+  } else if (e2PlusValidCount >= 4 && distinctValidOrigins >= 2 && reviewedValidLinked.length >= 2) {
     computedConfidence = 'corroborated';
-  } else if (submittedCount >= 2 || verifiedCount >= 1) {
+  } else if (validLinkedEv.length >= 1 || evLinksRes.rows.length >= 1) {
     computedConfidence = 'preliminary';
   } else {
     computedConfidence = 'unverified';
   }
+
+  const isHeldBlocked = hasContradictionOrHold;
+  const reportKind = isHeldBlocked ? 'provisional' : (isPartial ? 'preliminary' : (calculation.isProvisional ? 'provisional' : 'final'));
 
   // 10. Public Profile Slice
   const publicProfile = {
@@ -337,13 +382,15 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     productCode,
     productName,
     assessmentYear: 2026,
-    overallScore: calculation.overallScore,
+    overallScore: isHeldBlocked ? null : calculation.overallScore,
     maturityTier: calculation.overallCurrentMaturity === 5 ? 'Sector-Leading' : (calculation.overallCurrentMaturity === 4 ? 'Integrated' : 'Structured'),
     evaluatedDimensionsCount: assessedCount,
     totalDimensionsCount: 11,
     dimensionHighlights: domainsList.filter(d => (d.domainScore || 0) >= 75).map(d => ({ code: d.code, name: d.name, score: d.domainScore })),
     badges: earnedBadges,
-    verificationStatus: computedConfidence === 'corroborated' ? 'Evidence Corroborated' : 'Preliminary Self-Assessment',
+    verificationStatus: isHeldBlocked
+      ? 'Withheld Pending Resolution'
+      : (computedConfidence === 'corroborated' ? 'Evidence Corroborated' : 'Preliminary Self-Assessment'),
     publishedDate: new Date().toISOString()
   };
 
@@ -365,23 +412,31 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     return acc;
   }, { cycles: [] as any[] });
 
+  const statusBanner = isHeldBlocked
+    ? `Provisional Assessment Report — Withheld / Under Review (${calculation.heldMetrics.length} Metrics Held Due to Material Contradiction)`
+    : isPartial
+      ? `Preliminary Assessment Report (${assessedCount} of 11 Dimensions Evaluated)`
+      : calculation.isProvisional
+        ? `Provisional Institutional Assessment Report — Review Conditions Flagged`
+        : `Final Institutional ${productAcronym} Assessment Report (11-Dimension Comprehensive)`;
+
   const payload = {
     branding: brandConfig,
     report: {
       id: `${productAcronym}-REP-${assessmentId.substring(0, 8).toUpperCase()}`,
       productCode,
       productName,
-      kind: isPartial ? 'preliminary' : 'final',
+      kind: reportKind,
       isPartial,
+      isProvisional: calculation.isProvisional || isHeldBlocked,
+      heldMetricsCount: calculation.heldMetrics?.length || 0,
       assessedDomainsCount: assessedCount,
       totalDomainsCount: 11,
       generatedAt: new Date().toISOString(),
       methodologyVersion: assessment.methodology_version || (isEcri ? 'ECRI v6.0' : 'ARUI v4.0'),
       scoreRunId: `SR-${assessmentId.substring(0, 8)}`,
       templateVersion: '4.2.0',
-      statusBanner: isPartial
-        ? `Preliminary Assessment Report (${assessedCount} of 11 Dimensions Evaluated)`
-        : `Final Institutional ${productAcronym} Assessment Report (11-Dimension Comprehensive)`,
+      statusBanner,
       confidentiality: `Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.`,
       audience: 'Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board',
     },
@@ -401,14 +456,19 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
       status: assessment.status,
     },
     executiveSummary: {
-      headline: isPartial
-        ? `Institutional ${productAcronym} Assessment — Preliminary Diagnostic Brief (${assessedCount}/11 Dimensions)`
-        : `Institutional ${productAcronym} Assessment — Executive Diagnostic Report`,
-      narrative: isPartial
-        ? `This preliminary assessment evaluates ${assessedCount} of the 11 ${productAcronym} dimensions for ${assessment.institution_name}. An institution-wide overall score is withheld until full 11-dimension assessment coverage is achieved. Individual assessed dimensions provide baseline operational guidance.`
-        : `${assessment.institution_name} has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.`,
-      overallIndex: calculation.overallScore,
+      headline: isHeldBlocked
+        ? `Institutional ${productAcronym} Assessment — Provisional Diagnostic Report (Held Under Review)`
+        : isPartial
+          ? `Institutional ${productAcronym} Assessment — Preliminary Diagnostic Brief (${assessedCount}/11 Dimensions)`
+          : `Institutional ${productAcronym} Assessment — Executive Diagnostic Report`,
+      narrative: isHeldBlocked
+        ? `This assessment has been flagged with an unresolved material contradiction (${calculation.heldMetrics.length} metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.`
+        : isPartial
+          ? `This preliminary assessment evaluates ${assessedCount} of the 11 ${productAcronym} dimensions for ${assessment.institution_name}. An institution-wide overall score is withheld until full 11-dimension assessment coverage is achieved. Individual assessed dimensions provide baseline operational guidance.`
+          : `${assessment.institution_name} has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.`,
+      overallIndex: isHeldBlocked ? null : calculation.overallScore,
       isPartial,
+      isProvisional: calculation.isProvisional || isHeldBlocked,
       currentMaturityLevel: calculation.overallCurrentMaturity,
       requiredMaturityLevel: calculation.overallRequiredMaturity,
       transformationDistance: calculation.overallTransformationDistance,

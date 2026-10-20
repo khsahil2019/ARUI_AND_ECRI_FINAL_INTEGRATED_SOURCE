@@ -27,6 +27,41 @@ async function main(){
  for(const e of ['arui','ecri'])if(!versions[e])throw new Error(`No active methodology version for ${e}; run npm run seed first.`);
  const metrics:Record<string,any[]>={},questions:Record<string,any[]>={};
  for(const e of ['arui','ecri']){const mr=await query(`SELECT * FROM metrics WHERE methodology_version_id=$1 ORDER BY domain_code,sort_order`,[versions[e].id]);metrics[e]=mr.rows;if(mr.rows.length!==EXPECTED_METRIC_COUNTS[e])throw new Error(`${e} registry count ${mr.rows.length}; expected ${EXPECTED_METRIC_COUNTS[e]}.`);questions[e]=(await query(`SELECT * FROM questions WHERE methodology_version_id=$1 ORDER BY domain_code,sort_order`,[versions[e].id])).rows;}
+
+ const aruiRegistry = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../src/methodology/registry/metrics.json'), 'utf8'));
+ const ecriRegistry = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../src/methodology/ecri_registry/metrics.json'), 'utf8'));
+
+ if (metrics['arui'].length !== 143 || aruiRegistry.length !== 143) {
+   throw new Error(`ARUI registry mismatch: DB has ${metrics['arui'].length}, source file has ${aruiRegistry.length}; expected exactly 143.`);
+ }
+ if (metrics['ecri'].length !== 132 || ecriRegistry.length !== 132) {
+   throw new Error(`ECRI registry mismatch: DB has ${metrics['ecri'].length}, source file has ${ecriRegistry.length}; expected exactly 132.`);
+ }
+
+ for (const reg of aruiRegistry) {
+   const dbM = metrics['arui'].find((m: any) => m.full_code === reg.fullCode);
+   if (!dbM) throw new Error(`ARUI registry mismatch: Metric ${reg.fullCode} missing in database!`);
+   if (dbM.name !== reg.name) throw new Error(`ARUI registry mismatch: Name mismatch for ${reg.fullCode} (DB: '${dbM.name}' vs Reg: '${reg.name}')`);
+ }
+
+ for (const reg of ecriRegistry) {
+   const dbM = metrics['ecri'].find((m: any) => m.full_code === reg.fullCode);
+   if (!dbM) throw new Error(`ECRI registry mismatch: Metric ${reg.fullCode} missing in database!`);
+   if (dbM.name !== reg.name) throw new Error(`ECRI registry mismatch: Name mismatch for ${reg.fullCode} (DB: '${dbM.name}' vs Reg: '${reg.name}')`);
+   if (dbM.full_code.includes('-M')) throw new Error(`Legacy database detected with ECRI D01-Mxx outputs! Do not reuse legacy database.`);
+ }
+ console.log('✓ Canonical registry identity verified: Exactly 143 ARUI metrics and 132 ECRI metrics match database IDs and names.');
+
+ for (const ev of EVIDENCE) {
+   const canonicalCodes = new Set(metrics[ev.engine].map((m: any) => m.full_code));
+   for (const lm of (ev.linked_metrics || [])) {
+     if (!canonicalCodes.has(lm.code)) {
+       throw new Error(`Preflight assertion failed: Manifest metric reference '${lm.code}' (${ev.engine}) does not exist in active canonical registry!`);
+     }
+   }
+ }
+ console.log('✓ Manifest metric references verified against canonical registries.');
+
  if(RESET){console.log('RESET: deleting only synthetic-v3-% institutions and cascading test data.');await query(`DELETE FROM institutions WHERE slug LIKE 'synthetic-v3-%'`);}else{const ex=await query(`SELECT count(*)::int n FROM institutions WHERE slug LIKE 'synthetic-v3-%'`);if(Number(ex.rows[0].n)>0)throw new Error('Synthetic suite already exists. Use --reset only on disposable staging.');}
  const unusableRandomPassword=crypto.randomBytes(32).toString('hex');const syntheticAssessorHash=await bcrypt.hash(unusableRandomPassword,10);const ur=await query(`INSERT INTO users (institution_id,email,password_hash,name,role) VALUES (NULL,'synthetic-validation-assessor@invalid.example',$1,'Synthetic Validation Assessor','LEAD_AUDITOR') ON CONFLICT(email) DO UPDATE SET name=EXCLUDED.name,role=EXCLUDED.role RETURNING id`,[syntheticAssessorHash]);const assessorId=ur.rows[0].id;
  const evMap=new Map<string,any[]>();for(const e of EVIDENCE){const k=`${e.institution_code}:${e.engine}`;if(!evMap.has(k))evMap.set(k,[]);evMap.get(k)!.push(e);}
@@ -43,8 +78,20 @@ async function main(){
    for(const ev of evs){if(ev.is_missing_placeholder){missingEvidence++;continue;}const src=path.join(SUITE_DIR,ev.relative_path);if(!fs.existsSync(src))throw new Error(`Missing evidence file ${src}`);const safeName=`synthetic-v3-${inst.number}-${engine}-${ev.artifact_number}-${ev.file_name}`;const target=path.join(UPLOAD_DIR,safeName);fs.copyFileSync(src,target);const digest=fileHash(target);const ei=await query(`INSERT INTO evidence_items(assessment_id,title,description,file_name,file_path,file_size,mime_type,file_hash,evidence_level,status,period_covered,source_origin) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING id`,[aid,ev.title,`${ev.quality_notes} SYNTHETIC ONLY.`,safeName,`uploads/evidence/${safeName}`,fs.statSync(target).size,ev.mime_type,digest,ev.evidence_level,ev.status,ev.period_covered,ev.source_origin]);const eid=ei.rows[0].id;evidenceFiles++;
     for(let li=0;li<(ev.linked_metrics||[]).length;li++){const code=ev.linked_metrics[li].code;if(!ms.some((m:any)=>m.full_code===code))continue;await query(`INSERT INTO evidence_metric_links(evidence_id,metric_full_code,is_primary,notes) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING`,[eid,code,li===0,ev.reused?'Intentional multi-metric reuse; not independent corroboration.':`Synthetic link from ${ev.quality} artifact.`]);evidenceLinks++;}
     const temporal=ev.stale?'expired':'valid';const authenticity=ev.contradiction?'conflicting_dates':(['weak_source','narrative'].includes(ev.quality)?'unverified':'verified');await query(`INSERT INTO evidence_reviews(evidence_id,assessor_id,level,authenticity_status,temporal_validity_status,comments) VALUES($1,$2,$3,$4,$5,$6)`,[eid,assessorId,ev.evidence_level,authenticity,temporal,`Synthetic validation review: ${ev.quality}; not real verification.`]);
-    if(ev.contradiction){const linked=ev.linked_metrics[0]?.code||'UNMAPPED';await query(`INSERT INTO reconciliation_records(assessment_id,metric_code,question_id,institution_claim,evidence_id,evidence_file_name,extracted_facts,extracted_values,extraction_confidence,reconciliation_status,detected_variance,reconciliation_explanation) VALUES($1,$2,NULL,$3,$4,$5,$6::jsonb,$7::jsonb,0.65,'POTENTIAL_MISMATCH',$8,$9)`,[aid,linked,ev.quality==='inflated_claim'?'Reported placement rate is 96%.':'Narrative states 92% placement.',eid,safeName,JSON.stringify([{fact:'Synthetic contradiction intentionally inserted',quality:ev.quality}]),JSON.stringify({numerator:ev.quality==='inflated_claim'?38:41,denominator:ev.quality==='inflated_claim'?140:120,headlineRate:ev.quality==='inflated_claim'?96:92}),ev.quality==='inflated_claim'?'Headline rate does not reconcile to numerator/denominator.':'Narrative and underlying values conflict.','Expected synthetic reconciliation case; claim must not be treated as verified.']);reconciliationCount++;await query(`INSERT INTO anti_gaming_flags(assessment_id,rule_code,severity,message,evidence_id,metric_full_code) VALUES($1,$2,'WARNING',$3,$4,$5)`,[aid,ev.quality==='inflated_claim'?'AG-DENOMINATOR':'AG-CONTRADICTION',`Synthetic test: ${ev.quality} evidence requires reconciliation.`,eid,linked]);}
-   }
+     if(ev.contradiction){
+       for(const lm of (ev.linked_metrics||[])){
+         await query(`INSERT INTO reconciliation_records(assessment_id,metric_code,question_id,institution_claim,evidence_id,evidence_file_name,extracted_facts,extracted_values,extraction_confidence,reconciliation_status,detected_variance,reconciliation_explanation) VALUES($1,$2,NULL,$3,$4,$5,$6::jsonb,$7::jsonb,0.65,'POTENTIAL_MISMATCH',$8,$9)`,[aid,lm.code,ev.quality==='inflated_claim'?'Reported placement rate is 96%.':'Narrative states 92% placement.',eid,safeName,JSON.stringify([{fact:'Synthetic contradiction intentionally inserted',quality:ev.quality}]),JSON.stringify({numerator:ev.quality==='inflated_claim'?38:41,denominator:ev.quality==='inflated_claim'?140:120,headlineRate:ev.quality==='inflated_claim'?96:92}),ev.quality==='inflated_claim'?'Headline rate does not reconcile to numerator/denominator.':'Narrative and underlying values conflict.','Expected synthetic reconciliation case; claim must not be treated as verified.']);
+         reconciliationCount++;
+         await query(`INSERT INTO anti_gaming_flags(assessment_id,rule_code,severity,message,evidence_id,metric_full_code) VALUES($1,$2,'WARNING',$3,$4,$5)`,[aid,ev.quality==='inflated_claim'?'AG-DENOMINATOR':'AG-CONTRADICTION',`Synthetic test: ${ev.quality} evidence requires reconciliation.`,eid,lm.code]);
+       }
+     }
+    }
+    if (engine === 'ecri') {
+      const expectedEcriLinks = evs.reduce((acc: number, e: any) => acc + (e.linked_metrics || []).length, 0);
+      if (expectedEcriLinks > 0 && evidenceLinks === 0) {
+        throw new Error(`CRITICAL PREFLIGHT FAILURE: Zero ECRI evidence-links recorded for ${inst.code} when manifest specifies ${expectedEcriLinks} valid metric links.`);
+      }
+    }
    const guarded=await calculateScoreRun(aid,ver.id,{enforceEvidenceGuard:true});const defaultCalc=await calculateScoreRun(aid,ver.id);const inputHash=stableHash({inst:inst.code,engine,version:ver.version,responses:answered,metrics:ms.length,evidence:evidenceFiles,links:evidenceLinks});const rn=Number((await query(`SELECT COALESCE(MAX(run_number),0)::int n FROM score_runs WHERE assessment_id=$1`,[aid])).rows[0].n)+1;
    const sr=await query(`INSERT INTO score_runs(assessment_id,methodology_version_id,run_number,is_locked,locked_at,input_hash,overall_score,domain_results_json,metric_results_json,context_results_json,cross_domain_results_json) VALUES($1,$2,$3,true,NOW(),$4,$5,$6::jsonb,$7::jsonb,$8::jsonb,$9::jsonb) RETURNING id`,[aid,ver.id,rn,inputHash,guarded.overallScore,JSON.stringify(guarded.domainResults),JSON.stringify(guarded.metricResults),JSON.stringify(guarded.contextResults),JSON.stringify(guarded.crossDomainFindings||[])]);
    const reportPayload=await buildAssessmentReportPayload(aid);reportPayload.syntheticValidation={isSynthetic:true,scenarioCode:inst.code,guardedScore:guarded.overallScore,defaultScore:defaultCalc.overallScore,guardedFlags:guarded.flags,heldMetrics:guarded.heldMetrics};const rp=await query(`INSERT INTO reports(assessment_id,score_run_id,report_type,version,payload_json) VALUES($1,$2,'SYNTHETIC_VALIDATION_REPORT','synthetic_v1',$3::jsonb) RETURNING id`,[aid,sr.rows[0].id,JSON.stringify(reportPayload)]);const payloadPath=path.join(OUT_DIR,'report_payloads',`${inst.code}_${engine}_report.json`);fs.mkdirSync(path.dirname(payloadPath),{recursive:true});fs.writeFileSync(payloadPath,JSON.stringify(reportPayload,null,2));

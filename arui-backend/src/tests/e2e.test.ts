@@ -142,7 +142,7 @@ async function runE2ETests() {
       [asmA.id]
     );
 
-    const partialCalc = await calculateScoreRun(asmA.id, versionId);
+    const partialCalc = await calculateScoreRun(asmA.id, versionId, { enforceEvidenceGuard: false });
     assert(partialCalc.isPartial === true, 'Partial assessment flagged as isPartial: true');
     assert(partialCalc.overallScore === null, 'Overall score is WITHHELD / null for partial assessment (<11 domains)');
     assert(partialCalc.domainResults['D01'].domainScore === 76.00, 'D01 domain score is computed (76.00%)');

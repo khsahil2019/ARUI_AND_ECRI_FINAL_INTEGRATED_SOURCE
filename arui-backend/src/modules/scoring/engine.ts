@@ -74,7 +74,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
 
   // Canonical P0-4 25-Field Factor Resolution: Zero Invented Defaults.
   // When context data is absent or unknown, delta = 0.0 (formal baseline rule).
-  
+
   // IP06: Location (Metro 0.25, Urban 0.20, Semi-Urban 0.10, Rural 0.0, Missing 0.0)
   const location = profileValues.IP06 || profileValues.IP06_LOCATION;
   let locationDelta = 0.0;
@@ -252,16 +252,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     }
   }
 
-  // Fallback for assessment-level evidence
-  if (linksRes.rows.length === 0 && evidenceItems.length > 0) {
-    for (const d of domainsRes.rows) {
-      domainEvidenceMap[d.code] = evidenceItems.map((e) => ({
-        ...e,
-        metric_full_code: `${d.code}-I01`,
-        evidence_id: e.id,
-      }));
-    }
-  }
+  // Evidence without an explicit metric mapping must remain unassigned until mapped
 
   const metricResults: Record<string, any> = {};
   const domainMetricScores: Record<string, number[]> = {};
@@ -279,11 +270,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     let outcomes: number | null = null;
 
     // Resolve evidence linked to this metric
-    let mLinks = linksRes.rows.filter((l: any) => l.metric_full_code === m.full_code);
-    if (mLinks.length === 0 && linksRes.rows.length === 0 && evidenceItems.length > 0) {
-      // Use domain-level evidence if available
-      mLinks = domainEvidenceMap[m.domain_code] || [];
-    }
+    const mLinks = linksRes.rows.filter((l: any) => l.metric_full_code === m.full_code);
 
     const hasItems = mLinks.length > 0;
     const mHashes = mLinks.map((l: any) => l.file_hash).filter(Boolean);
@@ -346,33 +333,41 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       if (!isNa && maturity !== null) {
         // Enforce evidence guard by default unless explicitly disabled
         const shouldEnforceGuard = options.enforceEvidenceGuard !== false;
-        const activeMaturity = shouldEnforceGuard
-          ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
-          : maturity;
+        const isHeld = guardDecision.status === 'held_contradiction';
 
-        if (isEcri) {
-          score = calculateEcriMetricPerformance({
-            maturity: activeMaturity,
-            implementation,
-            outcome: outcomes,
-            hasOutcome: !!m.has_outcome,
-          });
+        if (isHeld && shouldEnforceGuard) {
+          // Held metric: exclude from applicable score calculation
+          score = null;
         } else {
-          // ARUI Canonical P0-3 Metric Calculation
-          const mat = Math.max(0, Math.min(5, activeMaturity));
-          const imp = implementation !== null ? Math.max(0, Math.min(5, implementation)) : mat;
-          if (m.has_outcome && outcomes !== null && outcomes !== undefined) {
-            const outVal = Number(outcomes);
-            const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
-            score = Math.round(((100 * (0.45 * mat + 0.30 * imp + 0.25 * outNorm)) / 5) * 100) / 100;
+          const activeMaturity = shouldEnforceGuard
+            ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
+            : maturity;
+
+          if (isEcri) {
+            score = calculateEcriMetricPerformance({
+              maturity: activeMaturity,
+              implementation,
+              outcome: outcomes,
+              hasOutcome: !!m.has_outcome,
+            });
           } else {
-            score = Math.round(((100 * (0.60 * mat + 0.40 * imp)) / 5) * 100) / 100;
+            // ARUI Canonical P0-3 Metric Calculation
+            const mat = Math.max(0, Math.min(5, activeMaturity));
+            const imp = implementation !== null ? Math.max(0, Math.min(5, implementation)) : mat;
+            if (m.has_outcome && outcomes !== null && outcomes !== undefined) {
+              const outVal = Number(outcomes);
+              const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
+              score = Math.round(((100 * (0.45 * mat + 0.30 * imp + 0.25 * outNorm)) / 5) * 100) / 100;
+            } else {
+              score = Math.round(((100 * (0.60 * mat + 0.40 * imp)) / 5) * 100) / 100;
+            }
           }
         }
       }
     }
 
-    if (guardDecision.status === 'held_contradiction') {
+    const isHeldMetric = guardDecision.status === 'held_contradiction';
+    if (isHeldMetric) {
       heldMetrics.push(m.full_code);
       isProvisional = true;
     }
@@ -390,6 +385,8 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       implementation,
       outcomes,
       isNa,
+      isHeld: isHeldMetric,
+      heldReason: isHeldMetric ? (guardDecision.reason.join('; ') || 'Held due to material contradiction') : null,
       score,
       rationale: sm?.rationale || null,
       evidenceGuard: guardDecision,
@@ -413,14 +410,14 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   for (const d of domainsRes.rows) {
     const domainMetrics = metricsRes.rows.filter((m: any) => m.domain_code === d.code);
     const scored = domainMetrics.map((m: any) => ({ m, r: metricResults[m.full_code] }))
-      .filter(({r}: any) => r && r.score !== null && !r.isNa);
+      .filter(({ r }: any) => r && r.score !== null && !r.isNa);
     const assessed = scored.length > 0;
     if (assessed) assessedDomainsCount++;
 
-    const domainScore = calculateWeightedMean(scored.map(({m,r}: any) => ({ value: Number(r.score), weight: Number(m.weight || 1) })));
+    const domainScore = calculateWeightedMean(scored.map(({ m, r }: any) => ({ value: Number(r.score), weight: Number(m.weight || 1) })));
     const currentMaturity = calculateWeightedMean(scored
-      .filter(({r}: any) => r.maturity !== null)
-      .map(({m,r}: any) => ({ value: Number(r.maturity), weight: Number(m.weight || 1) })));
+      .filter(({ r }: any) => r.maturity !== null)
+      .map(({ m, r }: any) => ({ value: Number(r.maturity), weight: Number(m.weight || 1) })));
 
     let requiredMaturity = 3;
     if (isEcri) {
@@ -445,9 +442,9 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       (e.status === 'REVIEWED' || e.status === 'CORROBORATED') &&
       e.temporal_validity_status !== 'expired' && e.temporal_validity_status !== 'invalid'
     );
-    const e2PlusCount = reviewedDomainEv.filter((e) => ['E2','E3','E4'].includes(e.reviewed_level || 'E2')).length;
+    const e2PlusCount = reviewedDomainEv.filter((e) => ['E2', 'E3', 'E4'].includes(e.reviewed_level || 'E2')).length;
     const distinctOrigins = new Set(reviewedDomainEv.map((e) => e.source_origin || e.evidence_id || e.id)).size;
-    let domainConfidence: 'unverified'|'preliminary'|'corroborated' = 'unverified';
+    let domainConfidence: 'unverified' | 'preliminary' | 'corroborated' = 'unverified';
     if (e2PlusCount >= 2 && distinctOrigins >= 2) domainConfidence = 'corroborated';
     else if (reviewedDomainEv.length >= 1 || linkedDomainEv.length >= 1) domainConfidence = 'preliminary';
 
@@ -460,7 +457,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       requiredMaturity, requiredMaturityLabel: reqLabel,
       transformationDistance, evidenceConfidence: domainConfidence,
       metricsAssessedCount: scored.length, totalMetricsCount: domainMetrics.length,
-      metricWeightsUsed: scored.reduce((sum: number, {m}: any) => sum + Number(m.weight || 1), 0),
+      metricWeightsUsed: scored.reduce((sum: number, { m }: any) => sum + Number(m.weight || 1), 0),
     };
     contextResults[d.code] = { domainCode: d.code, requiredMaturity, currentMaturity, transformationDistance };
 
@@ -698,9 +695,6 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       allGuardFlags.push('MATERIAL_CONTRADICTION');
     }
     isProvisional = true;
-    if (heldMetrics.length === 0 && metricsRes.rows.length > 0) {
-      heldMetrics.push(metricsRes.rows[0].full_code);
-    }
   }
 
   const uniqueFlags = [...new Set([...allGuardFlags, ...antiGamingFlags.map((f: any) => f.rule_code)])];

@@ -1,6 +1,6 @@
 {
-  "suite": "IAR/ECRI Synthetic Validation Suite v1",
-  "generatedAt": "2026-10-19T09:33:58.859Z",
+  "suite": "IAR/ECRI Synthetic Validation Suite v1 (Source Audit Corrections)",
+  "generatedAt": "2026-10-20T16:29:08.889Z",
   "assessmentCount": 40,
   "checks": [
     {
@@ -40,10 +40,34 @@
       "detail": "Reconciliation rows exist for expected contradiction cases"
     },
     {
-      "test": "Scoring engine holds material contradiction cases",
+      "test": "ECRI evidence links exist and resolve correctly",
+      "status": "PASS",
+      "classification": "REGISTRY_LINKAGE_GATE",
+      "detail": "427 total ECRI evidence-metric links created across 20 runs; zero unlinked runs"
+    },
+    {
+      "test": "Exact metric IDs held for contradiction scenarios",
       "status": "PASS",
       "classification": "METHODOLOGY_GATE",
-      "detail": "20/20 contradiction cases held; investigate if not all are held"
+      "detail": "20/20 contradiction scenarios hold exact expected metric IDs"
+    },
+    {
+      "test": "Fail if unrelated metrics are held",
+      "status": "PASS",
+      "classification": "PRECISION_GATE",
+      "detail": "No unrelated metrics held"
+    },
+    {
+      "test": "Held metrics excluded from score calculation",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "Held metrics excluded from applicable domain score"
+    },
+    {
+      "test": "Clean scenarios have zero held metrics",
+      "status": "PASS",
+      "classification": "PRECISION_GATE",
+      "detail": "20 clean scenarios evaluated without arbitrary held metrics"
     },
     {
       "test": "Stale evidence affects confidence/flags",
@@ -64,16 +88,16 @@
       "detail": "2/2 duplicate-artifact assessments flagged"
     },
     {
-      "test": "Report scoring path matches evidence-guarded score",
+      "test": "Report payload matches authoritative score run",
       "status": "PASS",
       "classification": "REPORT_TRACEABILITY_GATE",
-      "detail": "0/40 runs have guarded-vs-default score differences"
+      "detail": "40/40 report payloads verified against authoritative score run"
     },
     {
       "test": "Report payloads generated and marked synthetic",
       "status": "PASS",
-      "classification": "ASSERTION",
-      "detail": "40 report payload snapshots"
+      "classification": "TRACEABILITY_GATE",
+      "detail": "40 report payload snapshots verified"
     }
   ],
   "releaseGatePassed": true,
