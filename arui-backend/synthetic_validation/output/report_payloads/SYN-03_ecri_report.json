@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-DCC88935",
+    "id": "ECRI-REP-9E9F5C39",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:17.729Z",
+    "generatedAt": "2026-10-21T13:12:09.427Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-dcc88935",
+    "scoreRunId": "SR-9e9f5c39",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "3103acae-fb0c-43ac-95aa-43e6be410442",
+    "id": "80f37cf9-32b8-48be-a68d-55a84917b125",
     "name": "Sarayu Technical University",
     "state": 18,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "dcc88935-3890-48c4-a425-5fd2e571ba30",
+    "id": "9e9f5c39-521a-4b35-952c-b961508db503",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -193,7 +193,7 @@
   },
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
-    "narrative": "This assessment has been flagged with an unresolved material contradiction (2 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "narrative": "This assessment has been flagged with an unresolved material condition (2 metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.",
     "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T07:17:17.729Z"
+    "publishedDate": "2026-10-21T13:12:09.425Z"
   },
   "priorities": {
     "observedFindings": [

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-999B37CA",
+    "id": "IAR-REP-2398CECF",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.456Z",
+    "generatedAt": "2026-10-21T13:12:10.391Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-999b37ca",
+    "scoreRunId": "SR-2398cecf",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "1b96bf98-0539-4bff-827d-982579d02f38",
+    "id": "e06444a7-437e-44ff-a82c-ca33327fdcd3",
     "name": "Coastal Odisha Institute of Technology",
     "state": 8.3,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "999b37ca-8aec-4a24-92d4-cefaf36b122f",
+    "id": "2398cecf-765a-42a2-98ea-47bd976c3fee",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -604,7 +604,17 @@
   "transformationTracking": {
     "cycles": []
   },
-  "badges": [],
+  "badges": [
+    {
+      "code": "ARUI_BENCHMARK_EXCELLENCE",
+      "name": "ARUI Benchmark Excellence",
+      "meaning": "Verified comprehensive benchmark capability",
+      "difficulty": "Gold",
+      "icon": "award",
+      "validityMonths": 12,
+      "awardedDate": "2026-10-21T13:12:10.391Z"
+    }
+  ],
   "publicProfile": {
     "institutionName": "Coastal Odisha Institute of Technology",
     "productCode": "arui",
@@ -615,9 +625,19 @@
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
-    "badges": [],
+    "badges": [
+      {
+        "code": "ARUI_BENCHMARK_EXCELLENCE",
+        "name": "ARUI Benchmark Excellence",
+        "meaning": "Verified comprehensive benchmark capability",
+        "difficulty": "Gold",
+        "icon": "award",
+        "validityMonths": 12,
+        "awardedDate": "2026-10-21T13:12:10.391Z"
+      }
+    ],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:18.456Z"
+    "publishedDate": "2026-10-21T13:12:10.391Z"
   },
   "priorities": {
     "observedFindings": [

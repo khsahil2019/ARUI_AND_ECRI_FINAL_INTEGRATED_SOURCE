@@ -638,8 +638,26 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   // 8. Overall Score & Dynamic Required Maturity Calculation
   // Overall score is strictly withheld/null if:
   // 1) Partial assessment (not all 11 domains are assessed)
-  // 2) Provisional assessment (held metrics, unresolved material contradictions, or severe cross-domain contradictions)
-  const isProvisionalAssessment = isProvisional || heldMetrics.length > 0 || hasAssessmentContradiction || allGuardFlags.includes('MATERIAL_CONTRADICTION');
+  // 2) Provisional assessment (held metrics, unresolved material contradictions, unvalidated outcome denominators, or review conditions flagged)
+  const hasUnvalidatedDenominator = unvalidatedDenominatorMetricSet.size > 0 ||
+    allGuardFlags.includes('OUTCOME_DENOMINATOR_UNVALIDATED') ||
+    allGuardFlags.includes('AG-DENOMINATOR') ||
+    antiGamingFlags.some((f: any) => f.rule_code === 'AG-DENOMINATOR' || f.rule_code === 'OUTCOME_DENOMINATOR_UNVALIDATED');
+
+  if (hasUnvalidatedDenominator) {
+    if (!allGuardFlags.includes('OUTCOME_DENOMINATOR_UNVALIDATED')) {
+      allGuardFlags.push('OUTCOME_DENOMINATOR_UNVALIDATED');
+    }
+    isProvisional = true;
+  }
+
+  const isProvisionalAssessment = Boolean(
+    isProvisional ||
+    heldMetrics.length > 0 ||
+    hasAssessmentContradiction ||
+    allGuardFlags.includes('MATERIAL_CONTRADICTION') ||
+    hasUnvalidatedDenominator
+  );
   const isPartial = assessedDomainsCount < domainsRes.rows.length;
   const shouldWithholdOverall = isPartial || isProvisionalAssessment;
 

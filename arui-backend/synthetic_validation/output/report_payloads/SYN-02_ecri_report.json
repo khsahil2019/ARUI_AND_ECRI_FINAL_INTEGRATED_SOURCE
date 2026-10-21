@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-F4C1F09D",
+    "id": "ECRI-REP-C5C5DA12",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:17.447Z",
+    "generatedAt": "2026-10-21T13:12:09.149Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-f4c1f09d",
+    "scoreRunId": "SR-c5c5da12",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "72e8e05f-0cb2-4f11-88a0-e79edd80fdd6",
+    "id": "7d211a9c-118f-4027-8a2e-d0fff779968b",
     "name": "Gomti Valley School of Management",
     "state": 4.2,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "f4c1f09d-4dc4-4dd7-b9c3-1493c5561d20",
+    "id": "c5c5da12-c388-429a-9b93-b4ba52d22e43",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:17.446Z"
+    "publishedDate": "2026-10-21T13:12:09.149Z"
   },
   "priorities": {
     "observedFindings": [

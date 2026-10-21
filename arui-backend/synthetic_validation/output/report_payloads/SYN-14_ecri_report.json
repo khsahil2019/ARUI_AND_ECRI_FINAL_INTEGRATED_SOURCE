@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-CE59BC86",
+    "id": "ECRI-REP-4638ED39",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 7,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:19.803Z",
+    "generatedAt": "2026-10-21T13:12:11.401Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-ce59bc86",
+    "scoreRunId": "SR-4638ed39",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (7 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "b18d0da9-ef0c-4ff9-97f8-8aa296964714",
+    "id": "427e5f9a-dc97-4cfe-8317-9792efe09426",
     "name": "Sikar Innovation and Management College",
     "state": 4.8,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "ce59bc86-d545-4bd1-9982-8c54acf52d62",
+    "id": "4638ed39-8b52-4b2c-b403-4525c0b2913f",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -193,7 +193,7 @@
   },
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
-    "narrative": "This assessment has been flagged with an unresolved material contradiction (7 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "narrative": "This assessment has been flagged with an unresolved material condition (7 metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.",
     "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T07:17:19.802Z"
+    "publishedDate": "2026-10-21T13:12:11.400Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3051,6 +3051,7 @@
       "CORROBORATION_MISSING",
       "CONFLICTING_DATES_SUSPICIOUS",
       "MATERIAL_CONTRADICTION",
+      "OUTCOME_DENOMINATOR_UNVALIDATED",
       "AG-CONTRADICTION",
       "AG-DENOMINATOR"
     ],

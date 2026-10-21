@@ -15,5 +15,7 @@ Stale evidence affects confidence/flags,PASS,METHODOLOGY_GATE,20/20 stale-eviden
 Policy-only evidence does not substantiate implementation,PASS,METHODOLOGY_GATE,10/10 policy-only assessments flagged
 Byte-identical duplicate evidence is detected,PASS,METHODOLOGY_GATE,2/2 duplicate-artifact assessments flagged
 Report payload matches authoritative score run,PASS,REPORT_TRACEABILITY_GATE,40/40 report payloads verified against authoritative score run
-Provisional assessments strictly withhold overall score,PASS,METHODOLOGY_GATE,All provisional assessments strictly withhold overall score across all payload sections
+Provisional assessments strictly withhold overall score,PASS,METHODOLOGY_GATE,All 20 provisional assessments strictly withhold overall score across all sections
+Report kind and status flags consistently reflect provisional/final state,PASS,REPORT_INTEGRITY_GATE,"All 40 payloads (20 final, 20 provisional) consistently labelled"
+Unvalidated outcome denominators trigger provisional status,PASS,METHODOLOGY_GATE,6 denominator-flagged runs confirmed provisional with score withheld
 Report payloads generated and marked synthetic,PASS,TRACEABILITY_GATE,40 report payload snapshots verified

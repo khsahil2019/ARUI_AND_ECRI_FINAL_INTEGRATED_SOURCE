@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-7F74CEBA",
+    "id": "IAR-REP-0FBEC338",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:19.288Z",
+    "generatedAt": "2026-10-21T13:12:11.154Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-7f74ceba",
+    "scoreRunId": "SR-0fbec338",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "058409db-8a68-4eb9-bcce-aaac2ec1b063",
+    "id": "ded88745-57de-4462-8efb-42b3c1655c9b",
     "name": "Awadh Institute of Technology and Business",
     "state": 12.2,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "7f74ceba-1bac-4031-a41d-b0eba4315135",
+    "id": "0fbec338-a88b-4345-a1a5-c06083cb456a",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -620,7 +620,17 @@
   "transformationTracking": {
     "cycles": []
   },
-  "badges": [],
+  "badges": [
+    {
+      "code": "ARUI_BENCHMARK_EXCELLENCE",
+      "name": "ARUI Benchmark Excellence",
+      "meaning": "Verified comprehensive benchmark capability",
+      "difficulty": "Gold",
+      "icon": "award",
+      "validityMonths": 12,
+      "awardedDate": "2026-10-21T13:12:11.154Z"
+    }
+  ],
   "publicProfile": {
     "institutionName": "Awadh Institute of Technology and Business",
     "productCode": "arui",
@@ -631,9 +641,19 @@
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
-    "badges": [],
+    "badges": [
+      {
+        "code": "ARUI_BENCHMARK_EXCELLENCE",
+        "name": "ARUI Benchmark Excellence",
+        "meaning": "Verified comprehensive benchmark capability",
+        "difficulty": "Gold",
+        "icon": "award",
+        "validityMonths": 12,
+        "awardedDate": "2026-10-21T13:12:11.154Z"
+      }
+    ],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:19.288Z"
+    "publishedDate": "2026-10-21T13:12:11.154Z"
   },
   "priorities": {
     "observedFindings": [

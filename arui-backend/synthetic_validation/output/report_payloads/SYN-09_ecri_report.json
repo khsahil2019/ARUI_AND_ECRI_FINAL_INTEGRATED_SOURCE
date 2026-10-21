@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-005815A1",
+    "id": "ECRI-REP-891B73C5",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.677Z",
+    "generatedAt": "2026-10-21T13:12:10.633Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-005815a1",
+    "scoreRunId": "SR-891b73c5",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "00031b27-97dc-4c78-b610-e6b176b95d66",
+    "id": "24dbab6f-340b-44ac-9f04-f4621471909d",
     "name": "Kosi Regional Engineering College",
     "state": 1.7,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "005815a1-1769-461c-83b6-34fbe2b157cc",
+    "id": "891b73c5-c897-4683-9981-8ee11b6d0450",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:18.676Z"
+    "publishedDate": "2026-10-21T13:12:10.633Z"
   },
   "priorities": {
     "observedFindings": [

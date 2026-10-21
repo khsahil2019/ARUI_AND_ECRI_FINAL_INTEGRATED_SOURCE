@@ -136,26 +136,57 @@ add('Byte-identical duplicate evidence is detected', len(dup_seen) == len(dup_ro
 report_authoritative_match = []
 report_authoritative_mismatches = []
 provisional_score_violations = []
+status_consistency_violations = []
+denominator_trigger_count = 0
+provisional_count = 0
+clean_count = 0
 
 for r in rows:
     p = ROOT / r['reportPayloadPath']
     if not p.exists():
-        report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: payload missing")
+        report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: payload missing at {r['reportPayloadPath']}")
         continue
     try:
         payload = json.loads(p.read_text())
         guarded_score = r.get('guardedOverallScore')
 
         is_held_scenario = len(r.get('heldMetrics') or []) > 0
-        is_provisional = is_held_scenario or r['expected'].get('contradiction_expected') or ('MATERIAL_CONTRADICTION' in (r.get('guardFlags') or []))
+        has_contradiction = bool(r['expected'].get('contradiction_expected') or ('MATERIAL_CONTRADICTION' in (r.get('guardFlags') or [])))
+        has_denom_unvalidated = ('OUTCOME_DENOMINATOR_UNVALIDATED' in (r.get('guardFlags') or [])) or ('AG-DENOMINATOR' in (r.get('guardFlags') or []))
+        is_provisional = is_held_scenario or has_contradiction or has_denom_unvalidated
 
-        exec_index = payload.get('executiveSummary', {}).get('overallIndex')
-        exec_score = payload.get('executiveSummary', {}).get('overallScore')
-        profile_score = payload.get('publicProfile', {}).get('overallScore')
-        overall_domain_score = payload.get('overall', {}).get('domainScore')
+        rep = payload.get('report', {})
+        exec_sum = payload.get('executiveSummary', {})
+        pub_prof = payload.get('publicProfile', {})
+        overall_sec = payload.get('overall', {})
+
+        exec_index = exec_sum.get('overallIndex')
+        exec_score = exec_sum.get('overallScore')
+        profile_score = pub_prof.get('overallScore')
+        overall_domain_score = overall_sec.get('domainScore')
+        rep_kind = rep.get('kind')
+        v_status = pub_prof.get('verificationStatus')
+
+        if has_denom_unvalidated:
+            denominator_trigger_count += 1
 
         if is_provisional:
-            # Under institutional rules, provisional assessments CANNOT display an overall score anywhere
+            provisional_count += 1
+            # 1. Provisional assessment must NEVER be labelled final
+            if rep_kind != 'provisional':
+                status_consistency_violations.append(
+                    f"{r['institutionCode']}_{r['engine']}: report.kind='{rep_kind}' (strictly prohibited; must be 'provisional')"
+                )
+            if rep.get('isProvisional') is not True:
+                status_consistency_violations.append(f"{r['institutionCode']}_{r['engine']}: report.isProvisional={rep.get('isProvisional')} (must be True)")
+            if exec_sum.get('isProvisional') is not True:
+                status_consistency_violations.append(f"{r['institutionCode']}_{r['engine']}: executiveSummary.isProvisional={exec_sum.get('isProvisional')} (must be True)")
+            if v_status != 'Withheld Pending Resolution':
+                status_consistency_violations.append(
+                    f"{r['institutionCode']}_{r['engine']}: verificationStatus='{v_status}' (expected 'Withheld Pending Resolution')"
+                )
+
+            # 2. Every overall score field MUST be null/withheld
             if guarded_score is not None:
                 provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: score_run overall_score={guarded_score} (must be None/withheld)")
             if exec_index is not None:
@@ -167,13 +198,20 @@ for r in rows:
             if overall_domain_score is not None:
                 provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: overall.domainScore={overall_domain_score} (prohibited)")
 
-            v_status = payload.get('publicProfile', {}).get('verificationStatus')
-            if v_status != 'Withheld Pending Resolution':
-                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: verificationStatus='{v_status}' (expected 'Withheld Pending Resolution')")
+            # 3. Badges must NEVER be awarded on provisional assessments
+            badges_count = len(payload.get('badges') or []) + len(pub_prof.get('badges') or [])
+            if badges_count > 0:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: awarded {badges_count} badges on provisional assessment (strictly prohibited)")
 
             match = (guarded_score is None) and (exec_index is None) and (profile_score is None) and (overall_domain_score is None)
         else:
+            clean_count += 1
             # Clean assessment: report scores must strictly match authoritative score run
+            if rep_kind != 'final':
+                status_consistency_violations.append(f"{r['institutionCode']}_{r['engine']}: clean assessment report.kind='{rep_kind}' (expected 'final')")
+            if rep.get('isProvisional') is True or exec_sum.get('isProvisional') is True:
+                status_consistency_violations.append(f"{r['institutionCode']}_{r['engine']}: clean assessment marked isProvisional=True")
+
             match = (exec_index == guarded_score) and (profile_score == guarded_score) and (overall_domain_score == guarded_score) and (guarded_score is not None)
 
         if match:
@@ -184,7 +222,9 @@ for r in rows:
         report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: {e}")
 
 add('Report payload matches authoritative score run', len(report_authoritative_mismatches) == 0, f'{len(report_authoritative_match)}/40 report payloads verified against authoritative score run', 'REPORT_TRACEABILITY_GATE')
-add('Provisional assessments strictly withhold overall score', len(provisional_score_violations) == 0, 'All provisional assessments strictly withhold overall score across all payload sections' if not provisional_score_violations else f'Violations: {"; ".join(provisional_score_violations[:3])}', 'METHODOLOGY_GATE')
+add('Provisional assessments strictly withhold overall score', len(provisional_score_violations) == 0, f'All {provisional_count} provisional assessments strictly withhold overall score across all sections' if not provisional_score_violations else f'Violations: {"; ".join(provisional_score_violations[:3])}', 'METHODOLOGY_GATE')
+add('Report kind and status flags consistently reflect provisional/final state', len(status_consistency_violations) == 0, f'All 40 payloads ({clean_count} final, {provisional_count} provisional) consistently labelled' if not status_consistency_violations else f'Violations: {"; ".join(status_consistency_violations[:3])}', 'REPORT_INTEGRITY_GATE')
+add('Unvalidated outcome denominators trigger provisional status', denominator_trigger_count > 0, f'{denominator_trigger_count} denominator-flagged runs confirmed provisional with score withheld', 'METHODOLOGY_GATE')
 
 # 6. Report Payloads Marked Synthetic
 payload_ok = True

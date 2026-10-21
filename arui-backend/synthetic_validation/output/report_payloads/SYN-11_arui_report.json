@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-2D5C9F4D",
+    "id": "IAR-REP-4B7AA3D3",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.907Z",
+    "generatedAt": "2026-10-21T13:12:10.849Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-2d5c9f4d",
+    "scoreRunId": "SR-4b7aa3d3",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "41ced029-c9d8-4f37-b5f4-f296d931aa3c",
+    "id": "ea81bb28-434d-409a-85aa-9fa0c5c2fe52",
     "name": "Mahanadi Rural Technology Institute",
     "state": 1.4,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "2d5c9f4d-5410-47c3-bb2b-3ec7b48d69fc",
+    "id": "4b7aa3d3-e771-44ad-8b2e-4e4abd90546d",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -604,7 +604,17 @@
   "transformationTracking": {
     "cycles": []
   },
-  "badges": [],
+  "badges": [
+    {
+      "code": "ARUI_BENCHMARK_EXCELLENCE",
+      "name": "ARUI Benchmark Excellence",
+      "meaning": "Verified comprehensive benchmark capability",
+      "difficulty": "Gold",
+      "icon": "award",
+      "validityMonths": 12,
+      "awardedDate": "2026-10-21T13:12:10.848Z"
+    }
+  ],
   "publicProfile": {
     "institutionName": "Mahanadi Rural Technology Institute",
     "productCode": "arui",
@@ -615,9 +625,19 @@
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
-    "badges": [],
+    "badges": [
+      {
+        "code": "ARUI_BENCHMARK_EXCELLENCE",
+        "name": "ARUI Benchmark Excellence",
+        "meaning": "Verified comprehensive benchmark capability",
+        "difficulty": "Gold",
+        "icon": "award",
+        "validityMonths": 12,
+        "awardedDate": "2026-10-21T13:12:10.848Z"
+      }
+    ],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:18.907Z"
+    "publishedDate": "2026-10-21T13:12:10.848Z"
   },
   "priorities": {
     "observedFindings": [

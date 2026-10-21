@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-CBD7FABD",
+    "id": "ECRI-REP-4FC6E048",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:20.259Z",
+    "generatedAt": "2026-10-21T13:12:11.692Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-cbd7fabd",
+    "scoreRunId": "SR-4fc6e048",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "81021477-049b-4d40-9f8c-e7f4b3323708",
+    "id": "a768bb70-009a-4afe-8e86-488629f61707",
     "name": "Odisha Frontier Technical College",
     "state": 1.9,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "cbd7fabd-2d1f-40f5-a08f-989301ecffcc",
+    "id": "4fc6e048-e1b5-492c-853b-bd6116e81eb9",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:20.259Z"
+    "publishedDate": "2026-10-21T13:12:11.692Z"
   },
   "priorities": {
     "observedFindings": [

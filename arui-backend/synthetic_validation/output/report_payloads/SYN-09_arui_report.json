@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-AFEEFEB1",
+    "id": "IAR-REP-D4D1382A",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.604Z",
+    "generatedAt": "2026-10-21T13:12:10.558Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-afeefeb1",
+    "scoreRunId": "SR-d4d1382a",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "00031b27-97dc-4c78-b610-e6b176b95d66",
+    "id": "24dbab6f-340b-44ac-9f04-f4621471909d",
     "name": "Kosi Regional Engineering College",
     "state": 1.7,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "afeefeb1-387f-4023-bda2-6734dee86861",
+    "id": "d4d1382a-ae5d-4cbb-a56a-aeab55aac3cb",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -604,7 +604,17 @@
   "transformationTracking": {
     "cycles": []
   },
-  "badges": [],
+  "badges": [
+    {
+      "code": "ARUI_BENCHMARK_EXCELLENCE",
+      "name": "ARUI Benchmark Excellence",
+      "meaning": "Verified comprehensive benchmark capability",
+      "difficulty": "Gold",
+      "icon": "award",
+      "validityMonths": 12,
+      "awardedDate": "2026-10-21T13:12:10.558Z"
+    }
+  ],
   "publicProfile": {
     "institutionName": "Kosi Regional Engineering College",
     "productCode": "arui",
@@ -615,9 +625,19 @@
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
-    "badges": [],
+    "badges": [
+      {
+        "code": "ARUI_BENCHMARK_EXCELLENCE",
+        "name": "ARUI Benchmark Excellence",
+        "meaning": "Verified comprehensive benchmark capability",
+        "difficulty": "Gold",
+        "icon": "award",
+        "validityMonths": 12,
+        "awardedDate": "2026-10-21T13:12:10.558Z"
+      }
+    ],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:18.604Z"
+    "publishedDate": "2026-10-21T13:12:10.558Z"
   },
   "priorities": {
     "observedFindings": [

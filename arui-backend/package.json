@@ -9,7 +9,8 @@
     "start": "node dist/index.js",
     "migrate": "tsx src/db/migrate.ts",
     "seed": "tsx src/db/seed.ts",
-    "test": "tsx src/tests/e2e.test.ts",
+    "test": "tsx src/tests/e2e.test.ts && tsx --test src/tests/unanswered_and_stale_scoring.test.ts",
+    "test:scoring-regression": "tsx --test src/tests/unanswered_and_stale_scoring.test.ts",
     "test:reproducibility": "tsx src/tests/reproducibility.test.ts",
     "test:verification": "tsx src/tests/ARUI_PRODUCTION_verification_suite.mjs",
     "test:master60": "tsx src/tests/arui_60_points_master_verification.ts",
@@ -24,7 +25,7 @@
     "generate:ecri": "tsx src/modules/reports/generateAllEcriReports.ts",
     "generate:all": "tsx src/modules/reports/generateAllAruiReports.ts && tsx src/modules/reports/generateAllEcriReports.ts",
     "test:corrections": "tsx src/tests/arui_corrections_verification.test.ts",
-    "test:all": "npm run test:corrections && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility",
+    "test:all": "npm run test:corrections && npm run test:scoring-regression && npm run test:ecri:all && npm run test:isolation && npm run test:benchmarking && npm run test:entitlements && npm run test:reproducibility",
     "test:iar-patch": "node src/tests/iar_index_patch_static.test.mjs",
     "test:evidence-collection-patch": "node src/tests/evidence_collection_patch_static.test.mjs"
   },

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-FE74FE00",
+    "id": "IAR-REP-989EE084",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 4,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.278Z",
+    "generatedAt": "2026-10-21T13:12:10.175Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-fe74fe00",
+    "scoreRunId": "SR-989ee084",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (4 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "ca3ceab3-34a2-460a-b76d-656e2de5e85d",
+    "id": "8c6e9ddb-4640-48e7-b3ca-3d337b81b7cd",
     "name": "Vindhya Institute of Management",
     "state": 2.9,
     "district": "Madhya Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "fe74fe00-ecc1-49b1-9f25-567ec2b06837",
+    "id": "989ee084-e925-47e8-a0a5-200894342b20",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -193,7 +193,7 @@
   },
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Provisional Diagnostic Report (Held Under Review)",
-    "narrative": "This assessment has been flagged with an unresolved material contradiction (4 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "narrative": "This assessment has been flagged with an unresolved material condition (4 metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.",
     "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T07:17:18.278Z"
+    "publishedDate": "2026-10-21T13:12:10.175Z"
   },
   "priorities": {
     "observedFindings": [

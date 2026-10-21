@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-FBB64F75",
+    "id": "ECRI-REP-17EB44E9",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:21.048Z",
+    "generatedAt": "2026-10-21T13:12:12.381Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-fbb64f75",
+    "scoreRunId": "SR-17eb44e9",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "57f0a1e0-b9eb-4da2-961c-d78153da6184",
+    "id": "220120ab-da41-4d39-b564-829e1d484b7a",
     "name": "Central India Applied Sciences College",
     "state": 10.5,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "fbb64f75-9056-4113-bbd3-7a21055af7c6",
+    "id": "17eb44e9-1c5a-4a0f-b8a1-5aaa249dc6fd",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -193,7 +193,7 @@
   },
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
-    "narrative": "This assessment has been flagged with an unresolved material contradiction (3 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "narrative": "This assessment has been flagged with an unresolved material condition (3 metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.",
     "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T07:17:21.048Z"
+    "publishedDate": "2026-10-21T13:12:12.381Z"
   },
   "priorities": {
     "observedFindings": [

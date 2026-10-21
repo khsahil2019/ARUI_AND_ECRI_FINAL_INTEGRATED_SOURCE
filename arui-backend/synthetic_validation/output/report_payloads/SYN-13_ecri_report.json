@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-DD699BCE",
+    "id": "ECRI-REP-0F2F0C9C",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:19.379Z",
+    "generatedAt": "2026-10-21T13:12:11.227Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-dd699bce",
+    "scoreRunId": "SR-0f2f0c9c",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "058409db-8a68-4eb9-bcce-aaac2ec1b063",
+    "id": "ded88745-57de-4462-8efb-42b3c1655c9b",
     "name": "Awadh Institute of Technology and Business",
     "state": 12.2,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "dd699bce-2885-4384-8803-e24903a04fc5",
+    "id": "0f2f0c9c-14f2-4743-a9bc-015811576e63",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:19.379Z"
+    "publishedDate": "2026-10-21T13:12:11.227Z"
   },
   "priorities": {
     "observedFindings": [

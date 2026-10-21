@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-8C5E4FD8",
+    "id": "IAR-REP-14D1E9EA",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.121Z",
+    "generatedAt": "2026-10-21T13:12:10.019Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-8c5e4fd8",
+    "scoreRunId": "SR-14d1e9ea",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "f8ed9190-7fc0-441a-b266-da87bfcd5f61",
+    "id": "95825355-821c-4a0e-b3b9-1e95106e0fad",
     "name": "Eastern Corridor Engineering College",
     "state": 3.8,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "8c5e4fd8-2db5-40e1-b309-ed5cad83f3e0",
+    "id": "14d1e9ea-dcd4-47a3-8d0b-e7a51c2d4993",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -604,7 +604,17 @@
   "transformationTracking": {
     "cycles": []
   },
-  "badges": [],
+  "badges": [
+    {
+      "code": "ARUI_BENCHMARK_EXCELLENCE",
+      "name": "ARUI Benchmark Excellence",
+      "meaning": "Verified comprehensive benchmark capability",
+      "difficulty": "Gold",
+      "icon": "award",
+      "validityMonths": 12,
+      "awardedDate": "2026-10-21T13:12:10.019Z"
+    }
+  ],
   "publicProfile": {
     "institutionName": "Eastern Corridor Engineering College",
     "productCode": "arui",
@@ -615,9 +625,19 @@
     "evaluatedDimensionsCount": 11,
     "totalDimensionsCount": 11,
     "dimensionHighlights": [],
-    "badges": [],
+    "badges": [
+      {
+        "code": "ARUI_BENCHMARK_EXCELLENCE",
+        "name": "ARUI Benchmark Excellence",
+        "meaning": "Verified comprehensive benchmark capability",
+        "difficulty": "Gold",
+        "icon": "award",
+        "validityMonths": 12,
+        "awardedDate": "2026-10-21T13:12:10.019Z"
+      }
+    ],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:18.121Z"
+    "publishedDate": "2026-10-21T13:12:10.019Z"
   },
   "priorities": {
     "observedFindings": [

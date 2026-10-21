@@ -100,7 +100,7 @@ ARUI/IAR + ECRI SYNTHETIC VALIDATION SUITE v1 — CLIENT DELIVERY PACKAGE
 ================================================================================
 
 Date: 21 October 2026
-Release Gate Status: 16 / 16 PASS (Zero Critical Failures)
+Release Gate Status: 18 / 18 PASS (Zero Critical Failures)
 Engines Covered:
   - ARUI/IAR Master v4.0 (Exactly 143 Canonical Metrics across 11 Domains)
   - ECRI Master v6.0 (Exactly 132 Canonical Metrics across 11 Dimensions)
@@ -125,17 +125,21 @@ AUDIT CORRECTIONS IMPLEMENTED & VERIFIED
    - Exact held metric IDs validated per contradiction scenario; 0 unrelated held.
 
 4. Release Gate Tests:
-   - 16 / 16 automated checks pass in analyze_run_summary.py.
+   - 18 / 18 automated checks pass in analyze_run_summary.py.
    - Report payloads verified against authoritative score runs.
+   - Provisional triggers (held metrics, material contradictions, unvalidated denominators) strictly withhold overall score across all sections.
 
-5. Report Assurance Labels:
+5. Report Assurance Labels & Status Consistency:
    - 6 distinct states: scored, evidence-supported, held, needs-more-evidence, N/A accepted, not assessed.
-   - Confidence computed only from relevant, valid, metric-linked evidence.
+   - Authoritative hierarchy: provisional status strictly takes precedence over partial (never labelled final).
+   - Institution-wide overall score null everywhere for provisional and partial assessments.
+   - Badges strictly prohibited on provisional/partial assessments.
 
-6. Unanswered & Stale Evidence Treatment:
+6. Unanswered, Stale Evidence & Denominator Treatment:
    - Unanswered questions produce unscored/not assessed states.
    - Missing domain coverage withholds overall score.
    - Stale evidence caps maturity at Level 2 and reduces score.
+   - Unvalidated outcome denominators trigger provisional status and withhold overall score.
 
 --------------------------------------------------------------------------------
 PACKAGE STRUCTURE
@@ -148,7 +152,7 @@ PACKAGE STRUCTURE
    - report_payloads/ : All 40 scored JSON reports (SYN-01 to SYN-20 for ARUI and ECRI).
    - run_summary.json : Complete run audit log with timestamps, metric counts, and guard flag arrays.
    - verification_summary.json : Schema and integrity check verification results.
-   - synthetic_assertion_results.json & .csv : 16/16 release gate assertion results.
+   - synthetic_assertion_results.json & .csv : 18/18 release gate assertion results.
    - assessment_results.csv : Comprehensive tabular scoring matrix across all 40 runs.
    - expected_vs_actual_comparison.csv : Assessment-by-assessment expected vs. actual audit comparison.
 
@@ -157,11 +161,11 @@ VERIFICATION INSTRUCTIONS
 --------------------------------------------------------------------------------
 1. Verify Release Gate Assertions:
    Run: python3 arui-backend/synthetic_validation/scripts/analyze_run_summary.py
-   Result: All 16 checks PASS.
+   Result: All 18 checks PASS.
 
 2. Verify Integration Tests:
    Run: npx tsx --test arui-backend/src/tests/unanswered_and_stale_scoring.test.ts
-   Result: All 3 tests PASS.
+   Result: All 6 tests PASS.
 
 3. Live Platform Demonstration:
    Navigate to /synthetic-validation to inspect individual institutions,

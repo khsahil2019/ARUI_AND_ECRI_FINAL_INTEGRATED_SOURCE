@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-9A3E08A7",
+    "id": "ECRI-REP-394E514E",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:20.098Z",
+    "generatedAt": "2026-10-21T13:12:11.547Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-9a3e08a7",
+    "scoreRunId": "SR-394e514e",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "69f2db57-9641-408f-98c0-144d2609ba44",
+    "id": "6ae7deee-eeff-4aae-a966-99a53bacb68f",
     "name": "Nagpur Central Engineering University",
     "state": 31,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "9a3e08a7-9b71-44e6-81c7-9ecd8c3cbd61",
+    "id": "394e514e-6bb2-422d-a418-0178934b8e90",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T07:17:20.098Z"
+    "publishedDate": "2026-10-21T13:12:11.547Z"
   },
   "priorities": {
     "observedFindings": [

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-2C4DC447",
+    "id": "ECRI-REP-AAEE0991",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T07:17:18.050Z",
+    "generatedAt": "2026-10-21T13:12:09.941Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-2c4dc447",
+    "scoreRunId": "SR-aaee0991",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "0978e172-7147-4b69-b5bf-4ea7b2d06e54",
+    "id": "6bebab2b-4c50-40b3-9dd8-7a96daedc99e",
     "name": "Shakti School of Business",
     "state": 5.6,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "2c4dc447-59b3-475a-a04b-6071cf9c3dd3",
+    "id": "aaee0991-0e89-4571-9508-a99c86e41e5d",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -193,7 +193,7 @@
   },
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
-    "narrative": "This assessment has been flagged with an unresolved material contradiction (3 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "narrative": "This assessment has been flagged with an unresolved material condition (3 metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.",
     "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
@@ -617,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T07:17:18.050Z"
+    "publishedDate": "2026-10-21T13:12:09.941Z"
   },
   "priorities": {
     "observedFindings": [
