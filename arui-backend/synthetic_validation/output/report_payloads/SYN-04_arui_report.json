@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-D00BBCDE",
+    "id": "IAR-REP-7138C3F8",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:57.838Z",
+    "generatedAt": "2026-10-21T07:17:17.814Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-d00bbcde",
+    "scoreRunId": "SR-7138c3f8",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "8d68ade5-c548-4721-b3ae-4d10c73a6f73",
+    "id": "f3fcc0ca-6a18-44d5-86e0-aac16bb16b77",
     "name": "Aravali Institute of Technology",
     "state": 7.1,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "d00bbcde-5012-48dc-85bb-8337005f729a",
+    "id": "7138c3f8-c460-456e-b2e5-7f112af5aa29",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Aravali Institute of Technology has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 44.72,
     "overallIndex": 44.72,
     "isPartial": false,
     "isProvisional": false,
@@ -623,7 +624,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:57.838Z"
+    "publishedDate": "2026-10-21T07:17:17.814Z"
   },
   "priorities": {
     "observedFindings": [

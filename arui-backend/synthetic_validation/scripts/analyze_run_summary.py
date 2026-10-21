@@ -48,6 +48,8 @@ contradiction_scenarios = [r for r in rows if r['expected'].get('contradiction_e
 exact_held_matches = []
 unrelated_held_failures = []
 held_scoring_failures = []
+held_appendix_failures = []
+held_denominator_failures = []
 
 for r in contradiction_scenarios:
     key = (r['institutionCode'], r['engine'])
@@ -66,19 +68,51 @@ for r in contradiction_scenarios:
     if payload_file.exists():
         try:
             p_data = json.loads(payload_file.read_text())
-            # Verification: held metrics must have status 'held' and applicable=false
-            appendix = p_data.get('institution', {})
-            # Look in payload report metric audit appendix
-            for item in p_data.get('report', {}).get('metricAuditAppendix', []):
-                if item.get('metricCode') in actual_set:
-                    if item.get('score') not in ('Held', None, '—', 'Pending') or item.get('applicable') is True:
-                        held_scoring_failures.append(f"{r['institutionCode']}_{r['engine']}:{item.get('metricCode')} scored as {item.get('score')}")
+            appendix = p_data.get('metricAuditAppendix') or p_data.get('report', {}).get('metricAuditAppendix', [])
+            appendix_map = {item.get('metricCode'): item for item in appendix}
+
+            domain_held_counts = {}
+            for m_code in expected_set:
+                d_code = m_code.split('-')[0]
+                domain_held_counts[d_code] = domain_held_counts.get(d_code, 0) + 1
+
+                # 1. Expected held metric must NOT be absent from report appendix
+                if m_code not in appendix_map:
+                    held_appendix_failures.append(f"{r['institutionCode']}_{r['engine']}: expected held metric {m_code} absent from appendix")
+                    continue
+
+                item = appendix_map[m_code]
+
+                # 2. Expected held metric must be explicitly marked applicable=false and isHeld=true
+                if item.get('applicable') is not False:
+                    held_appendix_failures.append(f"{r['institutionCode']}_{r['engine']}: {m_code} applicable={item.get('applicable')} (must be False)")
+                if item.get('isHeld') is not True:
+                    held_appendix_failures.append(f"{r['institutionCode']}_{r['engine']}: {m_code} isHeld={item.get('isHeld')} (must be True)")
+
+                # 3. Held metric must NOT have a numeric score
+                if item.get('score') not in ('Held', None, '—', 'Pending'):
+                    held_scoring_failures.append(f"{r['institutionCode']}_{r['engine']}:{item.get('metricCode')} scored as {item.get('score')}")
+
+            # 4. Held metric must NOT contribute to scoring denominator of domain
+            domains = p_data.get('domains') or p_data.get('report', {}).get('domains', [])
+            for d in domains:
+                d_code = d.get('code')
+                held_in_domain = domain_held_counts.get(d_code, 0)
+                if held_in_domain > 0:
+                    total_metrics = d.get('totalMetricsCount') or len([x for x in appendix if x.get('domainCode') == d_code])
+                    assessed_metrics = d.get('assessedMetricsCount', 0)
+                    max_allowed = total_metrics - held_in_domain
+                    if assessed_metrics > max_allowed:
+                        held_denominator_failures.append(
+                            f"{r['institutionCode']}_{r['engine']} domain {d_code}: assessedMetricsCount={assessed_metrics} > max_allowed={max_allowed} (held={held_in_domain})"
+                        )
         except Exception as e:
             held_scoring_failures.append(str(e))
 
 add('Exact metric IDs held for contradiction scenarios', len(exact_held_matches) == len(contradiction_scenarios), f'{len(exact_held_matches)}/{len(contradiction_scenarios)} contradiction scenarios hold exact expected metric IDs', 'METHODOLOGY_GATE')
 add('Fail if unrelated metrics are held', len(unrelated_held_failures) == 0, 'No unrelated metrics held' if not unrelated_held_failures else f'Unrelated or mismatched held metrics: {"; ".join(unrelated_held_failures[:3])}', 'PRECISION_GATE')
-add('Held metrics excluded from score calculation', len(held_scoring_failures) == 0, 'Held metrics excluded from applicable domain score' if not held_scoring_failures else f'Failures: {"; ".join(held_scoring_failures[:3])}', 'METHODOLOGY_GATE')
+add('Held metrics present in appendix and marked applicable=false', len(held_appendix_failures) == 0, 'All expected held metrics present in appendix and explicitly marked applicable=false' if not held_appendix_failures else f'Failures: {"; ".join(held_appendix_failures[:3])}', 'METHODOLOGY_GATE')
+add('Held metrics excluded from score calculation and denominator', len(held_scoring_failures) == 0 and len(held_denominator_failures) == 0, 'Held metrics excluded from applicable domain score and scoring denominator' if not (held_scoring_failures or held_denominator_failures) else f'Failures: {"; ".join((held_scoring_failures + held_denominator_failures)[:3])}', 'METHODOLOGY_GATE')
 
 # Verify no held metrics in non-contradiction runs
 non_contradiction_rows = [r for r in rows if not r['expected'].get('contradiction_expected')]
@@ -98,10 +132,10 @@ dup_rows = [r for r in rows if r.get('duplicateArtifacts', 0) > 0]
 dup_seen = [r for r in dup_rows if 'DUPLICATE_SOURCE_DETECTED' in (r.get('guardFlags') or [])]
 add('Byte-identical duplicate evidence is detected', len(dup_seen) == len(dup_rows), f'{len(dup_seen)}/{len(dup_rows)} duplicate-artifact assessments flagged', 'METHODOLOGY_GATE')
 
-# 5. Authoritative Score Run Alignment (Task 4)
-# Compare actual report overall score and details with the authoritative guarded score run
+# 5. Authoritative Score Run Alignment & Provisional Score Prohibition
 report_authoritative_match = []
 report_authoritative_mismatches = []
+provisional_score_violations = []
 
 for r in rows:
     p = ROOT / r['reportPayloadPath']
@@ -111,23 +145,46 @@ for r in rows:
     try:
         payload = json.loads(p.read_text())
         guarded_score = r.get('guardedOverallScore')
-        # In report payload: if held or provisional, overallIndex is withheld/null or matches guarded score
-        exec_index = payload.get('executiveSummary', {}).get('overallIndex')
+
         is_held_scenario = len(r.get('heldMetrics') or []) > 0
-        if is_held_scenario:
-            # Under institutional rules, overall score is withheld / provisional
-            match = (exec_index is None) or (exec_index == guarded_score)
+        is_provisional = is_held_scenario or r['expected'].get('contradiction_expected') or ('MATERIAL_CONTRADICTION' in (r.get('guardFlags') or []))
+
+        exec_index = payload.get('executiveSummary', {}).get('overallIndex')
+        exec_score = payload.get('executiveSummary', {}).get('overallScore')
+        profile_score = payload.get('publicProfile', {}).get('overallScore')
+        overall_domain_score = payload.get('overall', {}).get('domainScore')
+
+        if is_provisional:
+            # Under institutional rules, provisional assessments CANNOT display an overall score anywhere
+            if guarded_score is not None:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: score_run overall_score={guarded_score} (must be None/withheld)")
+            if exec_index is not None:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: executiveSummary.overallIndex={exec_index} (prohibited)")
+            if exec_score is not None:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: executiveSummary.overallScore={exec_score} (prohibited)")
+            if profile_score is not None:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: publicProfile.overallScore={profile_score} (prohibited)")
+            if overall_domain_score is not None:
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: overall.domainScore={overall_domain_score} (prohibited)")
+
+            v_status = payload.get('publicProfile', {}).get('verificationStatus')
+            if v_status != 'Withheld Pending Resolution':
+                provisional_score_violations.append(f"{r['institutionCode']}_{r['engine']}: verificationStatus='{v_status}' (expected 'Withheld Pending Resolution')")
+
+            match = (guarded_score is None) and (exec_index is None) and (profile_score is None) and (overall_domain_score is None)
         else:
-            match = (exec_index == guarded_score)
-        
+            # Clean assessment: report scores must strictly match authoritative score run
+            match = (exec_index == guarded_score) and (profile_score == guarded_score) and (overall_domain_score == guarded_score) and (guarded_score is not None)
+
         if match:
             report_authoritative_match.append(r['institutionCode'])
         else:
-            report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: report={exec_index} vs run={guarded_score}")
+            report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: report(exec={exec_index}, prof={profile_score}) vs run={guarded_score}")
     except Exception as e:
         report_authoritative_mismatches.append(f"{r['institutionCode']}_{r['engine']}: {e}")
 
 add('Report payload matches authoritative score run', len(report_authoritative_mismatches) == 0, f'{len(report_authoritative_match)}/40 report payloads verified against authoritative score run', 'REPORT_TRACEABILITY_GATE')
+add('Provisional assessments strictly withhold overall score', len(provisional_score_violations) == 0, 'All provisional assessments strictly withhold overall score across all payload sections' if not provisional_score_violations else f'Violations: {"; ".join(provisional_score_violations[:3])}', 'METHODOLOGY_GATE')
 
 # 6. Report Payloads Marked Synthetic
 payload_ok = True

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-21482A53",
+    "id": "IAR-REP-7F74CEBA",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.426Z",
+    "generatedAt": "2026-10-21T07:17:19.288Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-21482a53",
+    "scoreRunId": "SR-7f74ceba",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "51c39510-38ce-42c1-8fb6-53c94e0d2e4e",
+    "id": "058409db-8a68-4eb9-bcce-aaac2ec1b063",
     "name": "Awadh Institute of Technology and Business",
     "state": 12.2,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "21482a53-2e6b-4fe8-974b-9cf9544db29f",
+    "id": "7f74ceba-1bac-4031-a41d-b0eba4315135",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Awadh Institute of Technology and Business has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 46.55,
     "overallIndex": 46.55,
     "isPartial": false,
     "isProvisional": false,
@@ -632,7 +633,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:59.425Z"
+    "publishedDate": "2026-10-21T07:17:19.288Z"
   },
   "priorities": {
     "observedFindings": [

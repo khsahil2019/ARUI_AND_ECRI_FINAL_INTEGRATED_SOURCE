@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-18467530",
+    "id": "IAR-REP-AFEEFEB1",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:58.823Z",
+    "generatedAt": "2026-10-21T07:17:18.604Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-18467530",
+    "scoreRunId": "SR-afeefeb1",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "a87c59ce-3d24-42e5-a5e2-93b19f61f01b",
+    "id": "00031b27-97dc-4c78-b610-e6b176b95d66",
     "name": "Kosi Regional Engineering College",
     "state": 1.7,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "18467530-4102-4ffa-b8dd-80c977d01f93",
+    "id": "afeefeb1-387f-4023-bda2-6734dee86861",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Kosi Regional Engineering College has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 35.88,
     "overallIndex": 35.88,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:58.823Z"
+    "publishedDate": "2026-10-21T07:17:18.604Z"
   },
   "priorities": {
     "observedFindings": [

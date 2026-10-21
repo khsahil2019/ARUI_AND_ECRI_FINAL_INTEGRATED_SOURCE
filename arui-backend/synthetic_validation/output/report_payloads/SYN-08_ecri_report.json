@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-88D9C4BF",
+    "id": "ECRI-REP-14388CDA",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:58.741Z",
+    "generatedAt": "2026-10-21T07:17:18.533Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-88d9c4bf",
+    "scoreRunId": "SR-14388cda",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "5b064574-af14-4edb-b779-758056b71522",
+    "id": "1b96bf98-0539-4bff-827d-982579d02f38",
     "name": "Coastal Odisha Institute of Technology",
     "state": 8.3,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "88d9c4bf-be91-47e2-a11c-f154d9f01d01",
+    "id": "14388cda-2c45-4e8e-a818-c90b002a1f76",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Executive Diagnostic Report",
     "narrative": "Coastal Odisha Institute of Technology has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 29.17,
     "overallIndex": 29.17,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:58.741Z"
+    "publishedDate": "2026-10-21T07:17:18.533Z"
   },
   "priorities": {
     "observedFindings": [

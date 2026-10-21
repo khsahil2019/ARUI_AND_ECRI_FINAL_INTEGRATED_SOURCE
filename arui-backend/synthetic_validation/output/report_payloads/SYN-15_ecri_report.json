@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-EDE5B732",
+    "id": "ECRI-REP-9A3E08A7",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.857Z",
+    "generatedAt": "2026-10-21T07:17:20.098Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-ede5b732",
+    "scoreRunId": "SR-9a3e08a7",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "8e1006c3-687a-441d-b1d3-624e4aa47c7e",
+    "id": "69f2db57-9641-408f-98c0-144d2609ba44",
     "name": "Nagpur Central Engineering University",
     "state": 31,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "ede5b732-f03a-4906-a07c-78da0e542730",
+    "id": "9a3e08a7-9b71-44e6-81c7-9ecd8c3cbd61",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Executive Diagnostic Report",
     "narrative": "Nagpur Central Engineering University has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 41.93,
     "overallIndex": 41.93,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:59.857Z"
+    "publishedDate": "2026-10-21T07:17:20.098Z"
   },
   "priorities": {
     "observedFindings": [

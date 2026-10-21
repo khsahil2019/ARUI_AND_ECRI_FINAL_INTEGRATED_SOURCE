@@ -466,6 +466,7 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
         : isPartial
           ? `This preliminary assessment evaluates ${assessedCount} of the 11 ${productAcronym} dimensions for ${assessment.institution_name}. An institution-wide overall score is withheld until full 11-dimension assessment coverage is achieved. Individual assessed dimensions provide baseline operational guidance.`
           : `${assessment.institution_name} has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.`,
+      overallScore: isHeldBlocked ? null : calculation.overallScore,
       overallIndex: isHeldBlocked ? null : calculation.overallScore,
       isPartial,
       isProvisional: calculation.isProvisional || isHeldBlocked,

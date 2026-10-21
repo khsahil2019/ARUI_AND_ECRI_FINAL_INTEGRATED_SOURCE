@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-DAF6823D",
+    "id": "ECRI-REP-CE59BC86",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 7,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.699Z",
+    "generatedAt": "2026-10-21T07:17:19.803Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-daf6823d",
+    "scoreRunId": "SR-ce59bc86",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (7 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "2238b9a0-fe1f-4e5d-845e-913c9c0dd48d",
+    "id": "b18d0da9-ef0c-4ff9-97f8-8aa296964714",
     "name": "Sikar Innovation and Management College",
     "state": 4.8,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "daf6823d-4d31-46e9-9e7b-97081986d88e",
+    "id": "ce59bc86-d545-4bd1-9982-8c54acf52d62",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (7 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 3.4,
     "requiredMaturity": 3.4,
     "transformationDistance": 0,
-    "domainScore": 39.4,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:05:59.699Z"
+    "publishedDate": "2026-10-21T07:17:19.802Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3043,8 +3044,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-14",
-    "guardedScore": 39.4,
-    "defaultScore": 39.4,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-475AB332",
+    "id": "IAR-REP-D6ECE9E8",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:57.311Z",
+    "generatedAt": "2026-10-21T07:17:16.394Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-475ab332",
+    "scoreRunId": "SR-d6ece9e8",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "2f2e9c91-2359-4850-aa4a-8e7a2aaac9bb",
+    "id": "ec2baf48-e044-476d-9a08-109a280d0139",
     "name": "Nawabganj Institute of Engineering and Technology",
     "state": 9.5,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "475ab332-c45e-467b-bd77-420fd4f6adbd",
+    "id": "d6ece9e8-f4d6-4116-bb4f-f7357b10a3ed",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Nawabganj Institute of Engineering and Technology has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 49.9,
     "overallIndex": 49.9,
     "isPartial": false,
     "isProvisional": false,
@@ -623,7 +624,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:57.311Z"
+    "publishedDate": "2026-10-21T07:17:16.392Z"
   },
   "priorities": {
     "observedFindings": [

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-A9CE40A9",
+    "id": "ECRI-REP-FACC6467",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 5,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:06:00.362Z",
+    "generatedAt": "2026-10-21T07:17:20.876Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-a9ce40a9",
+    "scoreRunId": "SR-facc6467",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (5 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "327d6820-e5cb-4728-90f6-6eb6c81d51db",
+    "id": "20138622-bb00-433d-aed7-5cef6dbb12cf",
     "name": "Desert Gate Business School",
     "state": 3.4,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "a9ce40a9-f24a-432e-96cf-ab8843bd5801",
+    "id": "facc6467-39a0-415c-b141-d5aff7ae2d35",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (5 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 2.9,
     "requiredMaturity": 3.4,
     "transformationDistance": 0.5,
-    "domainScore": 36.41,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:06:00.362Z"
+    "publishedDate": "2026-10-21T07:17:20.876Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3043,8 +3044,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-18",
-    "guardedScore": 36.41,
-    "defaultScore": 36.41,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",

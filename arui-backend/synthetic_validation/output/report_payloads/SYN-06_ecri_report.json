@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-B4B89226",
+    "id": "ECRI-REP-B21F74A8",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:58.336Z",
+    "generatedAt": "2026-10-21T07:17:18.199Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-b4b89226",
+    "scoreRunId": "SR-b21f74a8",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "7c6cc2a4-5bbb-4db4-94f6-117950cf7bd4",
+    "id": "f8ed9190-7fc0-441a-b266-da87bfcd5f61",
     "name": "Eastern Corridor Engineering College",
     "state": 3.8,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "b4b89226-be2b-483a-a948-9a1ae4675e6b",
+    "id": "b21f74a8-275e-4d8c-b5ec-1ad1fcc19b59",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Executive Diagnostic Report",
     "narrative": "Eastern Corridor Engineering College has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 28.58,
     "overallIndex": 28.58,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:58.336Z"
+    "publishedDate": "2026-10-21T07:17:18.198Z"
   },
   "priorities": {
     "observedFindings": [

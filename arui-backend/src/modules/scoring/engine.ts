@@ -618,10 +618,32 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     addDetectedFlag('AG10', 'WARNING', 'Contradiction suppression (AG10): Unresolved cross-domain contradiction detected across institutional capabilities.');
   }
 
+  // Ensure assessment-level evidence flags are captured
+  if (hasAssessmentDuplicate && !allGuardFlags.includes('DUPLICATE_SOURCE_DETECTED')) {
+    allGuardFlags.push('DUPLICATE_SOURCE_DETECTED');
+  }
+  if (evidenceItems.some((e: any) => e.temporal_validity_status === 'expired') && !allGuardFlags.includes('EVIDENCE_STALE')) {
+    allGuardFlags.push('EVIDENCE_STALE');
+  }
+  if (evidenceItems.some((e: any) => e.evidence_level === 'E1' || (e.description && e.description.toLowerCase().includes('policy_only'))) && !allGuardFlags.includes('POLICY_WITHOUT_OPERATING_PROOF')) {
+    allGuardFlags.push('POLICY_WITHOUT_OPERATING_PROOF');
+  }
+  if (hasAssessmentContradiction) {
+    if (!allGuardFlags.includes('MATERIAL_CONTRADICTION')) {
+      allGuardFlags.push('MATERIAL_CONTRADICTION');
+    }
+    isProvisional = true;
+  }
+
   // 8. Overall Score & Dynamic Required Maturity Calculation
-  // Partial Assessment Rule: Canonical overall score is strictly withheld/null if not all 11 domains are assessed
+  // Overall score is strictly withheld/null if:
+  // 1) Partial assessment (not all 11 domains are assessed)
+  // 2) Provisional assessment (held metrics, unresolved material contradictions, or severe cross-domain contradictions)
+  const isProvisionalAssessment = isProvisional || heldMetrics.length > 0 || hasAssessmentContradiction || allGuardFlags.includes('MATERIAL_CONTRADICTION');
   const isPartial = assessedDomainsCount < domainsRes.rows.length;
-  const overallScore = !isPartial && totalWeightAssessed > 0
+  const shouldWithholdOverall = isPartial || isProvisionalAssessment;
+
+  const overallScore = (!shouldWithholdOverall && totalWeightAssessed > 0)
     ? Math.round((weightedSum / totalWeightAssessed) * 100) / 100
     : null;
 
@@ -680,23 +702,6 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     }
   }
 
-  // Ensure assessment-level evidence flags are captured
-  if (hasAssessmentDuplicate && !allGuardFlags.includes('DUPLICATE_SOURCE_DETECTED')) {
-    allGuardFlags.push('DUPLICATE_SOURCE_DETECTED');
-  }
-  if (evidenceItems.some((e: any) => e.temporal_validity_status === 'expired') && !allGuardFlags.includes('EVIDENCE_STALE')) {
-    allGuardFlags.push('EVIDENCE_STALE');
-  }
-  if (evidenceItems.some((e: any) => e.evidence_level === 'E1' || (e.description && e.description.toLowerCase().includes('policy_only'))) && !allGuardFlags.includes('POLICY_WITHOUT_OPERATING_PROOF')) {
-    allGuardFlags.push('POLICY_WITHOUT_OPERATING_PROOF');
-  }
-  if (hasAssessmentContradiction) {
-    if (!allGuardFlags.includes('MATERIAL_CONTRADICTION')) {
-      allGuardFlags.push('MATERIAL_CONTRADICTION');
-    }
-    isProvisional = true;
-  }
-
   const uniqueFlags = [...new Set([...allGuardFlags, ...antiGamingFlags.map((f: any) => f.rule_code)])];
   const allReviewed = evidenceItems.filter((e) =>
     (e.status === 'REVIEWED' || e.status === 'CORROBORATED') &&
@@ -734,7 +739,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     contradictions: crossDomainFindings.filter((f) => f.type === 'contradiction' || f.severity === 'CONTRADICTION'),
     overallEvidenceConfidence,
     flags: uniqueFlags,
-    isProvisional: isProvisional || heldMetrics.length > 0,
+    isProvisional: isProvisionalAssessment,
     heldMetrics,
     evidenceCutoffAt: new Date().toISOString(),
   };

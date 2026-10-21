@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-26EA3567",
+    "id": "ECRI-REP-E9370552",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:06:00.672Z",
+    "generatedAt": "2026-10-21T07:17:21.258Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-26ea3567",
+    "scoreRunId": "SR-e9370552",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "6d346e82-d590-4d4d-9f5c-48051cc74094",
+    "id": "a3df8cfe-6c24-4ae8-9445-fab6affa2907",
     "name": "Mahanadi Skills and Technology University",
     "state": 15.5,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "26ea3567-ad4b-4615-8892-de3816d73a7e",
+    "id": "e9370552-3500-4546-bc16-4d0b81d9a53b",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (3 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 3,
     "requiredMaturity": 3.4,
     "transformationDistance": 0.4,
-    "domainScore": 37.26,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:06:00.672Z"
+    "publishedDate": "2026-10-21T07:17:21.258Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3043,8 +3044,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-20",
-    "guardedScore": 37.26,
-    "defaultScore": 37.26,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",

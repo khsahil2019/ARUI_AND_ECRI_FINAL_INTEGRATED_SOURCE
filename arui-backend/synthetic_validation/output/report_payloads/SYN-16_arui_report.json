@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-15431E6A",
+    "id": "IAR-REP-23B1A9EE",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.927Z",
+    "generatedAt": "2026-10-21T07:17:20.178Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-15431e6a",
+    "scoreRunId": "SR-23b1a9ee",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "61e93b04-f918-4efc-9be0-e29cac771e65",
+    "id": "81021477-049b-4d40-9f8c-e7f4b3323708",
     "name": "Odisha Frontier Technical College",
     "state": 1.9,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "15431e6a-8e70-4da0-81ba-77639514b474",
+    "id": "23b1a9ee-dec9-4660-8435-2c5408210925",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Odisha Frontier Technical College has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 37.44,
     "overallIndex": 37.44,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:59.927Z"
+    "publishedDate": "2026-10-21T07:17:20.178Z"
   },
   "priorities": {
     "observedFindings": [

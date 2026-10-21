@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-85BD2992",
+    "id": "ECRI-REP-CBD7FABD",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:06:00.001Z",
+    "generatedAt": "2026-10-21T07:17:20.259Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-85bd2992",
+    "scoreRunId": "SR-cbd7fabd",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "61e93b04-f918-4efc-9be0-e29cac771e65",
+    "id": "81021477-049b-4d40-9f8c-e7f4b3323708",
     "name": "Odisha Frontier Technical College",
     "state": 1.9,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "85bd2992-b459-4f25-88aa-ce7b93355274",
+    "id": "cbd7fabd-2d1f-40f5-a08f-989301ecffcc",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Executive Diagnostic Report",
     "narrative": "Odisha Frontier Technical College has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 32.81,
     "overallIndex": 32.81,
     "isPartial": false,
     "isProvisional": false,
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:06:00.000Z"
+    "publishedDate": "2026-10-21T07:17:20.259Z"
   },
   "priorities": {
     "observedFindings": [

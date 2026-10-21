@@ -1,6 +1,6 @@
 {
   "suite": "IAR/ECRI Synthetic Validation Suite v1 (Source Audit Corrections)",
-  "generatedAt": "2026-10-21T06:06:00.676Z",
+  "generatedAt": "2026-10-21T07:17:21.261Z",
   "assessmentCount": 40,
   "checks": [
     {
@@ -58,10 +58,16 @@
       "detail": "No unrelated metrics held"
     },
     {
-      "test": "Held metrics excluded from score calculation",
+      "test": "Held metrics present in appendix and marked applicable=false",
       "status": "PASS",
       "classification": "METHODOLOGY_GATE",
-      "detail": "Held metrics excluded from applicable domain score"
+      "detail": "All expected held metrics present in appendix and explicitly marked applicable=false"
+    },
+    {
+      "test": "Held metrics excluded from score calculation and denominator",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "Held metrics excluded from applicable domain score and scoring denominator"
     },
     {
       "test": "Clean scenarios have zero held metrics",
@@ -92,6 +98,12 @@
       "status": "PASS",
       "classification": "REPORT_TRACEABILITY_GATE",
       "detail": "40/40 report payloads verified against authoritative score run"
+    },
+    {
+      "test": "Provisional assessments strictly withhold overall score",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "All provisional assessments strictly withhold overall score across all payload sections"
     },
     {
       "test": "Report payloads generated and marked synthetic",

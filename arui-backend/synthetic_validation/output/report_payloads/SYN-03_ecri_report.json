@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-63C3C8F7",
+    "id": "ECRI-REP-DCC88935",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:57.765Z",
+    "generatedAt": "2026-10-21T07:17:17.729Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-63c3c8f7",
+    "scoreRunId": "SR-dcc88935",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "16ea5175-a3ca-42c1-a9d4-12817169e4af",
+    "id": "3103acae-fb0c-43ac-95aa-43e6be410442",
     "name": "Sarayu Technical University",
     "state": 18,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "63c3c8f7-97b6-4ab7-ba3f-946c697d81ba",
+    "id": "dcc88935-3890-48c4-a425-5fd2e571ba30",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (2 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 3.6,
     "requiredMaturity": 3.4,
     "transformationDistance": -0.2,
-    "domainScore": 41.2,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:05:57.764Z"
+    "publishedDate": "2026-10-21T07:17:17.729Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3043,8 +3044,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-03",
-    "guardedScore": 41.2,
-    "defaultScore": 41.2,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "CORROBORATION_MISSING",
       "NO_USABLE_EVIDENCE",

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-3918BA7F",
+    "id": "IAR-REP-2B231043",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:06:00.595Z",
+    "generatedAt": "2026-10-21T07:17:21.134Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-3918ba7f",
+    "scoreRunId": "SR-2b231043",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "6d346e82-d590-4d4d-9f5c-48051cc74094",
+    "id": "a3df8cfe-6c24-4ae8-9445-fab6affa2907",
     "name": "Mahanadi Skills and Technology University",
     "state": 15.5,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "3918ba7f-d29d-491d-bddc-b426ea2051b8",
+    "id": "2b231043-ebff-4fbd-aa90-9cd514aaf2af",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (3 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 3,
     "requiredMaturity": 3.4,
     "transformationDistance": 0.4,
-    "domainScore": 41.07,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:06:00.595Z"
+    "publishedDate": "2026-10-21T07:17:21.134Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3241,8 +3242,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-20",
-    "guardedScore": 41.07,
-    "defaultScore": 41.07,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",

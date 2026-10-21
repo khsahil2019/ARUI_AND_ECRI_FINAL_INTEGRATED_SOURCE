@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-FB8C0BD1",
+    "id": "IAR-REP-36AEAAE9",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 5,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:06:00.282Z",
+    "generatedAt": "2026-10-21T07:17:20.699Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-fb8c0bd1",
+    "scoreRunId": "SR-36aeaae9",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (5 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "327d6820-e5cb-4728-90f6-6eb6c81d51db",
+    "id": "20138622-bb00-433d-aed7-5cef6dbb12cf",
     "name": "Desert Gate Business School",
     "state": 3.4,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "fb8c0bd1-5370-4e22-8ac7-d0506016aa43",
+    "id": "36aeaae9-c9fe-4bad-bc36-ec952bdc1a47",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (5 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 2.9,
     "requiredMaturity": 3.2,
     "transformationDistance": 0.3,
-    "domainScore": 39.99,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -656,7 +657,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:06:00.282Z"
+    "publishedDate": "2026-10-21T07:17:20.698Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3281,8 +3282,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-18",
-    "guardedScore": 39.99,
-    "defaultScore": 39.99,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "OUTCOME_EVIDENCE_MISSING",

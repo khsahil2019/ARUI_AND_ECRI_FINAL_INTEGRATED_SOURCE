@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-5916764F",
+    "id": "IAR-REP-CDD80186",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.272Z",
+    "generatedAt": "2026-10-21T07:17:19.139Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-5916764f",
+    "scoreRunId": "SR-cdd80186",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "39141d6f-2166-43ad-9ae7-fa68651da54d",
+    "id": "54ac9359-4c5e-41e8-8561-181ca679823c",
     "name": "Vidarbha Applied Learning College",
     "state": 2.3,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "5916764f-2374-429b-b15c-6eba18126da1",
+    "id": "cdd80186-4d91-4eba-97c6-86890935ff34",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (2 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 2.9,
     "requiredMaturity": 3.2,
     "transformationDistance": 0.3,
-    "domainScore": 41.13,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -648,7 +649,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:05:59.272Z"
+    "publishedDate": "2026-10-21T07:17:19.139Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3277,8 +3278,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-12",
-    "guardedScore": 41.13,
-    "defaultScore": 41.13,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "OUTCOME_EVIDENCE_MISSING",

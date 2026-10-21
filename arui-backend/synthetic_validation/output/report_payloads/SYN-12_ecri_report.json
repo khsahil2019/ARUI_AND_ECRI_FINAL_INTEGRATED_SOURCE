@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-8750B72E",
+    "id": "ECRI-REP-D2C734AA",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.350Z",
+    "generatedAt": "2026-10-21T07:17:19.217Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-8750b72e",
+    "scoreRunId": "SR-d2c734aa",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "39141d6f-2166-43ad-9ae7-fa68651da54d",
+    "id": "54ac9359-4c5e-41e8-8561-181ca679823c",
     "name": "Vidarbha Applied Learning College",
     "state": 2.3,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "8750b72e-401f-41f7-b1b4-50c35ca63aca",
+    "id": "d2c734aa-1b5e-422b-bd31-621f8e491967",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (2 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 2.8,
     "requiredMaturity": 3.4,
     "transformationDistance": 0.6,
-    "domainScore": 37.38,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:05:59.349Z"
+    "publishedDate": "2026-10-21T07:17:19.216Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3043,8 +3044,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-12",
-    "guardedScore": 37.38,
-    "defaultScore": 37.38,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",

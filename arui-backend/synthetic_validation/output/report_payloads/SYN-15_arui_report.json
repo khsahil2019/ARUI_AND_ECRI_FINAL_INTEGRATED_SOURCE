@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-ABB4790C",
+    "id": "IAR-REP-E0677CF4",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:59.777Z",
+    "generatedAt": "2026-10-21T07:17:19.981Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-abb4790c",
+    "scoreRunId": "SR-e0677cf4",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "8e1006c3-687a-441d-b1d3-624e4aa47c7e",
+    "id": "69f2db57-9641-408f-98c0-144d2609ba44",
     "name": "Nagpur Central Engineering University",
     "state": 31,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "abb4790c-4358-4778-95dc-5c4ec3e74829",
+    "id": "e0677cf4-ea0b-48fb-800c-0a3a295a2d65",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional IAR Assessment — Executive Diagnostic Report",
     "narrative": "Nagpur Central Engineering University has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.",
+    "overallScore": 47.19,
     "overallIndex": 47.19,
     "isPartial": false,
     "isProvisional": false,
@@ -623,7 +624,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-21T06:05:59.777Z"
+    "publishedDate": "2026-10-21T07:17:19.980Z"
   },
   "priorities": {
     "observedFindings": [

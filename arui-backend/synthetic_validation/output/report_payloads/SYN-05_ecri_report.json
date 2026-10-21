@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-6A7AE795",
+    "id": "ECRI-REP-2C4DC447",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-21T06:05:58.184Z",
+    "generatedAt": "2026-10-21T07:17:18.050Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-6a7ae795",
+    "scoreRunId": "SR-2c4dc447",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "805d56f1-edbf-44b9-ad32-e483e48f0f54",
+    "id": "0978e172-7147-4b69-b5bf-4ea7b2d06e54",
     "name": "Shakti School of Business",
     "state": 5.6,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "6a7ae795-ac03-4741-b4cf-e33f73646ab9",
+    "id": "2c4dc447-59b3-475a-a04b-6071cf9c3dd3",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -194,6 +194,7 @@
   "executiveSummary": {
     "headline": "Institutional ECRI Assessment — Provisional Diagnostic Report (Held Under Review)",
     "narrative": "This assessment has been flagged with an unresolved material contradiction (3 metrics held). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory claims are formally reconciled.",
+    "overallScore": null,
     "overallIndex": null,
     "isPartial": false,
     "isProvisional": true,
@@ -206,7 +207,7 @@
     "currentMaturity": 4.1,
     "requiredMaturity": 3.4,
     "transformationDistance": -0.7,
-    "domainScore": 28.37,
+    "domainScore": null,
     "isPartial": false,
     "evidenceConfidence": "unverified"
   },
@@ -616,7 +617,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-21T06:05:58.183Z"
+    "publishedDate": "2026-10-21T07:17:18.050Z"
   },
   "priorities": {
     "observedFindings": [
@@ -3042,8 +3043,8 @@
   "syntheticValidation": {
     "isSynthetic": true,
     "scenarioCode": "SYN-05",
-    "guardedScore": 28.37,
-    "defaultScore": 28.37,
+    "guardedScore": null,
+    "defaultScore": null,
     "guardedFlags": [
       "NO_USABLE_EVIDENCE",
       "CORROBORATION_MISSING",
