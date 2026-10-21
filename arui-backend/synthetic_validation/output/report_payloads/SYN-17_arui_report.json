@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-6ADC75CB",
+    "id": "IAR-REP-BEF96B75",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 6,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:08.239Z",
+    "generatedAt": "2026-10-21T06:06:00.129Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-6adc75cb",
+    "scoreRunId": "SR-bef96b75",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (6 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "68582712-8973-4f1a-81ac-d48409c601ae",
+    "id": "00517a05-23b9-4cdd-8336-da1c0930690b",
     "name": "North Star Institute of Technology",
     "state": 9,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "6adc75cb-8cc1-4c22-83c1-bbd4a4454914",
+    "id": "bef96b75-c28d-4aa6-92ff-f32a119730b4",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -648,7 +648,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:08.239Z"
+    "publishedDate": "2026-10-21T06:06:00.129Z"
   },
   "priorities": {
     "observedFindings": [

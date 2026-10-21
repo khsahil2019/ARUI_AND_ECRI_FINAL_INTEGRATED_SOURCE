@@ -4,16 +4,16 @@
     "product_code": "ecri",
     "institution_id": null,
     "logo_url": null,
-    "header_text": "Employability & Career Readiness Index — Institutional Assessment Framework",
-    "footer_text": "Confidential & Proprietary © ECRI Global Higher Education Benchmark",
+    "header_text": "Employability & Career Readiness Index — Accredited Benchmark",
+    "footer_text": "Confidential © 2026 ECRI Global Advisory Board",
     "contact_email": "evaluations@ecri.org",
     "contact_phone": "+1 (800) 555-ECRI",
     "contact_whatsapp": null,
     "created_at": "2026-10-20T12:56:29.694Z",
-    "updated_at": "2026-10-20T12:56:29.694Z"
+    "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-C3F3AAC0",
+    "id": "ECRI-REP-63C3C8F7",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:05.325Z",
+    "generatedAt": "2026-10-21T06:05:57.765Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-c3f3aac0",
+    "scoreRunId": "SR-63c3c8f7",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "ccdc0505-05e6-4a49-b052-a66b7fdf17d4",
+    "id": "16ea5175-a3ca-42c1-a9d4-12817169e4af",
     "name": "Sarayu Technical University",
     "state": 18,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "c3f3aac0-9c12-4dea-b5bc-6cfd90020e1a",
+    "id": "63c3c8f7-97b6-4ab7-ba3f-946c697d81ba",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:05.325Z"
+    "publishedDate": "2026-10-21T06:05:57.764Z"
   },
   "priorities": {
     "observedFindings": [

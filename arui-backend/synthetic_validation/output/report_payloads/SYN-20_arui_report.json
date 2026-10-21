@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-902F0C03",
+    "id": "IAR-REP-3918BA7F",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:08.812Z",
+    "generatedAt": "2026-10-21T06:06:00.595Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-902f0c03",
+    "scoreRunId": "SR-3918ba7f",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "c92e6c7f-a97f-4736-9fe0-0329c3ffb238",
+    "id": "6d346e82-d590-4d4d-9f5c-48051cc74094",
     "name": "Mahanadi Skills and Technology University",
     "state": 15.5,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "902f0c03-707c-4ecb-984e-45b4aff27bdf",
+    "id": "3918ba7f-d29d-491d-bddc-b426ea2051b8",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:08.812Z"
+    "publishedDate": "2026-10-21T06:06:00.595Z"
   },
   "priorities": {
     "observedFindings": [

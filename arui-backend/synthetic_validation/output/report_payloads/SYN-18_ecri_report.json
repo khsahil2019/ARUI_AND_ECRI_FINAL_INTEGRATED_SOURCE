@@ -4,16 +4,16 @@
     "product_code": "ecri",
     "institution_id": null,
     "logo_url": null,
-    "header_text": "Employability & Career Readiness Index — Institutional Assessment Framework",
-    "footer_text": "Confidential & Proprietary © ECRI Global Higher Education Benchmark",
+    "header_text": "Employability & Career Readiness Index — Accredited Benchmark",
+    "footer_text": "Confidential © 2026 ECRI Global Advisory Board",
     "contact_email": "evaluations@ecri.org",
     "contact_phone": "+1 (800) 555-ECRI",
     "contact_whatsapp": null,
     "created_at": "2026-10-20T12:56:29.694Z",
-    "updated_at": "2026-10-20T12:56:29.694Z"
+    "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-C6F3109F",
+    "id": "ECRI-REP-A9CE40A9",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 5,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:08.596Z",
+    "generatedAt": "2026-10-21T06:06:00.362Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-c6f3109f",
+    "scoreRunId": "SR-a9ce40a9",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (5 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "7ba82a8e-33b4-44b4-ab17-6fd3658bc938",
+    "id": "327d6820-e5cb-4728-90f6-6eb6c81d51db",
     "name": "Desert Gate Business School",
     "state": 3.4,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "c6f3109f-b293-4b58-b14d-fe9c31de4762",
+    "id": "a9ce40a9-f24a-432e-96cf-ab8843bd5801",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:08.596Z"
+    "publishedDate": "2026-10-21T06:06:00.362Z"
   },
   "priorities": {
     "observedFindings": [

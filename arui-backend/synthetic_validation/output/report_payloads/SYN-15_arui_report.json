@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-A5B63A8C",
+    "id": "IAR-REP-ABB4790C",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:07.914Z",
+    "generatedAt": "2026-10-21T06:05:59.777Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-a5b63a8c",
+    "scoreRunId": "SR-abb4790c",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "2b132138-7d02-446f-92a2-6055a5e1eb9c",
+    "id": "8e1006c3-687a-441d-b1d3-624e4aa47c7e",
     "name": "Nagpur Central Engineering University",
     "state": 31,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "a5b63a8c-8260-4765-b5f9-02da46c3845d",
+    "id": "abb4790c-4358-4778-95dc-5c4ec3e74829",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -623,7 +623,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:07.914Z"
+    "publishedDate": "2026-10-21T06:05:59.777Z"
   },
   "priorities": {
     "observedFindings": [

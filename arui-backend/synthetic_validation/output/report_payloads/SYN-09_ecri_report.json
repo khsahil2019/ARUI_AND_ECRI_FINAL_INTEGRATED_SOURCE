@@ -4,16 +4,16 @@
     "product_code": "ecri",
     "institution_id": null,
     "logo_url": null,
-    "header_text": "Employability & Career Readiness Index — Institutional Assessment Framework",
-    "footer_text": "Confidential & Proprietary © ECRI Global Higher Education Benchmark",
+    "header_text": "Employability & Career Readiness Index — Accredited Benchmark",
+    "footer_text": "Confidential © 2026 ECRI Global Advisory Board",
     "contact_email": "evaluations@ecri.org",
     "contact_phone": "+1 (800) 555-ECRI",
     "contact_whatsapp": null,
     "created_at": "2026-10-20T12:56:29.694Z",
-    "updated_at": "2026-10-20T12:56:29.694Z"
+    "updated_at": "2026-10-20T16:58:33.924Z"
   },
   "report": {
-    "id": "ECRI-REP-193340A9",
+    "id": "ECRI-REP-82CB6F6C",
     "productCode": "ecri",
     "productName": "Employability & Career Readiness Index (ECRI)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:06.888Z",
+    "generatedAt": "2026-10-21T06:05:58.899Z",
     "methodologyVersion": "ecri-v6.0",
-    "scoreRunId": "SR-193340a9",
+    "scoreRunId": "SR-82cb6f6c",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional ECRI Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "9af337c2-ad00-4c71-98e1-f93becdb85e9",
+    "id": "a87c59ce-3d24-42e5-a5e2-93b19f61f01b",
     "name": "Kosi Regional Engineering College",
     "state": 1.7,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "193340a9-6cb3-4b7c-a37d-901c059523cd",
+    "id": "82cb6f6c-1a16-4310-bdb2-8c6f4fbb75a3",
     "productCode": "ecri",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:06.888Z"
+    "publishedDate": "2026-10-21T06:05:58.899Z"
   },
   "priorities": {
     "observedFindings": [

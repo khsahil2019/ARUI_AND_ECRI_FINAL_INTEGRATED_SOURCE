@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-D75F1DEF",
+    "id": "IAR-REP-21482A53",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:07.568Z",
+    "generatedAt": "2026-10-21T06:05:59.426Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-d75f1def",
+    "scoreRunId": "SR-21482a53",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "b925583e-1d7b-44d1-baac-3d00334d1e3d",
+    "id": "51c39510-38ce-42c1-8fb6-53c94e0d2e4e",
     "name": "Awadh Institute of Technology and Business",
     "state": 12.2,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "d75f1def-005d-4bbf-b43a-537cb73e0ddb",
+    "id": "21482a53-2e6b-4fe8-974b-9cf9544db29f",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -632,7 +632,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:07.568Z"
+    "publishedDate": "2026-10-21T06:05:59.425Z"
   },
   "priorities": {
     "observedFindings": [

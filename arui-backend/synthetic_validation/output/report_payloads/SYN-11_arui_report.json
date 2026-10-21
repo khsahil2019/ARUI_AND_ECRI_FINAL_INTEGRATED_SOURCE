@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-F0803D89",
+    "id": "IAR-REP-B4534A55",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:07.240Z",
+    "generatedAt": "2026-10-21T06:05:59.128Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-f0803d89",
+    "scoreRunId": "SR-b4534a55",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "b9b093f9-b66c-47b7-ab4a-4213f15ef59f",
+    "id": "e8ed93bd-d1a2-4b6e-8943-38850690a176",
     "name": "Mahanadi Rural Technology Institute",
     "state": 1.4,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "f0803d89-1a57-43ce-b5ca-4920ab05e1b1",
+    "id": "b4534a55-eace-4ac6-aebe-7668ac2fe0c3",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:07.239Z"
+    "publishedDate": "2026-10-21T06:05:59.127Z"
   },
   "priorities": {
     "observedFindings": [

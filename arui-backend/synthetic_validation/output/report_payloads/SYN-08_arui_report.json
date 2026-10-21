@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-BD3265C9",
+    "id": "IAR-REP-547DACBB",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:06.547Z",
+    "generatedAt": "2026-10-21T06:05:58.600Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-bd3265c9",
+    "scoreRunId": "SR-547dacbb",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "c79e50b4-6302-4b87-acbe-996e97d6ba94",
+    "id": "5b064574-af14-4edb-b779-758056b71522",
     "name": "Coastal Odisha Institute of Technology",
     "state": 8.3,
     "district": "Odisha",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "bd3265c9-a6d5-4978-ac76-bc45356334e7",
+    "id": "547dacbb-e22e-4ad2-b523-b2c0284f4b54",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:06.547Z"
+    "publishedDate": "2026-10-21T06:05:58.600Z"
   },
   "priorities": {
     "observedFindings": [

@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-B357911A",
+    "id": "IAR-REP-D519E83B",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 3,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:05.595Z",
+    "generatedAt": "2026-10-21T06:05:58.103Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-b357911a",
+    "scoreRunId": "SR-d519e83b",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (3 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "2dc05f25-60d6-4c9b-8435-5d3857cb356c",
+    "id": "805d56f1-edbf-44b9-ad32-e483e48f0f54",
     "name": "Shakti School of Business",
     "state": 5.6,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "b357911a-88d3-44b7-b7c8-33ef95e63b3a",
+    "id": "d519e83b-0e39-43bb-a84f-0686c22b9e92",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -616,7 +616,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:05.595Z"
+    "publishedDate": "2026-10-21T06:05:58.102Z"
   },
   "priorities": {
     "observedFindings": [

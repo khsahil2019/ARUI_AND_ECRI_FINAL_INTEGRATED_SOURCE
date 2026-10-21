@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-397224C4",
+    "id": "IAR-REP-475AB332",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "final",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 0,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:04.819Z",
+    "generatedAt": "2026-10-21T06:05:57.311Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-397224c4",
+    "scoreRunId": "SR-475ab332",
     "templateVersion": "4.2.0",
     "statusBanner": "Final Institutional IAR Assessment Report (11-Dimension Comprehensive)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "35202559-a2dc-4a5f-8584-f1c51cb2417b",
+    "id": "2f2e9c91-2359-4850-aa4a-8e7a2aaac9bb",
     "name": "Nawabganj Institute of Engineering and Technology",
     "state": 9.5,
     "district": "Uttar Pradesh",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "397224c4-5f42-4aa6-bd4d-7a7c23b54221",
+    "id": "475ab332-c45e-467b-bd77-420fd4f6adbd",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -623,7 +623,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Evidence Corroborated",
-    "publishedDate": "2026-10-20T16:29:04.815Z"
+    "publishedDate": "2026-10-21T06:05:57.311Z"
   },
   "priorities": {
     "observedFindings": [

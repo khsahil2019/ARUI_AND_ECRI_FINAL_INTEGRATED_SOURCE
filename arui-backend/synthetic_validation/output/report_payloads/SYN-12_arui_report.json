@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-A24BA5F3",
+    "id": "IAR-REP-5916764F",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:07.417Z",
+    "generatedAt": "2026-10-21T06:05:59.272Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-a24ba5f3",
+    "scoreRunId": "SR-5916764f",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "1d8b9db2-8783-4a96-b4be-8e7430db82a3",
+    "id": "39141d6f-2166-43ad-9ae7-fa68651da54d",
     "name": "Vidarbha Applied Learning College",
     "state": 2.3,
     "district": "Maharashtra",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "a24ba5f3-930c-4139-b554-19e64e206b99",
+    "id": "5916764f-2374-429b-b15c-6eba18126da1",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -648,7 +648,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:07.417Z"
+    "publishedDate": "2026-10-21T06:05:59.272Z"
   },
   "priorities": {
     "observedFindings": [

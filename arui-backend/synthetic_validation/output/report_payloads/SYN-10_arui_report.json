@@ -13,7 +13,7 @@
     "updated_at": "2026-10-20T12:56:29.694Z"
   },
   "report": {
-    "id": "IAR-REP-7E3F294A",
+    "id": "IAR-REP-57F6AC8A",
     "productCode": "arui",
     "productName": "Institutional AI Resilience Index (IAR Index)",
     "kind": "provisional",
@@ -22,16 +22,16 @@
     "heldMetricsCount": 2,
     "assessedDomainsCount": 11,
     "totalDomainsCount": 11,
-    "generatedAt": "2026-10-20T16:29:07.028Z",
+    "generatedAt": "2026-10-21T06:05:58.969Z",
     "methodologyVersion": "v4.0",
-    "scoreRunId": "SR-7e3f294a",
+    "scoreRunId": "SR-57f6ac8a",
     "templateVersion": "4.2.0",
     "statusBanner": "Provisional Assessment Report — Withheld / Under Review (2 Metrics Held Due to Material Contradiction)",
     "confidentiality": "Confidential to institutional leadership. Strictly developmental diagnostic benchmark. Non-ranking / uncertified.",
     "audience": "Vice-Chancellor, Provost, Registrar, Deans, IQAC Leadership, Academic Council, Corporate Advisory Board"
   },
   "institution": {
-    "id": "92c0c0c7-bd62-4189-8d94-8539e4239df6",
+    "id": "b042a24d-88f1-4728-beae-bfaade76a51a",
     "name": "Desert Edge Institute of Management",
     "state": 1.1,
     "district": "Rajasthan",
@@ -185,7 +185,7 @@
     "profileCompleteness": "complete"
   },
   "assessment": {
-    "id": "7e3f294a-a81d-442d-9a5a-6a6c6c4c6ba4",
+    "id": "57f6ac8a-4f6c-4830-a0bc-c90b1a8d15df",
     "productCode": "arui",
     "cycle": "2026 Baseline",
     "scope": "Comprehensive 11-Dimension Scope",
@@ -632,7 +632,7 @@
     "dimensionHighlights": [],
     "badges": [],
     "verificationStatus": "Withheld Pending Resolution",
-    "publishedDate": "2026-10-20T16:29:07.028Z"
+    "publishedDate": "2026-10-21T06:05:58.969Z"
   },
   "priorities": {
     "observedFindings": [
