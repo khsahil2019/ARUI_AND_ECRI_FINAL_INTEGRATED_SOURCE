@@ -4,23 +4,24 @@ RAW TEST OUTPUT 1: NODE TEST RUNNER (npm run test:scoring-regression)
 > arui-backend@1.0.0 test:scoring-regression
 > tsx --test src/tests/unanswered_and_stale_scoring.test.ts
 
-◇ injected env (5) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (5) from .env // tip: ⌘ override existing { override: true }
 ▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment
-  ✔ 1. Genuinely unanswered questions produce unscored/not assessed metric states (345.199833ms)
-  ✔ 2. Missing domain coverage withholds overall score under approved rules (45.449417ms)
-  ✔ 3. Stale evidence treatment caps defensible maturity and reduces actual score (51.142333ms)
-  ✔ 4. Assessment that is both partial and provisional is classified as provisional with score withheld everywhere (31.460292ms)
-  ✔ 5. Unvalidated outcome denominators trigger provisional status and withhold overall score (39.00975ms)
-  ✔ 6. Badges are strictly prohibited on provisional/partial assessments and awarded only on final release (47.684625ms)
-▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment (651.204959ms)
-ℹ tests 6
+  ✔ 1. Genuinely unanswered questions produce unscored/not assessed metric states (473.939375ms)
+  ✔ 2. Missing domain coverage withholds overall score under approved rules (72.736917ms)
+  ✔ 3. Stale evidence treatment caps defensible maturity and reduces actual score (89.749417ms)
+  ✔ 4. Assessment that is both partial and provisional is classified as provisional with score withheld everywhere (47.398083ms)
+  ✔ 5. Unvalidated outcome denominators trigger provisional status and withhold overall score (30.244666ms)
+  ✔ 6. Badges are strictly prohibited on provisional/partial assessments and awarded only on final release (85.643708ms)
+  ✔ 7. Complete, non-provisional assessment with null overall score fails closed to preliminary and is never labelled final (153.341208ms)
+▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment (1279.669167ms)
+ℹ tests 7
 ℹ suites 1
-ℹ pass 6
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 30874.059959
+ℹ duration_ms 31636.987917
 
 ================================================================================
 RAW TEST OUTPUT 2: SYNTHETIC GATE ASSERTIONS (python3 analyze_run_summary.py)

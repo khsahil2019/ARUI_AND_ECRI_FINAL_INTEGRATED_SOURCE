@@ -79,10 +79,11 @@ def setup_mira_directory():
     # 5. Write Dossier and Raw Test Logs
     dossier_text = """# ARUI & ECRI Client Sign-Off & Evidence Dossier
 
-**Commit Hash (Tested & Pushed):** `f3741c5d09fbba999f35af28e0c84c11ca76f4bf`  
+**Commit Hash (Tested & Verified):** `d00311741203f90a7c07da68e8af1c8da66ca9f5`  
 **Branch:** `main`  
 **Remote:** `https://github.com/khsahil2019/ARUI_AND_ECRI_FINAL_INTEGRATED_SOURCE`  
 **Release Gate Status:** `100% PASSED (20/20 Gates)`  
+**Regression Test Status:** `100% PASSED (7/7 Suites)`  
 **Secret Leakage Check:** `0 .env files, 0 credentials, 0 private keys (VERIFIED)`  
 
 ---
@@ -113,8 +114,8 @@ mira/
 │   └── partial_and_provisional_assessment_report.json (Both Partial and Provisional)
 └── 05_EXACT_CHANGED_SOURCE_CODE/
     ├── engine.ts                          (Core Scoring Engine with score withholding)
-    ├── payload.ts                         (Authoritative Report & Badge Gating)
-    ├── unanswered_and_stale_scoring.test.ts (6-Suite Regression Test)
+    ├── payload.ts                         (Authoritative Report, Fail-Closed & Badge Gating)
+    ├── unanswered_and_stale_scoring.test.ts (7-Suite Regression Test)
     ├── analyze_run_summary.py             (20 Gate Release Assertion Engine)
     └── package.json                       (Scripts and dependencies configuration)
 ```
@@ -129,13 +130,15 @@ mira/
    - Elimination of arbitrary fallback holds; exact contradictory metric IDs are isolated.
    - Stale evidence (>24 months) caps defensible maturity at Level 3.
 
-2. **Report Payload (`payload.ts`)**:
-   - Authoritative status precedence: If provisional, report kind is strictly `"provisional"`.
-   - Badges are strictly prohibited (`badges: []`) on all provisional or partial reports.
-   - Status banners and audit appendix clearly communicate withheld status (`applicable: false`, `isHeld: true`).
+2. **Report Payload & Status Precedence (`payload.ts`)**:
+   - **Precedence Hierarchy**: `provisional` takes absolute precedence over `preliminary`.
+   - **Preliminary Scenarios**: `preliminary` applies to partial assessments that are not provisional.
+   - **Strict Final Release Gate**: `final` is permitted ONLY when the assessment is complete (`isPartial = false`), non-provisional (`isProvisional = false`), AND has a valid non-null authoritative overall score.
+   - **Fail-Closed Guarantee**: Any complete, non-provisional assessment with `overallScore === null` is never labelled final; it fails closed to `preliminary` with preliminary status banners, withheld score fields, and zero badges (`[]`).
+   - Badges are strictly prohibited (`badges: []`) on all provisional, partial, or uncalculated assessments.
 
 3. **Regression Tests (`unanswered_and_stale_scoring.test.ts`)**:
-   - 6 automated regression tests verifying unanswered questions, coverage gates, stale evidence caps, provisional score withholding everywhere, denominator guards, and badge restrictions.
+   - 7 automated regression tests verifying unanswered questions, coverage gates, stale evidence caps, dual partial/provisional handling, denominator guards, badge restrictions, and complete non-provisional fail-closed status.
 
 4. **CI Release Gates (`analyze_run_summary.py`)**:
    - 20 release validation gates evaluating 40 synthetic runs (20 ARUI + 20 ECRI) passing 100%.
@@ -171,14 +174,15 @@ mira/
 
 ## 3. Representative Payloads Comparison
 
-| Field / Attribute | 1. Final Assessment | 2. Preliminary Assessment | 3. Provisional Assessment | 4. Partial & Provisional |
-| :--- | :--- | :--- | :--- | :--- |
-| **`report.kind`** | `"final"` | `"preliminary"` | `"provisional"` | `"provisional"` |
-| **`report.isProvisional`** | `false` | `false` | `true` | `true` |
-| **`report.isPartial`** | `false` | `true` | `false` | `true` |
-| **`overallScore`** | `49.9` (numeric) | `null` (withheld) | `null` (withheld) | `null` (withheld) |
-| **`publicProfile.verificationStatus`** | `"Evidence Corroborated"` | `"Preliminary Self-Assessment"` | `"Withheld Pending Resolution"` | `"Withheld Pending Resolution"` |
-| **`badges`** | Awarded (e.g. 1 Gold) | `[]` (empty) | `[]` (empty) | `[]` (empty) |
+| Field / Attribute | 1. Final Assessment | 2. Preliminary Assessment | 3. Provisional Assessment | 4. Partial & Provisional | 5. Complete with Null Score |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`report.kind`** | `"final"` | `"preliminary"` | `"provisional"` | `"provisional"` | `"preliminary"` (fail closed) |
+| **`report.isProvisional`** | `false` | `false` | `true` | `true` | `false` |
+| **`report.isPartial`** | `false` | `true` | `false` | `true` | `false` |
+| **`statusBanner`** | Final Comprehensive | Preliminary (x of 11) | Provisional (Held) | Provisional (Held) | Preliminary (Score Withheld) |
+| **`overallScore`** | `49.9` (numeric) | `null` (withheld) | `null` (withheld) | `null` (withheld) | `null` (withheld) |
+| **`verificationStatus`** | `"Evidence Corroborated"` | `"Preliminary Self-Assessment"` | `"Withheld Pending Resolution"` | `"Withheld Pending Resolution"` | `"Preliminary Self-Assessment"` |
+| **`badges`** | Awarded (e.g. 1 Gold) | `[]` (empty) | `[]` (empty) | `[]` (empty) | `[]` (empty) |
 """
 
     (MIRA_DIR / "01_SIGN_OFF_AND_AUDIT_REPORT" / "EVIDENCE_SIGN_OFF_DOSSIER.md").write_text(dossier_text, encoding="utf-8")
@@ -190,23 +194,24 @@ RAW TEST OUTPUT 1: NODE TEST RUNNER (npm run test:scoring-regression)
 > arui-backend@1.0.0 test:scoring-regression
 > tsx --test src/tests/unanswered_and_stale_scoring.test.ts
 
-◇ injected env (5) from .env // tip: ⌘ suppress logs { quiet: true }
+◇ injected env (5) from .env // tip: ⌘ override existing { override: true }
 ▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment
-  ✔ 1. Genuinely unanswered questions produce unscored/not assessed metric states (345.199833ms)
-  ✔ 2. Missing domain coverage withholds overall score under approved rules (45.449417ms)
-  ✔ 3. Stale evidence treatment caps defensible maturity and reduces actual score (51.142333ms)
-  ✔ 4. Assessment that is both partial and provisional is classified as provisional with score withheld everywhere (31.460292ms)
-  ✔ 5. Unvalidated outcome denominators trigger provisional status and withhold overall score (39.00975ms)
-  ✔ 6. Badges are strictly prohibited on provisional/partial assessments and awarded only on final release (47.684625ms)
-▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment (651.204959ms)
-ℹ tests 6
+  ✔ 1. Genuinely unanswered questions produce unscored/not assessed metric states (473.939375ms)
+  ✔ 2. Missing domain coverage withholds overall score under approved rules (72.736917ms)
+  ✔ 3. Stale evidence treatment caps defensible maturity and reduces actual score (89.749417ms)
+  ✔ 4. Assessment that is both partial and provisional is classified as provisional with score withheld everywhere (47.398083ms)
+  ✔ 5. Unvalidated outcome denominators trigger provisional status and withhold overall score (30.244666ms)
+  ✔ 6. Badges are strictly prohibited on provisional/partial assessments and awarded only on final release (85.643708ms)
+  ✔ 7. Complete, non-provisional assessment with null overall score fails closed to preliminary and is never labelled final (153.341208ms)
+▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment (1279.669167ms)
+ℹ tests 7
 ℹ suites 1
-ℹ pass 6
+ℹ pass 7
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 30874.059959
+ℹ duration_ms 31636.987917
 
 ================================================================================
 RAW TEST OUTPUT 2: SYNTHETIC GATE ASSERTIONS (python3 analyze_run_summary.py)

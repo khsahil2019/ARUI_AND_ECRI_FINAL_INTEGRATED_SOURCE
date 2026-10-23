@@ -421,5 +421,74 @@ describe('Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatmen
     assert.strictEqual(payloadProvisional.badges.length, 0, 'Provisional assessment must NOT be awarded any badges');
     assert.strictEqual(payloadProvisional.publicProfile.badges.length, 0, 'publicProfile.badges must be empty on provisional assessment');
   });
+
+  it('7. Complete, non-provisional assessment with null overall score fails closed to preliminary and is never labelled final', async () => {
+    const aruiVerRes = await query(`SELECT id FROM methodology_versions WHERE product_code = 'arui' AND is_active = true LIMIT 1`);
+    assert.ok(aruiVerRes.rows.length > 0, 'Active ARUI methodology version must exist');
+    const versionId = aruiVerRes.rows[0].id;
+    const slug = `test-task6-failclosed-${crypto.randomBytes(4).toString('hex')}`;
+
+    const instRes = await query(
+      `INSERT INTO institutions (name, slug, country, state, district)
+       VALUES ('Fail-Closed Complete University', $1, 'India', 'Uttar Pradesh', 'Lucknow')
+       RETURNING id`,
+      [slug]
+    );
+    const instId = instRes.rows[0].id;
+
+    // Assessment with all 11 domains in scope (complete scope)
+    const all11Domains = Array.from({ length: 11 }, (_, i) => `D${String(i + 1).padStart(2, '0')}`);
+    const assessRes = await query(
+      `INSERT INTO assessments (product_code, institution_id, methodology_version_id, title, status, stage, scope_domains_json)
+       VALUES ('arui', $1, $2, 'Complete Scope Assessment Without Overall Score', 'ASSESSOR_REVIEW', 'evaluation', $3::jsonb)
+       RETURNING id`,
+      [instId, versionId, JSON.stringify(all11Domains)]
+    );
+    const assessmentId = assessRes.rows[0].id;
+
+    // All 11 domains assessed with valid inputs -> complete coverage (isPartial = false, isProvisional = false)
+    for (let d = 1; d <= 11; d++) {
+      const dCode = `D${String(d).padStart(2, '0')}`;
+      await query(
+        `INSERT INTO metric_assessments (assessment_id, metric_full_code, domain_code, maturity, implementation, outcomes, is_na, score)
+         VALUES ($1, $2, $3, 3, 3, 3, false, NULL)`,
+        [assessmentId, `${dCode}-I01`, dCode]
+      );
+    }
+
+    const calcClean = await calculateScoreRun(assessmentId, versionId, { enforceEvidenceGuard: true });
+    assert.strictEqual(calcClean.isPartial, false, 'All 11 domains must be assessed (isPartial must be false)');
+    assert.strictEqual(calcClean.isProvisional, false, 'No contradictions or flags (isProvisional must be false)');
+    assert.ok(calcClean.overallScore !== null && calcClean.overallScore > 0, 'Clean assessment produces numeric score');
+
+    // Test the fail-closed edge case: Complete, non-provisional assessment with calculation.overallScore === null
+    const payload = await buildAssessmentReportPayload(assessmentId, {
+      calculationOverride: { overallScore: null }
+    });
+
+    // CRITICAL REQUIREMENT: Must fail closed to 'preliminary' and NEVER be labelled 'final'
+    assert.strictEqual(payload.report.kind, 'preliminary', "Report kind must fail closed to 'preliminary'");
+    assert.notStrictEqual(payload.report.kind, 'final', "Report kind must NEVER be 'final'");
+    assert.strictEqual(payload.report.isPartial, false, 'Report isPartial remains false (11 domains evaluated)');
+    assert.strictEqual(payload.report.isProvisional, false, 'Report isProvisional remains false');
+
+    // Status banner must reflect preliminary withheld status and never 'Final'
+    assert.ok(payload.report.statusBanner.includes('Preliminary'), `Status banner must indicate Preliminary: ${payload.report.statusBanner}`);
+    assert.ok(!payload.report.statusBanner.startsWith('Final'), `Status banner must not claim Final: ${payload.report.statusBanner}`);
+
+    // Verification status must be preliminary self-assessment, never corroborated
+    assert.strictEqual(payload.publicProfile.verificationStatus, 'Preliminary Self-Assessment');
+    assert.notStrictEqual(payload.publicProfile.verificationStatus, 'Evidence Corroborated');
+
+    // Score fields must remain strictly null everywhere
+    assert.strictEqual(payload.executiveSummary.overallScore, null);
+    assert.strictEqual(payload.executiveSummary.overallIndex, null);
+    assert.strictEqual(payload.publicProfile.overallScore, null);
+    assert.strictEqual(payload.overall.domainScore, null);
+
+    // Badges must be strictly empty (never awarded when overall score is null)
+    assert.strictEqual(payload.badges.length, 0, 'Badges must be withheld when overall score is null');
+    assert.strictEqual(payload.publicProfile.badges.length, 0, 'Public profile badges must be withheld');
+  });
 });
 
