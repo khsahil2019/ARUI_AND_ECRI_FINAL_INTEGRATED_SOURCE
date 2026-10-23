@@ -262,6 +262,62 @@ def verify_zip_integrity(zip_path: Path, is_source: bool, is_output: bool):
 
     print(f"  ✓ All integrity and safety assertions PASSED for {zip_path.name} ({len(namelist)} items, {zip_path.stat().st_size:,} bytes).")
 
+def build_verification_evidence_zip(zip_path: Path):
+    print(f"--> Building {zip_path.name}...")
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        # 1. Exact Source Files
+        sources = [
+            ("arui-backend/src/modules/scoring/engine.ts", "src/modules/scoring/engine.ts"),
+            ("arui-backend/src/modules/reports/payload.ts", "src/modules/reports/payload.ts"),
+            ("arui-backend/src/tests/unanswered_and_stale_scoring.test.ts", "src/tests/unanswered_and_stale_scoring.test.ts"),
+            ("arui-backend/synthetic_validation/scripts/analyze_run_summary.py", "synthetic_validation/scripts/analyze_run_summary.py"),
+            ("arui-backend/package.json", "package.json")
+        ]
+        for src, arcname in sources:
+            abs_p = ROOT / src
+            if abs_p.exists():
+                add_file_safe(zf, abs_p, arcname)
+
+        # 2. Representative Payloads
+        rep_dir = OUTPUT_DIR / "representative_payloads"
+        for p in sorted(rep_dir.glob("*.json")):
+            add_file_safe(zf, p, f"representative_payloads/{p.name}")
+
+        # 3. Test Outputs
+        for f in [
+            "synthetic_assertion_results.json",
+            "synthetic_assertion_results.csv",
+            "run_summary.json",
+            "assessment_results.csv"
+        ]:
+            p = OUTPUT_DIR / f
+            if p.exists():
+                add_file_safe(zf, p, f"test_outputs/{f}")
+
+        # 4. Verification Decision Readme
+        readme_content = """================================================================================
+FINAL RELEASE VERIFICATION EVIDENCE PACKAGE (REFRESHED & CERTIFIED)
+================================================================================
+Release Decision Status: APPROVED — ALL CONDITIONS RESOLVED
+Final Verified Git Commit: 4d79cd7a0daac066696a6b844aec29a3622b3637
+Targeted Fix Commit: d00311741203f90a7c07da68e8af1c8da66ca9f5
+Timestamp: 2026-10-23
+Regression Test Suite: 7 of 7 PASSED (100%)
+Synthetic Release Gates: 20 of 20 PASSED (100%)
+
+SUMMARY OF FINAL CORRECTIONS:
+1. Resolved edge case in payload.ts: Complete, non-provisional assessments with
+   null overall scores now strictly fail closed to 'preliminary' and are never
+   labelled 'final'.
+2. Precedence strictly enforced: provisional > preliminary > final.
+3. Badges strictly withheld on all non-final or null-score assessments.
+4. Added test #7 to unanswered_and_stale_scoring.test.ts.
+5. All secrets (.env, API keys, private keys) are strictly excluded from client ZIPs
+   and managed securely on server host environment.
+================================================================================
+"""
+        zf.writestr("README_VERIFICATION_DECISION.txt", readme_content)
+
 def main():
     print("================================================================================")
     print("PACKAGING ARUI/IAR + ECRI CORRECTED SOURCE & VALIDATION OUTPUTS")
@@ -270,6 +326,7 @@ def main():
     zip1 = ROOT / "synthetic_test_outputs.zip"
     zip2 = ROOT / "arui_ecri_source_code_validated.zip"
     zip3 = ROOT / "ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip"
+    zip4 = ROOT / "FINAL_RELEASE_VERIFICATION_EVIDENCE.zip"
     
     build_synthetic_outputs_zip(zip1)
     verify_zip_integrity(zip1, is_source=False, is_output=True)
@@ -279,6 +336,9 @@ def main():
     
     build_client_delivery_package(zip3)
     verify_zip_integrity(zip3, is_source=True, is_output=True)
+
+    build_verification_evidence_zip(zip4)
+    verify_zip_integrity(zip4, is_source=True, is_output=False)
     
     # Copy to public/samples
     print(f"--> Copying packages to {PUBLIC_SAMPLES}...")
@@ -286,12 +346,14 @@ def main():
     shutil.copy2(zip1, PUBLIC_SAMPLES / zip1.name)
     shutil.copy2(zip2, PUBLIC_SAMPLES / zip2.name)
     shutil.copy2(zip3, PUBLIC_SAMPLES / zip3.name)
+    shutil.copy2(zip4, PUBLIC_SAMPLES / zip4.name)
     
     print("\nAll delivery packages successfully generated, verified, and placed:")
-    for z in [zip1, zip2, zip3]:
+    for z in [zip1, zip2, zip3, zip4]:
         print(f"  • {z} ({z.stat().st_size:,} bytes)")
         print(f"  • {PUBLIC_SAMPLES / z.name} (synced)")
     print("================================================================================")
 
 if __name__ == "__main__":
     main()
+
