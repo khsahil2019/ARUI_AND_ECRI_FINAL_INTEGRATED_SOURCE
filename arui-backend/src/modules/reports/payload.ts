@@ -1,7 +1,10 @@
 import { query } from '../../db/index.js';
 import { calculateScoreRun } from '../scoring/engine.js';
 
-export async function buildAssessmentReportPayload(assessmentId: string): Promise<any> {
+export async function buildAssessmentReportPayload(
+  assessmentId: string,
+  options: { previewOnly?: boolean; calculationOverride?: any } = {}
+): Promise<any> {
   const aRes = await query(
     `SELECT a.*, i.name as institution_name, i.state as institution_state, i.district as institution_district, 
             m.version as methodology_version, m.product_code as mv_product_code, p.name as product_name, p.tagline as product_tagline
@@ -47,7 +50,8 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   const pValues = profRes.rows[0]?.values_json || {};
 
   // 3. Calculate Server-Side Scoring & Diagnostics
-  const calculation = await calculateScoreRun(assessmentId, assessment.methodology_version_id, { enforceEvidenceGuard: true });
+  const rawCalculation = await calculateScoreRun(assessmentId, assessment.methodology_version_id, { enforceEvidenceGuard: true });
+  const calculation = options.calculationOverride ? { ...rawCalculation, ...options.calculationOverride } : rawCalculation;
 
   // 4. Fetch Metrics, Capabilities & Evidence Links for Metric Traceability pinned to methodology version
   const metricsRes = await query(
@@ -281,11 +285,14 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     (calculation.flags || []).includes('AG-DENOMINATOR')
   );
 
+  const hasValidOverallScore = calculation.overallScore !== null && calculation.overallScore !== undefined;
+
   // 8. Evaluate Badges from Generic Badge Engine
   // Policy Decision: Badges represent verified benchmark achievements and can NEVER be awarded
-  // on provisional or partial assessments. Badges are strictly awarded only on final, complete assessments.
+  // on provisional or partial assessments, or assessments without an authoritative overall score.
+  // Badges are strictly awarded only on final, complete assessments with valid overall scores.
   const earnedBadges: any[] = [];
-  if (!isProvisional && !isPartial && calculation.overallScore !== null) {
+  if (!isProvisional && !isPartial && hasValidOverallScore) {
     const badgeRes = await query(`SELECT * FROM badge_definitions WHERE product_code = $1 AND is_active = true`, [productCode]);
     const overallScoreVal = calculation.overallScore || 0;
 
@@ -393,13 +400,14 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   }
 
   // Report status hierarchy:
-  // 1. If provisional: reportKind is 'provisional' (even if also partial)
-  // 2. Else if partial: reportKind is 'preliminary'
-  // 3. Otherwise: reportKind is 'final'
+  // 1. provisional takes absolute precedence over preliminary (even if also partial)
+  // 2. preliminary applies to partial assessments that are not provisional
+  // 3. final is permitted ONLY when the assessment is complete, non-provisional, and has a valid non-null authoritative overall score
+  // 4. A complete, non-provisional assessment with a null overall score is NEVER labelled final; it must fail closed to preliminary
   let reportKind: 'provisional' | 'preliminary' | 'final';
   if (isProvisional) {
     reportKind = 'provisional';
-  } else if (isPartial) {
+  } else if (isPartial || !hasValidOverallScore) {
     reportKind = 'preliminary';
   } else {
     reportKind = 'final';
@@ -408,14 +416,14 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
   let verificationStatus: string;
   if (isProvisional) {
     verificationStatus = 'Withheld Pending Resolution';
-  } else if (isPartial) {
+  } else if (isPartial || !hasValidOverallScore) {
     verificationStatus = 'Preliminary Self-Assessment';
   } else {
     verificationStatus = (computedConfidence === 'corroborated' ? 'Evidence Corroborated' : 'Preliminary Self-Assessment');
   }
 
-  // Institution-wide overall score is strictly withheld (null) for ALL provisional and partial assessments
-  const authoritativeOverallScore = (isProvisional || isPartial) ? null : calculation.overallScore;
+  // Institution-wide overall score is strictly withheld (null) for ALL provisional, partial, or non-final assessments
+  const authoritativeOverallScore = (isProvisional || isPartial || !hasValidOverallScore) ? null : calculation.overallScore;
 
   // 10. Public Profile Slice
   const publicProfile = {
@@ -462,6 +470,8 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
     }
   } else if (isPartial) {
     statusBanner = `Preliminary Assessment Report (${assessedCount} of 11 Dimensions Evaluated)`;
+  } else if (!hasValidOverallScore) {
+    statusBanner = `Preliminary Assessment Report — Overall Score Withheld Pending Evaluation`;
   } else {
     statusBanner = `Final Institutional ${productAcronym} Assessment Report (11-Dimension Comprehensive)`;
   }
@@ -506,12 +516,16 @@ export async function buildAssessmentReportPayload(assessmentId: string): Promis
         ? `Institutional ${productAcronym} Assessment — Provisional Diagnostic Report (Held Under Review)`
         : isPartial
           ? `Institutional ${productAcronym} Assessment — Preliminary Diagnostic Brief (${assessedCount}/11 Dimensions)`
-          : `Institutional ${productAcronym} Assessment — Executive Diagnostic Report`,
+          : !hasValidOverallScore
+            ? `Institutional ${productAcronym} Assessment — Preliminary Diagnostic Brief (Overall Score Withheld)`
+            : `Institutional ${productAcronym} Assessment — Executive Diagnostic Report`,
       narrative: isProvisional
         ? `This assessment has been flagged with an unresolved material condition (${calculation.heldMetrics?.length || 0} metrics held / review conditions flagged). Under institutional integrity rules, the overall assessment remains provisional and cannot be presented as a final institutional evaluation until all contradictory or unvalidated claims are formally reconciled.`
         : isPartial
           ? `This preliminary assessment evaluates ${assessedCount} of the 11 ${productAcronym} dimensions for ${assessment.institution_name}. An institution-wide overall score is withheld until full 11-dimension assessment coverage is achieved. Individual assessed dimensions provide baseline operational guidance.`
-          : `${assessment.institution_name} has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.`,
+          : !hasValidOverallScore
+            ? `This preliminary assessment evaluates all 11 core ${productAcronym} dimensions for ${assessment.institution_name}. An institution-wide overall score is withheld pending completion of authoritative scoring calibration. Individual assessed dimensions provide baseline operational guidance.`
+            : `${assessment.institution_name} has completed evaluation across all 11 core institutional dimensions. The evaluation combines institutional profile parameters, adaptive diagnostic probes, verifiable evidence review, and independent rubric calibration.`,
       overallScore: authoritativeOverallScore,
       overallIndex: authoritativeOverallScore,
       isPartial,
