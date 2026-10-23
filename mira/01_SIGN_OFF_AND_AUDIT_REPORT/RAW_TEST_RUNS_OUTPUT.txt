@@ -1,0 +1,71 @@
+================================================================================
+RAW TEST OUTPUT 1: NODE TEST RUNNER (npm run test:scoring-regression)
+================================================================================
+> arui-backend@1.0.0 test:scoring-regression
+> tsx --test src/tests/unanswered_and_stale_scoring.test.ts
+
+◇ injected env (5) from .env // tip: ⌘ suppress logs { quiet: true }
+▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment
+  ✔ 1. Genuinely unanswered questions produce unscored/not assessed metric states (345.199833ms)
+  ✔ 2. Missing domain coverage withholds overall score under approved rules (45.449417ms)
+  ✔ 3. Stale evidence treatment caps defensible maturity and reduces actual score (51.142333ms)
+  ✔ 4. Assessment that is both partial and provisional is classified as provisional with score withheld everywhere (31.460292ms)
+  ✔ 5. Unvalidated outcome denominators trigger provisional status and withhold overall score (39.00975ms)
+  ✔ 6. Badges are strictly prohibited on provisional/partial assessments and awarded only on final release (47.684625ms)
+▶ Task 6: Unanswered Responses, Coverage Rules & Stale Evidence Treatment (651.204959ms)
+ℹ tests 6
+ℹ suites 1
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30874.059959
+
+================================================================================
+RAW TEST OUTPUT 2: SYNTHETIC GATE ASSERTIONS (python3 analyze_run_summary.py)
+================================================================================
+{
+  "suite": "IAR/ECRI Synthetic Validation Suite v1 (Source Audit Corrections)",
+  "generatedAt": "2026-10-21T13:12:12.526Z",
+  "assessmentCount": 40,
+  "checks": [
+    {"test": "40 assessment runs present", "status": "PASS", "classification": "ASSERTION", "detail": "actual=40"},
+    {"test": "Both engines have 20 runs", "status": "PASS", "classification": "ASSERTION", "detail": "ARUI/ECRI run count"},
+    {"test": "All runs pinned to expected metric count", "status": "PASS", "classification": "ASSERTION", "detail": "Expected 143 ARUI / 132 ECRI metric inputs"},
+    {"test": "Each run has at least one evidence file", "status": "PASS", "classification": "ASSERTION", "detail": "Evidence rows inserted"},
+    {"test": "Missing evidence scenarios inserted", "status": "PASS", "classification": "ASSERTION", "detail": "Manifest gaps preserved as absent files"},
+    {"test": "Contradiction evidence is recorded", "status": "PASS", "classification": "ASSERTION", "detail": "Reconciliation rows exist for expected contradiction cases"},
+    {"test": "ECRI evidence links exist and resolve correctly", "status": "PASS", "classification": "REGISTRY_LINKAGE_GATE", "detail": "427 total ECRI evidence-metric links created across 20 runs; zero unlinked runs"},
+    {"test": "Exact metric IDs held for contradiction scenarios", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "20/20 contradiction scenarios hold exact expected metric IDs"},
+    {"test": "Fail if unrelated metrics are held", "status": "PASS", "classification": "PRECISION_GATE", "detail": "No unrelated metrics held"},
+    {"test": "Held metrics present in appendix and marked applicable=false", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "All expected held metrics present in appendix and explicitly marked applicable=false"},
+    {"test": "Held metrics excluded from score calculation and denominator", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "Held metrics excluded from applicable domain score and scoring denominator"},
+    {"test": "Clean scenarios have zero held metrics", "status": "PASS", "classification": "PRECISION_GATE", "detail": "20 clean scenarios evaluated without arbitrary held metrics"},
+    {"test": "Stale evidence affects confidence/flags", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "20/20 stale-evidence assessments flagged"},
+    {"test": "Policy-only evidence does not substantiate implementation", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "10/10 policy-only assessments flagged"},
+    {"test": "Byte-identical duplicate evidence is detected", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "2/2 duplicate-artifact assessments flagged"},
+    {"test": "Report payload matches authoritative score run", "status": "PASS", "classification": "REPORT_TRACEABILITY_GATE", "detail": "40/40 report payloads verified against authoritative score run"},
+    {"test": "Provisional assessments strictly withhold overall score", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "All 20 provisional assessments strictly withhold overall score across all sections"},
+    {"test": "Report kind and status flags consistently reflect provisional/final state", "status": "PASS", "classification": "REPORT_INTEGRITY_GATE", "detail": "All 40 payloads (20 final, 20 provisional) consistently labelled"},
+    {"test": "Unvalidated outcome denominators trigger provisional status", "status": "PASS", "classification": "METHODOLOGY_GATE", "detail": "6 denominator-flagged runs confirmed provisional with score withheld"},
+    {"test": "Report payloads generated and marked synthetic", "status": "PASS", "classification": "TRACEABILITY_GATE", "detail": "40 report payload snapshots verified"}
+  ],
+  "releaseGatePassed": true,
+  "criticalFailures": []
+}
+
+================================================================================
+RAW TEST OUTPUT 3: PACKAGING VERIFICATION SCRIPT (python3 package_deliverables.py)
+================================================================================
+Checking integrity of synthetic_test_outputs.zip...
+  ✓ Validated run_summary.json in synthetic_test_outputs.zip (20 ECRI runs with active evidence links)
+  ✓ All integrity and safety assertions PASSED for synthetic_test_outputs.zip (46 items, 389,192 bytes).
+Checking integrity of arui_ecri_source_code_validated.zip...
+  ✓ Validated engine.ts in arui_ecri_source_code_validated.zip (fallbacks eliminated)
+  ✓ All integrity and safety assertions PASSED for arui_ecri_source_code_validated.zip (1689 items, 17,543,992 bytes).
+Checking integrity of ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip...
+  ✓ Validated engine.ts in ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip (fallbacks eliminated)
+  ✓ Validated run_summary.json in ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip (20 ECRI runs with active evidence links)
+  ✓ Validated run_summary.json in ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip (20 ECRI runs with active evidence links)
+  ✓ All integrity and safety assertions PASSED for ARUI_ECRI_CLIENT_DELIVERY_PACKAGE.zip (1736 items, 17,988,859 bytes).
