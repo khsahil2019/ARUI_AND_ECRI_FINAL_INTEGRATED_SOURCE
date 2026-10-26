@@ -23,7 +23,7 @@ import type { AssessmentStatusView, Session } from "@/api/types";
 
 export type NavStatus = "complete" | "current" | "pending" | "disabled";
 
-export type EngineType = "arui" | "ecri";
+export type EngineType = "arui" | "ecri" | "iira";
 
 export interface EngineConfig {
   code: EngineType;
@@ -40,6 +40,15 @@ export function getEngineConfig(engine?: EngineType | string): EngineConfig {
       title: "Employability & Career Readiness Index",
       shortTitle: "ECRI",
       domainsLabel: "11 Dimensions · 132 Metrics",
+    };
+  }
+  const isIira = engine?.toLowerCase() === "iira";
+  if (isIira) {
+    return {
+      code: "iira",
+      title: "Industry Integration Readiness Assessment",
+      shortTitle: "IIRA",
+      domainsLabel: "11 Dimensions · 55 Metrics · 25 Evidence Packs",
     };
   }
   return {
@@ -101,6 +110,16 @@ export const ecriNav: NavItem[] = [
   { to: "/ecri/intelligence", label: "Career Intelligence", icon: Compass, stage: "results" },
 ];
 
+export const iiraNav: NavItem[] = [
+  { to: "/iira/overview", label: "Readiness Overview", icon: LayoutDashboard, exact: true },
+  { to: "/iira/profile", label: "Context Profile", icon: SlidersHorizontal, stage: "profile" },
+  { to: "/iira/assessment", label: "11 Dimensions Assessment", icon: ClipboardList, stage: "assessment" },
+  { to: "/iira/evidence", label: "Evidence Packs Vault", icon: FolderOpen, stage: "evidence" },
+  { to: "/iira/intelligence", label: "Diagnostic Intelligence", icon: Compass, stage: "results" },
+  { to: "/iira/transformation", label: "Transformation & Roadmaps", icon: Route, stage: "results" },
+  { to: "/iira/audience-reports", label: "Institutional Reports", icon: FileText, stage: "results" },
+];
+
 export const workspaceNav: NavItem[] = [
   { to: "/overview", label: "Overview", icon: LayoutDashboard, exact: true },
   { to: "/profile", label: "Institution Profile", icon: SlidersHorizontal, stage: "profile" },
@@ -122,7 +141,8 @@ export function Wordmark({
 }) {
   const config = getEngineConfig(engine);
   const isEcri = config.code === "ecri";
-  const homeTarget = isEcri ? "/ecri/overview" : "/overview";
+  const isIira = config.code === "iira";
+  const homeTarget = isEcri ? "/ecri/overview" : isIira ? "/iira/overview" : "/overview";
 
   return (
     <Link to={homeTarget as any} className={cn("group inline-flex items-center gap-3", className)}>
@@ -132,13 +152,17 @@ export function Wordmark({
           inverse
             ? isEcri
               ? "border-teal/40 bg-teal/20 text-teal"
-              : "border-sidebar-border bg-sidebar-accent text-sidebar-foreground"
+              : isIira
+                ? "border-indigo-400/40 bg-indigo-500/20 text-indigo-300"
+                : "border-sidebar-border bg-sidebar-accent text-sidebar-foreground"
             : isEcri
               ? "border-teal bg-teal text-white"
-              : "border-navy bg-navy text-primary-foreground",
+              : isIira
+                ? "border-indigo-700 bg-indigo-900 text-white"
+                : "border-navy bg-navy text-primary-foreground",
         )}
       >
-        {isEcri ? "EC" : "MI"}
+        {isEcri ? "EC" : isIira ? "II" : "MI"}
       </span>
       <span className="leading-tight">
         <span
@@ -185,12 +209,12 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const routerState = useRouterState();
   const pathname = routerState.location.pathname;
-  const rawEngine = explicitEngine || (pathname.startsWith("/ecri") ? "ecri" : "arui");
-  const engine: EngineType = rawEngine?.toLowerCase() === "ecri" ? "ecri" : "arui";
+  const rawEngine = explicitEngine || (pathname.startsWith("/ecri") ? "ecri" : pathname.startsWith("/iira") ? "iira" : "arui");
+  const engine: EngineType = rawEngine?.toLowerCase() === "ecri" ? "ecri" : rawEngine?.toLowerCase() === "iira" ? "iira" : "arui";
   const engineConfig = getEngineConfig(engine);
 
   const defaultNav =
-    engine === "ecri" ? ecriNav : pathname.startsWith("/arui") ? aruiNav : nav || workspaceNav;
+    engine === "ecri" ? ecriNav : engine === "iira" ? iiraNav : pathname.startsWith("/arui") ? aruiNav : nav || workspaceNav;
   const activeNav = nav || defaultNav;
 
   const navigate = useNavigate();
@@ -221,7 +245,7 @@ export function WorkspaceShell({
     title:
       status?.institutionName ??
       session.institution?.name ??
-      (engine === "ecri" ? "Institutional ECRI Workspace" : "Institutional MIRA Workspace"),
+      (engine === "ecri" ? "Institutional ECRI Workspace" : engine === "iira" ? "Institutional IIRA Workspace" : "Institutional MIRA Workspace"),
     subtitle: `${engineConfig.shortTitle} Cycle · 2026`,
     badge: status ? (
       <StatusBadge tone="outline" className="border-sidebar-border text-sidebar-foreground/80">
@@ -237,6 +261,7 @@ export function WorkspaceShell({
     if (typeof window !== "undefined") {
       window.localStorage.removeItem("arui.session");
       window.localStorage.removeItem("ecri.session");
+      window.localStorage.removeItem("iira.session");
       window.localStorage.removeItem("session");
       window.localStorage.removeItem("token");
       window.localStorage.removeItem("user");
@@ -244,7 +269,7 @@ export function WorkspaceShell({
     }
     await qc.cancelQueries();
     qc.clear();
-    const dest = engine === "ecri" ? "/ecri/login" : "/arui/login";
+    const dest = engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arui/login";
     window.location.href = dest;
   };
 
@@ -304,7 +329,7 @@ export function WorkspaceShell({
               <span
                 className={cn(
                   "font-bold px-2 py-0.5 rounded text-[11px]",
-                  engine === "ecri" ? "bg-teal/10 text-teal" : "bg-navy/10 text-navy",
+                  engine === "ecri" ? "bg-teal/10 text-teal" : engine === "iira" ? "bg-indigo-600/10 text-indigo-600" : "bg-navy/10 text-navy",
                 )}
               >
                 {engineConfig.shortTitle} Platform

@@ -25,7 +25,9 @@ export const queries = {
       engine ??
       (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
         ? "ecri"
-        : "arui");
+        : typeof window !== "undefined" && window.location.pathname.startsWith("/iira")
+          ? "iira"
+          : "arui");
     return queryOptions({
       queryKey: ["assessment", resolvedEngine, id, "status"],
       queryFn: () => getApi().getStatus(id),
@@ -47,7 +49,9 @@ export const queries = {
       engine ??
       (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
         ? "ecri"
-        : "arui");
+        : typeof window !== "undefined" && window.location.pathname.startsWith("/iira")
+          ? "iira"
+          : "arui");
     return queryOptions({
       queryKey: ["assessment", resolvedEngine, id, "screening"],
       queryFn: () => getApi().getScreening(id),
@@ -133,6 +137,7 @@ export function useLogin() {
         qc.setQueryData(queries.session(session.productCode).queryKey, session);
       }
       qc.setQueryData(queries.session("ecri").queryKey, session);
+      qc.setQueryData(queries.session("iira").queryKey, session);
       qc.setQueryData(queries.session("arui").queryKey, session);
     },
   });

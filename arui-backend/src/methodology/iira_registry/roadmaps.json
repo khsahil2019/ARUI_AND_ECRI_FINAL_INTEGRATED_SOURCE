@@ -1,0 +1,78 @@
+{
+  "roadmap90d": [
+    {
+      "A": "RL01",
+      "B": "Precondition",
+      "C": "Only scoreable metrics enter performance-gap ranking; unscorable metrics enter evidence/diagnostic queue.",
+      "D": "Hard gate"
+    },
+    {
+      "A": "RL02",
+      "B": "Critical risk",
+      "C": "Any critical safety/legal/IP/data/student-protection risk triggers immediate containment/escalation independent of score.",
+      "D": "Override"
+    },
+    {
+      "A": "RL03",
+      "B": "Action selection",
+      "C": "Select P1 first, then P2; limit concurrent actions to institution-approved capacity; bundle shared root causes when evidence supports it.",
+      "D": "Portfolio selection"
+    },
+    {
+      "A": "RL04",
+      "B": "90-day phase 1",
+      "C": "Days 0\u201330: baseline, metric investigation, root-cause status, owner, target, pilot charter, dependencies and risk controls.",
+      "D": "Must produce accepted baseline"
+    },
+    {
+      "A": "RL05",
+      "B": "90-day phase 2",
+      "C": "Days 31\u201360: bounded pilot for selected intervention; record coverage, exceptions, cost/resource, partner/user feedback and early outcome signals.",
+      "D": "Pilot acceptance criteria set before start"
+    },
+    {
+      "A": "RL06",
+      "B": "90-day phase 3",
+      "C": "Days 61\u201390: independent evidence sample; compare with baseline/target; decide scale/redesign/stop/defer; update score only on new verified evidence.",
+      "D": "Decision gate"
+    }
+  ],
+  "roadmap12m": [
+    {
+      "A": "RL07",
+      "B": "12-month months 1\u20133",
+      "C": "Stabilise approved process and complete pilot; resolve evidence and governance prerequisites.",
+      "D": "No expansion before gate"
+    },
+    {
+      "A": "RL08",
+      "B": "12-month months 4\u20136",
+      "C": "Expand only successful pilots; stage scope by capacity and partner readiness; review coverage and quality.",
+      "D": "Expansion gate"
+    },
+    {
+      "A": "RL09",
+      "B": "12-month months 7\u20139",
+      "C": "Measure outcome trend against baseline and target; collect partner validation; document attribution limits.",
+      "D": "Outcome gate"
+    },
+    {
+      "A": "RL10",
+      "B": "12-month months 10\u201312",
+      "C": "Institutionalise effective practice in annual plan/budget/governance or retire/redesign ineffective action; reset targets.",
+      "D": "Annual review"
+    },
+    {
+      "A": "RL11",
+      "B": "Quarterly reprioritisation",
+      "C": "Recalculate gaps, risks, urgency, feasibility and dependencies quarterly; completed actions do not automatically improve scores.",
+      "D": "Reprioritise"
+    },
+    {
+      "A": "RL12",
+      "B": "Report rendering",
+      "C": "Show only selected actions; show excluded high-priority actions with reason (dependency/capacity) and unscorable metrics separately.",
+      "D": "Transparency"
+    }
+  ]
+}

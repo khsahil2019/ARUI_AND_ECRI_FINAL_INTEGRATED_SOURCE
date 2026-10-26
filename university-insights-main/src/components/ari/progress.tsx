@@ -142,7 +142,7 @@ export function CoverageBar({
 }: {
   value: number;
   className?: string;
-  tone?: "navy" | "teal" | "blue";
+  tone?: "navy" | "teal" | "blue" | "indigo";
 }) {
   return (
     <div
@@ -158,6 +158,7 @@ export function CoverageBar({
           tone === "navy" && "bg-navy",
           tone === "teal" && "bg-teal",
           tone === "blue" && "bg-blue",
+          tone === "indigo" && "bg-indigo-600",
         )}
         style={{ width: `${Math.round(value * 100)}%` }}
       />

@@ -141,7 +141,7 @@ export function InstitutionalPortfolioPage() {
             </div>
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 lg:grid-cols-3">
             {/* 1. ECRI Instrument Card */}
             <div className="rounded-2xl border-2 border-teal/40 bg-card p-6 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
@@ -263,6 +263,59 @@ export function InstitutionalPortfolioPage() {
                   className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy/90 transition-all"
                 >
                   <span>Enter ARUI Workspace</span>
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* 3. IIRA Instrument Card */}
+            <div className="rounded-2xl border-2 border-indigo-700/40 bg-card p-6 shadow-sm flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="rounded bg-indigo-50 dark:bg-indigo-950 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                    11 Dimensions · 55 Metrics
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
+                    <CheckCircle2 className="size-3.5" /> Entitlement Active
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="text-xl font-serif font-bold text-foreground">
+                    IIRA — Industry Integration Readiness
+                  </h3>
+                  <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+                    Institutional readiness framework for enterprise engagement, industry-integrated
+                    curricula, faculty immersion, and translational research commercialisation.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 text-xs bg-muted/30 p-3.5 rounded-xl">
+                  <div>
+                    <span className="text-muted-foreground block text-[11px]">
+                      Engagement Cycle
+                    </span>
+                    <strong className="text-foreground">2026–2027 Annual</strong>
+                  </div>
+                  <div>
+                    <span className="text-muted-foreground block text-[11px]">
+                      Assessment Scope
+                    </span>
+                    <strong className="text-indigo-700 dark:text-indigo-400">Full 11 Dimensions</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
+                <span className="text-xs text-muted-foreground font-medium">
+                  Authoritative Methodology: <strong>iira-v3.0</strong>
+                </span>
+
+                <Link
+                  to="/iira/overview"
+                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-all"
+                >
+                  <span>Enter IIRA Workspace</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>

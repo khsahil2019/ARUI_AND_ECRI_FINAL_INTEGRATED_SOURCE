@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REGISTRY_DIR = path.join(__dirname, '../methodology/registry');
 const ECRI_REGISTRY_DIR = path.join(__dirname, '../methodology/ecri_registry');
+import { seedIira } from './seedIira.js';
 
 export async function seed() {
   console.log('Seeding Multi-Product Assessment Platform & Methodologies into PostgreSQL...');
@@ -906,7 +907,8 @@ export async function seed() {
     }
   }
 
-  console.log(`Database seeding completed successfully for both ARUI (Assessment: ${assessmentId}) and ECRI (Assessment: ${ecriAssessmentId}) with Benchmarking infrastructure.`);
+  await seedIira();
+  console.log(`Database seeding completed successfully for ARUI, ECRI, and IIRA with Benchmarking infrastructure.`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

@@ -22,7 +22,7 @@ export const domainNames = {
 } as const;
 
 export type DomainCode = keyof typeof domainNames;
-export type EngineType = "arui" | "ecri";
+export type EngineType = "arui" | "ecri" | "iira";
 
 export const aruiDomainNames = domainNames;
 
@@ -39,6 +39,22 @@ export const ecriDimensionNames = {
   D10: "Employment Outcome Quality",
   D11: "Career Adaptability, Lifelong Readiness & Employability Intelligence",
 } as const;
+
+export const iiraDimensionNames = {
+  D1: "Industry Intelligence & Foresight",
+  D2: "Industry Strategy & Future Engagement",
+  D3: "Industry Ecosystem & Relationship Depth",
+  D4: "Industry-Integrated Education",
+  D5: "Work-Integrated Learning & Student Exposure",
+  D6: "Faculty–Industry Integration",
+  D7: "Research, Knowledge & Technology Exchange",
+  D8: "Industry-Funded Innovation & Venture Collaboration",
+  D9: "Industry Outcomes & Strategic Value",
+  D10: "Institutional Adaptation & Continuous Renewal",
+  D11: "International & Future Industry Positioning",
+} as const;
+
+export type IiraDimensionCode = keyof typeof iiraDimensionNames;
 
 export const engineConfigs = {
   arui: {
@@ -63,18 +79,35 @@ export const engineConfigs = {
     metricCount: 132,
     badgeTone: "teal",
   },
+  iira: {
+    code: "iira",
+    name: "IIRA Benchmark",
+    shortTitle: "IIRA",
+    title: "Industry Integration Readiness Assessment",
+    subtitle: "Enterprise & Industry Partnerships, WIL and Research Commercialisation Benchmark",
+    domainsLabel: "11 Dimensions · 55 Metrics · 25 Evidence Packs",
+    scopeCount: 11,
+    metricCount: 55,
+    badgeTone: "indigo",
+  },
 } as const;
 
 export function getEngineConfig(engine: string | null | undefined) {
   const norm = engine?.toLowerCase();
-  return norm === "ecri" ? engineConfigs.ecri : engineConfigs.arui;
+  if (norm === "ecri") return engineConfigs.ecri;
+  if (norm === "iira") return engineConfigs.iira;
+  return engineConfigs.arui;
 }
 
 export function getFrameworkDomains(engine: string | null | undefined) {
-  return engine?.toLowerCase() === "ecri" ? ecriDimensionNames : aruiDomainNames;
+  const norm = engine?.toLowerCase();
+  if (norm === "ecri") return ecriDimensionNames;
+  if (norm === "iira") return iiraDimensionNames;
+  return aruiDomainNames;
 }
 
 export const domainCodes = Object.keys(domainNames) as DomainCode[];
+export const iiraDomainCodes = Object.keys(iiraDimensionNames) as IiraDimensionCode[];
 
 export const inScopeDomains: DomainCode[] = [
   "D01",

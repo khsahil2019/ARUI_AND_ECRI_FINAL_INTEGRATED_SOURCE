@@ -12,6 +12,7 @@ const badge = cva(
         teal: "border-teal/25 bg-teal-soft text-teal",
         amber: "border-amber/30 bg-amber-soft text-amber",
         rose: "border-rose/25 bg-rose-soft text-rose",
+        indigo: "border-indigo-500/25 bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300",
         outline: "border-border bg-transparent text-foreground",
         demo: "border-amber/40 bg-amber-soft text-foreground",
       },

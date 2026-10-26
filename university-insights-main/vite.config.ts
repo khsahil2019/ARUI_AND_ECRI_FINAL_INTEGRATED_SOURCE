@@ -14,12 +14,12 @@ const apiProxy = {
     if (req.url?.startsWith("/samples/")) {
       return req.url;
     }
-    // Endpoints that are always API / JSON / dynamic PDF reports should proxy to backend
     if (
       req.url === "/health" ||
       req.url?.startsWith("/health") ||
       req.url?.startsWith("/api/") ||
-      (req.url?.startsWith("/reports/") && req.url?.endsWith("/pdf"))
+      (req.url?.startsWith("/reports/") && req.url?.endsWith("/pdf")) ||
+      (req.url?.startsWith("/iira/") && (req.url?.includes("/report.pdf") || req.url?.includes("/report.json")))
     ) {
       return undefined;
     }

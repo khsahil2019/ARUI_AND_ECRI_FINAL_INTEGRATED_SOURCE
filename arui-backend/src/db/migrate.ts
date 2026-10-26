@@ -769,6 +769,102 @@ CREATE TABLE IF NOT EXISTS brand_configs (
     );
     CREATE INDEX IF NOT EXISTS idx_reassessment_cycles_assessment ON assessment_reassessment_cycles(assessment_id, cycle_number DESC);
     CREATE INDEX IF NOT EXISTS idx_transformation_actions_assessment ON transformation_actions(assessment_id, status);
+
+    -- IIRA Specialized Tables
+    CREATE TABLE IF NOT EXISTS iira_relationship_maps (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      organisation VARCHAR(255) NOT NULL,
+      organisation_type VARCHAR(100),
+      sector VARCHAR(100),
+      relationship_type VARCHAR(100),
+      status VARCHAR(50) DEFAULT 'ACTIVE',
+      depth VARCHAR(50),
+      last_active VARCHAR(50),
+      primary_value TEXT,
+      outcome TEXT,
+      evidence_id VARCHAR(100),
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS iira_future_pipelines (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      sector_technology VARCHAR(255) NOT NULL,
+      time_horizon VARCHAR(50),
+      target_organisation VARCHAR(255) NOT NULL,
+      organisation_type VARCHAR(100),
+      why_relevant TEXT,
+      desired_relationship TEXT,
+      owner VARCHAR(100),
+      target_date VARCHAR(50),
+      status VARCHAR(50) DEFAULT 'PLANNED',
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS iira_innovation_pipelines (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      external_partner VARCHAR(255) NOT NULL,
+      problem_opportunity TEXT,
+      university_team VARCHAR(255),
+      funding_source VARCHAR(255),
+      funding_type VARCHAR(100),
+      stage VARCHAR(50),
+      pilot_status VARCHAR(50),
+      deployment_status VARCHAR(50),
+      commercial_path TEXT,
+      outcome TEXT,
+      industry_value TEXT,
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS iira_diagnostic_results (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      metric_id VARCHAR(50) NOT NULL,
+      rule_id VARCHAR(50) NOT NULL,
+      pattern VARCHAR(255),
+      trigger_condition TEXT,
+      root_cause_analysis TEXT,
+      selected_intervention TEXT,
+      status VARCHAR(50) DEFAULT 'ACTIVE',
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS iira_priority_portfolios (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      metric_id VARCHAR(50) NOT NULL,
+      priority_score NUMERIC(5,2) NOT NULL,
+      priority_band VARCHAR(50) NOT NULL,
+      maturity_gap INT DEFAULT 0,
+      strategic_impact INT DEFAULT 3,
+      urgency INT DEFAULT 3,
+      risk_severity INT DEFAULT 3,
+      feasibility INT DEFAULT 75,
+      override_applied VARCHAR(100),
+      created_at TIMESTAMPTZ DEFAULT NOW(),
+      updated_at TIMESTAMPTZ DEFAULT NOW(),
+      UNIQUE (assessment_id, metric_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS iira_release_gate_evaluations (
+      id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+      assessment_id UUID NOT NULL REFERENCES assessments(id) ON DELETE CASCADE,
+      gate_id VARCHAR(20) NOT NULL,
+      gate_name VARCHAR(255) NOT NULL,
+      status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+      pass_condition TEXT,
+      evidence_notes TEXT,
+      evaluated_by UUID REFERENCES users(id),
+      evaluated_at TIMESTAMPTZ DEFAULT NOW(),
+      UNIQUE (assessment_id, gate_id)
+    );
   `);
   console.log('PostgreSQL schema migrations successfully applied.');
 }

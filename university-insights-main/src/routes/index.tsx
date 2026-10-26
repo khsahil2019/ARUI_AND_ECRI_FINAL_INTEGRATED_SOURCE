@@ -11,6 +11,7 @@ import {
   GraduationCap,
   Layers,
   Lock,
+  Network,
   ScrollText,
   ShieldCheck,
   Sparkles,
@@ -81,9 +82,9 @@ function WelcomePage() {
               <ShieldCheck className="size-3.5" />
               <span>Synthetic Validation (12/12 PASS)</span>
             </Link>
-            <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Dual Engines Active</span>
+            <div className="flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
+              <span className="size-2 rounded-full bg-indigo-500 animate-pulse" />
+              <span>Triple Engines Active (ARUI · ECRI · IIRA)</span>
             </div>
           </div>
         </div>
@@ -108,7 +109,7 @@ function WelcomePage() {
           </div>
 
           {/* Large Distinct Product Assessment Cards */}
-          <div className="mt-12 grid gap-8 lg:grid-cols-2">
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {/* Card 1: MIRA / ARUI */}
             <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-border/90 bg-card p-8 shadow-card transition-all duration-300 hover:border-navy hover:shadow-xl">
               {/* Subtle background glow */}
@@ -306,6 +307,115 @@ function WelcomePage() {
                 <Link
                   to="/ecri"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-teal hover:underline px-2 py-1.5"
+                >
+                  <BookOpen className="size-3" />
+                  <span>Product Specs</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Card 3: IIRA */}
+            <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-indigo-600/40 bg-indigo-50/[0.04] p-8 shadow-card transition-all duration-300 hover:border-indigo-600 hover:shadow-xl">
+              {/* Subtle background glow */}
+              <div className="absolute top-0 right-0 -mr-12 -mt-12 size-48 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none transition-all group-hover:bg-indigo-500/15" />
+
+              <div>
+                {/* Header Badges */}
+                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-indigo-500/20">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-700 text-white shadow-sm">
+                      <Network className="size-4.5" />
+                    </span>
+                    <div>
+                      <span className="block font-bold text-xs uppercase tracking-widest text-indigo-700 dark:text-indigo-400">
+                        IIRA Benchmark
+                      </span>
+                      <span className="block text-[11px] text-muted-foreground">
+                        Industry Integration & Enterprise
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300 shadow-sm">
+                    <BarChart3 className="size-3.5 text-indigo-600" />
+                    <span>11 Dimensions · 55 Metrics</span>
+                  </div>
+                </div>
+
+                {/* Card Title & Description */}
+                <div className="mt-6">
+                  <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-indigo-600 transition-colors">
+                    Industry Integration Readiness Assessment
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                    Evaluate your university's enterprise engagement, industry-integrated curricula,
+                    experiential learning, faculty immersion, and translational research commercialisation.
+                    IIRA benchmarks readiness using strict evidence corroboration and diagnostic sensing.
+                  </p>
+                </div>
+
+                {/* Four Capability Highlights */}
+                <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
+                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
+                    <div>
+                      <span className="font-semibold block">Strategic engagement</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Enterprise roadmap & target pipelines
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
+                    <div>
+                      <span className="font-semibold block">Curricular co-design</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Syllabi co-developed with industry
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
+                    <div>
+                      <span className="font-semibold block">Work-Integrated Learning</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Supervised internships & projects
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
+                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
+                    <div>
+                      <span className="font-semibold block">Research commercialisation</span>
+                      <span className="text-[10px] text-muted-foreground block">
+                        Tech transfer, spin-outs & ventures
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Action Buttons */}
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-indigo-500/20 pt-6">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    to="/iira/login"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-indigo-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-600/30"
+                  >
+                    <span>Start a New IIRA Assessment</span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                  <Link
+                    to="/iira/overview"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 px-3.5 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors"
+                  >
+                    <Sparkles className="size-3.5 text-indigo-600" />
+                    <span>Explore Scoreboard</span>
+                  </Link>
+                </div>
+                <Link
+                  to="/iira"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-indigo-600 hover:underline px-2 py-1.5"
                 >
                   <BookOpen className="size-3" />
                   <span>Product Specs</span>

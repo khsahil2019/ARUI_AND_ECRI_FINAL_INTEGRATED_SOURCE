@@ -9,13 +9,14 @@
 import type { ArUiApi } from "./client";
 import type { LoginRequest, Session } from "./types";
 
-export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | undefined {
+export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | "iira" | undefined {
   if (explicitEngine) {
     const norm = explicitEngine.toLowerCase();
-    if (norm === "ecri" || norm === "arui") return norm;
+    if (norm === "ecri" || norm === "arui" || norm === "iira") return norm;
   }
   if (typeof window !== "undefined") {
     if (window.location.pathname.startsWith("/ecri")) return "ecri";
+    if (window.location.pathname.startsWith("/iira")) return "iira";
     if (window.location.pathname.startsWith("/arui")) return "arui";
   }
   return undefined;
@@ -45,8 +46,8 @@ function readSession(engine?: string): Session | null {
     return null;
   }
 
-  // If on generic/shared route without engine prefix, try arui then ecri
-  for (const fk of ["arui.session", "ecri.session"]) {
+  // If on generic/shared route without engine prefix, try arui then ecri then iira
+  for (const fk of ["arui.session", "ecri.session", "iira.session"]) {
     const raw = window.localStorage.getItem(fk);
     if (raw) {
       try {
@@ -66,7 +67,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     body?: unknown,
   ): Promise<T> {
     const activeEngine = getActiveEngine(
-      path.includes("/ecri") ? "ecri" : path.includes("/arui") ? "arui" : undefined,
+      path.includes("/ecri") ? "ecri" : path.includes("/iira") ? "iira" : path.includes("/arui") ? "arui" : undefined,
     );
     const session = readSession(activeEngine);
     const init: RequestInit = {
@@ -137,6 +138,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       if (typeof window !== "undefined") {
         window.localStorage.removeItem("arui.session");
         window.localStorage.removeItem("ecri.session");
+        window.localStorage.removeItem("iira.session");
         window.localStorage.removeItem("session");
         window.localStorage.removeItem("token");
         window.localStorage.removeItem("user");

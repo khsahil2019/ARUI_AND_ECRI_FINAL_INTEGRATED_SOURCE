@@ -1,0 +1,58 @@
+[
+  {
+    "element": "Priority score",
+    "range": "0\u2013100",
+    "ruleOrFormula": "0.30\u00d7maturity gap + 0.25\u00d7strategic impact + 0.20\u00d7urgency + 0.15\u00d7risk severity + 0.10\u00d7feasibility",
+    "operationalDefinition": "Each component normalised 0\u2013100; maturity gap = 25\u00d7max(0, required-current) on 0\u20134 scale; impact, urgency, risk and feasibility rated against anchored rubrics.",
+    "governanceControl": "Weights total 1.00; reviewed as policy defaults; institution may adjust only with recorded approval."
+  },
+  {
+    "element": "P1 Critical",
+    "range": "80\u2013100",
+    "ruleOrFormula": "Immediate/first wave",
+    "operationalDefinition": "Critical safety/legal/IP/data risk; or high priority score and material dependency",
+    "governanceControl": "Critical risk triggers immediate control action irrespective of score."
+  },
+  {
+    "element": "P2 High",
+    "range": "65\u201379.99",
+    "ruleOrFormula": "First 90-day portfolio",
+    "operationalDefinition": "Large maturity gap plus high strategic impact/urgency; feasible action with measurable acceptance criteria",
+    "governanceControl": "Select a bounded number of actions based on capacity."
+  },
+  {
+    "element": "P3 Medium",
+    "range": "40\u201364.99",
+    "ruleOrFormula": "Next wave / months 4\u201312",
+    "operationalDefinition": "Meaningful gap but lower urgency/impact or dependency prevents immediate action",
+    "governanceControl": "May be scheduled after prerequisite actions."
+  },
+  {
+    "element": "P4 Maintain/Monitor",
+    "range": "0\u201339.99",
+    "ruleOrFormula": "Monitor / sustain",
+    "operationalDefinition": "Maturity meets target and no material risk; maintain evidence and review cadence",
+    "governanceControl": "Do not create a transformation project solely because a metric exists."
+  },
+  {
+    "element": "Evidence remediation override",
+    "range": "Independent overlay",
+    "ruleOrFormula": "Separate evidence-quality workstream",
+    "operationalDefinition": "Low evidence confidence or material discrepancy creates evidence action; it does not automatically imply low performance.",
+    "governanceControl": "If material discrepancy can change conclusions, HOLD affected metric; critical overall conclusion may HOLD report."
+  },
+  {
+    "element": "Scoreability gate",
+    "range": "Hard gate",
+    "ruleOrFormula": "Before ranking performance interventions",
+    "operationalDefinition": "Metric needs required component evidence and no unresolved material discrepancy.",
+    "governanceControl": "Unscorable metrics can receive diagnostic/evidence actions, not assumed performance scores."
+  },
+  {
+    "element": "Feasibility rubric",
+    "range": "0/25/50/75/100",
+    "ruleOrFormula": "0=blocked; 25=major dependencies; 50=feasible with major effort; 75=feasible with owner/resources; 100=ready and resourced.",
+    "operationalDefinition": "Assess capacity, dependencies, budget, authority and partner readiness.",
+    "governanceControl": "Low feasibility does not suppress critical risk action; it informs sequencing and escalation."
+  }
+]

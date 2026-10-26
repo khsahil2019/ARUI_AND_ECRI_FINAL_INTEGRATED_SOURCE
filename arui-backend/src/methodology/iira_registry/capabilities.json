@@ -1,0 +1,332 @@
+[
+  {
+    "capabilityId": "D1-C1",
+    "dimensionId": "D1",
+    "name": "Industry Landscape Awareness",
+    "description": "Understanding industries relevant to programmes, region and institutional mission."
+  },
+  {
+    "capabilityId": "D1-C2",
+    "dimensionId": "D1",
+    "name": "Emerging Sector Tracking",
+    "description": "Identifying sectors that are growing, transforming or becoming strategically important."
+  },
+  {
+    "capabilityId": "D1-C3",
+    "dimensionId": "D1",
+    "name": "Technology & AI Signals",
+    "description": "Tracking technology and digital changes relevant to disciplines and sectors."
+  },
+  {
+    "capabilityId": "D1-C4",
+    "dimensionId": "D1",
+    "name": "Future Skill & Role Intelligence",
+    "description": "Identifying emerging roles and changing skill requirements."
+  },
+  {
+    "capabilityId": "D1-C5",
+    "dimensionId": "D1",
+    "name": "Industry Intelligence Sources",
+    "description": "Using employers, startups, alumni, associations, market data, research and other sources."
+  },
+  {
+    "capabilityId": "D2-C1",
+    "dimensionId": "D2",
+    "name": "Current Industry Priorities",
+    "description": "Identifying the industries the institution needs to engage with today."
+  },
+  {
+    "capabilityId": "D2-C2",
+    "dimensionId": "D2",
+    "name": "Future Industry Priorities",
+    "description": "Identifying sectors likely to become important over the next 3\u20135 years."
+  },
+  {
+    "capabilityId": "D2-C3",
+    "dimensionId": "D2",
+    "name": "Emerging Startup & Company Mapping",
+    "description": "Identifying relevant startups, scale-ups and emerging companies."
+  },
+  {
+    "capabilityId": "D2-C4",
+    "dimensionId": "D2",
+    "name": "Industry Engagement Roadmap",
+    "description": "Maintaining a practical roadmap for developing priority relationships."
+  },
+  {
+    "capabilityId": "D2-C5",
+    "dimensionId": "D2",
+    "name": "Ownership & Review",
+    "description": "Assigning ownership, targets and review mechanisms for industry engagement."
+  },
+  {
+    "capabilityId": "D3-C1",
+    "dimensionId": "D3",
+    "name": "Industry Network",
+    "description": "Breadth of relevant organisations with active relationships."
+  },
+  {
+    "capabilityId": "D3-C2",
+    "dimensionId": "D3",
+    "name": "Relationship Depth",
+    "description": "Depth of engagement beyond symbolic or inactive partnerships."
+  },
+  {
+    "capabilityId": "D3-C3",
+    "dimensionId": "D3",
+    "name": "Strategic Industry Partners",
+    "description": "Long-term relationships with organisations important to institutional priorities."
+  },
+  {
+    "capabilityId": "D3-C4",
+    "dimensionId": "D3",
+    "name": "Relationship Diversity",
+    "description": "Coverage across employers, startups, SMEs, technology firms, public bodies, associations and other relevant players."
+  },
+  {
+    "capabilityId": "D3-C5",
+    "dimensionId": "D3",
+    "name": "Partnership Continuity",
+    "description": "Ability to sustain and renew productive relationships."
+  },
+  {
+    "capabilityId": "D4-C1",
+    "dimensionId": "D4",
+    "name": "Industry Input to Curriculum",
+    "description": "Industry contribution to programme and curriculum review."
+  },
+  {
+    "capabilityId": "D4-C2",
+    "dimensionId": "D4",
+    "name": "Industry Participation in Teaching",
+    "description": "Industry experts contributing to teaching, mentoring or academic activities."
+  },
+  {
+    "capabilityId": "D4-C3",
+    "dimensionId": "D4",
+    "name": "Real Industry Problems in Learning",
+    "description": "Use of authentic industry problems, cases and challenges."
+  },
+  {
+    "capabilityId": "D4-C4",
+    "dimensionId": "D4",
+    "name": "Industry-Relevant Projects",
+    "description": "Student projects connected to real industry needs."
+  },
+  {
+    "capabilityId": "D4-C5",
+    "dimensionId": "D4",
+    "name": "Curriculum Responsiveness",
+    "description": "Speed and quality of academic response to changing industry requirements."
+  },
+  {
+    "capabilityId": "D5-C1",
+    "dimensionId": "D5",
+    "name": "Internship Access",
+    "description": "Availability of relevant work-based opportunities."
+  },
+  {
+    "capabilityId": "D5-C2",
+    "dimensionId": "D5",
+    "name": "Internship Quality",
+    "description": "Quality, relevance, supervision and learning value of internships."
+  },
+  {
+    "capabilityId": "D5-C3",
+    "dimensionId": "D5",
+    "name": "Apprenticeships / Work-Based Learning",
+    "description": "Availability of deeper work-based learning models."
+  },
+  {
+    "capabilityId": "D5-C4",
+    "dimensionId": "D5",
+    "name": "Industry Projects",
+    "description": "Student participation in real industry projects."
+  },
+  {
+    "capabilityId": "D5-C5",
+    "dimensionId": "D5",
+    "name": "Student Industry Exposure",
+    "description": "Broader exposure to workplaces, professionals, technologies and practices."
+  },
+  {
+    "capabilityId": "D6-C1",
+    "dimensionId": "D6",
+    "name": "Faculty Industry Exposure",
+    "description": "Direct exposure of faculty to current industry environments."
+  },
+  {
+    "capabilityId": "D6-C2",
+    "dimensionId": "D6",
+    "name": "Faculty Professional Engagement",
+    "description": "Faculty participation in professional practice, associations or industry activities."
+  },
+  {
+    "capabilityId": "D6-C3",
+    "dimensionId": "D6",
+    "name": "Industry Experts in Academic Activities",
+    "description": "Industry professionals contributing to faculty and academic development."
+  },
+  {
+    "capabilityId": "D6-C4",
+    "dimensionId": "D6",
+    "name": "Faculty Industry Projects",
+    "description": "Faculty participation in consultancy, applied projects or industry R&D."
+  },
+  {
+    "capabilityId": "D6-C5",
+    "dimensionId": "D6",
+    "name": "Faculty Capability Renewal",
+    "description": "Faculty development based on changing industry and technology requirements."
+  },
+  {
+    "capabilityId": "D7-C1",
+    "dimensionId": "D7",
+    "name": "Industry-Sponsored Research",
+    "description": "Research funded or supported by industry."
+  },
+  {
+    "capabilityId": "D7-C2",
+    "dimensionId": "D7",
+    "name": "Industry Problem-Based Research",
+    "description": "Research addressing real industry problems."
+  },
+  {
+    "capabilityId": "D7-C3",
+    "dimensionId": "D7",
+    "name": "Consultancy & Expert Services",
+    "description": "Institutional expertise provided to industry."
+  },
+  {
+    "capabilityId": "D7-C4",
+    "dimensionId": "D7",
+    "name": "Technology / Knowledge Transfer",
+    "description": "Movement of university knowledge or technology into industry."
+  },
+  {
+    "capabilityId": "D7-C5",
+    "dimensionId": "D7",
+    "name": "Joint Research & Development",
+    "description": "Joint R&D activity between institution and industry."
+  },
+  {
+    "capabilityId": "D8-C1",
+    "dimensionId": "D8",
+    "name": "Industry-Funded Innovation",
+    "description": "Industry funding for university technology, product or service development."
+  },
+  {
+    "capabilityId": "D8-C2",
+    "dimensionId": "D8",
+    "name": "Industry-Supported Startups",
+    "description": "Industry investment, sponsorship, mentoring or infrastructure for university/student ventures."
+  },
+  {
+    "capabilityId": "D8-C3",
+    "dimensionId": "D8",
+    "name": "Industry Pilot & Validation",
+    "description": "Industry testing or validating university-developed solutions."
+  },
+  {
+    "capabilityId": "D8-C4",
+    "dimensionId": "D8",
+    "name": "Technology Adoption & Deployment",
+    "description": "Industry adoption or operational deployment of university-developed solutions."
+  },
+  {
+    "capabilityId": "D8-C5",
+    "dimensionId": "D8",
+    "name": "Strategic Commercialisation",
+    "description": "Licensing, investment, commercialisation, acquisition, integration or strategic adoption."
+  },
+  {
+    "capabilityId": "D9-C1",
+    "dimensionId": "D9",
+    "name": "Student Outcomes",
+    "description": "Internships, projects, recruitment, exposure and related outcomes."
+  },
+  {
+    "capabilityId": "D9-C2",
+    "dimensionId": "D9",
+    "name": "Research Outcomes",
+    "description": "Research funding, publications, patents, solutions and other outputs."
+  },
+  {
+    "capabilityId": "D9-C3",
+    "dimensionId": "D9",
+    "name": "Innovation Outcomes",
+    "description": "Prototypes, pilots, startups, deployments and technology outcomes."
+  },
+  {
+    "capabilityId": "D9-C4",
+    "dimensionId": "D9",
+    "name": "Institutional Value",
+    "description": "Revenue, infrastructure, expertise, networks, reputation and capability gains."
+  },
+  {
+    "capabilityId": "D9-C5",
+    "dimensionId": "D9",
+    "name": "Industry Value",
+    "description": "Measurable value created for industry partners."
+  },
+  {
+    "capabilityId": "D10-C1",
+    "dimensionId": "D10",
+    "name": "Industry Feedback",
+    "description": "Regular collection and use of partner feedback."
+  },
+  {
+    "capabilityId": "D10-C2",
+    "dimensionId": "D10",
+    "name": "Change Detection",
+    "description": "Identification of changes in technology, business models, skills and employment."
+  },
+  {
+    "capabilityId": "D10-C3",
+    "dimensionId": "D10",
+    "name": "Institutional Response",
+    "description": "Changes to programmes, faculty development, research and student activities."
+  },
+  {
+    "capabilityId": "D10-C4",
+    "dimensionId": "D10",
+    "name": "Response Speed",
+    "description": "Ability to respond within a reasonable timeframe."
+  },
+  {
+    "capabilityId": "D10-C5",
+    "dimensionId": "D10",
+    "name": "Continuous Renewal",
+    "description": "Regular refresh of industry strategy and engagement priorities."
+  },
+  {
+    "capabilityId": "D11-C1",
+    "dimensionId": "D11",
+    "name": "International Industry Relationships",
+    "description": "Substantive cross-border industry relationships beyond MoUs or conference attendance."
+  },
+  {
+    "capabilityId": "D11-C2",
+    "dimensionId": "D11",
+    "name": "Future Industry Positioning",
+    "description": "Identification of future industries and business models relevant to institutional mission."
+  },
+  {
+    "capabilityId": "D11-C3",
+    "dimensionId": "D11",
+    "name": "Emerging Company Pipeline",
+    "description": "Targeting relevant startups, scale-ups and emerging companies in priority sectors."
+  },
+  {
+    "capabilityId": "D11-C4",
+    "dimensionId": "D11",
+    "name": "Cross-Border Innovation & R&D",
+    "description": "International joint R&D, pilots, technology exchange or industry problem-solving."
+  },
+  {
+    "capabilityId": "D11-C5",
+    "dimensionId": "D11",
+    "name": "Global Opportunity Conversion",
+    "description": "Converting international/future targets into active partnerships, adoption, investment or measurable outcomes."
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "ruleId": "DR01",
+    "pattern": "Mechanism deficit",
+    "trigger": "Mechanism <50 or maturity M0\u2013M1 with verified absence of standard/owner",
+    "investigation": "Check policy/standard, decision rights, owner, resources, cadence, escalation and approval.",
+    "interventionSelection": "Owner/standard/resource design only if absent; do not prescribe training if governance is missing.",
+    "completionEvidence": "Evidence of approved process, owner assignment, resources, calendar and first review.",
+    "guardrail": "If data missing, ask for proof; do not infer absence."
+  },
+  {
+    "ruleId": "DR02",
+    "pattern": "Implementation deficit",
+    "trigger": "Mechanism >=50 and implementation <50, or declared scope coverage < target",
+    "investigation": "Stratify coverage by programme/campus/sector; sample activity; inspect adoption, capacity, handoffs and exceptions.",
+    "interventionSelection": "Bounded pilot, workflow redesign, training, capacity allocation or partner coordination based on verified bottleneck.",
+    "completionEvidence": "Before/after coverage, exception log, user/partner feedback, implementation sample.",
+    "guardrail": "If mechanism is not defined, diagnose DR01 first."
+  },
+  {
+    "ruleId": "DR03",
+    "pattern": "Outcome deficit",
+    "trigger": "Mechanism and implementation >=50 but outcome <50 or no valid outcome baseline where outcome applies",
+    "investigation": "Check outcome definition, denominator, period, baseline, attribution, partner validation and lag time.",
+    "interventionSelection": "Define outcome KPI/baseline, establish data capture, or redesign intervention if valid outcome is poor.",
+    "completionEvidence": "KPI definition, baseline, time-series result, partner/user validation and limitations.",
+    "guardrail": "Do not label lack of measurement as poor outcome; distinguish outcome unknown from outcome low."
+  },
+  {
+    "ruleId": "DR04",
+    "pattern": "Evidence insufficiency",
+    "trigger": "Required proof point absent, source not traceable, stale or contradictory",
+    "investigation": "Trace claim to document/page/row, identity, period, owner/status, denominator and corroboration; sample source records.",
+    "interventionSelection": "Request exact missing proof; quarantine unsupported claim; keep score unscorable if required proof absent.",
+    "completionEvidence": "Evidence index and reviewer disposition.",
+    "guardrail": "Missing evidence does not prove non-performance."
+  },
+  {
+    "ruleId": "DR05",
+    "pattern": "Claim-evidence discrepancy",
+    "trigger": "Claim differs from canonical distinct record or source values beyond approved tolerance",
+    "investigation": "Reconcile aliases, parent/subsidiary rules, duplicate rows, dates, currency, status, cancellations and scope.",
+    "interventionSelection": "Clarification workflow; preserve original claim; adjudicate; revise only with logged approval.",
+    "completionEvidence": "Claim/extracted/canonical values, variance, clarification, reviewer decision and timestamp.",
+    "guardrail": "Affected metric HOLD; if discrepancy can change overall conclusion, report HOLD."
+  },
+  {
+    "ruleId": "DR06",
+    "pattern": "Relationship-quality deficit",
+    "trigger": "High nominal partner/MoU count but low active relationship coverage, depth or output",
+    "investigation": "Classify active/dormant; require dated substantive activity and output; inspect portfolio concentration and reciprocity.",
+    "interventionSelection": "Canonicalise partner register; segment strategic/active/dormant; create account plans for priority partners.",
+    "completionEvidence": "Canonical IDs, dated activity, output, next action and partner validation.",
+    "guardrail": "MoU alone does not count as active relationship."
+  },
+  {
+    "ruleId": "DR07",
+    "pattern": "Stage inflation",
+    "trigger": "Claimed stage exceeds evidence: pilot presented as deployment or deployment as commercialisation",
+    "investigation": "Check test protocol/results, acceptance, actual usage, scope, transaction/licence/revenue and repeat use.",
+    "interventionSelection": "Reclassify stage; establish stage-gate proof and only progress when criteria pass.",
+    "completionEvidence": "Stage-specific test/acceptance/use/transaction evidence.",
+    "guardrail": "Do not score later stage based on earlier-stage evidence."
+  },
+  {
+    "ruleId": "DR08",
+    "pattern": "Outcome overclaim",
+    "trigger": "Impact claim lacks baseline, denominator, period, source or attribution limits",
+    "investigation": "Validate data provenance, denominator, cohort, period, counterfactual/attribution and independent partner input.",
+    "interventionSelection": "Re-report as output/early signal or build outcome measurement; correct causal wording.",
+    "completionEvidence": "Reproducible metric, source, partner validation and limitations.",
+    "guardrail": "No unsupported causal attribution."
+  },
+  {
+    "ruleId": "DR09",
+    "pattern": "Feedback loop failure",
+    "trigger": "Feedback collected but no traceable decision/action/closure",
+    "investigation": "Trace source\u2192issue\u2192owner\u2192decision\u2192action\u2192closure/retest; inspect response time and recurrence.",
+    "interventionSelection": "Implement closed-loop issue register and leadership review; prioritise recurring/high-severity issues.",
+    "completionEvidence": "Feedback item, action owner, due date, closure proof, retest.",
+    "guardrail": "Survey count alone is not responsiveness."
+  },
+  {
+    "ruleId": "DR10",
+    "pattern": "Critical control/risk deficit",
+    "trigger": "Safety, legal, IP, confidentiality, student protection or data control failed or unverified in high-risk activity",
+    "investigation": "Assess risk severity/exposure, applicable obligations, executed clauses, controls in operation, incidents and residual risk.",
+    "interventionSelection": "Contain exposure/escalate immediately; implement controls; do not wait for roadmap cycle.",
+    "completionEvidence": "Risk assessment, operational control sample, incident/exception log and closure validation.",
+    "guardrail": "Critical risk overrides aggregate score and can force HOLD."
+  }
+]

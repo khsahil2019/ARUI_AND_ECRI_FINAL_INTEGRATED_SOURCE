@@ -1,0 +1,884 @@
+[
+  {
+    "questionId": "Q01",
+    "capabilityId": "D1-C1",
+    "dimensionId": "D1",
+    "questionText": "Which industry sectors and ecosystem areas are most relevant to your institution today?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP01"
+    ],
+    "proofReconciliationFocus": "Industry sector profile is contextual; evidence only if used to support a scored foresight claim.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q02",
+    "capabilityId": "D1-C1",
+    "dimensionId": "D1",
+    "questionText": "Which types of organisations matter most to those sectors for your institution?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Organisation-type mix; validate against distinct partner register only when an active-network claim is made.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q03",
+    "capabilityId": "D1-C2",
+    "dimensionId": "D1",
+    "questionText": "How does your institution identify sectors or business models that are changing or emerging?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP01"
+    ],
+    "proofReconciliationFocus": "Dated source + identified industry change + institutional implication/action.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q04",
+    "capabilityId": "D1-C3",
+    "dimensionId": "D1",
+    "questionText": "Which technologies or digital changes are you currently tracking because they may affect your priority sectors?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP01"
+    ],
+    "proofReconciliationFocus": "Technology/sector list must trace to dated intelligence source or monitoring record.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q05",
+    "capabilityId": "D1-C4",
+    "dimensionId": "D1",
+    "questionText": "Does the institution identify new roles or changing skills that may affect its programmes?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP01"
+    ],
+    "proofReconciliationFocus": "Future role/skill signal plus source, date and institutional implication.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q06",
+    "capabilityId": "D1-C5",
+    "dimensionId": "D1",
+    "questionText": "Which sources does the institution use to understand industry change?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP01"
+    ],
+    "proofReconciliationFocus": "Sources must be identifiable and dated; generic source lists do not prove systematic monitoring.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q07",
+    "capabilityId": "D2-C1",
+    "dimensionId": "D2",
+    "questionText": "Which industries are priority targets for deeper engagement over the next 12\u201324 months?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Priority sectors with rationale, owner and next action/review.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q08",
+    "capabilityId": "D2-C2",
+    "dimensionId": "D2",
+    "questionText": "Which sectors or industries do you expect to become strategically important in the next 3\u20135 years?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP01",
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Future-sector rationale should link to intelligence and the future-industry pipeline.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q09",
+    "capabilityId": "D2-C3",
+    "dimensionId": "D2",
+    "questionText": "Does the institution actively identify relevant startups, scale-ups and emerging companies?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Named startup/scale-up targets, stage, owner and dated action.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q10",
+    "capabilityId": "D2-C4",
+    "dimensionId": "D2",
+    "questionText": "Do you have a roadmap for turning priority industry targets into actual relationships?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Roadmap with target, desired relationship, owner, stage, next action and review.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q11",
+    "capabilityId": "D2-C5",
+    "dimensionId": "D2",
+    "questionText": "Who owns the future-industry and priority-partner pipeline, and how often is it reviewed?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Named owner/team and dated review mechanism; verify against pipeline/review record.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q12",
+    "capabilityId": "D3-C1",
+    "dimensionId": "D3",
+    "questionText": "Which organisation types are represented in your active network?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Partner-type distribution must be derived from or reconcile to partner register.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q13",
+    "capabilityId": "D3-C1",
+    "dimensionId": "D3",
+    "questionText": "Approximately how many organisations currently have a genuinely active relationship with the institution?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Claimed active count compared with deduplicated, dated, substantive active records.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q14",
+    "capabilityId": "D3-C2",
+    "dimensionId": "D3",
+    "questionText": "For your major partners, which activities are actually active\u2014not just covered by an MoU?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Major partner activity must have date, status, output/action; MoU alone insufficient.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q15",
+    "capabilityId": "D3-C3",
+    "dimensionId": "D3",
+    "questionText": "Can you identify a small number of strategic partners with relationships that extend across more than one activity?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP03",
+      "EP04"
+    ],
+    "proofReconciliationFocus": "Strategic partner example requires multiple substantive activities; link committee input where relevant.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q16",
+    "capabilityId": "D3-C4",
+    "dimensionId": "D3",
+    "questionText": "Do your relationships include an appropriate mix of corporations, SMEs, startups, public bodies, professional organisations, health/social organisations and other relevant players?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Diversity claim reconciles with partner-type classifications.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q17",
+    "capabilityId": "D3-C5",
+    "dimensionId": "D3",
+    "questionText": "Where relevant to your mission, does the institution maintain meaningful international or cross-border industry relationships?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP15",
+      "EP03"
+    ],
+    "proofReconciliationFocus": "International partners need substantive dated activity, not only MoUs.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q18",
+    "capabilityId": "D4-C1",
+    "dimensionId": "D4",
+    "questionText": "Do industry representatives provide input when relevant programmes or curricula are reviewed?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP05",
+      "EP04"
+    ],
+    "proofReconciliationFocus": "External input must link to curriculum review and resulting change/decision.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q19",
+    "capabilityId": "D4-C2",
+    "dimensionId": "D4",
+    "questionText": "How do industry professionals currently contribute to teaching, mentoring or academic activities?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP05"
+    ],
+    "proofReconciliationFocus": "Industry teaching/mentoring activity needs identifiable partner/person, date and activity record.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q20",
+    "capabilityId": "D4-C3",
+    "dimensionId": "D4",
+    "questionText": "Do students work on real problems or cases provided by industry or external organisations?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP05"
+    ],
+    "proofReconciliationFocus": "Real problem/project needs external source, programme/course and activity record.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q21",
+    "capabilityId": "D4-C4",
+    "dimensionId": "D4",
+    "questionText": "Approximately what proportion of relevant programmes include a meaningful external/industry project or challenge?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP05"
+    ],
+    "proofReconciliationFocus": "Programme numerator and denominator must reconcile to dated programme list and implemented projects.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q22",
+    "capabilityId": "D4-C5",
+    "dimensionId": "D4",
+    "questionText": "When industry requirements change, how does the institution decide whether a programme or course should change?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP05",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Industry signal \u2192 decision/change \u2192 implementation; link feedback/action evidence.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q23",
+    "capabilityId": "D5-C1",
+    "dimensionId": "D5",
+    "questionText": "Approximately what proportion of eligible students can access relevant internships or work-based learning?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP06"
+    ],
+    "proofReconciliationFocus": "Student numerator/eligible denominator, cohort, period and participation record must reconcile.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q24",
+    "capabilityId": "D5-C2",
+    "dimensionId": "D5",
+    "questionText": "How does the institution check whether internships are relevant and useful for learning?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP06"
+    ],
+    "proofReconciliationFocus": "Quality criteria plus feedback/supervision/learning evidence; certificates alone insufficient.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q25",
+    "capabilityId": "D5-C3",
+    "dimensionId": "D5",
+    "questionText": "Which deeper work-based learning models are available beyond short internships?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP06"
+    ],
+    "proofReconciliationFocus": "Work-based learning models must be evidenced as implemented activities, not policy only.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q26",
+    "capabilityId": "D5-C4",
+    "dimensionId": "D5",
+    "questionText": "Do students regularly work on real external projects, challenges or client problems?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP06"
+    ],
+    "proofReconciliationFocus": "Project participant count, partner, date, problem and output must be traceable.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q27",
+    "capabilityId": "D5-C5",
+    "dimensionId": "D5",
+    "questionText": "How are student and partner feedback from work-based learning used to improve the experience?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP06",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Feedback source, date, action and evidence of improvement.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q28",
+    "capabilityId": "D6-C1",
+    "dimensionId": "D6",
+    "questionText": "How do faculty members gain current exposure to industry practice and technology?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP07"
+    ],
+    "proofReconciliationFocus": "Faculty exposure activity must be substantive and dated; one-off attendance not equivalent.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q29",
+    "capabilityId": "D6-C2",
+    "dimensionId": "D6",
+    "questionText": "Approximately how many faculty members had meaningful industry/professional engagement in the last 12 months?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP07"
+    ],
+    "proofReconciliationFocus": "Deduplicate faculty and reconcile to roster and meaningful dated engagements in last 12 months.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q30",
+    "capabilityId": "D6-C3",
+    "dimensionId": "D6",
+    "questionText": "Do industry professionals contribute to faculty development, and do faculty share expertise back with industry?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP07",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "External contribution and reciprocal knowledge sharing; evidence of actual activities.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q31",
+    "capabilityId": "D6-C4",
+    "dimensionId": "D6",
+    "questionText": "How much active consultancy, applied research or industry project work is currently undertaken by faculty/institution?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP07",
+      "EP08",
+      "EP09"
+    ],
+    "proofReconciliationFocus": "Consultancy/project count and value reconcile to contracts, work orders or project register.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q32",
+    "capabilityId": "D6-C5",
+    "dimensionId": "D6",
+    "questionText": "Does faculty development change when industry technologies, methods or skill requirements change?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP07",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Industry change signal linked to faculty-development decision and implementation.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q33",
+    "capabilityId": "D7-C1",
+    "dimensionId": "D7",
+    "questionText": "How much active research funding or direct research support currently comes from industry or external organisations?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP08"
+    ],
+    "proofReconciliationFocus": "Funding/support amount, currency, period and project status reconcile to contracts/awards/official records.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q34",
+    "capabilityId": "D7-C2",
+    "dimensionId": "D7",
+    "questionText": "How often does industry bring real problems that become university research or R&D projects?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP08"
+    ],
+    "proofReconciliationFocus": "Industry problem linked to research/R&D project, partner, dates and output/status.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q35",
+    "capabilityId": "D7-C3",
+    "dimensionId": "D7",
+    "questionText": "How much active consultancy or expert-service work is undertaken for external organisations?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP09"
+    ],
+    "proofReconciliationFocus": "Client, scope, period, deliverable and value reconcile to consultancy records.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q36",
+    "capabilityId": "D7-C4",
+    "dimensionId": "D7",
+    "questionText": "Has the institution transferred knowledge, IP, technology or solutions into external use?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP10",
+      "EP12"
+    ],
+    "proofReconciliationFocus": "Transfer mechanism and actual external use/adoption; patent alone does not prove transfer.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q37",
+    "capabilityId": "D7-C5",
+    "dimensionId": "D7",
+    "questionText": "Does the institution co-develop R&D, laboratories, facilities or research infrastructure with external partners?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP08"
+    ],
+    "proofReconciliationFocus": "Joint R&D/lab claim needs partner, role, period, support/contribution and current status.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q38",
+    "capabilityId": "D8-C1",
+    "dimensionId": "D8",
+    "questionText": "Does industry fund the development of technologies, products or services within or with the institution?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP08",
+      "EP11"
+    ],
+    "proofReconciliationFocus": "Industry funding/support for technology/product needs identifiable partner, project, value/support and status.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q39",
+    "capabilityId": "D8-C2",
+    "dimensionId": "D8",
+    "questionText": "Does industry fund, mentor, sponsor, provide customers for, or otherwise support university/student startups?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP11"
+    ],
+    "proofReconciliationFocus": "Venture, partner, support type, stage and date; sponsorship/mentoring distinct from investment.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q40",
+    "capabilityId": "D8-C3",
+    "dimensionId": "D8",
+    "questionText": "Are university-developed technologies, products or services tested or piloted by external organisations?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP12"
+    ],
+    "proofReconciliationFocus": "Pilot partner, problem, solution, period, test/result and next step.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q41",
+    "capabilityId": "D8-C4",
+    "dimensionId": "D8",
+    "questionText": "Have externally developed solutions from the institution or its ventures been adopted or deployed in real operations?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP12"
+    ],
+    "proofReconciliationFocus": "Actual deployment/use/acceptance required; pilot or prototype alone is insufficient.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q42",
+    "capabilityId": "D8-C5",
+    "dimensionId": "D8",
+    "questionText": "Have any collaborations progressed to licensing, investment, commercialisation, acquisition, subsidiary creation or strategic integration?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP10",
+      "EP11",
+      "EP12"
+    ],
+    "proofReconciliationFocus": "Separate licensing, investment, commercialisation, acquisition and strategic integration states; require relevant agreement/operational evidence.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q43",
+    "capabilityId": "D9-C1",
+    "dimensionId": "D9",
+    "questionText": "What student outcomes from industry engagement does the institution actually measure?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP06",
+      "EP13"
+    ],
+    "proofReconciliationFocus": "Student outcome metric, period, denominator/source; distinguish exposure activity from outcome.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q44",
+    "capabilityId": "D9-C2",
+    "dimensionId": "D9",
+    "questionText": "What research or knowledge outcomes from industry collaboration does the institution actually measure?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP08",
+      "EP10",
+      "EP13"
+    ],
+    "proofReconciliationFocus": "Research/knowledge outcome linked to project, period, output and traceable source.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q45",
+    "capabilityId": "D9-C3",
+    "dimensionId": "D9",
+    "questionText": "What innovation, startup, pilot or technology outcomes does the institution actually measure?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP11",
+      "EP12",
+      "EP13"
+    ],
+    "proofReconciliationFocus": "Innovation outcome stage and evidence; distinguish prototype, pilot, startup, deployment and commercialisation.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q46",
+    "capabilityId": "D9-C4",
+    "dimensionId": "D9",
+    "questionText": "What value does the institution receive from its most important industry relationships?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP13"
+    ],
+    "proofReconciliationFocus": "Institutional value needs metric/beneficiary/period/source; link to originating relationship/project.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q47",
+    "capabilityId": "D9-C5",
+    "dimensionId": "D9",
+    "questionText": "How does the institution know that its major external partners are receiving value from the relationship?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP13",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Partner value requires partner feedback or operational corroboration and identifiable period/source.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q48",
+    "capabilityId": "D10-C1",
+    "dimensionId": "D10",
+    "questionText": "How regularly does the institution collect structured feedback from industry and other external partners?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Feedback source, date, scope, response and follow-up; collection alone does not prove adaptation.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q49",
+    "capabilityId": "D10-C2",
+    "dimensionId": "D10",
+    "questionText": "How does the institution identify important changes in industry, technology, business models or skills?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP01",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Change signal/source and the institutional response it triggered.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q50",
+    "capabilityId": "D10-C3",
+    "dimensionId": "D10",
+    "questionText": "Give one recent example where external/industry information led to an institutional decision or change.",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP14",
+      "EP05",
+      "EP08"
+    ],
+    "proofReconciliationFocus": "End-to-end trace: external information \u2192 decision \u2192 implementation \u2192 review.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q51",
+    "capabilityId": "D10-C4",
+    "dimensionId": "D10",
+    "questionText": "When a major industry requirement changes, how quickly can the institution normally respond?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Response-time claim needs dated signal and dated decision/implementation events.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q52",
+    "capabilityId": "D10-C5",
+    "dimensionId": "D10",
+    "questionText": "How often are industry priorities, target organisations and engagement plans formally refreshed?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Dated review/version history and evidence that priorities were refreshed.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q53",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "Which relationships currently provide the greatest strategic value: talent, curriculum, research, innovation, funding, technology, market access or other?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP03",
+      "EP13"
+    ],
+    "proofReconciliationFocus": "Strategic value claims link to identifiable relationship and outcome evidence.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q54",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "Where is the institution most dependent on a small number of industry partners or individual relationships?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP03"
+    ],
+    "proofReconciliationFocus": "Concentration/dependence analysis based on deduplicated partner portfolio and defined period.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q55",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "For your top future-industry targets, what kind of relationship do you want to build first?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Future target, desired relationship, rationale, owner, next action and milestone.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q56",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "What is the biggest barrier preventing the institution from connecting with priority future industries or startups?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Barrier should be linked to pipeline/status or review evidence where claimed as a systemic issue.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q57",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "Can one representative example demonstrate how an industry relationship moved from contact to active collaboration to measurable value?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP03",
+      "EP08",
+      "EP12",
+      "EP13"
+    ],
+    "proofReconciliationFocus": "One end-to-end case should trace contact \u2192 activity \u2192 output/outcome; linked evidence IDs and dates.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q58",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "Does the institution review inactive or low-value industry relationships and decide whether to renew, redesign or close them?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP03",
+      "EP14"
+    ],
+    "proofReconciliationFocus": "Inactive/low-value review requires status, decision and renewal/redesign/closure action.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q59",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "Which international industry or ecosystem connections would be strategically useful but are currently missing?",
+    "evidenceRequired": false,
+    "mappedPacks": [
+      "EP15",
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Missing international connections are future targets, not current partnerships; owner/action required for scored maturity.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q60",
+    "capabilityId": "CROSS",
+    "dimensionId": "CROSS",
+    "questionText": "What is one major change in industry that your institution believes should influence its priorities over the next 2\u20133 years?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP01",
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Major industry change needs source/date and link to next 2\u20133 year priority/action.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q61",
+    "capabilityId": "D11-C1",
+    "dimensionId": "D11",
+    "questionText": "Which international industry organisations currently have substantive, dated activity with your institution?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP15"
+    ],
+    "proofReconciliationFocus": "Named international organisation, country, substantive activity, dates and outcome/status.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q62",
+    "capabilityId": "D11-C2",
+    "dimensionId": "D11",
+    "questionText": "Which future industries or business models should become priorities for your institution over the next 3\u20135 years, and why?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP01",
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Future industry rationale supported by intelligence and translated into priority/action.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q63",
+    "capabilityId": "D11-C3",
+    "dimensionId": "D11",
+    "questionText": "How does the institution identify and pursue relevant startups, scale-ups and emerging companies in priority sectors?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02"
+    ],
+    "proofReconciliationFocus": "Named emerging-company targets, stage, owner, action and dated pipeline updates.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q64",
+    "capabilityId": "D11-C4",
+    "dimensionId": "D11",
+    "questionText": "What international joint research, pilot, technology exchange or industry problem-solving activity has taken place in the last 3 years?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP15",
+      "EP08",
+      "EP12"
+    ],
+    "proofReconciliationFocus": "Cross-border activity linked to project/partner, dates, role, output/status.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  },
+  {
+    "questionId": "Q65",
+    "capabilityId": "D11-C5",
+    "dimensionId": "D11",
+    "questionText": "Which future or international industry targets have progressed to an active relationship, pilot, adoption, investment or other measurable outcome?",
+    "evidenceRequired": true,
+    "mappedPacks": [
+      "EP02",
+      "EP12",
+      "EP13",
+      "EP15"
+    ],
+    "proofReconciliationFocus": "Trace target through stages; only achieved relationship/pilot/adoption/outcome counts at its actual evidenced stage.",
+    "aiRulesCheck": "Extract facts with page/row/source location; apply pack proof rules; reconcile material claim before scoring; route discrepancy for clarification.",
+    "uploadRule": "Context-only answers do not trigger uploads; scored claims require their mapped proof points."
+  }
+]

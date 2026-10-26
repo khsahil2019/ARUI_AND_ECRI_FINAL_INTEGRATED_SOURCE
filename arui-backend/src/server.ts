@@ -18,6 +18,7 @@ import benchmarkingRoutes from './modules/benchmarking/routes.js';
 import entitlementRoutes from './modules/entitlements/routes.js';
 import aiRoutes from './modules/ai/routes.js';
 import syntheticValidationRoutes from './modules/synthetic-validation/routes.js';
+import iiraRoutes from './modules/iira/routes.js';
 import { getJwtSecret } from './middleware/auth.js';
 
 dotenv.config();
@@ -109,11 +110,16 @@ app.get(['/api/v1', '/api'], (req, res) => {
   res.json({
     status: 'active',
     version: '1.0.0',
-    frameworks: ['ARUI (143 Metrics / 11 Domains)', 'ECRI (132 Metrics / 11 Dimensions)'],
+    frameworks: [
+      'ARUI (143 Metrics / 11 Domains)',
+      'ECRI (132 Metrics / 11 Dimensions)',
+      'IIRA (55 Metrics / 11 Dimensions / 25 Packs)',
+    ],
     endpoints: {
       health: '/health',
       domains: '/api/v1/methodology/domains',
       metrics: '/api/v1/methodology/metrics',
+      iira: '/api/v1/iira',
       enquiries: '/api/v1/enquiries'
     }
   });
@@ -162,6 +168,9 @@ app.use('/', aiRoutes);
 
 app.use('/api/v1/synthetic-validation', syntheticValidationRoutes);
 app.use('/synthetic-validation', syntheticValidationRoutes);
+
+app.use('/api/v1/iira', iiraRoutes);
+app.use('/iira', iiraRoutes);
 
 // Global error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
