@@ -13,6 +13,6 @@ export const REPORTS = [
 
 export type ReportId = typeof REPORTS[number]["id"];
 
-export function sampleHref(engine: "arui" | "ecri", id: ReportId, format: "pdf" | "html" = "pdf") {
+export function sampleHref(engine: "arui" | "ecri" | "iira", id: ReportId, format: "pdf" | "html" = "pdf") {
   return `/samples/${engine}/${engine}-${id}.${format}`;
 }

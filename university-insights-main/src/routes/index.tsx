@@ -406,11 +406,17 @@ function WelcomePage() {
                     <ArrowRight className="size-3.5" />
                   </Link>
                   <Link
-                    to="/iira/overview"
+                    to="/iira/sample"
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 px-3.5 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors"
                   >
                     <Sparkles className="size-3.5 text-indigo-600" />
-                    <span>Explore Scoreboard</span>
+                    <span>Explore IIRA Sample</span>
+                  </Link>
+                  <Link
+                    to="/iira/overview"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2.5 text-xs font-bold text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                  >
+                    <span>Scoreboard</span>
                   </Link>
                 </div>
                 <Link

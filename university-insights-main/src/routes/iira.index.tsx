@@ -55,6 +55,13 @@ function IiraPublicExperiencePage() {
           <Wordmark engine="iira" />
           <div className="flex items-center gap-4">
             <Link
+              to="/iira/sample"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+            >
+              <Compass className="size-3.5 text-indigo-600" />
+              <span>Sample Assessment</span>
+            </Link>
+            <Link
               to="/iira/login"
               className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
             >
@@ -88,6 +95,13 @@ function IiraPublicExperiencePage() {
             >
               <span>Launch Institutional Assessment</span>
               <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              to="/iira/sample"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 px-6 text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/50 transition-all"
+            >
+              <Compass className="size-4" />
+              <span>Explore Sample Assessment & Reports</span>
             </Link>
             <Link
               to="/"

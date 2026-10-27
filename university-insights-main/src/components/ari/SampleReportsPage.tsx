@@ -4,13 +4,18 @@ import { Download, FileText, CheckCircle2 } from "lucide-react";
 import "@/styles/sample-reports.css";
 
 type Props = {
-  engine: "arui" | "ecri";
+  engine: "arui" | "ecri" | "iira";
 };
 
 export function SampleReportsPage({ engine }: Props) {
   const isEcri = engine === "ecri";
-  const engineTitle = isEcri ? "ECRI" : "ARUI";
-  const metricsCount = isEcri ? "132 ECRI Canonical Metrics" : "143 ARUI Canonical Metrics";
+  const isIira = engine === "iira";
+  const engineTitle = isIira ? "IIRA" : isEcri ? "ECRI" : "ARUI";
+  const metricsCount = isIira
+    ? "55 IIRA Canonical Metrics · 25 Evidence Packs"
+    : isEcri
+      ? "132 ECRI Canonical Metrics"
+      : "143 ARUI Canonical Metrics";
 
   return (
     <section className="sample-reports">
@@ -43,6 +48,14 @@ export function SampleReportsPage({ engine }: Props) {
                 className="btn-download-pdf w-full flex items-center justify-center gap-2"
               >
                 <Download className="size-4" /> Download PDF ({r.pages} Pages)
+              </a>
+              <a
+                href={sampleHref(engine, r.id, "html")}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-teal hover:bg-teal/5 border border-teal/20 rounded-lg transition-colors"
+              >
+                <FileText className="size-3.5" /> View HTML Report
               </a>
             </nav>
           </article>
