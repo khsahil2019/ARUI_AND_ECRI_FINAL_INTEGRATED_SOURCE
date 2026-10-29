@@ -53,7 +53,8 @@ function IiraOverviewPage() {
   if (!status) {
     return <PagePending />;
   }
-  const nextStage = status.stages.find((s) => s.state === "current");
+  const stages = status.stages || [];
+  const nextStage = stages.find((s) => s.state === "current");
 
   return (
     <PageContainer>
@@ -67,14 +68,14 @@ function IiraOverviewPage() {
               <Network className="size-3.5" /> IIRA Engine (Industry Integration)
             </span>
             <StatusBadge tone="indigo" dot>
-              Status · {assessmentStatusLabels[status.status]}
+              Status · {assessmentStatusLabels[status.status] || "Active"}
             </StatusBadge>
           </div>
         }
         actions={
           nextStage && (
             <Link
-              to={iiraStageLinks[nextStage.id]}
+              to={iiraStageLinks[nextStage.id] || "/iira/assessment"}
               search={{ assessmentId: assessmentId || "" }}
               className="inline-flex h-10 items-center gap-2 rounded-md bg-indigo-700 px-4 text-sm font-medium text-white shadow-raised hover:bg-indigo-800"
             >
@@ -89,7 +90,7 @@ function IiraOverviewPage() {
         <Panel>
           <PanelHeader eyebrow="Assessment Journey" title="Industry Integration Workflow" />
           <ol className="divide-y divide-border">
-            {status.stages.map((step) => (
+            {stages.map((step) => (
               <li key={step.id}>
                 <Link
                   to={iiraStageLinks[step.id]}

@@ -47,7 +47,7 @@ function IiraAssessmentHub() {
   // If status.domains is available, use it; otherwise provide the 11 canonical IIRA dimensions
   const canonicalCodes: IiraDimensionCode[] = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"];
   const domainRows = canonicalCodes.map((code) => {
-    const matched = status.domains.find((d) => d.code === code);
+    const matched = (status.domains || []).find((d) => d.code === code);
     return {
       code,
       name: iiraDimensionNames[code] || matched?.name || code,

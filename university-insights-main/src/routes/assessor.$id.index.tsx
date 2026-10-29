@@ -28,7 +28,19 @@ export const Route = createFileRoute("/assessor/$id/")({
 function AssessorOverview() {
   const { id } = Route.useParams();
   const { data: a } = useSuspenseQuery(queries.assessorAssessment(id));
-  const c = a.counts;
+  const c = a?.counts || {
+    responses: 0,
+    notSure: 0,
+    naRequested: 0,
+    evidence: 0,
+    metricsScored: 0,
+    metricsTotal: 55,
+    openFlags: 0,
+  };
+
+  if (!a) {
+    return <PageContainer width="wide"><p className="text-sm text-muted-foreground py-8">Assessment could not be loaded.</p></PageContainer>;
+  }
 
   return (
     <PageContainer width="wide">

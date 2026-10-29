@@ -16,11 +16,13 @@ export const Route = createFileRoute("/iira")({
     ) {
       return {};
     }
-    const session = await context.queryClient.ensureQueryData(queries.session("iira"));
+    const session = await context.queryClient
+      .ensureQueryData(queries.session("iira"))
+      .catch(() => null);
     if (!session || (session.engine && session.engine !== "iira")) {
       throw redirect({ to: "/iira/login", search: { redirect: location.href } });
     }
-    if (session.user.role === "assessor") {
+    if (session.user?.role === "assessor") {
       throw redirect({ to: "/assessor" });
     }
     return { session, assessmentId: session.assessmentId };

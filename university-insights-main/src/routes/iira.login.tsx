@@ -9,10 +9,12 @@ export const Route = createFileRoute("/iira/login")({
   validateSearch: (search: Record<string, unknown>): { redirect?: string } =>
     typeof search["redirect"] === "string" ? { redirect: search["redirect"] } : {},
   beforeLoad: async ({ context, search }) => {
-    const session = await context.queryClient.ensureQueryData(queries.session("iira"));
+    const session = await context.queryClient
+      .ensureQueryData(queries.session("iira"))
+      .catch(() => null);
     if (session && session.engine === "iira") {
       throw redirect({
-        to: search.redirect ?? (session.user.role === "assessor" ? "/assessor" : "/iira/overview"),
+        to: search.redirect ?? (session.user?.role === "assessor" ? "/assessor" : "/iira/overview"),
       });
     }
   },

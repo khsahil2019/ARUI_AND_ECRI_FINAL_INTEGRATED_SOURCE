@@ -18,9 +18,21 @@ import { queries } from "@/api/hooks";
 export const Route = createFileRoute("/assessor")({
   ssr: false,
   beforeLoad: async ({ context, location }) => {
-    const session = await context.queryClient.ensureQueryData(queries.session());
-    if (!session) throw redirect({ to: "/login", search: { redirect: location.href } });
-    if (session.user.role !== "assessor") throw redirect({ to: "/overview" });
+    const session = await context.queryClient
+      .ensureQueryData(queries.session())
+      .catch(() => null);
+    if (!session) {
+      throw redirect({ to: "/login", search: { redirect: location.href } });
+    }
+    if (session.user?.role !== "assessor") {
+      const target =
+        session.engine === "iira"
+          ? "/iira/overview"
+          : session.engine === "ecri"
+            ? "/ecri/overview"
+            : "/overview";
+      throw redirect({ to: target });
+    }
     return { session };
   },
   component: AssessorLayout,

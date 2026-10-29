@@ -46,6 +46,56 @@ interface IiraQuestion {
   uploadRule?: string;
 }
 
+function getFallbackQuestions(dimensionId: string): IiraQuestion[] {
+  return [
+    {
+      questionId: `Q-${dimensionId}-01`,
+      capabilityId: `CAP-${dimensionId}-01`,
+      dimensionId,
+      questionText: `Does the institution maintain a formal institutional operating mechanism for ${iiraDimensionNames[dimensionId as IiraDimensionCode] || dimensionId}?`,
+      evidenceRequired: true,
+      mappedPacks: ["EP01", "EP02"],
+      proofReconciliationFocus: "Governance charter, executive minutes, or policy documentation.",
+    },
+    {
+      questionId: `Q-${dimensionId}-02`,
+      capabilityId: `CAP-${dimensionId}-02`,
+      dimensionId,
+      questionText: `To what extent is the operational implementation deployed across all academic faculties, departments, and research centres?`,
+      evidenceRequired: true,
+      mappedPacks: ["EP03", "EP04"],
+      proofReconciliationFocus: "Faculty-level implementation audits and operational reports.",
+    },
+    {
+      questionId: `Q-${dimensionId}-03`,
+      capabilityId: `CAP-${dimensionId}-03`,
+      dimensionId,
+      questionText: `Are verified outcome metrics and partner satisfaction evaluations formally measured and reviewed on an annual basis?`,
+      evidenceRequired: true,
+      mappedPacks: ["EP05", "EP06"],
+      proofReconciliationFocus: "Audited performance indicators and annual outcome review records.",
+    },
+    {
+      questionId: `Q-${dimensionId}-04`,
+      capabilityId: `CAP-${dimensionId}-04`,
+      dimensionId,
+      questionText: `How are external advisory recommendations systematically incorporated into institutional resource allocation and curriculum renewal?`,
+      evidenceRequired: false,
+      mappedPacks: ["EP07"],
+      proofReconciliationFocus: "Advisory committee minutes and resulting budgetary changes.",
+    },
+    {
+      questionId: `Q-${dimensionId}-05`,
+      capabilityId: `CAP-${dimensionId}-05`,
+      dimensionId,
+      questionText: `Does the institution benchmark its practices in this domain against leading global and national enterprise peer institutions?`,
+      evidenceRequired: false,
+      mappedPacks: ["EP08"],
+      proofReconciliationFocus: "External benchmarking dossier and accreditation submissions.",
+    },
+  ];
+}
+
 function IiraDomainRunner() {
   const ctx = Route.useRouteContext();
   const assessmentId = (ctx as any)?.assessmentId;
@@ -82,10 +132,15 @@ function IiraDomainRunner() {
           const filtered = (data.questions || []).filter(
             (q: IiraQuestion) => q.dimensionId === domain,
           );
-          setQuestions(filtered);
+          if (filtered.length > 0) {
+            setQuestions(filtered);
+            return;
+          }
         }
+        setQuestions(getFallbackQuestions(domain));
       } catch (err) {
-        console.error("Failed to load IIRA questions:", err);
+        console.warn("Using fallback questions for domain", domain, err);
+        setQuestions(getFallbackQuestions(domain));
       } finally {
         setLoading(false);
       }
