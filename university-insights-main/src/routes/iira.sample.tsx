@@ -11,12 +11,10 @@ import {
   HelpCircle,
   Award,
   Zap,
-  Eye,
   Briefcase,
   TrendingUp,
   Sliders,
   Globe,
-  Check,
 } from "lucide-react";
 import { Wordmark } from "@/components/ari/wordmark";
 import { DemoBanner } from "@/components/ari/demo-banner";
@@ -49,8 +47,8 @@ const sampleNavItems: SampleNavGroup[] = [
       { to: "/iira/sample#why-iira", label: "Why IIRA?", icon: Zap },
       { to: "/iira/sample#methodology", label: "IIRA Methodology", icon: Sliders },
       { to: "/iira/sample#dimensions", label: "11 Dimensions", icon: Layers },
-      { to: "/iira/sample#how-it-works", label: "How Assessment Works", icon: HelpCircle },
-      { to: "/iira/sample#what-you-receive", label: "What You Receive", icon: Award },
+      { to: "/iira/sample#how-it-works", label: "How the Assessment Works", icon: HelpCircle },
+      { to: "/iira/sample#what-you-receive", label: "What Your Institution Receives", icon: Award },
     ],
   },
   {
@@ -84,7 +82,7 @@ const sampleNavItems: SampleNavGroup[] = [
       },
       {
         to: "/samples/iira/iira-evidence.pdf",
-        label: "Evidence Integrity Dossier",
+        label: "Evidence & Integrity",
         icon: ShieldCheck,
         external: true,
       },
@@ -110,118 +108,121 @@ const sampleNavItems: SampleNavGroup[] = [
   {
     group: "PUBLIC OUTPUT",
     items: [
-      { to: "/iira/sample/profile", label: "Sample Public Profile", icon: Globe },
+      { to: "/iira/sample/profile", label: "Public IIRA Institutional Profile", icon: Globe },
+    ],
+  },
+  {
+    group: "START",
+    items: [
       {
-        to: "/samples/IIRA_Institutional_Profile.html",
-        label: "Institutional Profile (HTML)",
-        icon: Globe,
-        external: true,
+        to: "/iira/overview",
+        label: "Proceed to IIRA Assessment",
+        icon: ArrowRight,
+        highlight: true,
       },
     ],
   },
 ];
 
 function IiraSampleLayout() {
-  const routerState = useRouterState();
-  const currentPath = routerState.location.pathname;
+  const currentPath = useRouterState({ select: (s) => s.location.pathname });
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      {/* Top Universal Banner */}
-      <DemoBanner />
-
-      {/* Main Container */}
-      <div className="flex-1 flex flex-col md:flex-row">
-        {/* Left Sidebar Navigation */}
-        <aside className="w-full md:w-64 border-r border-border bg-card/40 shrink-0 p-4 space-y-6">
-          <div className="pb-3 border-b border-border">
-            <Link to="/iira" className="inline-block hover:opacity-80 transition-opacity">
-              <Wordmark product="iira" />
+    <div className="min-h-screen bg-background text-foreground flex flex-col lg:flex-row">
+      {/* Persistent 16-Item Left Navigation identical to ARUI and ECRI */}
+      <aside className="w-full lg:w-72 border-r border-border bg-card/60 backdrop-blur shrink-0 flex flex-col justify-between p-6">
+        <div>
+          {/* Brand Header */}
+          <div className="pb-6 border-b border-border flex items-center justify-between">
+            <Link to="/iira" className="block">
+              <Wordmark engine="iira" />
             </Link>
-            <div className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-teal">
+            <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-teal/10 text-teal uppercase tracking-wider">
+              DEMO HUB
+            </span>
+          </div>
+
+          {/* Institution Context Card */}
+          <div className="py-4 border-b border-border">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-teal">
               <CheckCircle2 className="size-3.5" />
-              <span>Sample Demonstration Suite</span>
+              <span>Sample Institution</span>
             </div>
+            <p className="text-xs font-bold text-foreground mt-1 truncate">
+              Metropolitan Apex University
+            </p>
             <p className="text-[10px] text-muted-foreground mt-0.5">
-              Metropolitan Apex University · Illustrative
+              IIRA v3.0 · Synthetic / Illustrative Baseline
             </p>
           </div>
 
-          <nav className="space-y-5">
-            {sampleNavItems.map((group) => (
-              <div key={group.group} className="space-y-1">
-                <p className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase px-2 mb-1">
+          {/* Navigation Links */}
+          <nav className="pt-4 space-y-6">
+            {sampleNavItems.map((group, gIdx) => (
+              <div key={gIdx} className="space-y-1">
+                <p className="text-[10px] font-bold text-muted-foreground tracking-wider uppercase px-2 mb-1.5">
                   {group.group}
                 </p>
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.exact
-                    ? currentPath === item.to
-                    : currentPath.startsWith(item.to) && item.to !== "/iira/sample";
+                <div className="space-y-0.5">
+                  {group.items.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isActive = item.exact
+                      ? currentPath === item.to
+                      : currentPath.startsWith(item.to) && item.to !== "/iira/sample";
 
-                  if (item.external) {
+                    if (item.external) {
+                      return (
+                        <a
+                          key={idx}
+                          href={item.to}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-medium transition-colors text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        >
+                          <Icon className="size-4 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </a>
+                      );
+                    }
+
                     return (
-                      <a
-                        key={item.to}
-                        href={item.to}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors group"
+                      <Link
+                        key={idx}
+                        to={item.to}
+                        className={cn(
+                          "flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs font-medium transition-colors",
+                          item.highlight
+                            ? "bg-teal text-white hover:bg-teal/90 shadow-sm"
+                            : isActive
+                              ? "bg-teal/10 text-teal font-semibold"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted/50",
+                        )}
                       >
-                        <Icon className="size-3.5 text-muted-foreground group-hover:text-teal transition-colors" />
+                        <Icon className="size-4 shrink-0" />
                         <span className="truncate">{item.label}</span>
-                        <span className="ml-auto text-[9px] font-mono text-muted-foreground/60 uppercase">
-                          ext
-                        </span>
-                      </a>
+                      </Link>
                     );
-                  }
-
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      className={cn(
-                        "flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors",
-                        isActive
-                          ? "bg-teal/10 text-teal font-semibold"
-                          : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                      )}
-                    >
-                      <Icon
-                        className={cn("size-3.5", isActive ? "text-teal" : "text-muted-foreground")}
-                      />
-                      <span className="truncate">{item.label}</span>
-                    </Link>
-                  );
-                })}
+                  })}
+                </div>
               </div>
             ))}
           </nav>
+        </div>
 
-          {/* Action Card: Real Assessment CTA */}
-          <div className="p-3.5 rounded-xl bg-teal/5 border border-teal/20 space-y-2 mt-4">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-teal">
-              <Award className="size-4" /> Ready for Real Assessment?
-            </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Transition from this demonstration to initiate your institution's verified evaluation.
-            </p>
-            <Link
-              to="/iira/login"
-              className="w-full mt-1 px-3 py-1.5 rounded-lg bg-teal text-white text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-teal/90 transition-colors"
-            >
-              <span>Begin Assessment</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </div>
-        </aside>
+        {/* Footer info */}
+        <div className="pt-6 mt-6 border-t border-border text-[11px] text-muted-foreground">
+          <p>© 2026 IIRA Global Advisory</p>
+          <p className="mt-1">Single Canonical Assessment Model</p>
+        </div>
+      </aside>
 
-        {/* Content Area */}
-        <main className="flex-1 overflow-y-auto">
+      {/* Main Experience Viewport */}
+      <main className="flex-1 min-w-0 bg-background/50 overflow-y-auto flex flex-col">
+        <DemoBanner engine="iira" />
+        <div className="flex-1">
           <Outlet />
-        </main>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

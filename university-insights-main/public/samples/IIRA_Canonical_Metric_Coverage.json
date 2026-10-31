@@ -1,0 +1,391 @@
+{
+  "engine": "IIRA",
+  "canonicalMetricCount": 55,
+  "canonicalMetrics": [
+    {
+      "fullCode": "D01-M01",
+      "name": "Industry Landscape Awareness",
+      "domainCode": "D01",
+      "metricId": "MET-D1-C1",
+      "sourceDefinition": "Understanding industries relevant to programmes, region and institutional mission."
+    },
+    {
+      "fullCode": "D01-M02",
+      "name": "Emerging Sector Tracking",
+      "domainCode": "D01",
+      "metricId": "MET-D1-C2",
+      "sourceDefinition": "Identifying sectors that are growing, transforming or becoming strategically important."
+    },
+    {
+      "fullCode": "D01-M03",
+      "name": "Technology & AI Signals",
+      "domainCode": "D01",
+      "metricId": "MET-D1-C3",
+      "sourceDefinition": "Tracking technology and digital changes relevant to disciplines and sectors."
+    },
+    {
+      "fullCode": "D01-M04",
+      "name": "Future Skill & Role Intelligence",
+      "domainCode": "D01",
+      "metricId": "MET-D1-C4",
+      "sourceDefinition": "Identifying emerging roles and changing skill requirements."
+    },
+    {
+      "fullCode": "D01-M05",
+      "name": "Industry Intelligence Sources",
+      "domainCode": "D01",
+      "metricId": "MET-D1-C5",
+      "sourceDefinition": "Using employers, startups, alumni, associations, market data, research and other sources."
+    },
+    {
+      "fullCode": "D02-M01",
+      "name": "Current Industry Priorities",
+      "domainCode": "D02",
+      "metricId": "MET-D2-C1",
+      "sourceDefinition": "Identifying the industries the institution needs to engage with today."
+    },
+    {
+      "fullCode": "D02-M02",
+      "name": "Future Industry Priorities",
+      "domainCode": "D02",
+      "metricId": "MET-D2-C2",
+      "sourceDefinition": "Identifying sectors likely to become important over the next 3–5 years."
+    },
+    {
+      "fullCode": "D02-M03",
+      "name": "Emerging Startup & Company Mapping",
+      "domainCode": "D02",
+      "metricId": "MET-D2-C3",
+      "sourceDefinition": "Identifying relevant startups, scale-ups and emerging companies."
+    },
+    {
+      "fullCode": "D02-M04",
+      "name": "Industry Engagement Roadmap",
+      "domainCode": "D02",
+      "metricId": "MET-D2-C4",
+      "sourceDefinition": "Maintaining a practical roadmap for developing priority relationships."
+    },
+    {
+      "fullCode": "D02-M05",
+      "name": "Ownership & Review",
+      "domainCode": "D02",
+      "metricId": "MET-D2-C5",
+      "sourceDefinition": "Assigning ownership, targets and review mechanisms for industry engagement."
+    },
+    {
+      "fullCode": "D03-M01",
+      "name": "Industry Network",
+      "domainCode": "D03",
+      "metricId": "MET-D3-C1",
+      "sourceDefinition": "Breadth of relevant organisations with active relationships."
+    },
+    {
+      "fullCode": "D03-M02",
+      "name": "Relationship Depth",
+      "domainCode": "D03",
+      "metricId": "MET-D3-C2",
+      "sourceDefinition": "Depth of engagement beyond symbolic or inactive partnerships."
+    },
+    {
+      "fullCode": "D03-M03",
+      "name": "Strategic Industry Partners",
+      "domainCode": "D03",
+      "metricId": "MET-D3-C3",
+      "sourceDefinition": "Long-term relationships with organisations important to institutional priorities."
+    },
+    {
+      "fullCode": "D03-M04",
+      "name": "Relationship Diversity",
+      "domainCode": "D03",
+      "metricId": "MET-D3-C4",
+      "sourceDefinition": "Coverage across employers, startups, SMEs, technology firms, public bodies, associations and other relevant players."
+    },
+    {
+      "fullCode": "D03-M05",
+      "name": "Partnership Continuity",
+      "domainCode": "D03",
+      "metricId": "MET-D3-C5",
+      "sourceDefinition": "Ability to sustain and renew productive relationships."
+    },
+    {
+      "fullCode": "D04-M01",
+      "name": "Industry Input to Curriculum",
+      "domainCode": "D04",
+      "metricId": "MET-D4-C1",
+      "sourceDefinition": "Industry contribution to programme and curriculum review."
+    },
+    {
+      "fullCode": "D04-M02",
+      "name": "Industry Participation in Teaching",
+      "domainCode": "D04",
+      "metricId": "MET-D4-C2",
+      "sourceDefinition": "Industry experts contributing to teaching, mentoring or academic activities."
+    },
+    {
+      "fullCode": "D04-M03",
+      "name": "Real Industry Problems in Learning",
+      "domainCode": "D04",
+      "metricId": "MET-D4-C3",
+      "sourceDefinition": "Use of authentic industry problems, cases and challenges."
+    },
+    {
+      "fullCode": "D04-M04",
+      "name": "Industry-Relevant Projects",
+      "domainCode": "D04",
+      "metricId": "MET-D4-C4",
+      "sourceDefinition": "Student projects connected to real industry needs."
+    },
+    {
+      "fullCode": "D04-M05",
+      "name": "Curriculum Responsiveness",
+      "domainCode": "D04",
+      "metricId": "MET-D4-C5",
+      "sourceDefinition": "Speed and quality of academic response to changing industry requirements."
+    },
+    {
+      "fullCode": "D05-M01",
+      "name": "Internship Access",
+      "domainCode": "D05",
+      "metricId": "MET-D5-C1",
+      "sourceDefinition": "Availability of relevant work-based opportunities."
+    },
+    {
+      "fullCode": "D05-M02",
+      "name": "Internship Quality",
+      "domainCode": "D05",
+      "metricId": "MET-D5-C2",
+      "sourceDefinition": "Quality, relevance, supervision and learning value of internships."
+    },
+    {
+      "fullCode": "D05-M03",
+      "name": "Apprenticeships / Work-Based Learning",
+      "domainCode": "D05",
+      "metricId": "MET-D5-C3",
+      "sourceDefinition": "Availability of deeper work-based learning models."
+    },
+    {
+      "fullCode": "D05-M04",
+      "name": "Industry Projects",
+      "domainCode": "D05",
+      "metricId": "MET-D5-C4",
+      "sourceDefinition": "Student participation in real industry projects."
+    },
+    {
+      "fullCode": "D05-M05",
+      "name": "Student Industry Exposure",
+      "domainCode": "D05",
+      "metricId": "MET-D5-C5",
+      "sourceDefinition": "Broader exposure to workplaces, professionals, technologies and practices."
+    },
+    {
+      "fullCode": "D06-M01",
+      "name": "Faculty Industry Exposure",
+      "domainCode": "D06",
+      "metricId": "MET-D6-C1",
+      "sourceDefinition": "Direct exposure of faculty to current industry environments."
+    },
+    {
+      "fullCode": "D06-M02",
+      "name": "Faculty Professional Engagement",
+      "domainCode": "D06",
+      "metricId": "MET-D6-C2",
+      "sourceDefinition": "Faculty participation in professional practice, associations or industry activities."
+    },
+    {
+      "fullCode": "D06-M03",
+      "name": "Industry Experts in Academic Activities",
+      "domainCode": "D06",
+      "metricId": "MET-D6-C3",
+      "sourceDefinition": "Industry professionals contributing to faculty and academic development."
+    },
+    {
+      "fullCode": "D06-M04",
+      "name": "Faculty Industry Projects",
+      "domainCode": "D06",
+      "metricId": "MET-D6-C4",
+      "sourceDefinition": "Faculty participation in consultancy, applied projects or industry R&D."
+    },
+    {
+      "fullCode": "D06-M05",
+      "name": "Faculty Capability Renewal",
+      "domainCode": "D06",
+      "metricId": "MET-D6-C5",
+      "sourceDefinition": "Faculty development based on changing industry and technology requirements."
+    },
+    {
+      "fullCode": "D07-M01",
+      "name": "Industry-Sponsored Research",
+      "domainCode": "D07",
+      "metricId": "MET-D7-C1",
+      "sourceDefinition": "Research funded or supported by industry."
+    },
+    {
+      "fullCode": "D07-M02",
+      "name": "Industry Problem-Based Research",
+      "domainCode": "D07",
+      "metricId": "MET-D7-C2",
+      "sourceDefinition": "Research addressing real industry problems."
+    },
+    {
+      "fullCode": "D07-M03",
+      "name": "Consultancy & Expert Services",
+      "domainCode": "D07",
+      "metricId": "MET-D7-C3",
+      "sourceDefinition": "Institutional expertise provided to industry."
+    },
+    {
+      "fullCode": "D07-M04",
+      "name": "Technology / Knowledge Transfer",
+      "domainCode": "D07",
+      "metricId": "MET-D7-C4",
+      "sourceDefinition": "Movement of university knowledge or technology into industry."
+    },
+    {
+      "fullCode": "D07-M05",
+      "name": "Joint Research & Development",
+      "domainCode": "D07",
+      "metricId": "MET-D7-C5",
+      "sourceDefinition": "Joint R&D activity between institution and industry."
+    },
+    {
+      "fullCode": "D08-M01",
+      "name": "Industry-Funded Innovation",
+      "domainCode": "D08",
+      "metricId": "MET-D8-C1",
+      "sourceDefinition": "Industry funding for university technology, product or service development."
+    },
+    {
+      "fullCode": "D08-M02",
+      "name": "Industry-Supported Startups",
+      "domainCode": "D08",
+      "metricId": "MET-D8-C2",
+      "sourceDefinition": "Industry investment, sponsorship, mentoring or infrastructure for university/student ventures."
+    },
+    {
+      "fullCode": "D08-M03",
+      "name": "Industry Pilot & Validation",
+      "domainCode": "D08",
+      "metricId": "MET-D8-C3",
+      "sourceDefinition": "Industry testing or validating university-developed solutions."
+    },
+    {
+      "fullCode": "D08-M04",
+      "name": "Technology Adoption & Deployment",
+      "domainCode": "D08",
+      "metricId": "MET-D8-C4",
+      "sourceDefinition": "Industry adoption or operational deployment of university-developed solutions."
+    },
+    {
+      "fullCode": "D08-M05",
+      "name": "Strategic Commercialisation",
+      "domainCode": "D08",
+      "metricId": "MET-D8-C5",
+      "sourceDefinition": "Licensing, investment, commercialisation, acquisition, integration or strategic adoption."
+    },
+    {
+      "fullCode": "D09-M01",
+      "name": "Student Outcomes",
+      "domainCode": "D09",
+      "metricId": "MET-D9-C1",
+      "sourceDefinition": "Internships, projects, recruitment, exposure and related outcomes."
+    },
+    {
+      "fullCode": "D09-M02",
+      "name": "Research Outcomes",
+      "domainCode": "D09",
+      "metricId": "MET-D9-C2",
+      "sourceDefinition": "Research funding, publications, patents, solutions and other outputs."
+    },
+    {
+      "fullCode": "D09-M03",
+      "name": "Innovation Outcomes",
+      "domainCode": "D09",
+      "metricId": "MET-D9-C3",
+      "sourceDefinition": "Prototypes, pilots, startups, deployments and technology outcomes."
+    },
+    {
+      "fullCode": "D09-M04",
+      "name": "Institutional Value",
+      "domainCode": "D09",
+      "metricId": "MET-D9-C4",
+      "sourceDefinition": "Revenue, infrastructure, expertise, networks, reputation and capability gains."
+    },
+    {
+      "fullCode": "D09-M05",
+      "name": "Industry Value",
+      "domainCode": "D09",
+      "metricId": "MET-D9-C5",
+      "sourceDefinition": "Measurable value created for industry partners."
+    },
+    {
+      "fullCode": "D10-M01",
+      "name": "Industry Feedback",
+      "domainCode": "D10",
+      "metricId": "MET-D10-C1",
+      "sourceDefinition": "Regular collection and use of partner feedback."
+    },
+    {
+      "fullCode": "D10-M02",
+      "name": "Change Detection",
+      "domainCode": "D10",
+      "metricId": "MET-D10-C2",
+      "sourceDefinition": "Identification of changes in technology, business models, skills and employment."
+    },
+    {
+      "fullCode": "D10-M03",
+      "name": "Institutional Response",
+      "domainCode": "D10",
+      "metricId": "MET-D10-C3",
+      "sourceDefinition": "Changes to programmes, faculty development, research and student activities."
+    },
+    {
+      "fullCode": "D10-M04",
+      "name": "Response Speed",
+      "domainCode": "D10",
+      "metricId": "MET-D10-C4",
+      "sourceDefinition": "Ability to respond within a reasonable timeframe."
+    },
+    {
+      "fullCode": "D10-M05",
+      "name": "Continuous Renewal",
+      "domainCode": "D10",
+      "metricId": "MET-D10-C5",
+      "sourceDefinition": "Regular refresh of industry strategy and engagement priorities."
+    },
+    {
+      "fullCode": "D11-M01",
+      "name": "International Industry Relationships",
+      "domainCode": "D11",
+      "metricId": "MET-D11-C1",
+      "sourceDefinition": "Substantive cross-border industry relationships beyond MoUs or conference attendance."
+    },
+    {
+      "fullCode": "D11-M02",
+      "name": "Future Industry Positioning",
+      "domainCode": "D11",
+      "metricId": "MET-D11-C2",
+      "sourceDefinition": "Identification of future industries and business models relevant to institutional mission."
+    },
+    {
+      "fullCode": "D11-M03",
+      "name": "Emerging Company Pipeline",
+      "domainCode": "D11",
+      "metricId": "MET-D11-C3",
+      "sourceDefinition": "Targeting relevant startups, scale-ups and emerging companies in priority sectors."
+    },
+    {
+      "fullCode": "D11-M04",
+      "name": "Cross-Border Innovation & R&D",
+      "domainCode": "D11",
+      "metricId": "MET-D11-C4",
+      "sourceDefinition": "International joint R&D, pilots, technology exchange or industry problem-solving."
+    },
+    {
+      "fullCode": "D11-M05",
+      "name": "Global Opportunity Conversion",
+      "domainCode": "D11",
+      "metricId": "MET-D11-C5",
+      "sourceDefinition": "Converting international/future targets into active partnerships, adoption, investment or measurable outcomes."
+    }
+  ]
+}

@@ -98,9 +98,15 @@ import { Route as IiraAssessmentDomainRouteImport } from './routes/iira.assessme
 import { Route as IiraSampleIndexRouteImport } from './routes/iira.sample.index'
 import { Route as IiraSampleAssessorRouteImport } from './routes/iira.sample.assessor'
 import { Route as IiraSampleContinuousRouteImport } from './routes/iira.sample.continuous'
+import { Route as IiraSampleDomainsRouteImport } from './routes/iira.sample.domains'
+import { Route as IiraSampleFlowRouteImport } from './routes/iira.sample.flow'
 import { Route as IiraSampleInstitutionRouteImport } from './routes/iira.sample.institution'
+import { Route as IiraSampleMethodologyRouteImport } from './routes/iira.sample.methodology'
 import { Route as IiraSampleProfileRouteImport } from './routes/iira.sample.profile'
+import { Route as IiraSampleReceiveRouteImport } from './routes/iira.sample.receive'
 import { Route as IiraSampleReportsRouteImport } from './routes/iira.sample.reports'
+import { Route as IiraSampleWhatRouteImport } from './routes/iira.sample.what'
+import { Route as IiraSampleWhyRouteImport } from './routes/iira.sample.why'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -548,9 +554,24 @@ const IiraSampleContinuousRoute = IiraSampleContinuousRouteImport.update({
   path: '/continuous',
   getParentRoute: () => IiraSampleRoute,
 } as any)
+const IiraSampleDomainsRoute = IiraSampleDomainsRouteImport.update({
+  id: '/domains',
+  path: '/domains',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
+const IiraSampleFlowRoute = IiraSampleFlowRouteImport.update({
+  id: '/flow',
+  path: '/flow',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
 const IiraSampleInstitutionRoute = IiraSampleInstitutionRouteImport.update({
   id: '/institution',
   path: '/institution',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
+const IiraSampleMethodologyRoute = IiraSampleMethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
   getParentRoute: () => IiraSampleRoute,
 } as any)
 const IiraSampleProfileRoute = IiraSampleProfileRouteImport.update({
@@ -558,9 +579,24 @@ const IiraSampleProfileRoute = IiraSampleProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => IiraSampleRoute,
 } as any)
+const IiraSampleReceiveRoute = IiraSampleReceiveRouteImport.update({
+  id: '/receive',
+  path: '/receive',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
 const IiraSampleReportsRoute = IiraSampleReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
+const IiraSampleWhatRoute = IiraSampleWhatRouteImport.update({
+  id: '/what',
+  path: '/what',
+  getParentRoute: () => IiraSampleRoute,
+} as any)
+const IiraSampleWhyRoute = IiraSampleWhyRouteImport.update({
+  id: '/why',
+  path: '/why',
   getParentRoute: () => IiraSampleRoute,
 } as any)
 
@@ -645,9 +681,15 @@ export interface FileRoutesByFullPath {
   '/iira/assessment/$domain': typeof IiraAssessmentDomainRoute
   '/iira/sample/assessor': typeof IiraSampleAssessorRoute
   '/iira/sample/continuous': typeof IiraSampleContinuousRoute
+  '/iira/sample/domains': typeof IiraSampleDomainsRoute
+  '/iira/sample/flow': typeof IiraSampleFlowRoute
   '/iira/sample/institution': typeof IiraSampleInstitutionRoute
+  '/iira/sample/methodology': typeof IiraSampleMethodologyRoute
   '/iira/sample/profile': typeof IiraSampleProfileRoute
+  '/iira/sample/receive': typeof IiraSampleReceiveRoute
   '/iira/sample/reports': typeof IiraSampleReportsRoute
+  '/iira/sample/what': typeof IiraSampleWhatRoute
+  '/iira/sample/why': typeof IiraSampleWhyRoute
   '/assessment/': typeof WorkspaceAssessmentIndexRoute
   '/arui/assessment/': typeof AruiAssessmentIndexRoute
   '/arui/sample/': typeof AruiSampleIndexRoute
@@ -730,9 +772,15 @@ export interface FileRoutesByTo {
   '/iira/assessment/$domain': typeof IiraAssessmentDomainRoute
   '/iira/sample/assessor': typeof IiraSampleAssessorRoute
   '/iira/sample/continuous': typeof IiraSampleContinuousRoute
+  '/iira/sample/domains': typeof IiraSampleDomainsRoute
+  '/iira/sample/flow': typeof IiraSampleFlowRoute
   '/iira/sample/institution': typeof IiraSampleInstitutionRoute
+  '/iira/sample/methodology': typeof IiraSampleMethodologyRoute
   '/iira/sample/profile': typeof IiraSampleProfileRoute
+  '/iira/sample/receive': typeof IiraSampleReceiveRoute
   '/iira/sample/reports': typeof IiraSampleReportsRoute
+  '/iira/sample/what': typeof IiraSampleWhatRoute
+  '/iira/sample/why': typeof IiraSampleWhyRoute
   '/assessment': typeof WorkspaceAssessmentIndexRoute
   '/arui/assessment': typeof AruiAssessmentIndexRoute
   '/arui/sample': typeof AruiSampleIndexRoute
@@ -825,9 +873,15 @@ export interface FileRoutesById {
   '/iira/assessment/$domain': typeof IiraAssessmentDomainRoute
   '/iira/sample/assessor': typeof IiraSampleAssessorRoute
   '/iira/sample/continuous': typeof IiraSampleContinuousRoute
+  '/iira/sample/domains': typeof IiraSampleDomainsRoute
+  '/iira/sample/flow': typeof IiraSampleFlowRoute
   '/iira/sample/institution': typeof IiraSampleInstitutionRoute
+  '/iira/sample/methodology': typeof IiraSampleMethodologyRoute
   '/iira/sample/profile': typeof IiraSampleProfileRoute
+  '/iira/sample/receive': typeof IiraSampleReceiveRoute
   '/iira/sample/reports': typeof IiraSampleReportsRoute
+  '/iira/sample/what': typeof IiraSampleWhatRoute
+  '/iira/sample/why': typeof IiraSampleWhyRoute
   '/_workspace/assessment/': typeof WorkspaceAssessmentIndexRoute
   '/arui/assessment/': typeof AruiAssessmentIndexRoute
   '/arui/sample/': typeof AruiSampleIndexRoute
@@ -920,9 +974,15 @@ export interface FileRouteTypes {
     | '/iira/assessment/$domain'
     | '/iira/sample/assessor'
     | '/iira/sample/continuous'
+    | '/iira/sample/domains'
+    | '/iira/sample/flow'
     | '/iira/sample/institution'
+    | '/iira/sample/methodology'
     | '/iira/sample/profile'
+    | '/iira/sample/receive'
     | '/iira/sample/reports'
+    | '/iira/sample/what'
+    | '/iira/sample/why'
     | '/assessment/'
     | '/arui/assessment/'
     | '/arui/sample/'
@@ -1005,9 +1065,15 @@ export interface FileRouteTypes {
     | '/iira/assessment/$domain'
     | '/iira/sample/assessor'
     | '/iira/sample/continuous'
+    | '/iira/sample/domains'
+    | '/iira/sample/flow'
     | '/iira/sample/institution'
+    | '/iira/sample/methodology'
     | '/iira/sample/profile'
+    | '/iira/sample/receive'
     | '/iira/sample/reports'
+    | '/iira/sample/what'
+    | '/iira/sample/why'
     | '/assessment'
     | '/arui/assessment'
     | '/arui/sample'
@@ -1099,9 +1165,15 @@ export interface FileRouteTypes {
     | '/iira/assessment/$domain'
     | '/iira/sample/assessor'
     | '/iira/sample/continuous'
+    | '/iira/sample/domains'
+    | '/iira/sample/flow'
     | '/iira/sample/institution'
+    | '/iira/sample/methodology'
     | '/iira/sample/profile'
+    | '/iira/sample/receive'
     | '/iira/sample/reports'
+    | '/iira/sample/what'
+    | '/iira/sample/why'
     | '/_workspace/assessment/'
     | '/arui/assessment/'
     | '/arui/sample/'
@@ -1750,11 +1822,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IiraSampleContinuousRouteImport
       parentRoute: typeof IiraSampleRoute
     }
+    '/iira/sample/domains': {
+      id: '/iira/sample/domains'
+      path: '/domains'
+      fullPath: '/iira/sample/domains'
+      preLoaderRoute: typeof IiraSampleDomainsRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
+    '/iira/sample/flow': {
+      id: '/iira/sample/flow'
+      path: '/flow'
+      fullPath: '/iira/sample/flow'
+      preLoaderRoute: typeof IiraSampleFlowRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
     '/iira/sample/institution': {
       id: '/iira/sample/institution'
       path: '/institution'
       fullPath: '/iira/sample/institution'
       preLoaderRoute: typeof IiraSampleInstitutionRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
+    '/iira/sample/methodology': {
+      id: '/iira/sample/methodology'
+      path: '/methodology'
+      fullPath: '/iira/sample/methodology'
+      preLoaderRoute: typeof IiraSampleMethodologyRouteImport
       parentRoute: typeof IiraSampleRoute
     }
     '/iira/sample/profile': {
@@ -1764,11 +1857,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IiraSampleProfileRouteImport
       parentRoute: typeof IiraSampleRoute
     }
+    '/iira/sample/receive': {
+      id: '/iira/sample/receive'
+      path: '/receive'
+      fullPath: '/iira/sample/receive'
+      preLoaderRoute: typeof IiraSampleReceiveRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
     '/iira/sample/reports': {
       id: '/iira/sample/reports'
       path: '/reports'
       fullPath: '/iira/sample/reports'
       preLoaderRoute: typeof IiraSampleReportsRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
+    '/iira/sample/what': {
+      id: '/iira/sample/what'
+      path: '/what'
+      fullPath: '/iira/sample/what'
+      preLoaderRoute: typeof IiraSampleWhatRouteImport
+      parentRoute: typeof IiraSampleRoute
+    }
+    '/iira/sample/why': {
+      id: '/iira/sample/why'
+      path: '/why'
+      fullPath: '/iira/sample/why'
+      preLoaderRoute: typeof IiraSampleWhyRouteImport
       parentRoute: typeof IiraSampleRoute
     }
   }
@@ -1973,18 +2087,30 @@ const EcriRouteWithChildren = EcriRoute._addFileChildren(EcriRouteChildren)
 interface IiraSampleRouteChildren {
   IiraSampleAssessorRoute: typeof IiraSampleAssessorRoute
   IiraSampleContinuousRoute: typeof IiraSampleContinuousRoute
+  IiraSampleDomainsRoute: typeof IiraSampleDomainsRoute
+  IiraSampleFlowRoute: typeof IiraSampleFlowRoute
   IiraSampleInstitutionRoute: typeof IiraSampleInstitutionRoute
+  IiraSampleMethodologyRoute: typeof IiraSampleMethodologyRoute
   IiraSampleProfileRoute: typeof IiraSampleProfileRoute
+  IiraSampleReceiveRoute: typeof IiraSampleReceiveRoute
   IiraSampleReportsRoute: typeof IiraSampleReportsRoute
+  IiraSampleWhatRoute: typeof IiraSampleWhatRoute
+  IiraSampleWhyRoute: typeof IiraSampleWhyRoute
   IiraSampleIndexRoute: typeof IiraSampleIndexRoute
 }
 
 const IiraSampleRouteChildren: IiraSampleRouteChildren = {
   IiraSampleAssessorRoute: IiraSampleAssessorRoute,
   IiraSampleContinuousRoute: IiraSampleContinuousRoute,
+  IiraSampleDomainsRoute: IiraSampleDomainsRoute,
+  IiraSampleFlowRoute: IiraSampleFlowRoute,
   IiraSampleInstitutionRoute: IiraSampleInstitutionRoute,
+  IiraSampleMethodologyRoute: IiraSampleMethodologyRoute,
   IiraSampleProfileRoute: IiraSampleProfileRoute,
+  IiraSampleReceiveRoute: IiraSampleReceiveRoute,
   IiraSampleReportsRoute: IiraSampleReportsRoute,
+  IiraSampleWhatRoute: IiraSampleWhatRoute,
+  IiraSampleWhyRoute: IiraSampleWhyRoute,
   IiraSampleIndexRoute: IiraSampleIndexRoute,
 }
 
