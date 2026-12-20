@@ -141,7 +141,7 @@ function IiraProfilePage() {
           <Button
             onClick={handleSave}
             disabled={save.isPending}
-            className="bg-indigo-700 hover:bg-indigo-800 text-white"
+            className="bg-navy hover:bg-navy-2 text-white"
           >
             {save.isPending ? "Saving Calibration…" : savedSuccess ? "Calibration Saved ✓" : "Save Profile"}
           </Button>
@@ -165,17 +165,17 @@ function IiraProfilePage() {
                     className={cn(
                       "cursor-pointer rounded-xl border p-4 transition-all flex flex-col justify-between",
                       isSelected
-                        ? "border-indigo-600 bg-indigo-50/60 dark:bg-indigo-950/40 ring-1 ring-indigo-600"
+                        ? "border-orange bg-cream-2 dark:bg-navy-2 ring-1 ring-teal"
                         : "border-border hover:border-border/80 hover:bg-accent/30",
                     )}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-2">
-                        <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                        <span className="font-mono text-xs font-bold text-navy dark:text-[#f39a4b]">
                           {c.code}
                         </span>
                         {isSelected && (
-                          <CheckCircle2 className="size-4 text-indigo-600 dark:text-indigo-400" />
+                          <CheckCircle2 className="size-4 text-orange dark:text-[#f39a4b]" />
                         )}
                       </div>
                       <h4 className="font-serif font-bold text-sm text-foreground">{c.name}</h4>
@@ -184,7 +184,7 @@ function IiraProfilePage() {
                       </p>
                     </div>
                     <div className="mt-3 pt-3 border-t border-border/60">
-                      <p className="text-[11px] font-medium text-indigo-700/80 dark:text-indigo-300">
+                      <p className="text-[11px] font-medium text-navy/80 dark:text-[#e7b58c]">
                         {c.adjustments}
                       </p>
                     </div>
@@ -254,7 +254,7 @@ function IiraProfilePage() {
           <div className="flex justify-end">
             <Link
               to="/iira/assessment"
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-colors"
             >
               <span>Proceed to Assessment</span>
               <ArrowRight className="size-3.5" />

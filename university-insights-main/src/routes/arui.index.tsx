@@ -366,17 +366,13 @@ function AruiPublicExperiencePage() {
       {/* ------------------------------------------------------------------ */}
       {/* SYSTEM BAR & VALUE HEADER                                          */}
       {/* ------------------------------------------------------------------ */}
-      <div className="border-b border-border bg-navy px-4 py-2 text-center text-xs font-semibold text-white">
-        IAR Index · Institutional AI Resilience · 11 Domains · 143 Metrics
-      </div>
-
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
+      <header className="cm-header sticky top-0 z-30">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 md:px-7">
           <div className="flex items-center gap-3">
-            <Wordmark />
+            <Wordmark to="/arui" />
             <div className="hidden h-5 w-px bg-border sm:block" />
             <div className="hidden sm:block">
-              <span className="text-xs font-bold uppercase tracking-wider text-teal">
+              <span className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-teal">
                 IAR Index Advisory
               </span>
               <p className="text-[11px] text-muted-foreground">
@@ -388,22 +384,22 @@ function AruiPublicExperiencePage() {
           <div className="flex items-center gap-3">
             <Link
               to="/"
-              className="hidden text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground md:block"
+              className="hidden text-xs font-bold text-[#293743] transition-colors hover:text-orange md:block"
             >
               Master Portal
             </Link>
 
             <Link
               to="/arui/sample"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-teal/40 bg-teal/10 px-3.5 py-1.5 text-xs font-bold text-teal transition-all hover:bg-teal hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-[2px] border border-line bg-cream-2 px-3.5 py-2 text-xs font-bold text-navy transition-colors hover:border-teal hover:text-teal"
             >
-              <Eye className="size-3.5" />
+              <Eye className="size-3.5 text-teal" />
               <span>Sample Suite</span>
             </Link>
 
             <button
               onClick={() => setConsultModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-teal px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-teal/90"
+              className="cm-btn-orange px-4 py-2 text-xs"
             >
               <Mail className="size-3.5" />
               <span>Institutional Consultation</span>
@@ -412,23 +408,40 @@ function AruiPublicExperiencePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pb-28 md:px-10">
-        {/* ------------------------------------------------------------------ */}
-        {/* HERO SECTION                                                       */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="pt-12 pb-8 md:pt-16 md:pb-12">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <Sparkles className="size-3.5 text-teal" />
-              <span>Institutional Assessment · Intelligence & Transformation</span>
-            </div>
+      <div className="cm-ticker">
+        <div className="cm-ticker-track mx-auto w-full max-w-[1200px] overflow-x-auto px-6 md:px-7">
+          <span>IAR Index · ARUI</span>
+          <i className="cm-ticker-dot" />
+          <span>11 Domains</span>
+          <i className="cm-ticker-dot" />
+          <span>143 Canonical Metrics</span>
+          <i className="cm-ticker-dot" />
+          <span>Evidence Verification</span>
+          <i className="cm-ticker-dot" />
+          <span>AI Resilience</span>
+        </div>
+      </div>
 
-            <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
+      {/* ------------------------------------------------------------------ */}
+      {/* HERO SECTION                                                       */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="cm-hero-dark py-14 md:py-20">
+        <div className="cm-hero-watermark" aria-hidden="true">
+          MI
+        </div>
+        <div className="mx-auto max-w-[1200px] px-6 md:px-7">
+          <div className="max-w-4xl">
+            <span className="cm-eyebrow-light">
+              <span className="cm-eyebrow-dot" />
+              Institutional Assessment · Intelligence &amp; Transformation
+            </span>
+
+            <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white md:text-5xl lg:text-6xl">
               Institutional AI Resilience Index{" "}
-              <span className="italic font-serif text-teal">(IAR Index)</span>
+              <span className="text-orange">(IAR Index)</span>
             </h1>
 
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground max-w-3xl">
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#e4e9ec]">
               <strong>What’s your IAR Index?</strong> A practical institutional assessment and transformation instrument for understanding AI resilience, identifying capability gaps and planning measurable improvements. Evaluates universities across{" "}
               <strong>11 Canonical Domains</strong> and <strong>143 Metrics</strong> spanning
               institutional strategy, governance, human capability, curriculum resilience, faculty
@@ -436,11 +449,8 @@ function AruiPublicExperiencePage() {
             </p>
 
             {/* Quick Action & Consultative Engagement Banner */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/arui/sample"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-sm font-bold text-white shadow-raised transition-all hover:bg-teal/90 hover:shadow-lg"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/arui/sample" className="cm-btn-orange px-6 py-3 text-sm">
                 <Eye className="size-4" />
                 <span>Explore the IAR Index Sample</span>
                 <ArrowRight className="size-4" />
@@ -452,15 +462,17 @@ function AruiPublicExperiencePage() {
                   const el = document.getElementById("enquiry-form-section");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-teal hover:text-teal"
+                className="cm-btn-ghost-light px-6 py-3 text-sm"
               >
-                <Mail className="size-4" />
+                <Mail className="size-4 text-orange" />
                 <span>Discuss Your IAR Index With Our Team</span>
               </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
+      <main className="mx-auto max-w-[1200px] px-6 pb-28 md:px-7">
         {/* ------------------------------------------------------------------ */}
         {/* THE SAMPLE EXPERIENCE (THE CENTERPIECE OF /arui)                  */}
         {/* ------------------------------------------------------------------ */}

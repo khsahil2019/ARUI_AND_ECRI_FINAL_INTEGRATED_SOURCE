@@ -79,7 +79,8 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       },
     };
     if (body !== undefined) init.body = JSON.stringify(body);
-    const res = await fetch(`${root}${path}`, init);
+    const apiPath = !root.endsWith("/api/v1") && !path.startsWith("/api/") ? `/api/v1${path}` : path;
+    const res = await fetch(`${root}${apiPath}`, init);
     if (res.status === 204) return undefined as T;
     if (!res.ok) {
       const text = await res.text().catch(() => "");

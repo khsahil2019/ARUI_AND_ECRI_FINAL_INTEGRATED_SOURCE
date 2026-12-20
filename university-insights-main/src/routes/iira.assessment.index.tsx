@@ -79,13 +79,13 @@ function IiraAssessmentHub() {
               key={d.code}
               to="/iira/assessment/$domain"
               params={{ domain: d.code }}
-              className="group grid gap-5 rounded-xl border border-border bg-card px-6 py-6 shadow-card transition-all hover:border-indigo-600/50 md:grid-cols-[4rem_1fr_14rem_auto] md:items-center"
+              className="group grid gap-5 rounded-xl border border-border bg-card px-6 py-6 shadow-card transition-all hover:border-orange/60 md:grid-cols-[4rem_1fr_14rem_auto] md:items-center"
             >
-              <span className="font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">
+              <span className="font-mono text-sm font-bold text-orange dark:text-[#f39a4b]">
                 {d.code}
               </span>
               <span>
-                <span className="block font-serif text-xl leading-snug text-foreground group-hover:text-indigo-600 transition-colors">
+                <span className="block font-serif text-xl leading-snug text-foreground group-hover:text-orange transition-colors">
                   {d.name}
                 </span>
                 <span className="mt-1 block text-[13px] text-muted-foreground">
@@ -98,7 +98,7 @@ function IiraAssessmentHub() {
                   {d.themesExplored} of {d.themesTotal} metrics evaluated
                 </span>
               </span>
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-orange dark:text-[#f39a4b]">
                 <Check className="size-4" /> Evaluate
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
               </span>

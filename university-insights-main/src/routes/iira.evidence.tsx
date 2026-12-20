@@ -186,17 +186,17 @@ function IiraEvidencePage() {
       />
 
       {statusMessage && (
-        <div className="mt-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 p-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+        <div className="mt-4 rounded-lg bg-orange-soft dark:bg-navy-2 border border-line dark:border-white/15 p-3 text-xs font-semibold text-navy dark:text-[#e7b58c]">
           {statusMessage}
         </div>
       )}
 
       {/* Upload Panel if pack selected */}
       {selectedPack && (
-        <Panel className="mt-6 p-6 border-2 border-indigo-600 bg-indigo-50/20 dark:bg-indigo-950/20">
+        <Panel className="mt-6 p-6 border-2 border-orange bg-cream-2 dark:bg-navy-2">
           <div className="flex items-center justify-between pb-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <UploadCloud className="size-5 text-indigo-600" />
+              <UploadCloud className="size-5 text-orange" />
               <h3 className="font-serif font-bold text-base text-foreground">
                 Attach Institutional Artifact to {selectedPack}
               </h3>
@@ -254,7 +254,7 @@ function IiraEvidencePage() {
               <Button
                 type="submit"
                 disabled={uploading}
-                className="bg-indigo-700 hover:bg-indigo-800 text-white"
+                className="bg-navy hover:bg-navy-2 text-white"
               >
                 {uploading ? "Submitting to Vault…" : "Submit Evidence for Verification"}
               </Button>
@@ -271,7 +271,7 @@ function IiraEvidencePage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search packs by ID or keyword (e.g. EP03, MoU, WIL, IP)..."
-            className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-indigo-600 focus:outline-none"
+            className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-orange focus:outline-none"
           />
         </div>
         <div className="text-xs text-muted-foreground">
@@ -285,13 +285,13 @@ function IiraEvidencePage() {
           <Panel key={pack.packId} className="p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-3 border-b border-border">
-                <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-navy dark:text-[#f39a4b] bg-orange-soft dark:bg-navy-2 px-2 py-0.5 rounded">
                   {pack.packId}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedPack(pack.packId)}
-                  className="inline-flex items-center gap-1 rounded bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950 dark:hover:bg-indigo-900 border border-indigo-200 dark:border-indigo-800 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 transition-colors"
+                  className="inline-flex items-center gap-1 rounded bg-orange-soft hover:bg-orange-soft dark:bg-navy-2 dark:hover:bg-navy-2 border border-line dark:border-white/15 px-2.5 py-1 text-xs font-semibold text-navy dark:text-[#e7b58c] transition-colors"
                 >
                   <Plus className="size-3" />
                   <span>Attach Proof</span>

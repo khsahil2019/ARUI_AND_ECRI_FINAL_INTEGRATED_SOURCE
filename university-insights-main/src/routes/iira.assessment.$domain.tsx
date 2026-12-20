@@ -224,7 +224,7 @@ function IiraDomainRunner() {
       <div className="mb-4">
         <Link
           to="/iira/assessment"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-indigo-600 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-orange transition-colors"
         >
           <ArrowLeft className="size-3.5" />
           <span>Back to Assessment Matrix</span>
@@ -239,7 +239,7 @@ function IiraDomainRunner() {
           <div className="flex items-center gap-2">
             <StatusBadge tone="indigo">{questions.length} Diagnostic Prompts</StatusBadge>
             {saveStatus && (
-              <span className="text-xs font-semibold text-indigo-700 dark:text-indigo-400 animate-pulse">
+              <span className="text-xs font-semibold text-navy dark:text-[#f39a4b] animate-pulse">
                 {saveStatus}
               </span>
             )}
@@ -250,7 +250,7 @@ function IiraDomainRunner() {
             <Button
               onClick={handleSaveAll}
               disabled={save.isPending}
-              className="bg-indigo-700 hover:bg-indigo-800 text-white"
+              className="bg-navy hover:bg-navy-2 text-white"
             >
               <Save className="mr-1.5 size-4" />
               {save.isPending ? "Saving…" : "Save Responses"}
@@ -266,7 +266,7 @@ function IiraDomainRunner() {
             <Panel key={q.questionId} className="p-6">
               <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded">
+                  <span className="font-mono text-xs font-bold text-orange dark:text-[#f39a4b] bg-orange-soft dark:bg-navy-2 px-2 py-0.5 rounded">
                     {q.questionId}
                   </span>
                   <span className="text-xs font-semibold text-muted-foreground">
@@ -288,7 +288,7 @@ function IiraDomainRunner() {
                   {q.mappedPacks.length > 0 && (
                     <Link
                       to="/iira/evidence"
-                      className="inline-flex items-center gap-1 rounded bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-2 py-0.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-400 hover:bg-indigo-100"
+                      className="inline-flex items-center gap-1 rounded bg-orange-soft dark:bg-navy-2 border border-line dark:border-white/15 px-2 py-0.5 text-[11px] font-bold text-navy dark:text-[#f39a4b] hover:bg-orange-soft"
                     >
                       <FolderOpen className="size-3" />
                       {q.mappedPacks.join(", ")}
@@ -330,7 +330,7 @@ function IiraDomainRunner() {
                       className={cn(
                         "rounded-lg border p-3 text-left transition-all",
                         ans.value === `M${lIdx}`
-                          ? "border-indigo-600 bg-indigo-50/80 dark:bg-indigo-950/50 ring-1 ring-indigo-600"
+                          ? "border-orange bg-orange-soft dark:bg-navy-2 ring-1 ring-teal"
                           : "border-border hover:border-border/80 hover:bg-accent/40",
                         ans.na && "opacity-40 cursor-not-allowed",
                       )}
@@ -374,7 +374,7 @@ function IiraDomainRunner() {
                         ? "Provide rationale why this metric is not applicable under the active institutional context..."
                         : "Provide evidence references, policy links, committee minutes, or partner contract IDs..."
                     }
-                    className="w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-indigo-600 focus:outline-none"
+                    className="w-full rounded-md border border-input bg-background p-2.5 text-xs text-foreground placeholder:text-muted-foreground/60 focus:border-orange focus:outline-none"
                   />
                 </div>
               </div>
@@ -398,7 +398,7 @@ function IiraDomainRunner() {
           <div />
         )}
 
-        <Button onClick={handleSaveAll} className="bg-indigo-700 hover:bg-indigo-800 text-white">
+        <Button onClick={handleSaveAll} className="bg-navy hover:bg-navy-2 text-white">
           <Save className="mr-1.5 size-4" /> Save All Responses
         </Button>
 
@@ -406,7 +406,7 @@ function IiraDomainRunner() {
           <Link
             to="/iira/assessment/$domain"
             params={{ domain: nextDomain }}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-colors"
           >
             <span>Next: {nextDomain}</span>
             <ArrowRight className="size-4" />

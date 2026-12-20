@@ -5,28 +5,31 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * AI Resilient University — design system
+ * CampusMind Institutional Theme (ported from CampusMind_Multipage_Website)
  *
- * Palette: deep academic navy, sophisticated blue, muted teal, warm ivory,
- * slate/charcoal typography. Restrained accents for attention (amber) and
- * vulnerability (rose). All colours in oklch.
+ * Palette: deep midnight navy (#071b31), warm institutional orange (#e87524),
+ * muted editorial teal (#397f79), warm cream (#f4efe5 / #faf8f3), crisp white
+ * (#ffffff), slate ink (#172330), hairline stone border (#e3e0d8).
+ * Typography: Playfair Display (display/headings) + DM Sans (body/UI).
  */
 
 @theme {
   --font-sans:
-    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --tracking-eyebrow: 0.14em;
+    "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --tracking-eyebrow: 0.17em;
 }
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 2px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 2px);
-  --radius-xl: calc(var(--radius) + 6px);
-  --radius-2xl: calc(var(--radius) + 10px);
-  --radius-3xl: calc(var(--radius) + 14px);
-  --radius-4xl: calc(var(--radius) + 18px);
+  /* Crisp architectural radii matching CampusMind (--radius: 3px) */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
+  --radius-4xl: 10px;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -61,9 +64,16 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Institutional accents */
+  /* CampusMind institutional palette tokens */
   --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-navy-3: var(--navy-3);
   --color-navy-deep: var(--navy-deep);
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-2: var(--orange-2);
+  --color-orange-soft: var(--orange-soft);
+  --color-eyebrow-light: var(--eyebrow-light);
   --color-blue: var(--blue);
   --color-blue-soft: var(--blue-soft);
   --color-teal: var(--teal);
@@ -72,88 +82,110 @@
   --color-amber-soft: var(--amber-soft);
   --color-rose: var(--rose);
   --color-rose-soft: var(--rose-soft);
+  --color-cream: var(--cream);
+  --color-cream-2: var(--cream-2);
   --color-ivory: var(--ivory);
   --color-ivory-deep: var(--ivory-deep);
   --color-slate: var(--slate);
+  --color-line: var(--line);
 
   --shadow-card: var(--shadow-card);
   --shadow-raised: var(--shadow-raised);
+  --shadow-header: var(--shadow-header);
 }
 
 :root {
-  --radius: 0.375rem;
+  --radius: 0.1875rem;
 
-  --ivory: oklch(0.985 0.005 85);
-  --ivory-deep: oklch(0.962 0.008 82);
-  --navy: oklch(0.27 0.06 262);
-  --navy-deep: oklch(0.2 0.05 262);
-  --blue: oklch(0.48 0.11 255);
-  --blue-soft: oklch(0.93 0.025 250);
-  --teal: oklch(0.55 0.07 195);
-  --teal-soft: oklch(0.94 0.025 195);
-  --amber: oklch(0.68 0.12 72);
-  --amber-soft: oklch(0.95 0.04 85);
-  --rose: oklch(0.55 0.13 22);
-  --rose-soft: oklch(0.95 0.025 20);
-  --slate: oklch(0.5 0.02 260);
+  /* Exact CampusMind tokens */
+  --navy: #071b31;
+  --navy-2: #0b2945;
+  --navy-3: #123954;
+  --navy-deep: #041426;
+  --orange: #e87524;
+  --orange-hover: #d86619;
+  --orange-2: #f39a4b;
+  --orange-soft: #fdf2e9;
+  --eyebrow-light: #e7b58c;
+  --teal: #397f79;
+  --teal-soft: #eef5f4;
+  --cream: #f4efe5;
+  --cream-2: #faf8f3;
+  --ink: #172330;
+  --line: #e3e0d8;
+  --slate: #66727d;
 
-  --background: var(--ivory);
-  --foreground: oklch(0.22 0.02 262);
-  --card: oklch(0.995 0.003 85);
-  --card-foreground: oklch(0.22 0.02 262);
-  --popover: oklch(0.995 0.003 85);
-  --popover-foreground: oklch(0.22 0.02 262);
-  --primary: var(--navy);
-  --primary-foreground: oklch(0.985 0.005 85);
-  --secondary: var(--ivory-deep);
-  --secondary-foreground: var(--navy);
-  --muted: oklch(0.955 0.007 82);
-  --muted-foreground: var(--slate);
-  --accent: oklch(0.945 0.012 250);
-  --accent-foreground: var(--navy);
-  --destructive: var(--rose);
-  --destructive-foreground: oklch(0.985 0.005 85);
-  --border: oklch(0.9 0.01 80);
-  --input: oklch(0.86 0.012 80);
-  --ring: var(--blue);
-  --chart-1: var(--navy);
-  --chart-2: var(--blue);
-  --chart-3: var(--teal);
-  --chart-4: var(--amber);
-  --chart-5: var(--rose);
-  --sidebar: var(--navy-deep);
-  --sidebar-foreground: oklch(0.9 0.008 85);
-  --sidebar-primary: oklch(0.985 0.005 85);
-  --sidebar-primary-foreground: var(--navy-deep);
-  --sidebar-accent: oklch(0.27 0.05 262);
-  --sidebar-accent-foreground: oklch(0.985 0.005 85);
-  --sidebar-border: oklch(0.32 0.04 262);
-  --sidebar-ring: var(--blue);
+  /* Aliases for existing utility classes */
+  --ivory: #faf8f3;
+  --ivory-deep: #f4efe5;
+  --blue: #123954;
+  --blue-soft: #edf3f7;
+  --amber: #e87524;
+  --amber-soft: #fdf2e9;
+  --rose: #b8423f;
+  --rose-soft: #fbf0ef;
 
-  --shadow-card: 0 1px 2px oklch(0.2 0.05 262 / 0.04), 0 1px 0 oklch(0.2 0.05 262 / 0.03);
-  --shadow-raised: 0 10px 30px -14px oklch(0.2 0.05 262 / 0.22);
+  /* Semantic theme mappings */
+  --background: #ffffff;
+  --foreground: #172330;
+  --card: #ffffff;
+  --card-foreground: #172330;
+  --popover: #ffffff;
+  --popover-foreground: #172330;
+  --primary: #071b31;
+  --primary-foreground: #ffffff;
+  --secondary: #faf8f3;
+  --secondary-foreground: #071b31;
+  --muted: #faf8f3;
+  --muted-foreground: #66727d;
+  --accent: #f4efe5;
+  --accent-foreground: #071b31;
+  --destructive: #b8423f;
+  --destructive-foreground: #ffffff;
+  --border: #e3e0d8;
+  --input: #deded8;
+  --ring: #397f79;
+
+  --chart-1: #071b31;
+  --chart-2: #e87524;
+  --chart-3: #397f79;
+  --chart-4: #123954;
+  --chart-5: #f39a4b;
+
+  --sidebar: #071b31;
+  --sidebar-foreground: #e7e9e9;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #071b31;
+  --sidebar-accent: #0b2945;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 255, 255, 0.14);
+  --sidebar-ring: #e87524;
+
+  --shadow-card: 0 1px 2px rgba(7, 27, 49, 0.04), 0 1px 0 rgba(7, 27, 49, 0.03);
+  --shadow-raised: 0 18px 50px rgba(7, 27, 49, 0.1);
+  --shadow-header: 0 8px 28px rgba(7, 27, 49, 0.09);
 }
 
 .dark {
-  --background: oklch(0.17 0.03 262);
-  --foreground: oklch(0.94 0.006 85);
-  --card: oklch(0.21 0.035 262);
-  --card-foreground: oklch(0.94 0.006 85);
-  --popover: oklch(0.21 0.035 262);
-  --popover-foreground: oklch(0.94 0.006 85);
-  --primary: oklch(0.9 0.01 85);
-  --primary-foreground: oklch(0.2 0.05 262);
-  --secondary: oklch(0.26 0.04 262);
-  --secondary-foreground: oklch(0.94 0.006 85);
-  --muted: oklch(0.26 0.04 262);
-  --muted-foreground: oklch(0.7 0.02 260);
-  --accent: oklch(0.28 0.045 262);
-  --accent-foreground: oklch(0.94 0.006 85);
-  --destructive: oklch(0.65 0.14 22);
-  --destructive-foreground: oklch(0.985 0.005 85);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.1 255);
+  --background: #041426;
+  --foreground: #e7e9e9;
+  --card: #071b31;
+  --card-foreground: #e7e9e9;
+  --popover: #0b2945;
+  --popover-foreground: #e7e9e9;
+  --primary: #e87524;
+  --primary-foreground: #ffffff;
+  --secondary: #0b2945;
+  --secondary-foreground: #ffffff;
+  --muted: #0b2945;
+  --muted-foreground: #aab8c3;
+  --accent: #123954;
+  --accent-foreground: #ffffff;
+  --destructive: #d9635f;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.14);
+  --input: rgba(255, 255, 255, 0.18);
+  --ring: #e87524;
 }
 
 @layer base {
@@ -163,6 +195,7 @@
 
   html {
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -170,29 +203,196 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-feature-settings:
-      "ss01" on,
-      "cv11" on;
+    line-height: 1.65;
   }
 
   h1,
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-weight: 500;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(57, 127, 121, 0.14);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @utility eyebrow {
   font-size: 0.6875rem;
   line-height: 1rem;
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
-  color: var(--color-muted-foreground);
+  color: var(--color-teal);
 }
 
 @utility rule-top {
   border-top: 1px solid var(--color-border);
+}
+
+/* Signature CampusMind theme components */
+.cm-header {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #e8e7e2;
+  backdrop-filter: blur(14px);
+}
+
+.cm-ticker {
+  min-height: 33px;
+  background: var(--navy);
+  color: #e7e9e9;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.cm-ticker-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  white-space: nowrap;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.cm-ticker-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--orange);
+  flex: 0 0 5px;
+}
+
+.cm-hero-dark {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy);
+  color: #ffffff;
+  isolation: isolate;
+}
+
+.cm-hero-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 84% 47%, rgba(30, 74, 103, 0.45), transparent 46%),
+    linear-gradient(120deg, rgba(3, 17, 31, 0.96), rgba(7, 27, 49, 0.96));
+}
+
+.cm-hero-dark::after {
+  content: "";
+  position: absolute;
+  right: -8%;
+  top: 5%;
+  width: 680px;
+  height: 680px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 70px rgba(255, 255, 255, 0.02),
+    0 0 0 140px rgba(255, 255, 255, 0.012);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cm-hero-watermark {
+  position: absolute;
+  right: 2%;
+  bottom: 2%;
+  font-family: var(--font-serif);
+  font-size: clamp(10rem, 22vw, 22rem);
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.028);
+  font-weight: 700;
+  z-index: -1;
+  user-select: none;
+  pointer-events: none;
+}
+
+.cm-eyebrow-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--eyebrow-light);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.cm-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--orange);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cm-btn-orange {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--orange);
+  border: 1px solid var(--orange);
+  color: #ffffff;
+  border-radius: 2px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cm-btn-orange:hover {
+  background: var(--orange-hover);
+  border-color: var(--orange-hover);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.cm-btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #ffffff;
+  background: transparent;
+  border-radius: 2px;
+  font-weight: 700;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cm-btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.cm-orbit-panel {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.012));
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+}
+
+.cm-footer {
+  background: var(--navy-deep);
+  color: #ffffff;
 }

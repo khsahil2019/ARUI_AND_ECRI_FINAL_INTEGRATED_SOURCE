@@ -64,7 +64,7 @@ function IiraOverviewPage() {
         lede="Comprehensive institutional scoreboard evaluating industry foresight, enterprise strategy, work-integrated learning, faculty integration, research translation, and commercialisation across 11 dimensions."
         meta={
           <div className="flex items-center gap-2">
-            <span className="font-bold px-2.5 py-1 rounded text-xs bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 flex items-center gap-1.5 border border-indigo-200 dark:border-indigo-800">
+            <span className="font-bold px-2.5 py-1 rounded text-xs bg-orange-soft dark:bg-navy-2 text-navy dark:text-[#f39a4b] flex items-center gap-1.5 border border-line dark:border-white/15">
               <Network className="size-3.5" /> IIRA Engine (Industry Integration)
             </span>
             <StatusBadge tone="indigo" dot>
@@ -77,7 +77,7 @@ function IiraOverviewPage() {
             <Link
               to={iiraStageLinks[nextStage.id] || "/iira/assessment"}
               search={{ assessmentId: assessmentId || "" }}
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-indigo-700 px-4 text-sm font-medium text-white shadow-raised hover:bg-indigo-800"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-navy px-4 text-sm font-medium text-white shadow-raised hover:bg-navy-2"
             >
               Continue · {nextStage.label} <ArrowRight className="size-4" />
             </Link>
@@ -95,15 +95,15 @@ function IiraOverviewPage() {
                 <Link
                   to={iiraStageLinks[step.id]}
                   search={{ assessmentId: assessmentId || "" }}
-                  className="group flex items-center gap-5 px-6 py-4 transition-colors hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20"
+                  className="group flex items-center gap-5 px-6 py-4 transition-colors hover:bg-cream dark:hover:bg-navy-2"
                 >
                   <span
                     className={cn(
                       "flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold",
                       step.state === "complete" &&
-                        "border-indigo-600 bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300",
+                        "border-orange bg-orange-soft text-navy dark:bg-navy-2 dark:text-[#e7b58c]",
                       step.state === "current" &&
-                        "border-indigo-600 bg-indigo-600 text-white font-bold",
+                        "border-orange bg-orange text-white font-bold",
                       step.state === "pending" && "border-border text-muted-foreground",
                     )}
                   >
@@ -113,7 +113,7 @@ function IiraOverviewPage() {
                   </span>
                   <div className="flex-1">
                     <span className="flex items-center gap-2">
-                      <span className="font-serif text-[15px] font-medium text-foreground group-hover:text-indigo-600">
+                      <span className="font-serif text-[15px] font-medium text-foreground group-hover:text-orange">
                         {step.label}
                       </span>
                       {step.state === "current" && (
@@ -124,7 +124,7 @@ function IiraOverviewPage() {
                     </span>
                     <span className="block text-xs text-muted-foreground">{step.description}</span>
                   </div>
-                  <ArrowRight className="size-4 text-muted-foreground/40 group-hover:text-indigo-600 transition-transform group-hover:translate-x-0.5" />
+                  <ArrowRight className="size-4 text-muted-foreground/40 group-hover:text-orange transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </li>
             ))}
@@ -138,10 +138,10 @@ function IiraOverviewPage() {
             <div className="p-4 space-y-2">
               <Link
                 to="/iira/profile"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="size-4 text-indigo-600" />
+                  <SlidersHorizontal className="size-4 text-orange" />
                   <span>Context Calibration</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />
@@ -149,10 +149,10 @@ function IiraOverviewPage() {
 
               <Link
                 to="/iira/assessment"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <Network className="size-4 text-indigo-600" />
+                  <Network className="size-4 text-orange" />
                   <span>11 Dimensions Questionnaire</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />
@@ -160,10 +160,10 @@ function IiraOverviewPage() {
 
               <Link
                 to="/iira/evidence"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <FolderOpen className="size-4 text-indigo-600" />
+                  <FolderOpen className="size-4 text-orange" />
                   <span>25 Evidence Packs Vault</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />
@@ -171,10 +171,10 @@ function IiraOverviewPage() {
 
               <Link
                 to="/iira/intelligence"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <Compass className="size-4 text-indigo-600" />
+                  <Compass className="size-4 text-orange" />
                   <span>Diagnostic Findings (DR01–DR10)</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />
@@ -182,10 +182,10 @@ function IiraOverviewPage() {
 
               <Link
                 to="/iira/transformation"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <RouteIcon className="size-4 text-indigo-600" />
+                  <RouteIcon className="size-4 text-orange" />
                   <span>Priority & Transformation Roadmaps</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />
@@ -193,10 +193,10 @@ function IiraOverviewPage() {
 
               <Link
                 to="/iira/audience-reports"
-                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-indigo-600/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all text-xs font-medium"
+                className="flex items-center justify-between p-2.5 rounded-lg border border-border hover:border-orange/60 hover:bg-cream dark:hover:bg-navy-2 transition-all text-xs font-medium"
               >
                 <div className="flex items-center gap-2">
-                  <FileText className="size-4 text-indigo-600" />
+                  <FileText className="size-4 text-orange" />
                   <span>18-Section PDF Report & Gates</span>
                 </div>
                 <ArrowRight className="size-3 text-muted-foreground" />

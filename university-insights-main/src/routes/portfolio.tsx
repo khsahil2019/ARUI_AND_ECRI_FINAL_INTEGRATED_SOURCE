@@ -269,10 +269,10 @@ export function InstitutionalPortfolioPage() {
             </div>
 
             {/* 3. IIRA Instrument Card */}
-            <div className="rounded-2xl border-2 border-indigo-700/40 bg-card p-6 shadow-sm flex flex-col justify-between space-y-6">
+            <div className="rounded-2xl border-2 border-orange/35 bg-card p-6 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="rounded bg-indigo-50 dark:bg-indigo-950 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                  <span className="rounded bg-orange-soft dark:bg-navy-2 px-3 py-1 text-xs font-bold text-navy dark:text-[#f39a4b]">
                     11 Dimensions · 55 Metrics
                   </span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
@@ -301,7 +301,7 @@ export function InstitutionalPortfolioPage() {
                     <span className="text-muted-foreground block text-[11px]">
                       Assessment Scope
                     </span>
-                    <strong className="text-indigo-700 dark:text-indigo-400">Full 11 Dimensions</strong>
+                    <strong className="text-navy dark:text-[#f39a4b]">Full 11 Dimensions</strong>
                   </div>
                 </div>
               </div>
@@ -313,7 +313,7 @@ export function InstitutionalPortfolioPage() {
 
                 <Link
                   to="/iira/overview"
-                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-all"
+                  className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-all"
                 >
                   <span>Enter IIRA Workspace</span>
                   <ArrowRight className="size-3.5" />

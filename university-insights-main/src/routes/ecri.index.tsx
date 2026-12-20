@@ -369,32 +369,32 @@ function EcriPublicExperiencePage() {
       {/* -------------------------------------------------------------------- */}
       {/* TOP INSTITUTIONAL HEADER                                             */}
       {/* -------------------------------------------------------------------- */}
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
+      <header className="cm-header sticky top-0 z-50">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 md:px-7">
           <div className="flex items-center gap-4">
-            <Wordmark engine="ecri" />
-            <span className="hidden sm:inline-flex rounded-full border border-teal/30 bg-teal/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-teal">
+            <Wordmark engine="ecri" to="/ecri" />
+            <span className="hidden sm:inline-flex rounded-[2px] border border-teal/35 bg-teal-soft px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-teal">
               Institutional Assessment Instrument
             </span>
           </div>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+              className="text-xs font-bold text-[#293743] hover:text-orange transition-colors"
             >
               Master Portal
             </Link>
             <Link
               to="/ecri/login"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-teal hover:text-orange transition-colors"
             >
               <span>Sign In to Workspace</span>
               <ArrowRight className="size-3.5" />
             </Link>
             <button
               onClick={() => setConsultModalOpen(true)}
-              className="hidden md:inline-flex items-center justify-center rounded-lg bg-teal px-4 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-teal/90 hover:shadow"
+              className="hidden md:inline-flex cm-btn-orange px-4 py-2 text-xs"
             >
               Request an ECRI Assessment
             </button>
@@ -402,23 +402,40 @@ function EcriPublicExperiencePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pb-28 md:px-10">
-        {/* ------------------------------------------------------------------ */}
-        {/* HERO SECTION (VALUE-FIRST, ZERO PRICING)                           */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="pt-12 pb-8 md:pt-16 md:pb-12">
-          <div className="max-w-4xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-teal mb-4">
-              <Sparkles className="size-3.5 text-teal" />
-              <span>Higher Education Advisory · Assessment & Intelligence Instrument</span>
-            </div>
+      <div className="cm-ticker">
+        <div className="cm-ticker-track mx-auto w-full max-w-[1200px] overflow-x-auto px-6 md:px-7">
+          <span>ECRI v6.0</span>
+          <i className="cm-ticker-dot" />
+          <span>11 Dimensions</span>
+          <i className="cm-ticker-dot" />
+          <span>132 Canonical Metrics</span>
+          <i className="cm-ticker-dot" />
+          <span>Work-Integrated Learning</span>
+          <i className="cm-ticker-dot" />
+          <span>Graduate Employability</span>
+        </div>
+      </div>
 
-            <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              Employability & Career Readiness Intelligence{" "}
-              <span className="italic font-serif text-teal">(ECRI)</span>
+      {/* ------------------------------------------------------------------ */}
+      {/* HERO SECTION (VALUE-FIRST, ZERO PRICING)                           */}
+      {/* ------------------------------------------------------------------ */}
+      <section className="cm-hero-dark py-14 md:py-20">
+        <div className="cm-hero-watermark" aria-hidden="true">
+          EC
+        </div>
+        <div className="mx-auto max-w-[1200px] px-6 md:px-7">
+          <div className="max-w-4xl">
+            <span className="cm-eyebrow-light">
+              <span className="cm-eyebrow-dot" />
+              Higher Education Advisory · Assessment &amp; Intelligence Instrument
+            </span>
+
+            <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white md:text-5xl lg:text-6xl">
+              Employability &amp; Career Readiness Intelligence{" "}
+              <span className="text-orange">(ECRI)</span>
             </h1>
 
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground max-w-3xl">
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[#e4e9ec]">
               An authoritative institutional assessment and transformation instrument for higher
               education leadership. Evaluates universities across <strong>11 Dimensions</strong> and{" "}
               <strong>132 Canonical Metrics</strong> spanning employer demand forecasting,
@@ -426,11 +443,8 @@ function EcriPublicExperiencePage() {
             </p>
 
             {/* Quick Action & Consultative Engagement Banner */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                to="/ecri/sample"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-6 py-3 text-sm font-bold text-white shadow-raised transition-all hover:bg-teal/90 hover:shadow-lg"
-              >
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/ecri/sample" className="cm-btn-orange px-6 py-3 text-sm">
                 <Eye className="size-4" />
                 <span>Explore Sample ECRI Assessment</span>
                 <ArrowRight className="size-4" />
@@ -441,14 +455,17 @@ function EcriPublicExperiencePage() {
                   const el = document.getElementById("enquiry-form-section");
                   el?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-border bg-card px-6 py-3 text-sm font-bold text-foreground transition-colors hover:border-teal hover:text-teal"
+                className="cm-btn-ghost-light px-6 py-3 text-sm"
               >
-                <Mail className="size-4" />
+                <Mail className="size-4 text-orange" />
                 <span>Discuss ECRI With Our Advisory Team</span>
               </button>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-[1200px] px-6 pb-28 md:px-7">
 
         {/* ------------------------------------------------------------------ */}
         {/* THE SAMPLE EXPERIENCE (THE CENTERPIECE OF /ecri)                  */}

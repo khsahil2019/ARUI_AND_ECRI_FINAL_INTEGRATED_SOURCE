@@ -8,8 +8,6 @@ import {
   Clock,
   Cpu,
   FileCheck2,
-  GraduationCap,
-  Layers,
   Lock,
   Network,
   ScrollText,
@@ -24,7 +22,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Institutional evaluation and transformation intelligence across AI Resilience (ARUI) and Graduate Employability (ECRI).",
+          "Institutional evaluation and transformation intelligence across AI Resilience (ARUI), Graduate Employability (ECRI), and Industry Integration (IIRA).",
       },
     ],
   }),
@@ -57,93 +55,208 @@ const facts = [
 function WelcomePage() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-navy selection:text-white">
-      {/* Top Header */}
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-          <div className="flex items-center gap-3.5">
-            <div className="flex size-9 items-center justify-center rounded-lg bg-navy font-serif text-sm font-bold text-white shadow-sm ring-1 ring-white/10">
+      {/* Sticky Header — CampusMind style */}
+      <header className="cm-header sticky top-0 z-50">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-5 px-6 py-4 md:px-7">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 items-center justify-center rounded-[3px] border border-orange/70 bg-navy font-serif text-sm font-bold text-[#faf8f3]">
               HE
             </div>
-            <div>
-              <span className="block font-serif text-base font-semibold tracking-tight text-foreground">
+            <div className="leading-tight">
+              <span className="block text-[0.9rem] font-extrabold tracking-[0.08em] text-navy uppercase">
                 Higher Education Advisory
               </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <span className="block text-[0.58rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground mt-0.5">
                 Institutional Benchmarking Intelligence
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <Link
               to="/synthetic-validation"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-teal/20 bg-teal/5 px-3 py-1.5 text-xs font-semibold text-teal hover:bg-teal/10 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#293743] hover:text-orange transition-colors"
             >
-              <ShieldCheck className="size-3.5" />
+              <ShieldCheck className="size-3.5 text-teal" />
               <span>Synthetic Validation (12/12 PASS)</span>
             </Link>
-            <div className="flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-400">
-              <span className="size-2 rounded-full bg-indigo-500 animate-pulse" />
-              <span>Triple Engines Active (ARUI · ECRI · IIRA)</span>
+            <div className="hidden md:inline-flex items-center gap-2 rounded-[2px] border border-line bg-cream-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-navy">
+              <span className="size-1.5 rounded-full bg-orange" />
+              <span>Triple Engines Active</span>
             </div>
+            <Link
+              to="/arui/sample"
+              className="cm-btn-orange px-4 py-2.5 text-[11px] uppercase tracking-[0.04em]"
+            >
+              <span>Explore Samples</span>
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pb-28 md:px-10">
-        {/* Hero Section */}
-        <section className="pt-12 pb-10 md:pt-16 md:pb-14">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-navy/5 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-navy mb-5">
-              <Sparkles className="size-3.5 text-navy" />
-              <span>Institutional Excellence Platform</span>
-            </div>
-            <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
-              Institutional evaluation &{" "}
-              <span className="italic font-serif text-navy">transformation</span> intelligence.
+      {/* Navy Ticker Ribbon — CampusMind signature strip */}
+      <div className="cm-ticker" aria-label="Assessment framework pillars">
+        <div className="cm-ticker-track mx-auto w-full max-w-[1200px] overflow-x-auto px-6 md:px-7">
+          <span>AI Resilience (ARUI)</span>
+          <i className="cm-ticker-dot" />
+          <span>Employability (ECRI)</span>
+          <i className="cm-ticker-dot" />
+          <span>Industry Integration (IIRA)</span>
+          <i className="cm-ticker-dot" />
+          <span>Evidence Verification</span>
+          <i className="cm-ticker-dot" />
+          <span>Executive Roadmaps</span>
+          <i className="cm-ticker-dot" />
+          <span>Institutional Intelligence</span>
+        </div>
+      </div>
+
+      {/* Dark Navy Editorial Hero — CampusMind theme */}
+      <section className="cm-hero-dark py-16 md:py-22">
+        <div className="cm-hero-watermark" aria-hidden="true">
+          HE
+        </div>
+        <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-6 md:px-7 lg:grid-cols-[1.08fr_0.92fr]">
+          <div>
+            <span className="cm-eyebrow-light">
+              <span className="cm-eyebrow-dot" />
+              Institutional Excellence Platform
+            </span>
+            <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.7rem]">
+              Institutional evaluation &amp;{" "}
+              <span className="text-orange not-italic">transformation</span> intelligence.
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-6 max-w-[600px] text-[1.08rem] leading-[1.65] text-[#e4e9ec]">
               Select an assessment engine to benchmark your institution against global standards,
               evaluate risk and maturity, and unlock board-ready transformation intelligence.
             </p>
+            <p className="mt-3 max-w-[560px] text-sm text-[#aab8c3]">
+              Three connected canonical frameworks spanning AI Resilience, Employability &amp; Career
+              Readiness, and Industry Integration.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#frameworks" className="cm-btn-orange px-5 py-3 text-sm">
+                <span>Explore Assessment Engines</span>
+                <ArrowRight className="size-4" />
+              </a>
+              <Link to="/arui/sample" className="cm-btn-ghost-light px-5 py-3 text-sm">
+                <span>View Sample Assessment</span>
+              </Link>
+            </div>
+            <div className="mt-9 flex items-center gap-3 text-xs text-[#a8b5bf]">
+              <span className="h-[2px] w-8 bg-orange" />
+              <span>
+                <strong className="text-white">33 Canonical Dimensions</strong> ·{" "}
+                <strong className="text-white">330 Verified Metrics</strong> · ARUI · ECRI · IIRA
+              </span>
+            </div>
           </div>
 
-          {/* Large Distinct Product Assessment Cards */}
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {/* Card 1: MIRA / ARUI */}
-            <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-border/90 bg-card p-8 shadow-card transition-all duration-300 hover:border-navy hover:shadow-xl">
-              {/* Subtle background glow */}
-              <div className="absolute top-0 right-0 -mr-12 -mt-12 size-48 rounded-full bg-navy/5 blur-3xl pointer-events-none transition-all group-hover:bg-navy/10" />
+          {/* Right Framed Architectural Panel */}
+          <div className="cm-orbit-panel relative p-6 sm:p-7">
+            <div className="flex items-center justify-between gap-3 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#a6b4bf]">
+              <span>Connected Frameworks</span>
+              <span className="inline-flex items-center gap-2 text-[#e7b58c]">
+                <span className="size-1.5 rounded-full bg-orange" />
+                Live Engines
+              </span>
+            </div>
 
-              <div>
-                {/* Header Badges */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-border">
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-navy text-white shadow-sm">
-                      <Cpu className="size-4.5" />
+            <div className="my-7 grid gap-3">
+              {[
+                {
+                  idx: "01",
+                  code: "MIRA / ARUI",
+                  desc: "11 Domains · 143 Metrics · AI Resilience",
+                  to: "/arui/sample",
+                },
+                {
+                  idx: "02",
+                  code: "ECRI",
+                  desc: "11 Dimensions · 132 Metrics · Employability",
+                  to: "/ecri/sample",
+                },
+                {
+                  idx: "03",
+                  code: "IIRA",
+                  desc: "11 Dimensions · 55 Metrics · Industry Integration",
+                  to: "/iira/sample",
+                },
+              ].map((item) => (
+                <Link
+                  key={item.idx}
+                  to={item.to}
+                  className="group flex items-center justify-between gap-4 border border-white/14 bg-white/[0.04] px-5 py-4 transition-colors hover:border-orange/60 hover:bg-orange/[0.1]"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs font-extrabold tracking-[0.1em] text-orange">
+                      {item.idx}
                     </span>
                     <div>
-                      <span className="block font-bold text-xs uppercase tracking-widest text-navy">
+                      <strong className="block font-serif text-lg font-semibold text-white">
+                        {item.code}
+                      </strong>
+                      <small className="block text-[11px] text-[#aab8c3]">{item.desc}</small>
+                    </div>
+                  </div>
+                  <ArrowRight className="size-4 text-orange transition-transform group-hover:translate-x-1" />
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between border-t border-white/12 pt-4 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#8b9ba8]">
+              <span>One Canonical Architecture</span>
+              <span className="text-[#e7b58c]">03 / 03 Active</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        {/* Assessment Engines Grid */}
+        <section id="frameworks" className="mx-auto max-w-[1200px] px-6 py-20 md:px-7">
+          <div className="mb-12 max-w-2xl">
+            <span className="eyebrow">Assessment Frameworks</span>
+            <h2 className="mt-3 font-serif text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-navy md:text-4xl">
+              Three specialized lenses for{" "}
+              <span className="text-orange">institutional readiness.</span>
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Choose an engine below to launch a verified institutional assessment, inspect the live
+              sample suite, or review canonical product specifications.
+            </p>
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-3">
+            {/* Card 1: MIRA / ARUI */}
+            <article className="group flex flex-col justify-between border border-line bg-navy p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-raised">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/15 pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex size-8 items-center justify-center rounded-[2px] bg-orange text-white">
+                      <Cpu className="size-4" />
+                    </span>
+                    <div>
+                      <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#e7b58c]">
                         MIRA Framework
                       </span>
-                      <span className="block text-[11px] text-muted-foreground">
+                      <span className="block text-[11px] text-[#aab8c3]">
                         Institutional AI Resilience
                       </span>
                     </div>
                   </div>
-
-                  <div className="inline-flex items-center gap-1.5 rounded-md border border-navy/20 bg-navy/5 px-3 py-1 text-xs font-bold text-navy shadow-sm">
-                    <BarChart3 className="size-3.5 text-navy" />
-                    <span>11 Domains · 143 Metrics</span>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 border border-orange/50 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#f39a4b]">
+                    <BarChart3 className="size-3" />
+                    11 · 143 Metrics
+                  </span>
                 </div>
 
-                {/* Card Title & Description */}
                 <div className="mt-6">
-                  <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-navy transition-colors">
+                  <h3 className="font-serif text-2xl font-semibold leading-snug text-white">
                     MIRA — Institutional AI Resilience Index
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#c0cbd3]">
                     AI resilience and institutional intelligence for universities, colleges and
                     other higher education institutions. Comprehensive evaluation measuring how
                     institutional strategy, governance, curriculum, faculty capability, and
@@ -151,88 +264,72 @@ function WelcomePage() {
                   </p>
                 </div>
 
-                {/* Four Plain-Language Pillars */}
-                <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Strategic AI Leadership & Foresight</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Academic & Assessment Integrity</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Faculty AI Capability & Pedagogy</span>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/60 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-navy shrink-0" />
-                    <span>Secure Compute & Data Sovereignty</span>
-                  </div>
+                <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-[#e4e9ec]">
+                  {[
+                    "Strategic AI Leadership & Foresight",
+                    "Academic & Assessment Integrity",
+                    "Faculty AI Capability & Pedagogy",
+                    "Secure Compute & Data Sovereignty",
+                  ].map((label) => (
+                    <div
+                      key={label}
+                      className="flex items-start gap-2 border border-white/12 bg-white/[0.04] px-3 py-2.5"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-orange" />
+                      <span className="leading-snug">{label}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <Link
-                    to="/arui/login"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-navy/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-navy/30"
-                  >
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link to="/arui/login" className="cm-btn-orange px-4 py-2.5 text-xs">
                     <span>Start a New MIRA Assessment</span>
                     <ArrowRight className="size-3.5" />
                   </Link>
-                  <Link
-                    to="/arui/sample"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/30 bg-navy/5 px-3.5 py-2.5 text-xs font-bold text-navy hover:bg-navy/10 transition-colors"
-                  >
-                    <Sparkles className="size-3.5 text-navy" />
+                  <Link to="/arui/sample" className="cm-btn-ghost-light px-3.5 py-2.5 text-xs">
+                    <Sparkles className="size-3.5 text-orange" />
                     <span>Explore MIRA Sample</span>
                   </Link>
                 </div>
                 <Link
                   to="/arui"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-navy hover:underline px-2 py-1.5"
+                  className="inline-flex items-center gap-1 px-1 py-1 text-xs font-bold text-[#e7b58c] hover:text-white hover:underline"
                 >
                   <BookOpen className="size-3" />
                   <span>Product Specs</span>
                 </Link>
               </div>
-            </div>
+            </article>
 
             {/* Card 2: ECRI */}
-            <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-teal/40 bg-teal/[0.03] p-8 shadow-card transition-all duration-300 hover:border-teal hover:shadow-xl">
-              {/* Subtle background glow */}
-              <div className="absolute top-0 right-0 -mr-12 -mt-12 size-48 rounded-full bg-teal/10 blur-3xl pointer-events-none transition-all group-hover:bg-teal/15" />
-
+            <article className="group flex flex-col justify-between border border-line bg-white p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#d6c9b9] hover:shadow-raised">
               <div>
-                {/* Header Badges */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-teal/20">
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-teal text-white shadow-sm">
-                      <Briefcase className="size-4.5" />
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex size-8 items-center justify-center rounded-[2px] bg-teal text-white">
+                      <Briefcase className="size-4" />
                     </span>
                     <div>
-                      <span className="block font-bold text-xs uppercase tracking-widest text-teal">
+                      <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-teal">
                         ECRI Benchmark
                       </span>
                       <span className="block text-[11px] text-muted-foreground">
-                        Employability & Work-Readiness
+                        Employability &amp; Work-Readiness
                       </span>
                     </div>
                   </div>
-
-                  <div className="inline-flex items-center gap-1.5 rounded-md border border-teal/30 bg-teal/10 px-3 py-1 text-xs font-bold text-teal shadow-sm">
-                    <BarChart3 className="size-3.5 text-teal" />
-                    <span>11 Dimensions · 132 Metrics</span>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 border border-teal/35 bg-teal-soft px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-teal">
+                    <BarChart3 className="size-3" />
+                    11 · 132 Metrics
+                  </span>
                 </div>
 
-                {/* Card Title & Plain-Language Description (Correction 04) */}
                 <div className="mt-6">
-                  <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-teal transition-colors">
-                    Employability & Career Readiness Index
-                  </h2>
+                  <h3 className="font-serif text-2xl font-semibold leading-snug text-navy">
+                    Employability &amp; Career Readiness Index
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     Understand how well your institution prepares students for employment and
                     changing careers. ECRI examines whether programmes reflect employer needs,
@@ -241,224 +338,181 @@ function WelcomePage() {
                   </p>
                 </div>
 
-                {/* Four Plain-Language Capability Statements (Correction 04) */}
                 <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
-                  <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Courses matching real job needs</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Curriculum updated with employer input
-                      </span>
+                  {[
+                    ["Courses matching real job needs", "Curriculum updated with employer input"],
+                    ["Practical experience before graduation", "Internships, live projects & WIL"],
+                    ["Graduate employment & career progress", "Longer-term career & outcome tracking"],
+                    ["Strong links with employers", "Mentoring, recruitment & advisory input"],
+                  ].map(([title, sub]) => (
+                    <div
+                      key={title}
+                      className="flex items-start gap-2 border border-line bg-cream-2 px-3 py-2.5"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-teal" />
+                      <div>
+                        <span className="block font-bold leading-snug text-navy">{title}</span>
+                        <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                          {sub}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <div>
-                      <span className="font-semibold block">
-                        Practical experience before graduation
-                      </span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Internships, live projects & WIL
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <div>
-                      <span className="font-semibold block">
-                        Graduate employment & career progress
-                      </span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Longer-term career & outcome tracking
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-teal shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Strong links with employers</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Mentoring, recruitment & advisory input
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Buttons (Correction 04) */}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-teal/20 pt-6">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to="/ecri/login"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-teal/90 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-teal/30"
+                    className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-teal px-4 py-2.5 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-navy"
                   >
                     <span>Start a New ECRI Assessment</span>
                     <ArrowRight className="size-3.5" />
                   </Link>
                   <Link
                     to="/ecri/sample"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-teal/30 bg-teal/10 px-3.5 py-2.5 text-xs font-bold text-teal hover:bg-teal/20 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-line bg-cream-2 px-3.5 py-2.5 text-xs font-bold text-navy hover:border-teal hover:text-teal transition-colors"
                   >
-                    <Sparkles className="size-3.5 text-teal" />
+                    <Sparkles className="size-3.5 text-orange" />
                     <span>Explore ECRI Sample</span>
                   </Link>
                 </div>
                 <Link
                   to="/ecri"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-teal hover:underline px-2 py-1.5"
+                  className="inline-flex items-center gap-1 px-1 py-1 text-xs font-bold text-navy hover:text-orange hover:underline"
                 >
                   <BookOpen className="size-3" />
                   <span>Product Specs</span>
                 </Link>
               </div>
-            </div>
+            </article>
 
             {/* Card 3: IIRA */}
-            <div className="group relative flex flex-col justify-between rounded-2xl border-2 border-indigo-600/40 bg-indigo-50/[0.04] p-8 shadow-card transition-all duration-300 hover:border-indigo-600 hover:shadow-xl">
-              {/* Subtle background glow */}
-              <div className="absolute top-0 right-0 -mr-12 -mt-12 size-48 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none transition-all group-hover:bg-indigo-500/15" />
-
+            <article className="group flex flex-col justify-between border border-line bg-cream-2 p-8 transition-all duration-200 hover:-translate-y-1 hover:border-[#d6c9b9] hover:shadow-raised">
               <div>
-                {/* Header Badges */}
-                <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 border-b border-indigo-500/20">
-                  <div className="flex items-center gap-2">
-                    <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-700 text-white shadow-sm">
-                      <Network className="size-4.5" />
+                <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line pb-4">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex size-8 items-center justify-center rounded-[2px] bg-navy text-white">
+                      <Network className="size-4" />
                     </span>
                     <div>
-                      <span className="block font-bold text-xs uppercase tracking-widest text-indigo-700 dark:text-indigo-400">
+                      <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-navy">
                         IIRA Benchmark
                       </span>
                       <span className="block text-[11px] text-muted-foreground">
-                        Industry Integration & Enterprise
+                        Industry Integration &amp; Enterprise
                       </span>
                     </div>
                   </div>
-
-                  <div className="inline-flex items-center gap-1.5 rounded-md border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-300 shadow-sm">
-                    <BarChart3 className="size-3.5 text-indigo-600" />
-                    <span>11 Dimensions · 55 Metrics</span>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 border border-orange/40 bg-orange-soft px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-navy">
+                    <BarChart3 className="size-3 text-orange" />
+                    11 · 55 Metrics
+                  </span>
                 </div>
 
-                {/* Card Title & Description */}
                 <div className="mt-6">
-                  <h2 className="text-2xl font-serif font-bold text-foreground group-hover:text-indigo-600 transition-colors">
+                  <h3 className="font-serif text-2xl font-semibold leading-snug text-navy">
                     Industry Integration Readiness Assessment
-                  </h2>
+                  </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    Evaluate your university's enterprise engagement, industry-integrated curricula,
-                    experiential learning, faculty immersion, and translational research commercialisation.
-                    IIRA benchmarks readiness using strict evidence corroboration and diagnostic sensing.
+                    Evaluate your university&apos;s enterprise engagement, industry-integrated
+                    curricula, experiential learning, faculty immersion, and translational research
+                    commercialisation. IIRA benchmarks readiness using strict evidence corroboration
+                    and diagnostic sensing.
                   </p>
                 </div>
 
-                {/* Four Capability Highlights */}
                 <div className="mt-6 grid grid-cols-2 gap-2 text-xs font-medium text-foreground">
-                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Strategic engagement</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Enterprise roadmap & target pipelines
-                      </span>
+                  {[
+                    ["Strategic engagement", "Enterprise roadmap & target pipelines"],
+                    ["Curricular co-design", "Syllabi co-developed with industry"],
+                    ["Work-Integrated Learning", "Supervised internships & projects"],
+                    ["Research commercialisation", "Tech transfer, spin-outs & ventures"],
+                  ].map(([title, sub]) => (
+                    <div
+                      key={title}
+                      className="flex items-start gap-2 border border-line bg-white px-3 py-2.5"
+                    >
+                      <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-orange" />
+                      <div>
+                        <span className="block font-bold leading-snug text-navy">{title}</span>
+                        <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                          {sub}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Curricular co-design</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Syllabi co-developed with industry
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Work-Integrated Learning</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Supervised internships & projects
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 px-3 py-2">
-                    <CheckCircle2 className="size-3.5 text-indigo-600 shrink-0" />
-                    <div>
-                      <span className="font-semibold block">Research commercialisation</span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        Tech transfer, spin-outs & ventures
-                      </span>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-indigo-500/20 pt-6">
-                <div className="flex flex-wrap items-center gap-2.5">
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
+                <div className="flex flex-wrap items-center gap-2">
                   <Link
                     to="/iira/login"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-xs font-bold text-white shadow-md transition-all hover:bg-indigo-800 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-600/30"
+                    className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-navy px-4 py-2.5 text-xs font-extrabold text-white transition-all hover:-translate-y-0.5 hover:bg-navy-2"
                   >
                     <span>Start a New IIRA Assessment</span>
                     <ArrowRight className="size-3.5" />
                   </Link>
                   <Link
                     to="/iira/sample"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950 px-3.5 py-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900 transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-line bg-white px-3.5 py-2.5 text-xs font-bold text-navy hover:border-orange hover:text-orange transition-colors"
                   >
-                    <Sparkles className="size-3.5 text-indigo-600" />
+                    <Sparkles className="size-3.5 text-orange" />
                     <span>Explore IIRA Sample</span>
                   </Link>
                   <Link
                     to="/iira/overview"
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2.5 text-xs font-bold text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-[2px] border border-line bg-white px-3 py-2.5 text-xs font-bold text-muted-foreground hover:text-navy transition-colors"
                   >
                     <span>Scoreboard</span>
                   </Link>
                 </div>
                 <Link
                   to="/iira"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-muted-foreground hover:text-indigo-600 hover:underline px-2 py-1.5"
+                  className="inline-flex items-center gap-1 px-1 py-1 text-xs font-bold text-navy hover:text-orange hover:underline"
                 >
                   <BookOpen className="size-3" />
                   <span>Product Specs</span>
                 </Link>
               </div>
-            </div>
+            </article>
           </div>
         </section>
 
-        {/* Informational Guidance Section */}
-        <section className="mt-16 pt-12 border-t border-border">
-          <div className="grid gap-12 lg:grid-cols-3">
+        {/* Institutional Advisory Section — CampusMind cream-2 surface */}
+        <section className="border-t border-line bg-cream-2 py-20">
+          <div className="mx-auto grid max-w-[1200px] gap-12 px-6 md:px-7 lg:grid-cols-3">
             <div className="lg:col-span-1">
-              <p className="eyebrow mb-2">Institutional Advisory</p>
-              <h3 className="text-2xl font-serif font-bold text-foreground">
-                Built for university executive leadership.
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              <p className="eyebrow mb-3">Institutional Advisory</p>
+              <h2 className="font-serif text-3xl font-semibold leading-[1.15] text-navy">
+                Built for university executive{" "}
+                <span className="text-orange">leadership.</span>
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 Engineered specifically for Vice-Chancellors, Provosts, Deans, IQAC Directors, and
                 institutional planning committees. Designed for single-lead administration or
                 distributed multi-contributor evaluation.
               </p>
             </div>
 
-            <div className="lg:col-span-2 grid gap-6 sm:grid-cols-2">
-              {facts.map((f) => (
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-2">
+              {facts.map((f, idx) => (
                 <div
                   key={f.title}
-                  className="flex gap-4 rounded-xl border border-border bg-card p-5 shadow-sm"
+                  className="flex flex-col gap-3 border border-line bg-white p-6 shadow-card"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-ivory-deep/80 text-navy">
-                    <f.icon className="size-5" />
-                  </span>
-                  <div>
-                    <h4 className="font-sans text-sm font-bold text-foreground">{f.title}</h4>
-                    <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{f.body}</p>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[11px] font-extrabold tracking-[0.14em] text-orange">
+                      0{idx + 1}
+                    </span>
+                    <span className="flex size-9 items-center justify-center rounded-[2px] bg-cream text-navy">
+                      <f.icon className="size-4" />
+                    </span>
                   </div>
+                  <h4 className="font-serif text-lg font-semibold text-navy">{f.title}</h4>
+                  <p className="text-xs leading-relaxed text-muted-foreground">{f.body}</p>
                 </div>
               ))}
             </div>
@@ -466,21 +520,82 @@ function WelcomePage() {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/50">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-6 text-xs text-muted-foreground md:px-10">
-          <div className="flex items-center gap-4">
-            <span className="font-semibold text-foreground">Higher Education Advisory</span>
-            <span>·</span>
-            <span>Dual Assessment Frameworks</span>
+      {/* Dark Navy Footer — CampusMind #041426 footer */}
+      <footer className="cm-footer">
+        <div className="mx-auto max-w-[1200px] px-6 py-14 md:px-7">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+            <div>
+              <div className="flex items-center gap-3">
+                <div className="flex size-9 items-center justify-center rounded-[2px] border border-orange/70 bg-navy-2 font-serif text-xs font-bold text-[#faf8f3]">
+                  HE
+                </div>
+                <div className="leading-tight">
+                  <span className="block text-sm font-extrabold uppercase tracking-[0.08em] text-white">
+                    Higher Education Advisory
+                  </span>
+                  <span className="block text-[9px] font-semibold uppercase tracking-[0.16em] text-[#a8b5bd]">
+                    Institutional Transformation
+                  </span>
+                </div>
+              </div>
+              <p className="mt-5 max-w-xs text-xs leading-relaxed text-[#9eacb6]">
+                Integrated institutional evaluation and transformation intelligence across AI
+                Resilience, Graduate Employability, and Industry Integration.
+              </p>
+              <span className="mt-4 block font-serif text-sm text-[#e4a16f]">
+                Evidence-led benchmarking for resilient institutions.
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-2.5 text-xs">
+              <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
+                Frameworks
+              </span>
+              <Link to="/arui" className="text-[#c0cbd2] hover:text-orange">
+                MIRA / ARUI Specs
+              </Link>
+              <Link to="/ecri" className="text-[#c0cbd2] hover:text-orange">
+                ECRI Specs
+              </Link>
+              <Link to="/iira" className="text-[#c0cbd2] hover:text-orange">
+                IIRA Specs
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-2.5 text-xs">
+              <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
+                Sample Suites
+              </span>
+              <Link to="/arui/sample" className="text-[#c0cbd2] hover:text-orange">
+                ARUI Sample Hub
+              </Link>
+              <Link to="/ecri/sample" className="text-[#c0cbd2] hover:text-orange">
+                ECRI Sample Hub
+              </Link>
+              <Link to="/iira/sample" className="text-[#c0cbd2] hover:text-orange">
+                IIRA Sample Hub
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-2.5 text-xs">
+              <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
+                Workspaces
+              </span>
+              <Link to="/arui/login" className="text-[#c0cbd2] hover:text-orange">
+                MIRA Sign In
+              </Link>
+              <Link to="/ecri/login" className="text-[#c0cbd2] hover:text-orange">
+                ECRI Sign In
+              </Link>
+              <Link to="/iira/login" className="text-[#c0cbd2] hover:text-orange">
+                IIRA Sign In
+              </Link>
+            </div>
           </div>
-          <div className="flex items-center gap-6">
-            <Link to="/arui" className="hover:text-foreground">
-              ARUI Specs
-            </Link>
-            <Link to="/ecri" className="hover:text-foreground">
-              ECRI Specs
-            </Link>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/14 pt-5 text-[11px] text-[#7f909d]">
+            <span>© 2026 Higher Education Advisory · miraedu.org</span>
+            <span>Triple Assessment Frameworks · ARUI · ECRI · IIRA</span>
           </div>
         </div>
       </footer>

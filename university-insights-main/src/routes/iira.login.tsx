@@ -63,47 +63,47 @@ function IiraLoginPage() {
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* Left Sidebar */}
-      <aside className="hidden flex-col justify-between bg-indigo-950 px-12 py-10 text-white lg:flex border-r border-indigo-800/40">
+      <aside className="hidden flex-col justify-between bg-navy px-12 py-10 text-white lg:flex border-r border-orange/35">
         <Wordmark inverse engine="iira" />
         <div className="max-w-md">
-          <span className="rounded bg-indigo-600 px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
+          <span className="rounded bg-orange px-2.5 py-1 text-[11px] font-bold text-white uppercase tracking-wider">
             IIRA Benchmark Engine
           </span>
           <h1 className="mt-5 text-4xl leading-[1.12] text-white font-serif">
             Institutional Benchmark for Industry Integration & Enterprise Engagement.
           </h1>
-          <p className="mt-6 text-[15px] leading-relaxed text-indigo-200">
+          <p className="mt-6 text-[15px] leading-relaxed text-[#c0cbd3]">
             Authoritative evaluation of 11 Dimensions, 55 Canonical Metrics, 25 Evidence Packs,
             tripartite scoring (45/30/25), and 10 Diagnostic Rules (DR01–DR10).
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 text-xs text-indigo-200 border-t border-indigo-800/60 pt-6">
+          <div className="mt-8 grid grid-cols-2 gap-3 text-xs text-[#c0cbd3] border-t border-orange/40 pt-6">
             <div>
-              <p className="font-bold text-indigo-300">11 Dimensions</p>
+              <p className="font-bold text-[#e7b58c]">11 Dimensions</p>
               <p className="text-[11px]">Foresight, WIL, R&D & Venture</p>
             </div>
             <div>
-              <p className="font-bold text-indigo-300">55 Metrics</p>
+              <p className="font-bold text-[#e7b58c]">55 Metrics</p>
               <p className="text-[11px]">275 Maturity Level Anchors</p>
             </div>
             <div>
-              <p className="font-bold text-indigo-300">25 Evidence Packs</p>
+              <p className="font-bold text-[#e7b58c]">25 Evidence Packs</p>
               <p className="text-[11px]">Strict Proof & Discrepancy Gate</p>
             </div>
             <div>
-              <p className="font-bold text-indigo-300">8 Institutional Contexts</p>
+              <p className="font-bold text-[#e7b58c]">8 Institutional Contexts</p>
               <p className="text-[11px]">Teaching to Research University</p>
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between text-xs text-indigo-300">
+        <div className="flex items-center justify-between text-xs text-[#e7b58c]">
           <span>© 2026 IIRA Global Advisory</span>
           <div className="flex items-center gap-3">
             <Link to="/ecri/login" className="hover:underline text-teal-300">
               ECRI Login
             </Link>
             <span>·</span>
-            <Link to="/arui/login" className="hover:underline text-indigo-300">
+            <Link to="/arui/login" className="hover:underline text-[#e7b58c]">
               MIRA Login
             </Link>
           </div>
@@ -121,7 +121,7 @@ function IiraLoginPage() {
 
         <div className="mx-auto w-full max-w-sm my-auto py-8">
           <div className="mb-8">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 px-3 py-1 text-xs font-semibold text-indigo-700 dark:text-indigo-300 mb-3">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-soft dark:bg-navy-2 border border-line dark:border-white/15 px-3 py-1 text-xs font-semibold text-navy dark:text-[#e7b58c] mb-3">
               <Network className="size-3.5" />
               <span>IIRA Methodology v3.0</span>
             </div>
@@ -143,7 +143,7 @@ function IiraLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="lead@institution.edu"
-                className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-orange focus:outline-none focus:ring-1 focus:ring-teal"
               />
             </div>
 
@@ -176,7 +176,7 @@ function IiraLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-indigo-600 focus:outline-none focus:ring-1 focus:ring-indigo-600"
+                  className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 pr-10 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-orange focus:outline-none focus:ring-1 focus:ring-teal"
                 />
                 <button
                   type="button"
@@ -199,7 +199,7 @@ function IiraLoginPage() {
             <button
               type="submit"
               disabled={login.isPending}
-              className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-indigo-700 text-[14px] font-semibold text-white shadow-raised transition-colors hover:bg-indigo-800 disabled:opacity-60"
+              className="mt-2 inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy text-[14px] font-semibold text-white shadow-raised transition-colors hover:bg-navy-2 disabled:opacity-60"
             >
               {login.isPending ? "Signing in…" : "Sign in to IIRA Workspace"}
               <ArrowRight className="size-4" />
@@ -207,8 +207,8 @@ function IiraLoginPage() {
           </form>
 
           {/* Quick Demo Sign-In Options */}
-          <div className="mt-8 rounded-xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 p-4">
-            <p className="text-xs font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+          <div className="mt-8 rounded-xl border border-line dark:border-white/15 bg-cream-2 dark:bg-navy-2 p-4">
+            <p className="text-xs font-bold text-navy dark:text-[#f39a4b] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
               <Building2 className="size-4" /> 1-Click IIRA Demo Credentials
             </p>
             <div className="grid gap-2">
@@ -220,17 +220,17 @@ function IiraLoginPage() {
                   handleLogin("admin@iira.org", "admin123");
                 }}
                 disabled={login.isPending}
-                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-xs font-medium text-foreground hover:border-indigo-600 hover:bg-card/80 transition-all cursor-pointer text-left shadow-sm"
+                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left shadow-sm"
               >
                 <div>
-                  <p className="font-bold text-indigo-700 dark:text-indigo-400">
+                  <p className="font-bold text-navy dark:text-[#f39a4b]">
                     🏛️ Metropolitan Apex University (Institutional Lead)
                   </p>
                   <p className="text-[11px] text-muted-foreground">
                     admin@iira.org / admin123 · 11 Dimensions · 55 Metrics
                   </p>
                 </div>
-                <ArrowRight className="size-4 text-indigo-600 shrink-0" />
+                <ArrowRight className="size-4 text-orange shrink-0" />
               </button>
 
               <button
@@ -241,7 +241,7 @@ function IiraLoginPage() {
                   handleLogin("assessor@iira.org", "assessor123");
                 }}
                 disabled={login.isPending}
-                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-indigo-600 hover:bg-card/80 transition-all cursor-pointer text-left"
+                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left"
               >
                 <div>
                   <p className="font-semibold text-foreground">
@@ -251,7 +251,7 @@ function IiraLoginPage() {
                     assessor@iira.org / assessor123 · Audit & Discrepancy Gates
                   </p>
                 </div>
-                <ArrowRight className="size-4 text-indigo-600 shrink-0" />
+                <ArrowRight className="size-4 text-orange shrink-0" />
               </button>
             </div>
           </div>

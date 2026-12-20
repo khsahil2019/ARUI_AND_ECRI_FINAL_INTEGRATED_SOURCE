@@ -198,7 +198,7 @@ function IiraIntelligencePage() {
           <Button
             onClick={runEvaluation}
             disabled={evaluating}
-            className="bg-indigo-700 hover:bg-indigo-800 text-white"
+            className="bg-navy hover:bg-navy-2 text-white"
           >
             <RefreshCw className={cn("mr-1.5 size-4", evaluating && "animate-spin")} />
             {evaluating ? "Evaluating Rules…" : "Re-evaluate Diagnostics"}
@@ -216,7 +216,7 @@ function IiraIntelligencePage() {
             <span className="text-3xl font-serif font-bold text-foreground">73.8</span>
             <span className="text-xs text-muted-foreground">/ 100</span>
           </div>
-          <span className="mt-1 block text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+          <span className="mt-1 block text-xs font-semibold text-orange dark:text-[#f39a4b]">
             M2+ · Established Maturity
           </span>
         </Panel>
@@ -271,7 +271,7 @@ function IiraIntelligencePage() {
               <div key={axis.axis} className="rounded-xl border border-border p-4 bg-card/60">
                 <div className="flex items-center justify-between gap-4 flex-wrap mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded">
+                    <span className="font-mono text-xs font-bold text-navy dark:text-[#f39a4b] bg-orange-soft dark:bg-navy-2 px-2 py-0.5 rounded">
                       {axis.axis}
                     </span>
                     <h4 className="font-serif font-bold text-base text-foreground">{axis.name}</h4>
@@ -294,7 +294,7 @@ function IiraIntelligencePage() {
                       axis.score >= 75
                         ? "bg-teal"
                         : axis.score >= 65
-                          ? "bg-indigo-600"
+                          ? "bg-orange"
                           : "bg-amber-500",
                     )}
                     style={{ width: `${axis.score}%` }}
@@ -324,7 +324,7 @@ function IiraIntelligencePage() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                    <span className="font-mono text-xs font-bold text-orange dark:text-[#f39a4b]">
                       {d.ruleId}
                     </span>
                     {d.triggered ? (
@@ -362,7 +362,7 @@ function IiraIntelligencePage() {
       <div className="mt-8 flex justify-end">
         <Link
           to="/iira/transformation"
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-colors"
         >
           <span>View Transformation & Priority Roadmaps</span>
           <ArrowRight className="size-4" />

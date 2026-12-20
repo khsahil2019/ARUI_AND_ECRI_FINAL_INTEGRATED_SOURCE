@@ -20,22 +20,22 @@ export function DemoBanner({ engine = "ecri", className, showStartLink = true }:
       role="banner"
       aria-label="Demo Profile Disclaimer"
       className={cn(
-        "w-full border-b border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-950 dark:text-amber-200 transition-colors",
+        "w-full border-b border-orange/30 bg-cream px-4 py-2.5 text-xs text-navy transition-colors",
         className,
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="inline-flex items-center gap-1 rounded bg-amber-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+          <span className="inline-flex items-center gap-1 rounded-sm bg-orange px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-[0.1em] text-white">
             <Sparkles className="size-3" />
             DEMO PROFILE
           </span>
-          <span className="font-bold text-foreground">METROPOLITAN APEX UNIVERSITY</span>
-          <span className="hidden sm:inline text-amber-700/60 dark:text-amber-400/60">·</span>
+          <span className="font-bold text-navy">METROPOLITAN APEX UNIVERSITY</span>
+          <span className="hidden sm:inline text-orange">·</span>
           <span className="text-foreground/80 font-medium">
             Synthetic / illustrative data. Not a real institutional assessment.
           </span>
-          <span className="hidden md:inline rounded bg-amber-500/15 border border-amber-500/25 px-1.5 py-0.5 text-[10px] font-mono text-amber-900 dark:text-amber-300">
+          <span className="hidden md:inline rounded-sm bg-white border border-line px-1.5 py-0.5 text-[10px] font-mono text-navy">
             {frameworkName}
           </span>
         </div>
@@ -44,10 +44,10 @@ export function DemoBanner({ engine = "ecri", className, showStartLink = true }:
           <div className="flex items-center gap-3 text-xs">
             <Link
               to={startPath}
-              className="inline-flex items-center gap-1 font-semibold text-amber-900 dark:text-amber-300 hover:text-foreground underline hover:no-underline transition-colors"
+              className="inline-flex items-center gap-1 font-bold text-navy hover:text-orange underline decoration-orange underline-offset-2 transition-colors"
             >
               <span>Start a new institutional assessment</span>
-              <ArrowRight className="size-3" />
+              <ArrowRight className="size-3 text-orange" />
             </Link>
           </div>
         )}

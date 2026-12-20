@@ -134,32 +134,34 @@ export function Wordmark({
   className,
   inverse,
   engine = "arui",
+  to,
 }: {
   className?: string;
   inverse?: boolean;
   engine?: EngineType | string;
+  to?: string;
 }) {
   const config = getEngineConfig(engine);
   const isEcri = config.code === "ecri";
   const isIira = config.code === "iira";
-  const homeTarget = isEcri ? "/ecri/overview" : isIira ? "/iira/overview" : "/overview";
+  const homeTarget = to ?? (isEcri ? "/ecri/overview" : isIira ? "/iira/overview" : "/overview");
 
   return (
     <Link to={homeTarget as any} className={cn("group inline-flex items-center gap-3", className)}>
       <span
         className={cn(
-          "flex size-8 items-center justify-center rounded-[5px] border font-serif text-[13px] font-bold leading-none tracking-tight",
+          "flex size-8 shrink-0 items-center justify-center rounded-[3px] border font-serif text-[13px] font-bold leading-none tracking-tight",
           inverse
             ? isEcri
-              ? "border-teal/40 bg-teal/20 text-teal"
+              ? "border-teal/60 bg-teal/20 text-[#faf8f3]"
               : isIira
-                ? "border-indigo-400/40 bg-indigo-500/20 text-indigo-300"
-                : "border-sidebar-border bg-sidebar-accent text-sidebar-foreground"
+                ? "border-orange/60 bg-navy-2 text-[#e7b58c]"
+                : "border-orange/60 bg-navy-2 text-[#faf8f3]"
             : isEcri
               ? "border-teal bg-teal text-white"
               : isIira
-                ? "border-indigo-700 bg-indigo-900 text-white"
-                : "border-navy bg-navy text-primary-foreground",
+                ? "border-orange/70 bg-navy text-white"
+                : "border-orange/70 bg-navy text-[#faf8f3]",
         )}
       >
         {isEcri ? "EC" : isIira ? "II" : "MI"}
@@ -328,8 +330,12 @@ export function WorkspaceShell({
               <span className="text-border">/</span>
               <span
                 className={cn(
-                  "font-bold px-2 py-0.5 rounded text-[11px]",
-                  engine === "ecri" ? "bg-teal/10 text-teal" : engine === "iira" ? "bg-indigo-600/10 text-indigo-600" : "bg-navy/10 text-navy",
+                  "font-bold px-2 py-0.5 rounded-[2px] text-[11px]",
+                  engine === "ecri"
+                    ? "bg-teal-soft text-teal"
+                    : engine === "iira"
+                      ? "bg-orange-soft text-navy"
+                      : "bg-cream text-navy",
                 )}
               >
                 {engineConfig.shortTitle} Platform
@@ -367,7 +373,7 @@ export function WorkspaceShell({
                       className={cn(
                         "block border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors",
                         active
-                          ? "border-navy text-foreground font-semibold"
+                          ? "border-orange text-foreground font-semibold"
                           : "border-transparent text-muted-foreground hover:text-foreground",
                       )}
                     >
@@ -402,7 +408,7 @@ function NavStatusDot({ status, active }: { status: NavStatus; active: boolean }
     );
   }
   if (status === "current") {
-    return <span className={cn("size-1.5 rounded-full", active ? "bg-blue" : "bg-blue/80")} />;
+    return <span className={cn("size-1.5 rounded-full", active ? "bg-orange" : "bg-orange/90")} />;
   }
   return (
     <span

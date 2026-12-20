@@ -2,17 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BarChart3,
-  Building2,
-  CheckCircle2,
   Compass,
   FileCheck2,
-  FolderOpen,
   Layers,
-  Network,
-  Route as RouteIcon,
   ShieldAlert,
-  ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 
@@ -48,22 +41,28 @@ const dimensions = [
 
 function IiraPublicExperiencePage() {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-indigo-900 selection:text-white">
+    <div className="min-h-screen bg-background text-foreground selection:bg-navy selection:text-white">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-          <Wordmark engine="iira" />
+      <header className="cm-header sticky top-0 z-50">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-6 py-4 md:px-7">
+          <Wordmark engine="iira" to="/iira" />
           <div className="flex items-center gap-4">
             <Link
-              to="/iira/sample"
-              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
+              to="/"
+              className="hidden md:inline-flex text-xs font-bold text-[#293743] hover:text-orange transition-colors"
             >
-              <Compass className="size-3.5 text-indigo-600" />
+              Master Portal
+            </Link>
+            <Link
+              to="/iira/sample"
+              className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#293743] hover:text-orange transition-colors"
+            >
+              <Compass className="size-3.5 text-teal" />
               <span>Sample Assessment</span>
             </Link>
             <Link
               to="/iira/login"
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+              className="cm-btn-orange px-4 py-2.5 text-xs"
             >
               <span>Sign In to IIRA Workspace</span>
               <ArrowRight className="size-3.5" />
@@ -72,84 +71,99 @@ function IiraPublicExperiencePage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 pb-28 md:px-10">
-        {/* Hero Section */}
-        <section className="pt-14 pb-12 md:pt-20 md:pb-16 text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/50 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 mb-6">
-            <Sparkles className="size-3.5" />
-            <span>IIRA Methodology v3.0 Master Release</span>
-          </div>
-          <h1 className="text-4xl font-serif leading-[1.08] tracking-tight text-foreground md:text-5xl lg:text-6xl">
-            Industry Integration <span className="italic font-serif text-indigo-700 dark:text-indigo-400">Readiness</span> Assessment.
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
-            A comprehensive institutional benchmark evaluating higher education institutions across
-            strategy, curricular co-design, work-integrated learning (WIL), faculty immersion, research
-            commercialisation, and future enterprise ecosystems.
-          </p>
+      {/* Navy Ticker Ribbon */}
+      <div className="cm-ticker" aria-label="IIRA focus areas">
+        <div className="cm-ticker-track mx-auto w-full max-w-[1200px] overflow-x-auto px-6 md:px-7">
+          <span>IIRA v3.0 Master</span>
+          <i className="cm-ticker-dot" />
+          <span>11 Dimensions</span>
+          <i className="cm-ticker-dot" />
+          <span>55 Canonical Metrics</span>
+          <i className="cm-ticker-dot" />
+          <span>25 Evidence Packs</span>
+          <i className="cm-ticker-dot" />
+          <span>10 Diagnostic Rules</span>
+          <i className="cm-ticker-dot" />
+          <span>Industry Integration</span>
+        </div>
+      </div>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link
-              to="/iira/login"
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-indigo-700 px-7 text-sm font-semibold text-white shadow-raised hover:bg-indigo-800 transition-all"
-            >
-              <span>Launch Institutional Assessment</span>
-              <ArrowRight className="size-4" />
-            </Link>
-            <Link
-              to="/iira/sample"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 px-6 text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/50 transition-all"
-            >
-              <Compass className="size-4" />
-              <span>Explore Sample Assessment & Reports</span>
-            </Link>
-            <Link
-              to="/"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-border bg-card px-6 text-sm font-semibold text-foreground hover:bg-accent transition-all"
-            >
-              <span>Explore All Engines</span>
-            </Link>
-          </div>
-        </section>
+      {/* Dark Navy Hero */}
+      <section className="cm-hero-dark py-16 md:py-24">
+        <div className="cm-hero-watermark" aria-hidden="true">
+          II
+        </div>
+        <div className="mx-auto max-w-[1200px] px-6 md:px-7">
+          <div className="max-w-3xl">
+            <span className="cm-eyebrow-light">
+              <span className="cm-eyebrow-dot" />
+              IIRA Methodology v3.0 Master Release
+            </span>
+            <h1 className="mt-5 font-serif text-4xl font-semibold leading-[1.08] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+              Industry Integration <span className="text-orange">Readiness</span> Assessment.
+            </h1>
+            <p className="mt-6 text-[1.08rem] leading-[1.65] text-[#e4e9ec]">
+              A comprehensive institutional benchmark evaluating higher education institutions across
+              strategy, curricular co-design, work-integrated learning (WIL), faculty immersion,
+              research commercialisation, and future enterprise ecosystems.
+            </p>
 
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link to="/iira/login" className="cm-btn-orange px-6 py-3 text-sm">
+                <span>Launch Institutional Assessment</span>
+                <ArrowRight className="size-4" />
+              </Link>
+              <Link to="/iira/sample" className="cm-btn-ghost-light px-6 py-3 text-sm">
+                <Compass className="size-4 text-orange" />
+                <span>Explore Sample Assessment &amp; Reports</span>
+              </Link>
+              <Link to="/" className="cm-btn-ghost-light px-5 py-3 text-sm">
+                <span>Explore All Engines</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main className="mx-auto max-w-[1200px] px-6 pb-24 md:px-7">
         {/* Core Architecture Highlights */}
-        <section className="grid gap-6 md:grid-cols-4 py-10 border-y border-border">
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="size-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-700 dark:text-indigo-400 mb-4">
+        <section className="grid gap-5 py-16 md:grid-cols-4 border-b border-line">
+          <div className="border border-line bg-cream-2 p-6 shadow-card">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-[2px] bg-navy text-orange">
               <Layers className="size-5" />
             </div>
-            <h3 className="font-serif font-bold text-lg text-foreground">11 Dimensions</h3>
+            <h3 className="font-serif text-lg font-semibold text-navy">11 Dimensions</h3>
             <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
               Covering the complete lifecycle from market foresight to cross-border research and venture commercialisation.
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="size-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-700 dark:text-indigo-400 mb-4">
+          <div className="border border-line bg-cream-2 p-6 shadow-card">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-[2px] bg-navy text-orange">
               <BarChart3 className="size-5" />
             </div>
-            <h3 className="font-serif font-bold text-lg text-foreground">55 Canonical Metrics</h3>
+            <h3 className="font-serif text-lg font-semibold text-navy">55 Canonical Metrics</h3>
             <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
               M0 (Ad Hoc) through M4 (Embedded Ecosystem Transformation) calibrated against five discrete maturity anchors.
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="size-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-700 dark:text-indigo-400 mb-4">
+          <div className="border border-line bg-cream-2 p-6 shadow-card">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-[2px] bg-navy text-orange">
               <FileCheck2 className="size-5" />
             </div>
-            <h3 className="font-serif font-bold text-lg text-foreground">25 Evidence Packs</h3>
+            <h3 className="font-serif text-lg font-semibold text-navy">25 Evidence Packs</h3>
             <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
               Strict audit validation: Claim ≠ Evidence. Requires active MoUs, co-designed syllabi, and verified commercial contracts.
             </p>
           </div>
 
-          <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
-            <div className="size-10 rounded-lg bg-indigo-100 dark:bg-indigo-950 flex items-center justify-center text-indigo-700 dark:text-indigo-400 mb-4">
+          <div className="border border-line bg-navy p-6 text-white shadow-card">
+            <div className="mb-4 flex size-10 items-center justify-center rounded-[2px] bg-orange text-white">
               <ShieldAlert className="size-5" />
             </div>
-            <h3 className="font-serif font-bold text-lg text-foreground">10 Diagnostic Rules</h3>
-            <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
+            <h3 className="font-serif text-lg font-semibold text-white">10 Diagnostic Rules</h3>
+            <p className="mt-2 text-xs text-[#c0cbd3] leading-relaxed">
               Automated detection of vanity partnerships (DR01), unverified claims (DR02), IP bottlenecks (DR07), and 5-axis checks.
             </p>
           </div>
@@ -157,9 +171,10 @@ function IiraPublicExperiencePage() {
 
         {/* 11 Dimensions Showcase */}
         <section className="py-16">
-          <div className="max-w-2xl mb-10">
-            <h2 className="text-3xl font-serif font-bold text-foreground">
-              The 11 Dimensions of Industry Integration
+          <div className="mb-10 max-w-2xl">
+            <span className="eyebrow">Evaluation Architecture</span>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-navy md:text-4xl">
+              The 11 Dimensions of <span className="text-orange">Industry Integration</span>
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
               Each dimension represents a distinct role in the institutional industry partnership lifecycle.
@@ -170,16 +185,18 @@ function IiraPublicExperiencePage() {
             {dimensions.map((d) => (
               <div
                 key={d.code}
-                className="rounded-xl border border-border bg-card p-5 shadow-sm hover:border-indigo-600/50 transition-all flex flex-col justify-between"
+                className="flex flex-col justify-between border border-line bg-white p-6 shadow-card transition-all hover:-translate-y-0.5 hover:border-orange/60 hover:shadow-raised"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950 px-2 py-0.5 rounded">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="font-mono text-xs font-extrabold text-orange">
                       {d.code}
                     </span>
-                    <span className="text-[11px] text-muted-foreground">5 Metrics</span>
+                    <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-teal">
+                      5 Metrics
+                    </span>
                   </div>
-                  <h4 className="font-serif font-bold text-base text-foreground">{d.name}</h4>
+                  <h4 className="font-serif text-base font-semibold text-navy">{d.name}</h4>
                   <p className="mt-2 text-xs text-muted-foreground leading-relaxed">{d.desc}</p>
                 </div>
               </div>
@@ -188,22 +205,37 @@ function IiraPublicExperiencePage() {
         </section>
 
         {/* CTA Banner */}
-        <section className="rounded-2xl bg-indigo-900 text-white p-8 md:p-12 text-center max-w-4xl mx-auto shadow-xl">
-          <h2 className="text-3xl font-serif font-bold">Ready to benchmark your institution?</h2>
-          <p className="mt-3 text-sm text-indigo-200 max-w-xl mx-auto">
+        <section className="cm-hero-dark p-10 text-center md:p-14">
+          <span className="cm-eyebrow-light">
+            <span className="cm-eyebrow-dot" />
+            Begin Evaluation
+          </span>
+          <h2 className="mt-4 font-serif text-3xl font-semibold text-white md:text-4xl">
+            Ready to benchmark your <span className="text-orange">institution?</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-[#c0cbd3]">
             Experience the automated scoring engine, diagnostic evaluations, priority transformation portfolios, and 18-section PDF deliverable.
           </p>
-          <div className="mt-8 flex justify-center">
-            <Link
-              to="/iira/login"
-              className="inline-flex h-11 items-center gap-2 rounded-lg bg-white px-6 text-sm font-bold text-indigo-950 shadow-md hover:bg-indigo-50 transition-colors"
-            >
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link to="/iira/login" className="cm-btn-orange px-6 py-3 text-sm">
               <span>Sign in with Demo Credentials</span>
               <ArrowRight className="size-4" />
+            </Link>
+            <Link to="/iira/sample" className="cm-btn-ghost-light px-6 py-3 text-sm">
+              <span>Open IIRA Sample Suite</span>
             </Link>
           </div>
         </section>
       </main>
+
+      <footer className="cm-footer py-8">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-[#7f909d] md:px-7">
+          <span>© 2026 IIRA · Industry Integration Readiness Assessment</span>
+          <Link to="/" className="text-[#e7b58c] hover:text-orange">
+            Return to Master Portal →
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }

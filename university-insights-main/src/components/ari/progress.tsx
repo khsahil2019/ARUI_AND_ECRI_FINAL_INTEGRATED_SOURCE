@@ -158,7 +158,7 @@ export function CoverageBar({
           tone === "navy" && "bg-navy",
           tone === "teal" && "bg-teal",
           tone === "blue" && "bg-blue",
-          tone === "indigo" && "bg-indigo-600",
+          tone === "indigo" && "bg-orange",
         )}
         style={{ width: `${Math.round(value * 100)}%` }}
       />

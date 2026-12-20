@@ -109,7 +109,7 @@ function IiraTransformationPage() {
         actions={
           <Link
             to="/iira/audience-reports"
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-colors"
           >
             <FileText className="size-3.5" />
             <span>Generate 18-Section PDF Report</span>
@@ -146,7 +146,7 @@ function IiraTransformationPage() {
                           ? "bg-rose-600 text-white"
                           : item.priority === "P2"
                             ? "bg-amber-600 text-white"
-                            : "bg-indigo-600 text-white",
+                            : "bg-orange text-white",
                       )}
                     >
                       {item.priority} · Priority
@@ -165,7 +165,7 @@ function IiraTransformationPage() {
                     <span className="block font-semibold text-foreground">{item.timeframe}</span>
                     <span className="text-[11px] text-muted-foreground">{item.owner}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-3 py-1 text-xs font-bold text-indigo-700 dark:text-indigo-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-orange-soft dark:bg-navy-2 border border-line dark:border-white/15 px-3 py-1 text-xs font-bold text-navy dark:text-[#f39a4b]">
                     <Clock className="size-3" /> Scheduled
                   </span>
                 </div>
@@ -184,21 +184,21 @@ function IiraTransformationPage() {
           />
           <div className="mt-6 space-y-6">
             {roadmapQuarters.map((q, idx) => (
-              <div key={idx} className="border-l-2 border-indigo-600 pl-5 space-y-2">
+              <div key={idx} className="border-l-2 border-orange pl-5 space-y-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-bold text-indigo-700 dark:text-indigo-400 uppercase tracking-wider">
+                  <span className="font-mono text-xs font-bold text-navy dark:text-[#f39a4b] uppercase tracking-wider">
                     Phase {idx + 1}
                   </span>
                   <span className="text-muted-foreground text-xs">/ 3-Month Cycle</span>
                 </div>
                 <h4 className="font-serif font-bold text-lg text-foreground">{q.quarter}</h4>
-                <p className="text-xs font-medium text-indigo-700/90 dark:text-indigo-300">
+                <p className="text-xs font-medium text-navy/90 dark:text-[#e7b58c]">
                   Strategic Focus: {q.focus}
                 </p>
                 <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
                   {q.deliverables.map((del, dIdx) => (
                     <li key={dIdx} className="flex items-start gap-2">
-                      <CheckCircle2 className="size-3.5 text-indigo-600 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="size-3.5 text-orange mt-0.5 shrink-0" />
                       <span>{del}</span>
                     </li>
                   ))}
@@ -213,7 +213,7 @@ function IiraTransformationPage() {
       <div className="mt-8 flex justify-end">
         <Link
           to="/iira/audience-reports"
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-indigo-800 transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-navy-2 transition-colors"
         >
           <span>Proceed to 18-Section Master Report</span>
           <ArrowRight className="size-4" />

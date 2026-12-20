@@ -167,7 +167,7 @@ function IiraReportsPage() {
               onClick={downloadJson}
               disabled={downloadingJson || !assessmentId}
               variant="outline"
-              className="border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-400"
+              className="border-line dark:border-white/15 text-navy dark:text-[#f39a4b]"
             >
               <FileJson className="mr-1.5 size-4" />
               {downloadingJson ? "Exporting JSON…" : "JSON Export"}
@@ -175,7 +175,7 @@ function IiraReportsPage() {
             <Button
               onClick={downloadPdf}
               disabled={downloadingPdf || !assessmentId}
-              className="bg-indigo-700 hover:bg-indigo-800 text-white"
+              className="bg-navy hover:bg-navy-2 text-white"
             >
               <Download className="mr-1.5 size-4" />
               {downloadingPdf ? "Generating Vector PDF…" : "Download 18-Section PDF Deliverable"}
@@ -185,7 +185,7 @@ function IiraReportsPage() {
       />
 
       {message && (
-        <div className="mt-4 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 p-3 text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+        <div className="mt-4 rounded-lg bg-orange-soft dark:bg-navy-2 border border-line dark:border-white/15 p-3 text-xs font-semibold text-navy dark:text-[#e7b58c]">
           {message}
         </div>
       )}
@@ -210,7 +210,7 @@ function IiraReportsPage() {
               <div key={gate.gateId} className="rounded-lg border border-border bg-card p-3 text-xs flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="font-mono font-bold text-indigo-700 dark:text-indigo-400">
+                    <span className="font-mono font-bold text-navy dark:text-[#f39a4b]">
                       {gate.gateId}
                     </span>
                     <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
@@ -239,7 +239,7 @@ function IiraReportsPage() {
                 key={idx}
                 className="flex items-center gap-2 rounded-lg border border-border bg-card/60 p-3"
               >
-                <FileText className="size-4 text-indigo-600 shrink-0" />
+                <FileText className="size-4 text-orange shrink-0" />
                 <span className="font-medium text-foreground">{sec}</span>
               </div>
             ))}
