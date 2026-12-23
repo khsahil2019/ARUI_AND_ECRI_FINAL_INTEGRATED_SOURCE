@@ -1,0 +1,1694 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b31">
+  <title>CampusMind Teacher Usage Guide | Screenshot Documentation</title>
+  <meta name="description" content="Step-by-step Hinglish + English visual teacher guide for CampusMind Teaching & Learning workflow and the local CampusMind-themed institutional portal.">
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #071b31;
+      --navy-2: #0b2945;
+      --navy-3: #123954;
+      --navy-deep: #041426;
+      --orange: #e87524;
+      --orange-hover: #d86619;
+      --orange-2: #f39a4b;
+      --eyebrow-light: #e7b58c;
+      --teal: #397f79;
+      --teal-soft: #eef5f4;
+      --cream: #f4efe5;
+      --cream-2: #faf8f3;
+      --white: #ffffff;
+      --ink: #172330;
+      --muted: #66727d;
+      --line: #e3e0d8;
+      --shadow-sm: 0 4px 16px rgba(7, 27, 49, 0.06);
+      --shadow-md: 0 12px 32px rgba(7, 27, 49, 0.10);
+      --radius: 3px;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--cream-2);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--navy);
+      line-height: 1.18;
+      margin: 0 0 0.55em;
+      font-weight: 600;
+    }
+    p { margin: 0 0 1em; color: var(--muted); }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(7, 27, 49, 0.06);
+      color: var(--navy-2);
+      padding: 0.14em 0.42em;
+      border-radius: 2px;
+      border: 1px solid rgba(7, 27, 49, 0.08);
+    }
+    .hero code,
+    .guide-section.dark code,
+    .mini-card.navy-card code {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream-2);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container));
+      margin-inline: auto;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+      padding: 0.5rem 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--navy);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius);
+      background: var(--navy);
+      border: 2px solid var(--orange);
+      color: var(--cream-2);
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+    .brand-copy strong {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+    .brand-copy small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .header-nav a { color: var(--ink); white-space: nowrap; }
+    .header-nav a:hover { color: var(--orange); text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.05rem;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-orange {
+      background: var(--orange);
+      color: var(--white);
+    }
+    .btn-orange:hover { background: var(--orange-hover); }
+    .btn-ghost-light {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.38);
+      color: var(--white);
+    }
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--white);
+    }
+    .btn-outline {
+      background: var(--white);
+      border-color: var(--line);
+      color: var(--navy);
+    }
+    .btn-outline:hover { border-color: var(--navy); }
+
+    /* Navy Ticker */
+    .ticker {
+      background: var(--navy-deep);
+      color: rgba(250, 248, 243, 0.86);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      overflow-x: auto;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      padding: 0.62rem 1rem;
+      white-space: nowrap;
+      min-width: max-content;
+    }
+    .ticker i {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    /* Dark Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(232, 117, 36, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 85%, rgba(57, 127, 121, 0.14), transparent 38%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 60%, var(--navy-3) 100%);
+      color: var(--white);
+      padding: 4.5rem 0 4rem;
+      border-bottom: 3px solid var(--orange);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.85rem;
+    }
+    .eyebrow-light { color: var(--eyebrow-light); }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: inline-block;
+    }
+    .hero h1 {
+      color: var(--white);
+      font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--orange-2);
+    }
+    .hero-lead {
+      color: rgba(250, 248, 243, 0.86);
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 1.75rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .hero-panel {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.45rem;
+    }
+    .hero-panel-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--eyebrow-light);
+      margin-bottom: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.62rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 0.9rem;
+    }
+    .hero-stat span { color: rgba(250, 248, 243, 0.78); }
+    .hero-stat strong { color: var(--white); font-weight: 700; }
+
+    /* Jump Nav Strip */
+    .toc-strip {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+    .toc-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+      align-items: center;
+    }
+    .toc-label {
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 0.25rem;
+    }
+    .toc-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      padding: 0.3rem 0.58rem;
+      border-radius: var(--radius);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .toc-chip:hover {
+      border-color: var(--orange);
+      color: var(--orange-hover);
+      text-decoration: none;
+    }
+
+    /* Notice Banner */
+    .notice-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.35rem;
+      margin: 2rem 0 1.25rem;
+    }
+    .notice-box strong { color: var(--navy); }
+    .notice-box p {
+      margin: 0.3rem 0 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    /* Section Framing */
+    .guide-section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 76px;
+    }
+    .guide-section.alt { background: var(--white); }
+    .guide-section.dark {
+      background: var(--navy);
+      color: var(--white);
+      border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    .guide-section.dark h2,
+    .guide-section.dark h3,
+    .guide-section.dark h4 { color: var(--white); }
+    .guide-section.dark p { color: rgba(250, 248, 243, 0.8); }
+    .section-head {
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+    .section-head h2 { font-size: clamp(1.75rem, 2.8vw, 2.35rem); }
+
+    /* Quick Cheat Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--cream-2); }
+    .step-badge {
+      display: inline-block;
+      min-width: 2rem;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.45rem;
+      border-radius: 2px;
+      background: rgba(232, 117, 36, 0.12);
+      color: var(--orange-hover);
+      border: 1px solid rgba(232, 117, 36, 0.35);
+    }
+    .pill-teal {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.5rem;
+      border-radius: 2px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid rgba(57, 127, 121, 0.26);
+    }
+
+    /* Screenshot Documentation Cards */
+    .shot-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .shot-card:last-child { margin-bottom: 0; }
+    .shot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.35rem;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .shot-num {
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.28rem 0.62rem;
+      border-radius: 2px;
+    }
+    .shot-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .shot-source {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.24rem 0.58rem;
+      border-radius: 2px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .shot-source.local {
+      color: var(--teal);
+      border-color: rgba(57, 127, 121, 0.35);
+      background: var(--teal-soft);
+    }
+    .shot-body {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 0;
+    }
+    .shot-body.stacked {
+      grid-template-columns: 1fr;
+    }
+    .shot-figure {
+      margin: 0;
+      background: #eef0f3;
+      border-right: 1px solid var(--line);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-body.stacked .shot-figure {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+    }
+    .shot-img-btn {
+      all: unset;
+      display: block;
+      cursor: zoom-in;
+      line-height: 0;
+      background: #dce1e7;
+    }
+    .shot-img-btn img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: opacity 0.15s ease;
+    }
+    .shot-img-btn:hover img { opacity: 0.94; }
+    .shot-caption {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--cream-2);
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .shot-notes {
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .shot-notes h4 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--orange-hover);
+      margin-bottom: 0.5rem;
+    }
+    .shot-notes p {
+      font-size: 0.93rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+    .shot-notes ul {
+      margin: 0 0 0.85rem;
+      padding-left: 1.15rem;
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+    .shot-notes li { margin-bottom: 0.42rem; }
+    .teacher-tip {
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--teal);
+      padding: 0.72rem 0.95rem;
+      font-size: 0.85rem;
+      color: var(--ink);
+      border-radius: 2px;
+      margin-top: 0.3rem;
+    }
+    .teacher-tip strong { color: var(--teal); }
+
+    /* 5-Step Grid inside Section 2 */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+    .step-tile {
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--orange);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .step-tile small {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--orange-hover);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    .step-tile h4 {
+      font-size: 1.02rem;
+      margin-bottom: 0.45rem;
+      color: var(--navy);
+    }
+    .step-tile p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 0.65rem;
+      flex-grow: 1;
+    }
+    .step-output {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--line);
+    }
+
+    /* 3 Role Cards & 4 Guardrails */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .mini-card {
+      background: var(--cream-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.2rem;
+    }
+    .mini-card.navy-card {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+    .mini-card.navy-card h4 { color: var(--white); }
+    .mini-card.navy-card p,
+    .mini-card.navy-card li { color: rgba(250, 248, 243, 0.84); }
+    .mini-card .eyebrow { margin-bottom: 0.4rem; }
+    .mini-card h4 { font-size: 1.15rem; margin-bottom: 0.45rem; }
+    .mini-card ul {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .mini-card li { margin-bottom: 0.32rem; }
+
+    /* FAQ List */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .faq-item h4 {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.38rem;
+    }
+    .faq-item p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Demo Credentials Box */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+      margin: 0.65rem 0 0.85rem;
+    }
+    .cred-box {
+      background: var(--cream);
+      border: 1px solid rgba(232, 117, 36, 0.35);
+      border-radius: var(--radius);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.84rem;
+    }
+    .cred-box strong { display: block; color: var(--navy); margin-bottom: 0.22rem; }
+
+    /* Local Links Strip */
+    .local-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.5rem;
+    }
+    .local-link-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      color: var(--white);
+      display: block;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .local-link-card:hover {
+      border-color: var(--orange-2);
+      background: rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+    }
+    .local-link-card small {
+      display: block;
+      color: var(--eyebrow-light);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .local-link-card strong {
+      display: block;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.08rem;
+      margin-bottom: 0.25rem;
+    }
+    .local-link-card span {
+      font-size: 0.8rem;
+      color: rgba(250, 248, 243, 0.78);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--navy-deep);
+      color: rgba(250, 248, 243, 0.75);
+      padding: 2rem 0;
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-inner a { color: var(--eyebrow-light); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 20, 38, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: min(96vw, 1320px);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 1rem;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.85rem;
+    }
+    .lightbox-close {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 2px;
+      padding: 0.32rem 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lightbox img {
+      max-width: 100%;
+      max-height: calc(92vh - 54px);
+      object-fit: contain;
+      display: block;
+      background: #e9edf2;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .shot-body { grid-template-columns: 1fr; }
+      .shot-figure { border-right: none; border-bottom: 1px solid var(--line); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .local-links { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 720px) {
+      .steps-grid, .grid-3, .grid-2, .faq-grid, .cred-grid, .local-links {
+        grid-template-columns: 1fr;
+      }
+      .header-inner { flex-wrap: wrap; }
+      .hero { padding: 3.2rem 0 2.8rem; }
+    }
+    @media print {
+      .site-header, .toc-strip, .hero-actions, .lightbox, .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .guide-section { padding: 1.5rem 0; break-inside: avoid; }
+      .shot-card { box-shadow: none; break-inside: avoid; border: 1px solid #ccc; }
+      .hero { background: #071b31 !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">CM</span>
+      <span class="brand-copy">
+        <strong>CAMPUSMIND · TEACHER GUIDE</strong>
+        <small>Local Screenshot Documentation</small>
+      </span>
+    </a>
+    <nav class="header-nav" aria-label="Guide navigation">
+      <a href="#overview">Overview</a>
+      <a href="#workflow">5-Step Cycle</a>
+      <a href="#roles">Roles</a>
+      <a href="#governance">Portfolio &amp; AI</a>
+      <a href="#local-portal">Local Portal</a>
+      <button type="button" class="btn btn-outline no-print" onclick="window.print()">Print / PDF</button>
+      <a class="btn btn-orange" href="/">Open Local Portal ↗</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Guide topics">
+  <div class="ticker-track">
+    <span>LOCAL PREVIEW ONLY</span><i></i>
+    <span>14 ANNOTATED SCREENSHOTS</span><i></i>
+    <span>5-STEP TEACHER WORKFLOW</span><i></i>
+    <span>HUMAN REVIEW &amp; RESPONSIBLE AI</span><i></i>
+    <span>STUDENT COMPETENCY PORTFOLIO</span><i></i>
+    <span>MIRA / ARUI · ECRI · IIRA</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow eyebrow-light"><i class="eyebrow-dot"></i>Teacher-Facing Visual Guide · Hinglish + English</span>
+      <h1>CampusMind ko <em>teacher</em> kaise use karein.</h1>
+      <p class="hero-lead">
+        Is documentation mein har CampusMind screenshot ke saath step-by-step samjhaya gaya hai ki faculty apni daily teaching preparation, contextual assignments, student understanding signals, AI-assisted review aur student portfolio kaise manage karegi — aur abhi chal rahe local portal (<code>localhost:8080</code>) ko kaise use karein.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="#workflow">5-Step Teacher Cycle dekhein →</a>
+        <a class="btn btn-ghost-light" href="#local-portal">Local Portal Walkthrough</a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="hero-panel-title">
+        <span>Documentation Snapshot</span>
+        <span>LOCAL REVIEW</span>
+      </div>
+      <div class="hero-stat"><span>Total Screenshots</span><strong>14 High-Res Captures</strong></div>
+      <div class="hero-stat"><span>Part A — CampusMind Website</span><strong>01 – 08 (Teaching &amp; Learning)</strong></div>
+      <div class="hero-stat"><span>Part B — Local Portal UI</span><strong>09 – 14 (localhost:8080)</strong></div>
+      <div class="hero-stat"><span>Deployment Status</span><strong>Local Only (No Push / Deploy)</strong></div>
+      <div class="hero-stat"><span>Tip</span><strong>Click any image to zoom</strong></div>
+    </div>
+  </div>
+</section>
+
+<nav class="toc-strip" aria-label="Jump to section">
+  <div class="container toc-links">
+    <span class="toc-label">Jump to:</span>
+    <a class="toc-chip" href="#cheat-sheet">Quick Cheat Sheet</a>
+    <a class="toc-chip" href="#overview">01–02 Overview &amp; Shift</a>
+    <a class="toc-chip" href="#workflow">03 Daily 5-Step Cycle</a>
+    <a class="toc-chip" href="#roles">04 Role Changes</a>
+    <a class="toc-chip" href="#governance">05–06 Portfolio &amp; AI Rules</a>
+    <a class="toc-chip" href="#rollout">07–08 Timeline &amp; FAQ</a>
+    <a class="toc-chip" href="#local-portal">09–14 Local Portal Guide</a>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="notice-box" role="note">
+      <strong>Important Transparency Note (Screenshots ka source):</strong>
+      <p>
+        <code>CampusMind_Multipage_Website.zip</code> mein alag se pre-saved PNG/JPG app screenshots nahi the — usme sirf static HTML/CSS/JS/SVG website pages hain. Isliye <strong>Part A (Screenshots 01–08)</strong> CampusMind website package (<code>index.html</code>, <code>modules/teaching-learning.html</code>, <code>faq.html</code>) se capture kiye gaye hain, aur <strong>Part B (Screenshots 09–14)</strong> current local CampusMind-themed portal (<code>http://localhost:8080</code>) se liye gaye hain. Live CampusMind classroom platform (<code>adshakti.in</code>) ke internal teacher-panel screenshots agar aap share karenge, to hum unhe isi guide mein add kar denge.
+        Yeh guide abhi <strong>sirf local</strong> chal rahi hai — GitHub push ya server deploy nahi kiya gaya hai.
+      </p>
+    </div>
+  </div>
+
+  <!-- Quick Cheat Sheet -->
+  <section id="cheat-sheet" class="guide-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">At a Glance</span>
+        <h2>Teacher ke liye 5-step daily routine</h2>
+        <p>Har lecture ya topic ke liye CampusMind ka Teaching &amp; Learning module is continuous cycle ko follow karta hai:</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Step</th>
+              <th>Module Stage</th>
+              <th>Teacher kya karengi (Action)</th>
+              <th>Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="step-badge">01</span></td>
+              <td><strong>Prepare the teacher</strong></td>
+              <td>Class se pehle topic ki foundations, history, context, practical/industry relevance, examples aur emerging possibilities clear karein.</td>
+              <td><span class="pill-teal">Deeper Topic Preparation</span></td>
+            </tr>
+            <tr>
+              <td><span class="step-badge">02</span></td>
+              <td><strong>Design meaningful learning</strong></td>
+              <td>Sirf yaad karne (recall) wale sawaalon ke bajay reasoning, application aur problem-solving activities &amp; assignments design karein.</td>
+              <td><span class="pill-teal">Learning Experiences</span></td>
+            </tr>
+            <tr>
+              <td><span class="step-badge">03</span></td>
+              <td><strong>Understand the learner</strong></td>
+              <td>Students se input lein: kya samajh aaya aur kaha dikkat hui (language, concepts, examples, prior knowledge, application).</td>
+              <td><span class="pill-teal">Learning Gap Signals</span></td>
+            </tr>
+            <tr>
+              <td><span class="step-badge">04</span></td>
+              <td><strong>Respond and improve</strong></td>
+              <td>AI-supported possible reasons aur next questions dekhein. <strong>Final decision teacher ka hota hai</strong> — accept, edit ya reject karein.</td>
+              <td><span class="pill-teal">Targeted Support</span></td>
+            </tr>
+            <tr>
+              <td><span class="step-badge">05</span></td>
+              <td><strong>Build evidence of capability</strong></td>
+              <td>Assignments, activities, projects aur verified kaam ko longitudinal student competency portfolio mein organise karein.</td>
+              <td><span class="pill-teal">Student Portfolio</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Part 1: Overview & Shift -->
+  <section id="overview" class="guide-section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part A · CampusMind Website Screenshots (01–02)</span>
+        <h2>CampusMind ecosystem &amp; Teaching &amp; Learning shift</h2>
+        <p>Pehle samajhte hain CampusMind ka bada structure kya hai aur Teaching &amp; Learning module ek teacher ke liye sabse pehla operational focus kyun hai.</p>
+      </div>
+
+      <!-- Shot 01 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 01</span>
+            <span class="shot-title">CampusMind Overview &amp; 6 Connected Pillars</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · index.html</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/01_cm_overview_hero.png" data-caption="Screenshot 01 — CampusMind Overview & 6 Connected Pillars">
+              <img src="screenshots/01_cm_overview_hero.png" alt="CampusMind overview hero showing the 6 connected institutional pillars around CampusMind">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/01_cm_overview_hero.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Is screen par kya dikhta hai</h4>
+            <p>CampusMind sirf ek isolated AI tool nahi hai — yeh <strong>6 connected institutional pillars</strong> ka ecosystem hai:</p>
+            <ul>
+              <li><code>01 LEARNING</code> — Teaching &amp; Learning (current operational focus)</li>
+              <li><code>02 INNOVATION</code> — Student &amp; campus innovation direction</li>
+              <li><code>03 RESEARCH</code> — Research capability ecosystem</li>
+              <li><code>04 LEADERSHIP</code> — Academic &amp; institutional leadership</li>
+              <li><code>05 CREDIBILITY</code> — Institutional credibility &amp; trust</li>
+              <li><code>06 IMPROVEMENT</code> — Continuous improvement loop</li>
+            </ul>
+            <div class="teacher-tip">
+              <strong>Teacher ke liye matlab:</strong> Aapka kaam (lecture prep, feedback, assignments) akela nahi hai — woh poore institution ke quality &amp; continuous improvement framework se juda hota hai.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 02 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 02</span>
+            <span class="shot-title">Teaching &amp; Learning Module — First Operational Focus</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/02_cm_tl_hero.png" data-caption="Screenshot 02 — Teaching & Learning Module Hero">
+              <img src="screenshots/02_cm_tl_hero.png" alt="Teaching and Learning module page showing current operational focus and Explore modules sidebar">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/02_cm_tl_hero.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Central Teaching Shift</h4>
+            <p>Yeh CampusMind ka <strong>pehla operational module</strong> hai. Right sidebar se baaki modules (Innovation, Research, Leadership, etc.) explore kiye ja sakte hain, lekin daily classroom use yahi se shuru hota hai.</p>
+            <ul>
+              <li><strong>Purani soch:</strong> <em>“What did we teach?”</em> (Syllabus kitna cover hua?)</li>
+              <li><strong>Nayi CampusMind approach:</strong> <em>“What did the learner understand, and what can they do with it?”</em></li>
+              <li>Focus areas: faculty preparation, contextual teaching, student understanding, feedback, intervention, aur evidence of capability.</li>
+            </ul>
+            <div class="teacher-tip">
+              <strong>Teacher step:</strong> Har unit shuru karte waqt apne module goal ko sirf "chapter completion" ke bajay "student understanding + application" ke taur par set karein.
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Part 2: 5-Step Teacher Cycle -->
+  <section id="workflow" class="guide-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part A · Core Teacher Workflow (Screenshot 03)</span>
+        <h2>5-Step continuous teaching &amp; learning cycle</h2>
+        <p>Yeh sabse important screenshot hai — isme poora flow dikhta hai ki teacher class se pehle, class ke dauran aur class ke baad CampusMind ko kaise use karegi.</p>
+      </div>
+
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 03</span>
+            <span class="shot-title">Preparation, Learning, Feedback &amp; Improvement Cycle</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body stacked">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/03_cm_tl_5step_cycle.png" data-caption="Screenshot 03 — 5-Step Continuous Teacher Cycle">
+              <img src="screenshots/03_cm_tl_5step_cycle.png" alt="5-step continuous cycle: Prepare the teacher, Design meaningful learning, Understand the learner, Respond and improve, Build evidence of capability">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/03_cm_tl_5step_cycle.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Har step ka detailed teacher action plan</h4>
+            <div class="steps-grid">
+              <div class="step-tile">
+                <small>Step 01</small>
+                <h4>Prepare the teacher</h4>
+                <p>Topic-level clarity banayein: foundations, context, history, core concepts, practical applications, industry relevance, real examples aur emerging possibilities.</p>
+                <div class="step-output">Output · Deeper topic preparation</div>
+              </div>
+              <div class="step-tile">
+                <small>Step 02</small>
+                <h4>Design meaningful learning</h4>
+                <p>Contextual explanations, activities, assignments aur scenarios banayein jo rote recall se aage badh kar reasoning, application aur problem-solving sikhayein.</p>
+                <div class="step-output">Output · Learning experiences</div>
+              </div>
+              <div class="step-tile">
+                <small>Step 03</small>
+                <h4>Understand the learner</h4>
+                <p>Students ko share karne dein ki unhe kya samajh aaya aur kaha dikkat aayi — language, concepts, examples, prior knowledge ya application mein.</p>
+                <div class="step-output">Output · Learning gap signals</div>
+              </div>
+              <div class="step-tile">
+                <small>Step 04</small>
+                <h4>Respond and improve</h4>
+                <p>AI-supported analysis possible reasons aur next questions suggest karta hai. <strong>Faculty har suggestion ko review, accept, edit ya reject karti hai.</strong></p>
+                <div class="step-output">Output · Targeted support</div>
+              </div>
+              <div class="step-tile">
+                <small>Step 05</small>
+                <h4>Build evidence of capability</h4>
+                <p>Verified assignments, activities aur projects ko longitudinal learning &amp; competency portfolio mein organise karein.</p>
+                <div class="step-output">Output · Student portfolio</div>
+              </div>
+            </div>
+            <div class="teacher-tip" style="margin-top: 1rem;">
+              <strong>The cycle continues (Continuous Improvement):</strong> Neeche navy bar batata hai ki Step 05 ke baad process rukti nahi — faculty dekhti hai kaha zyada support chahiye, students apne gaps revisit karte hain, aur institution ko clear academic progress milti hai.
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Part 3: Roles -->
+  <section id="roles" class="guide-section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part A · What Changes in Practice (Screenshot 04)</span>
+        <h2>Faculty, students aur leaders ke liye kya badalta hai</h2>
+        <p>Jab teacher upar wala 5-step cycle apnati hai, to teeno stakeholders ka role is tarah upgrade hota hai:</p>
+      </div>
+
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 04</span>
+            <span class="shot-title">Role Comparison — Faculty, Students &amp; Institutional Leaders</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body stacked">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/04_cm_tl_roles.png" data-caption="Screenshot 04 — Role Comparison for Faculty, Students and Institutional Leaders">
+              <img src="screenshots/04_cm_tl_roles.png" alt="Three cards comparing changes in practice for Faculty, Students, and Institutional Leaders">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/04_cm_tl_roles.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <div class="grid-3">
+              <div class="mini-card">
+                <span class="eyebrow">For Faculty</span>
+                <h4>Delivering content → Enabling understanding</h4>
+                <ul>
+                  <li>Deep conceptual clarity ke saath topic prepare karein.</li>
+                  <li>Theory ko practical &amp; industry contexts se jodein.</li>
+                  <li>Scenario-based questions aur assignments banayein.</li>
+                  <li>Baar-baar aane wali student difficulties pehchanein.</li>
+                  <li>Action lene se pehle AI insights ko review karein.</li>
+                  <li>Feedback ke basis par teaching method improve karein.</li>
+                </ul>
+              </div>
+              <div class="mini-card navy-card">
+                <span class="eyebrow eyebrow-light">For Students</span>
+                <h4>Remembering answers → Demonstrating capability</h4>
+                <ul>
+                  <li>Concepts aur unke peeche ka logic samjhein.</li>
+                  <li>Apni learning difficulties ko clearly likh/bata sakein.</li>
+                  <li>Nayi situations mein knowledge apply karein.</li>
+                  <li>AI ko critically aur responsibly use karein.</li>
+                  <li>Assignments, projects aur work evidence banayein.</li>
+                  <li>Digital learning &amp; competency portfolio develop karein.</li>
+                </ul>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">For Institutional Leaders</span>
+                <h4>Broad assumptions → Clearer academic insight</h4>
+                <ul>
+                  <li>Topic-level learning difficulty patterns dekhein.</li>
+                  <li>Kaha extra support chahiye yeh identify karein.</li>
+                  <li>Academic interventions ka real effect review karein.</li>
+                  <li>Faculty development opportunities plan karein.</li>
+                  <li>Evidence-informed academic planning karein.</li>
+                  <li>Institution ka learning proposition strong banayein.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Part 4: Student Portfolio & Responsible AI -->
+  <section id="governance" class="guide-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part A · Evidence &amp; Guardrails (Screenshots 05–06)</span>
+        <h2>Student portfolio &amp; responsible AI rules for teachers</h2>
+        <p>Har verified assignment ek marksheet se aage badh kar student ki capability dikhata hai — aur har AI output par human oversight compulsory hai.</p>
+      </div>
+
+      <!-- Shot 05 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 05</span>
+            <span class="shot-title">Beyond the Marksheet — Learning &amp; Competency Portfolio</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/05_cm_tl_portfolio.png" data-caption="Screenshot 05 — Illustrative Student Learning & Competency Portfolio">
+              <img src="screenshots/05_cm_tl_portfolio.png" alt="Illustrative student competency portfolio card showing Concepts, Application, Reflection and Problem-solving assignment">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/05_cm_tl_portfolio.png</code></span>
+              <span>Conceptual illustration — not a live student record</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Portfolio mein teacher kya verify karti hai</h4>
+            <p>Degree sirf yeh batati hai ki student ne kya padha; portfolio dikhata hai ki student <strong>kya kar sakta hai</strong>. Is card mein 3 pillars aur demonstrated work dikhta hai:</p>
+            <ul>
+              <li><strong>Concepts (Evidence):</strong> Topic understanding ka proof.</li>
+              <li><strong>Application (Projects):</strong> Real-world tasks aur projects.</li>
+              <li><strong>Reflection (Progress):</strong> Samay ke saath growth / learning journey (<code>01 Growth Over Time</code>).</li>
+              <li><strong>Demonstrated Work:</strong> Problem-solving assignment tagged as <code>REVIEWABLE</code> (Context · Approach · Output · Competency).</li>
+            </ul>
+            <div class="teacher-tip">
+              <strong>Note:</strong> Right side ka portfolio card ek <em>conceptual illustration</em> hai (live student record nahi). Actual deployment mein institutional review aur verification ke baad hi entries employers ya stakeholders ko present ki ja sakti hain.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 06 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 06</span>
+            <span class="shot-title">Responsible AI — 4 Governance Rules for Faculty</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/06_cm_tl_governance.png" data-caption="Screenshot 06 — Responsible AI & Human Oversight Guardrails">
+              <img src="screenshots/06_cm_tl_governance.png" alt="Responsible AI section listing Human review, Context matters, Responsible data use, and Evidence over assumption">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/06_cm_tl_governance.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>AI ko use karte waqt teacher ke 4 Golden Rules</h4>
+            <p><em>“AI should strengthen professional judgement — not replace it.”</em></p>
+            <div class="grid-2">
+              <div class="mini-card">
+                <span class="eyebrow">Rule 01</span>
+                <h4>Human review</h4>
+                <p style="margin:0;font-size:0.84rem;">AI ke explanations aur diagnostic suggestions hamesha faculty review ke baad hi use karein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Rule 02</span>
+                <h4>Context matters</h4>
+                <p style="margin:0;font-size:0.84rem;">Har signal ko subject, learner background aur class situation ke context mein samjhein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Rule 03</span>
+                <h4>Responsible data use</h4>
+                <p style="margin:0;font-size:0.84rem;">Access, consent, privacy, retention aur institutional data governance rules clearly defined rahein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Rule 04</span>
+                <h4>Evidence over assumption</h4>
+                <p style="margin:0;font-size:0.84rem;">Insights ko decision support maanein — student ya teacher ke baare mein automatic verdict nahi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Part 5: Timeline & FAQ -->
+  <section id="rollout" class="guide-section alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part A · Adoption &amp; Clarity (Screenshots 07–08)</span>
+        <h2>4-Phase rollout journey &amp; common teacher questions</h2>
+        <p>Institution ek saath sab kuch rollout karne ke bajay Teaching &amp; Learning module se phased tarike se shuru karta hai.</p>
+      </div>
+
+      <!-- Shot 07 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 07</span>
+            <span class="shot-title">4-Phase Practical Institutional Rollout</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · modules/teaching-learning.html</span>
+        </div>
+        <div class="shot-body stacked">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/07_cm_tl_timeline.png" data-caption="Screenshot 07 — 4-Phase Practical Institutional Journey">
+              <img src="screenshots/07_cm_tl_timeline.png" alt="4-phase rollout timeline: Institutional alignment, Teaching and Learning activation, Review and strengthen, Expand the ecosystem">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/07_cm_tl_timeline.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <div class="grid-2">
+              <div class="mini-card">
+                <span class="eyebrow">Phase 01</span>
+                <h4>Institutional alignment</h4>
+                <p style="margin:0;font-size:0.85rem;">Objectives, academic priorities, roles, pilot scope aur data governance requirements define karein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Phase 02</span>
+                <h4>Teaching &amp; Learning activation</h4>
+                <p style="margin:0;font-size:0.85rem;">Selected departments, faculty aur student cohorts ko onboard karein; topics aur workflows align karein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Phase 03</span>
+                <h4>Review and strengthen</h4>
+                <p style="margin:0;font-size:0.85rem;">Adoption, learning signals, faculty feedback aur student work review karke process refine karein.</p>
+              </div>
+              <div class="mini-card">
+                <span class="eyebrow">Phase 04</span>
+                <h4>Expand the ecosystem</h4>
+                <p style="margin:0;font-size:0.85rem;">Institutional priorities aur product readiness ke mutabik additional CampusMind modules plan karein.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 08 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 08</span>
+            <span class="shot-title">Frequently Asked Questions (FAQ)</span>
+          </div>
+          <span class="shot-source">CampusMind Zip · faq.html</span>
+        </div>
+        <div class="shot-body stacked">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/08_cm_faq.png" data-caption="Screenshot 08 — CampusMind Frequently Asked Questions">
+              <img src="screenshots/08_cm_faq.png" alt="CampusMind FAQ page listing 6 common institutional questions">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/08_cm_faq.png</code></span>
+              <span>Click image to enlarge</span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>6 FAQ sawaalon ke seedhe jawaab (from <code>faq.html</code>)</h4>
+            <div class="faq-grid">
+              <div class="faq-item">
+                <h4>1. Is CampusMind an LMS?</h4>
+                <p>Nahi. Yeh sirf course/content delivery LMS nahi, balki wider institutional transformation ecosystem hai jiska current operational focus Teaching &amp; Learning hai.</p>
+              </div>
+              <div class="faq-item">
+                <h4>2. Are all CampusMind modules currently available?</h4>
+                <p>Nahi. Abhi Teaching &amp; Learning current operational focus hai. Innovation, Research, Leadership, Credibility aur Intelligence wider roadmap direction hain.</p>
+              </div>
+              <div class="faq-item">
+                <h4>3. Does CampusMind replace faculty judgement?</h4>
+                <p>Nahi. AI preparation aur analysis mein madad karta hai; interpretation, academic decisions aur interventions faculty ki responsibility rehte hain.</p>
+              </div>
+              <div class="faq-item">
+                <h4>4. General AI chatbot se yeh alag kaise hai?</h4>
+                <p>General chatbot ek isolated chat deta hai; CampusMind connected institutional workflow deta hai (prep → contextual assignment → difficulty signal → faculty review → portfolio).</p>
+              </div>
+              <div class="faq-item">
+                <h4>5. Can CampusMind support placement readiness?</h4>
+                <p>Haan — structured competency portfolio student assignments, projects aur reviewed work dikhane mein support karta hai (formal placement prep ko replace nahi karta).</p>
+              </div>
+              <div class="faq-item">
+                <h4>6. How can an institution begin?</h4>
+                <p>Academic context, pilot departments, users, data/governance rules, responsibilities aur success measures define karne ke saath pilot discussion se shuru karein.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Part 6: Local Portal Walkthrough -->
+  <section id="local-portal" class="guide-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Part B · Local CampusMind-Themed Portal (Screenshots 09–14)</span>
+        <h2>Current local portal (<code>localhost:8080</code>) kaise use karein</h2>
+        <p>Ab yeh dekh lete hain ki aapke project mein abhi jo <strong>CampusMind theme</strong> wala local portal chal raha hai (<code>MIRA / ARUI</code>, <code>ECRI</code> aur <code>IIRA</code>), uski screens par teacher / faculty coordinator / assessor kaise navigate karega.</p>
+      </div>
+
+      <!-- Shot 09 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 09</span>
+            <span class="shot-title">Master Portal — 3 Connected Assessment Engines</span>
+          </div>
+          <span class="shot-source local">Local · http://localhost:8080/</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/09_local_portal_home.png" data-caption="Screenshot 09 — Local Master Portal (localhost:8080)">
+              <img src="screenshots/09_local_portal_home.png" alt="Local master portal homepage with CampusMind dark navy and orange theme showing MIRA/ARUI, ECRI, and IIRA">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/09_local_portal_home.png</code></span>
+              <span>URL: <a href="/">http://localhost:8080/</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 1: Portal Home par sahi engine chunein</h4>
+            <p>Homepage par total <code>33 Canonical Dimensions · 330 Verified Metrics</code> ke 3 engines milte hain:</p>
+            <ul>
+              <li><code>01 MIRA / ARUI</code> — 11 Domains · 143 Metrics · AI Resilience</li>
+              <li><code>02 ECRI</code> — 11 Dimensions · 132 Metrics · Employability</li>
+              <li><code>03 IIRA</code> — 11 Dimensions · 55 Metrics · Industry Integration</li>
+            </ul>
+            <p>Top-right <strong>EXPLORE SAMPLES</strong> button ya neeche <strong>View Sample Assessment</strong> par click karke bina login kiye demo walkthrough dekh sakte hain.</p>
+            <div class="teacher-tip">
+              <strong>Open directly:</strong> <a href="/">Master Portal (<code>/</code>)</a> · <a href="/arui/sample">ARUI Sample</a> · <a href="/ecri/sample">ECRI Sample</a> · <a href="/iira/sample">IIRA Sample</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 10 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 10</span>
+            <span class="shot-title">Sample Assessment Hub (IIRA Demonstration)</span>
+          </div>
+          <span class="shot-source local">Local · /iira/sample</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/10_local_iira_sample.png" data-caption="Screenshot 10 — IIRA Sample Hub (Metropolitan Apex University)">
+              <img src="screenshots/10_local_iira_sample.png" alt="IIRA Sample Assessment Hub showing Metropolitan Apex University 75.8 score and sidebar navigation">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/10_local_iira_sample.png</code></span>
+              <span>URL: <a href="/iira/sample">/iira/sample</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 2: Left Sidebar aur 3 Quick Cards samjhein</h4>
+            <p>Yeh synthetic demo profile hai: <strong>Metropolitan Apex University</strong> (<code>75.8 / 100</code>, Level 3 · Established Practice, <code>11 Dimensions</code>, <code>90.5% (E3+)</code> Evidence Corroboration, <code>GO (Ratified)</code>).</p>
+            <ul>
+              <li><strong>Left Sidebar:</strong> Overview, What is IIRA?, Why IIRA?, Methodology, 11 Dimensions, How Assessment Works, What You Receive, plus Sample Assessment &amp; Sample Outputs.</li>
+              <li><strong>3 Core Cards:</strong> <code>Institution View →</code>, <code>Assessor View →</code>, <code>Report Centre (9 Outputs) →</code>.</li>
+            </ul>
+            <div class="teacher-tip">
+              <strong>Same parity:</strong> ARUI (<code>/arui/sample</code>) aur ECRI (<code>/ecri/sample</code>) bhi bilkul isi sidebar aur navigation layout ko follow karte hain.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 11 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 11</span>
+            <span class="shot-title">Institution View — 11-Dimension Capability Balance</span>
+          </div>
+          <span class="shot-source local">Local · /iira/sample/institution</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/11_local_iira_institution.png" data-caption="Screenshot 11 — Institution View (75.8 / 100 & Dimension Scores)">
+              <img src="screenshots/11_local_iira_institution.png" alt="Institution View showing 75.8/100 composite score and dimension cards D01 to D08 with progress bars">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/11_local_iira_institution.png</code></span>
+              <span>URL: <a href="/iira/sample/institution">/iira/sample/institution</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 3: Strong &amp; weak academic areas identify karein</h4>
+            <p>Faculty coordinator ya department head yahan <strong>70.0% Benchmark Target</strong> ke against har dimension ka score aur maturity level check kar sakte hain:</p>
+            <ul>
+              <li>Strong examples visible: <code>D03 Curriculum Co-Design (81.0%)</code>, <code>D08 Industry-Funded Innovation (80.2%)</code>, <code>D01 Industry Intelligence (78.5%)</code>.</li>
+              <li>Priority improvement examples: <code>D07 Research &amp; Knowledge (69.5%, Developing)</code>, <code>D04 Industry-Integrated Education (72.8%, Developing)</code>.</li>
+            </ul>
+            <p>Top-right se seedhe <strong>Assessor View</strong> ya <strong>Report Library</strong> par jump kiya ja sakta hai.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 12 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 12</span>
+            <span class="shot-title">Assessor View — Verification &amp; 9 Release Gates</span>
+          </div>
+          <span class="shot-source local">Local · /iira/sample/assessor</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/12_local_iira_assessor.png" data-caption="Screenshot 12 — Assessor View (Dr. Aris Thorne & Gates G01–G09)">
+              <img src="screenshots/12_local_iira_assessor.png" alt="Assessor View showing Adjudication COMPLETE and all 9 release decision gates G01 through G09 passed">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/12_local_iira_assessor.png</code></span>
+              <span>URL: <a href="/iira/sample/assessor">/iira/sample/assessor</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 4: Evidence verify aur adjudication review karein</h4>
+            <p>Reviewer / lead assessor ke liye 5 tabs diye gaye hain:</p>
+            <ul>
+              <li><code>Executive Summary &amp; Gates</code> (<code>G01</code>–<code>G09</code> Release Decision Gates)</li>
+              <li><code>Dimension Scoring Breakdown</code></li>
+              <li><code>Evidence Corroboration (25 Packs)</code></li>
+              <li><code>Context Calibration</code></li>
+              <li><code>Historical Score Runs</code></li>
+            </ul>
+            <div class="teacher-tip">
+              <strong>CampusMind principle link:</strong> Jaise CampusMind mein AI output par teacher review zaroori hai, waise hi yahan har score <code>G01–G09</code> audit gates aur human assessor ratification (<code>Adjudication: COMPLETE</code>) se guzarta hai.
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 13 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 13</span>
+            <span class="shot-title">Official Report Library (All 9 Canonical Outputs)</span>
+          </div>
+          <span class="shot-source local">Local · /iira/sample/reports</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/13_local_iira_reports.png" data-caption="Screenshot 13 — Official Report Library (9 Canonical Outputs)">
+              <img src="screenshots/13_local_iira_reports.png" alt="Official Report Library showing Executive Assessment Report, 55-Metric Diagnostic, Board Scorecard, and Evidence Dossier">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/13_local_iira_reports.png</code></span>
+              <span>URL: <a href="/iira/sample/reports">/iira/sample/reports</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 5: Shareable HTML/PDF reports open &amp; download karein</h4>
+            <p>Har canonical output ke liye <code>View HTML</code> aur <code>Download PDF</code> buttons milte hain (plus upar <code>Public Profile</code> aur <code>Website Package (.zip)</code>). Screen par dikhne wali primary reports:</p>
+            <ul>
+              <li><code>RPT-IIRA-EXEC-001</code> — Executive Assessment Report (20 Pages)</li>
+              <li><code>RPT-IIRA-DET-002</code> — Detailed 55-Metric Taxonomy Diagnostic (8 Pages)</li>
+              <li><code>RPT-IIRA-BRD-003</code> — Boardroom Governance &amp; Risk Scorecard (4 Pages)</li>
+              <li><code>RPT-IIRA-EVI-004</code> — Evidence Integrity &amp; Verification Dossier (4 Pages)</li>
+            </ul>
+            <p style="font-size:0.84rem;">Scroll karne par baaki canonical outputs (roadmap, stakeholder summaries, etc.) bhi isi page par milte hain.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Shot 14 -->
+      <article class="shot-card">
+        <div class="shot-meta">
+          <div class="shot-meta-left">
+            <span class="shot-num">SCREENSHOT 14</span>
+            <span class="shot-title">Workspace Sign In &amp; 1-Click Demo Credentials</span>
+          </div>
+          <span class="shot-source local">Local · /iira/login</span>
+        </div>
+        <div class="shot-body">
+          <figure class="shot-figure">
+            <button type="button" class="shot-img-btn" data-lightbox="screenshots/14_local_iira_login.png" data-caption="Screenshot 14 — IIRA Workspace Sign In & 1-Click Demo Accounts">
+              <img src="screenshots/14_local_iira_login.png" alt="Sign in screen with email/password fields and two 1-click IIRA demo credential cards">
+            </button>
+            <figcaption class="shot-caption">
+              <span>File: <code>screenshots/14_local_iira_login.png</code></span>
+              <span>URL: <a href="/iira/login">/iira/login</a></span>
+            </figcaption>
+          </figure>
+          <div class="shot-notes">
+            <h4>Step 6: Demo Workspace Login (Local Screen ke mutabik)</h4>
+            <p>Login screen par seedhe <strong>1-Click Demo Credentials</strong> diye gaye hain (sirf local/demo testing ke liye):</p>
+            <div class="cred-grid">
+              <div class="cred-box">
+                <strong>Institutional Lead</strong>
+                Metropolitan Apex University<br>
+                <code>admin@iira.org</code> / <code>admin123</code>
+              </div>
+              <div class="cred-box">
+                <strong>Independent Assessor</strong>
+                Verification Lead<br>
+                <code>assessor@iira.org</code> / <code>assessor123</code>
+              </div>
+            </div>
+            <p style="font-size:0.85rem;">Neeche footer mein <code>ECRI Login</code> aur <code>MIRA Login</code> ke direct links bhi diye gaye hain.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Quick Links Dark Band -->
+  <section class="guide-section dark">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:0.5rem;">
+        <span class="eyebrow eyebrow-light"><i class="eyebrow-dot"></i>Local Review URLs</span>
+        <h2>Abhi local par yeh sab links open karke check karein</h2>
+        <p>Sirf local review ke liye ready hai — jab aap approve karenge, tabhi GitHub push aur server deploy kiya jayega.</p>
+      </div>
+      <div class="local-links">
+        <a class="local-link-card" href="/">
+          <small>Master Portal</small>
+          <strong>http://localhost:8080/</strong>
+          <span>ARUI / MIRA · ECRI · IIRA homepage</span>
+        </a>
+        <a class="local-link-card" href="/iira/sample">
+          <small>IIRA Demonstration</small>
+          <strong>/iira/sample</strong>
+          <span>Institution, Assessor &amp; 9 Reports</span>
+        </a>
+        <a class="local-link-card" href="/arui/sample">
+          <small>ARUI Demonstration</small>
+          <strong>/arui/sample</strong>
+          <span>AI Resilience sample suite</span>
+        </a>
+        <a class="local-link-card" href="/ecri/sample">
+          <small>ECRI Demonstration</small>
+          <strong>/ecri/sample</strong>
+          <span>Employability sample suite</span>
+        </a>
+        <a class="local-link-card" href="/iira/login">
+          <small>Workspace Login</small>
+          <strong>/iira/login</strong>
+          <span>1-click demo credentials</span>
+        </a>
+        <a class="local-link-card" href="/iira/sample/reports">
+          <small>Report Centre</small>
+          <strong>/iira/sample/reports</strong>
+          <span>View HTML &amp; Download PDF</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span><strong>CampusMind Teacher Guide</strong> · Local Screenshot Documentation (14 captures) · Not yet pushed to GitHub or deployed.</span>
+    <span>Reference links in CampusMind package: <a href="https://adshakti.in/" target="_blank" rel="noopener noreferrer">adshakti.in ↗</a> · <a href="https://raftsandrivers.com/" target="_blank" rel="noopener noreferrer">raftsandrivers.com ↗</a></span>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span id="lightbox-caption">Screenshot</span>
+      <button type="button" class="lightbox-close" id="lightbox-close">Close (Esc)</button>
+    </div>
+    <img id="lightbox-img" src="" alt="Enlarged screenshot">
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('lightbox');
+    var img = document.getElementById('lightbox-img');
+    var cap = document.getElementById('lightbox-caption');
+    var closeBtn = document.getElementById('lightbox-close');
+
+    function close() {
+      box.classList.remove('open');
+      img.src = '';
+    }
+    document.querySelectorAll('.shot-img-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        img.src = btn.getAttribute('data-lightbox');
+        cap.textContent = btn.getAttribute('data-caption') || 'Screenshot';
+        box.classList.add('open');
+      });
+    });
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', function (e) {
+      if (e.target === box) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('open')) close();
+    });
+  })();
+</script>
+</body>
+</html>
