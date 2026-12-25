@@ -1,0 +1,63 @@
+{
+  "product_code_compatibility": "arui",
+  "display_name": "ARII",
+  "entity_label_singular": "Institution",
+  "entity_label_plural": "Institutions",
+  "quarter_days": 90,
+  "reminder_days_before": 15,
+  "reminder_window_days": [
+    70,
+    80
+  ],
+  "default_reminder_day": 75,
+  "default_window_days": 14,
+  "quarter_sequence": [
+    {
+      "cycle": "Q1",
+      "purpose": "Implementation and action progress"
+    },
+    {
+      "cycle": "Q2",
+      "purpose": "Effectiveness of interventions"
+    },
+    {
+      "cycle": "Q3",
+      "purpose": "Institutionalisation and spread"
+    },
+    {
+      "cycle": "Q4",
+      "purpose": "Outcomes, impact and sustainability"
+    }
+  ],
+  "annual_renewal": {
+    "enabled": true,
+    "purpose": "Full continuity review and revalidation of changed or affected areas",
+    "preserve_original_baseline": true,
+    "no_blind_score_carry_forward": true
+  },
+  "metric_continuity_states": [
+    "REAFFIRMED",
+    "REASSESSED",
+    "RECALIBRATED",
+    "NOT_COMPARABLE",
+    "DEFERRED_NOT_OBSERVABLE",
+    "NOT_APPLICABLE",
+    "FULL_REBASELINE"
+  ],
+  "adaptive_trigger_keys": [
+    "WEAK_EVIDENCE",
+    "EXPIRED_EVIDENCE",
+    "CONTRADICTION",
+    "MATERIAL_CHANGE",
+    "RISK",
+    "ACTION_MILESTONE",
+    "PLATEAU",
+    "OUTCOME_VALIDATION"
+  ],
+  "principles": {
+    "action_completion_is_score_gain": false,
+    "full_baseline_repeated_each_quarter": false,
+    "stable_score_is_automatic_penalty": false,
+    "max_score_requires_durability_spread_independence": true
+  }
+}

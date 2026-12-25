@@ -1,0 +1,17 @@
+SYNTHETIC VALIDATION EVIDENCE — NOT A REAL INSTITUTIONAL RECORD
+Institution: Central India Applied Sciences College (SYN-19)
+Engine: ECRI
+Artifact: Cross-domain committee / operating record
+Evidence quality scenario: reuse
+Reporting period: 2025-2026
+Context: Nagpur, Maharashtra
+
+Shared committee record. It is intentionally linked to multiple related metrics; the same event must not be double-counted as independent evidence.
+
+Purpose: Exercise evidence parsing, provenance, recency, contradiction, reuse, confidence and report-traceability controls. Do not use as real institutional evidence.
+
+Intended metric links:
+- D03-I05: Industry Validation Coverage (D03)
+- D03-I08: Curriculum Flexibility (D03)
+
+Synthetic scenario notes: One artifact intentionally supports multiple related metrics; check double-counting controls.

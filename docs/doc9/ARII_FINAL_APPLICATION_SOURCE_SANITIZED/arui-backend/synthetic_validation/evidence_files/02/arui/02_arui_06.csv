@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-02,arui,Approved policy without operating proof,policy_only,D04-I08,Programme Agility,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,arui,Approved policy without operating proof,policy_only,D04-I11,Transfer Capability,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,arui,Approved policy without operating proof,policy_only,D01-I02,Future Foresight Maturity,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-02,arui,Approved policy without operating proof,policy_only,D01-I05,Strategic Differentiation Clarity,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.

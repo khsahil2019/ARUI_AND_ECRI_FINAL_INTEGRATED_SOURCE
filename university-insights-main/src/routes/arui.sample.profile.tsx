@@ -170,12 +170,12 @@ function AruiSamplePublicProfileView() {
             </p>
             <p className="leading-relaxed">
               This institutional baseline was evaluated against the{" "}
-              <strong>IAR Index methodology Methodology</strong> with AI-assisted evidence analysis and
+              <strong>ARII Methodology</strong> with AI-assisted evidence analysis and
               deterministic scoring. All capability claims above Level 2 have been corroborated with
               audited institutional artifacts under strict anti-gaming governance protocols.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-[11px] text-muted-foreground font-mono">
-              <span>Cycle: 2026 Academic Baseline</span>
+              <span>Cycle: 2026 Institutional Baseline</span>
               <span>•</span>
               <span>Audited Metrics: 143 of 143</span>
               <span>•</span>
@@ -185,7 +185,7 @@ function AruiSamplePublicProfileView() {
 
           <div className="pt-3 border-t border-border/60 flex flex-wrap items-center justify-between gap-3">
             <span className="text-xs font-semibold text-foreground">
-              Publish to University Website:
+              Publish to Institution Website:
             </span>
             <div className="flex items-center gap-2">
               <a

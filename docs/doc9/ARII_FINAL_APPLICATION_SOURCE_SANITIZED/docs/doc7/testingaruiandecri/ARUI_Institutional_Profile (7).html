@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIRA Institutional AI Resilience Profile — Metropolitan Apex University</title>
+    <meta
+      name="description"
+      content="Verified Institutional AI Resilience Profile (MIRA v4.0) for Metropolitan Apex University across 11 critical domains and 143 calibrated metrics."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #070b14;
+        --card: #0e1626;
+        --card-border: #1e293b;
+        --navy: #0f274a;
+        --teal: #0d9488;
+        --teal-light: #2dd4bf;
+        --teal-glow: rgba(45, 212, 191, 0.14);
+        --cyan: #06b6d4;
+        --cyan-glow: rgba(6, 182, 212, 0.15);
+        --text: #f8fafc;
+        --text-muted: #94a3b8;
+        --text-dim: #64748b;
+        --gold: #f59e0b;
+        --gold-glow: rgba(245, 158, 11, 0.15);
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Plus Jakarta Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 40px 16px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+      }
+      .profile-container {
+        max-width: 960px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius);
+        padding: 36px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      }
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 9999px;
+        background: var(--teal-glow);
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        color: var(--teal-light);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 36px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.2;
+      }
+      .inst-subtitle {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+      .score-hero {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px 0;
+        border-top: 1px solid var(--card-border);
+        border-bottom: 1px solid var(--card-border);
+        margin: 26px 0;
+      }
+      .score-display {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .score-val {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 68px;
+        font-weight: 700;
+        color: var(--teal-light);
+        line-height: 1;
+        letter-spacing: -0.02em;
+      }
+      .score-max {
+        font-size: 22px;
+        color: var(--text-dim);
+      }
+      .score-badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 6px;
+        background: var(--gold-glow);
+        border: 1px solid rgba(245, 158, 11, 0.35);
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+      }
+      .meta-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 12px 16px;
+      }
+      .meta-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+      }
+      .meta-val {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        margin-top: 4px;
+      }
+      .section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .dimension-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .dimension-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .dim-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        padding: 14px 16px;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .dim-row:hover {
+        border-color: rgba(45, 212, 191, 0.3);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .dim-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .dim-code {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--teal-light);
+        background: var(--teal-glow);
+        padding: 3px 8px;
+        border-radius: 6px;
+        font-family: monospace;
+      }
+      .dim-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        max-width: 280px;
+      }
+      .dim-score-block {
+        text-align: right;
+      }
+      .dim-score {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--teal-light);
+      }
+      .dim-bar-wrap {
+        width: 60px;
+        height: 4px;
+        background: #1e293b;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .dim-bar-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--teal), var(--teal-light));
+      }
+      .insights-box {
+        background: rgba(13, 148, 136, 0.06);
+        border: 1px solid rgba(13, 148, 136, 0.22);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .insights-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 14px;
+      }
+      .insights-list li {
+        font-size: 13px;
+        color: var(--text-muted);
+        position: relative;
+        padding-left: 24px;
+        line-height: 1.6;
+      }
+      .insights-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--teal-light);
+        font-weight: 800;
+      }
+      .evidence-banner {
+        background: rgba(6, 182, 212, 0.05);
+        border: 1px solid rgba(6, 182, 212, 0.2);
+        border-radius: 14px;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        background: #0f274a;
+        color: #ffffff;
+        border: 1px solid rgba(45, 212, 191, 0.35);
+        border-radius: 8px;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        transition: background 0.2s, border-color 0.2s;
+      }
+      a.btn:hover {
+        background: #143564;
+        border-color: var(--teal-light);
+      }
+      .reports-card {
+        margin-top: 24px;
+      }
+      .reports-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      @media (min-width: 640px) {
+        .reports-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 860px) {
+        .reports-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .report-card-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        transition: all 0.2s ease;
+      }
+      .report-card-item:hover {
+        border-color: rgba(45, 212, 191, 0.5);
+        background: rgba(255, 255, 255, 0.04);
+        transform: translateY(-2px);
+      }
+      .report-card-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .report-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--teal-glow);
+        color: var(--teal-light);
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .report-pages {
+        font-size: 11px;
+        color: var(--text-dim);
+        font-family: monospace;
+      }
+      .report-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.3;
+      }
+      .report-desc {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-top: 6px;
+      }
+      .report-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--teal);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 600;
+        transition: background 0.15s ease;
+        box-shadow: 0 2px 8px rgba(13, 148, 136, 0.25);
+      }
+      .report-btn:hover {
+        background: var(--teal-light);
+        color: #070b14;
+      }
+      .report-btn svg {
+        width: 14px;
+        height: 14px;
+      }
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: var(--text-dim);
+        padding: 20px 0;
+        border-top: 1px solid var(--card-border);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-container">
+      <div class="card">
+        <div class="header-badge">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          MIRA · Institutional AI Resilience Index — Accredited Profile
+        </div>
+        <h1>Metropolitan Apex University</h1>
+        <p class="inst-subtitle">
+          Comprehensive Research Institution · 24,500 Students · 14 Faculties · Autonomous Tier 1
+        </p>
+
+        <div class="score-hero">
+          <div>
+            <div class="meta-label">MIRA AI Resilience Index</div>
+            <div class="score-display">
+              <span class="score-val">75.8</span>
+              <span class="score-max">/ 100</span>
+            </div>
+            <div class="score-badge">Level 4 · Integrated &amp; Scaling — Institutional AI Leader</div>
+          </div>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-label">Evaluation Scope</div>
+              <div class="meta-val">11 Critical Domains</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Metric Depth</div>
+              <div class="meta-val">143 Calibrated Metrics</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Audit Veracity</div>
+              <div class="meta-val">EV-3+ (94.2% Corroborated)</div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Methodology</div>
+              <div class="meta-val">MIRA v4.0 Canonical Architecture</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>11-Domain AI Resilience Balance (143 Metrics)</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--teal-light)"
+            >Calibrated Baseline</span
+          >
+        </div>
+
+        <div class="dimension-grid">
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D01</span>
+              <span class="dim-name">Institutional Strategy, Foresight &amp; AI Direction</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">76.4%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 76.4%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D02</span>
+              <span class="dim-name">Governance, Responsible AI &amp; Institutional Risk</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">73.8%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 73.8%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D03</span>
+              <span class="dim-name">Human Capability, Cognitive Readiness &amp; AI-Ready Education</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">79.6%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 79.6%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D04</span>
+              <span class="dim-name">Curriculum &amp; Programme Future Resilience</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">71.2%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 71.2%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D05</span>
+              <span class="dim-name">Faculty Capability &amp; Academic Workforce Transformation</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">75.4%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 75.4%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D06</span>
+              <span class="dim-name">Student Capability, Agency &amp; Future Readiness</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">77.1%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 77.1%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D07</span>
+              <span class="dim-name">Learning, Assessment &amp; Evidence of Capability</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">80.3%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 80.3%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D08</span>
+              <span class="dim-name">Digital, Data &amp; Institutional Intelligence</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">68.9%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 68.9%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D09</span>
+              <span class="dim-name">Employability, Industry &amp; Economic Relevance</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">74.6%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 74.6%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row">
+            <div class="dim-info">
+              <span class="dim-code">D10</span>
+              <span class="dim-name">Research, Innovation &amp; Knowledge Creation</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">72.5%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 72.5%"></div></div>
+            </div>
+          </div>
+
+          <div class="dim-row" style="grid-column: 1 / -1">
+            <div class="dim-info">
+              <span class="dim-code">D11</span>
+              <span class="dim-name">Institutional Adaptability &amp; AI Resilience</span>
+            </div>
+            <div class="dim-score-block">
+              <span class="dim-score">78.2%</span>
+              <div class="dim-bar-wrap"><div class="dim-bar-fill" style="width: 78.2%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 28px" class="insights-box">
+          <div style="font-weight: 700; color: #ffffff; font-size: 15px">
+            Executive AI Resilience Findings &amp; Observations
+          </div>
+          <ul class="insights-list">
+            <li>
+              <strong>Learning &amp; Assessment Integrity (80.3%):</strong> Institutional adoption of oral defense and multi-modal capstones across 12 faculties effectively guards academic rigor against automated generative outputs.
+            </li>
+            <li>
+              <strong>Cognitive Readiness &amp; Education (79.6%):</strong> Mandatory AI literacy and algorithmic discernment module embedded in 100% of undergraduate first-year programs.
+            </li>
+            <li>
+              <strong>Governance &amp; Responsible AI (73.8%):</strong> Active university-wide Responsible AI Committee overseeing high-risk deployments, ethics reviews, and algorithmic fairness audits.
+            </li>
+            <li>
+              <strong>Infrastructure Priority (68.9%):</strong> D08 represents the clearest near-term transformation opportunity; campus-wide compute pipelines and privacy-preserving inference infrastructure require accelerated provisioning.
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 24px" class="evidence-banner">
+          <div>
+            <div style="font-weight: 700; color: #ffffff; font-size: 14px">
+              Evidence Intelligence &amp; Verified Audit Pack
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.6">
+              All scores are backed by immutable evidence items, institutional policy registers, curriculum artifacts, and independent third-party adjudicator review. AI-assisted analysis verifies provenance without overriding deterministic scoring formulas.
+            </p>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="/samples/ARUI_Sample_Executive_Intelligence_Report.pdf" download="ARUI_Sample_Executive_Intelligence_Report.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Executive Report (PDF)
+            </a>
+            <a class="btn" href="/samples/ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf" download="ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              143-Metric Diagnostic (PDF)
+            </a>
+            <a class="btn" href="/samples/ARUI_Sample_Board_Scorecard.pdf" download="ARUI_Sample_Board_Scorecard.pdf">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+              Board Scorecard (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            color: var(--text-dim);
+          "
+        >
+          <span>Assessment ID: ARUI-2026-MAU-001</span>
+          <span>Lead Auditor: Dr. Marcus Vance, MIRA Senior Fellow</span>
+          <span>Status: Verified &amp; Certified Baseline</span>
+        </div>
+      </div>
+
+      <!-- ARUI Canonical Report Library Card -->
+      <div class="card reports-card">
+        <div class="header-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          ARUI · CANONICAL REPORT LIBRARY
+        </div>
+        <h2 style="font-family: 'Newsreader', Georgia, serif; font-size: 26px; font-weight: 700; color: #ffffff; margin-bottom: 6px;">Explore the Reports</h2>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6;">
+          Illustrative examples only. Institutional reports are generated from a frozen assessment run and its canonical metric registry (143 ARUI Canonical Metrics).
+        </p>
+
+        <div class="reports-grid">
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">20 Pages</span>
+              </div>
+              <div class="report-title">Executive Intelligence Report</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-executive.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (20 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">8 Pages</span>
+              </div>
+              <div class="report-title">Detailed Metric Diagnostic</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-diagnostic.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (8 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">4 Pages</span>
+              </div>
+              <div class="report-title">Board & Leadership Scorecard</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-board.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (4 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">4 Pages</span>
+              </div>
+              <div class="report-title">Evidence & Integrity Dossier</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-evidence.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (4 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">9 Pages</span>
+              </div>
+              <div class="report-title">Transformation Report</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-transformation.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (9 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">4 Pages</span>
+              </div>
+              <div class="report-title">Transformation Roadmap</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-roadmap.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (4 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">7 Pages</span>
+              </div>
+              <div class="report-title">Parent Interpretation Report</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-parent.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (7 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">7 Pages</span>
+              </div>
+              <div class="report-title">Student Interpretation Report</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-student.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (7 Pages)
+            </a>
+          </div>
+
+          <div class="report-card-item">
+            <div>
+              <div class="report-card-header">
+                <span class="report-badge">Full Dossier</span>
+                <span class="report-pages">7 Pages</span>
+              </div>
+              <div class="report-title">Employer Interpretation Report</div>
+              <p class="report-desc">Comprehensive data-dense institutional audit report with complete metric taxonomy, evidence verification, and zero blank space.</p>
+            </div>
+            <a href="https://influnero.in/samples/arui/arui-employer.pdf" target="_blank" download class="report-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PDF (7 Pages)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Certified by the MIRA — Institutional AI Resilience Index Academic Council.</p>
+        <p style="margin-top: 4px">
+          © 2026 MIRA · AI Resilient University Index. Generated from canonical institutional assessment record.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

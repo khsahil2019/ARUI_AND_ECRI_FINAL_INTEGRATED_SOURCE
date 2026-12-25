@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Aravali Institute of Technology",
+  "institution_code": "SYN-04",
+  "engine": "ecri",
+  "artifact": "Narrative self-report without corroboration",
+  "quality": "narrative",
+  "period": "2025-2026",
+  "claim": "Narrative self-report: the institution states that the practice is fully established. No supporting sample is attached.",
+  "linked_metrics": [
+    {
+      "code": "D07-I04",
+      "name": "AI Verification and Judgement",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I07",
+      "name": "Digital Problem Solving",
+      "domainCode": "D07"
+    },
+    {
+      "code": "D07-I10",
+      "name": "Human-AI Collaboration",
+      "domainCode": "D07"
+    }
+  ],
+  "notes": "Narrative assertion without independent corroboration."
+}

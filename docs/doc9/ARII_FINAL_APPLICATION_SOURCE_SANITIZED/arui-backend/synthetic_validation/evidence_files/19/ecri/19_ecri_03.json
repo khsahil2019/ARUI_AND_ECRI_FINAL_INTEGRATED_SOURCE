@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Central India Applied Sciences College",
+  "institution_code": "SYN-19",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D04-I12",
+      "name": "Experiential Learning Outcome Quality",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D01-I03",
+      "name": "Occupational Demand Mapping",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I06",
+      "name": "Sector Demand Diversity",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I09",
+      "name": "Future Demand Scenario Use",
+      "domainCode": "D01"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

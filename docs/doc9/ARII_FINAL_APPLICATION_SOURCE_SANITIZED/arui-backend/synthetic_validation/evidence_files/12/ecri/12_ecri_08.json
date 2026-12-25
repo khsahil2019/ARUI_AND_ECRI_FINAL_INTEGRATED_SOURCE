@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Vidarbha Applied Learning College",
+  "institution_code": "SYN-12",
+  "engine": "ecri",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D04-I12",
+      "name": "Experiential Learning Outcome Quality",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I03",
+      "name": "Internship/Placement Quality",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I06",
+      "name": "Experiential Supervision Quality",
+      "domainCode": "D04"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

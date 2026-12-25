@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Vindhya Institute of Management",
+  "institution_code": "SYN-07",
+  "engine": "ecri",
+  "artifact": "Narrative self-report without corroboration",
+  "quality": "narrative",
+  "period": "2025-2026",
+  "claim": "Narrative self-report: the institution states that the practice is fully established. No supporting sample is attached.",
+  "linked_metrics": [
+    {
+      "code": "D10-I01",
+      "name": "Employment Outcome Coverage",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D10-I04",
+      "name": "Compensation Quality",
+      "domainCode": "D10"
+    },
+    {
+      "code": "D10-I07",
+      "name": "Time-to-Employment",
+      "domainCode": "D10"
+    }
+  ],
+  "notes": "Narrative assertion without independent corroboration."
+}

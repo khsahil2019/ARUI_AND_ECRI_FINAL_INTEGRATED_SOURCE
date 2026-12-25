@@ -2,8 +2,43 @@ import { Router } from 'express';
 import { query } from '../../db/index.js';
 import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js';
 import { requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
+import { loadAriiRegistryJson } from '../arii/registryLoader.js';
 
 const router = Router();
+
+let cachedResponseContractMap: Map<string, any> | null = null;
+function getResponseContractMap(): Map<string, any> {
+  if (cachedResponseContractMap) return cachedResponseContractMap;
+  const map = new Map<string, any>();
+  try {
+    const rows = loadAriiRegistryJson<any[]>('arii_63q_response_contract.json');
+    for (const r of rows) {
+      const domain = String(r.Domain || '').trim();
+      const qid = String(r['Question ID'] || '').trim();
+      const card = String(r.Card || '').trim();
+      if (domain && qid) map.set(`${domain}::${qid}`, r);
+      if (domain && card) map.set(`${domain}::CARD::${card}`, r);
+    }
+  } catch {
+    // Fallback gracefully if contract JSON not found in isolated unit tests
+  }
+  cachedResponseContractMap = map;
+  return map;
+}
+
+function classifyContractKind(sourceInputType: string): string {
+  const lower = String(sourceInputType || '').toLowerCase();
+  if (lower.includes('top 5') || lower.includes('top 3')) return 'ranked_list';
+  if (lower.includes('process')) return 'process_map';
+  if (lower.includes('matrix')) return 'matrix';
+  if (lower.includes('number')) return 'numeric_ratio';
+  if (lower.includes('multi-select')) return 'multi_select_records';
+  if (lower.includes('single')) return 'single_select_structured';
+  if (lower.includes('scenario') || lower.includes('card') || lower.includes('evidence') || lower.includes('structured')) {
+    return 'structured_card';
+  }
+  return 'single_select_structured';
+}
 
 // Canonical domain names lookup
 const ECRI_DOMAIN_NAMES: Record<string,string> = {
@@ -92,12 +127,39 @@ function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' =
     }
   }
 
+  const contractMap = getResponseContractMap();
+  const rawCode = String(q.code || '').replace(`${q.domain_code}-`, '');
+  const contractRow =
+    contractMap.get(`${q.domain_code}::${q.code}`) ||
+    contractMap.get(`${q.domain_code}::${rawCode}`) ||
+    (cardCode ? contractMap.get(`${q.domain_code}::CARD::${cardCode}`) : undefined) ||
+    null;
+
+  const responseContract = contractRow
+    ? {
+        questionId: contractRow['Question ID'],
+        sourceInputType: contractRow['Input type'],
+        contractKind: classifyContractKind(contractRow['Input type']),
+        primaryRespondentRoles: contractRow['Primary respondent roles'],
+        requiredResponseContract: contractRow['Required response contract'],
+        verificationContract: contractRow['Verification contract'],
+      }
+    : {
+        questionId: rawCode || promptId,
+        sourceInputType: q.input_type || 'Single',
+        contractKind: classifyContractKind(q.input_type || q.presentation_kind || 'Single'),
+        primaryRespondentRoles: null,
+        requiredResponseContract: 'Selected option or structured input; responsible owner; scope; reference period; evidence IDs; N/A rationale if applicable.',
+        verificationContract: 'Verified / Partially verified / Contradicted / Insufficient evidence / Not applicable (approved).',
+      };
+
   return {
     id: promptId,
     domainCode: q.domain_code || null,
     domainName: domainDisplayName,
     theme,
     prompt: q.prompt,
+    responseContract,
     help: isArui ? aruiAsking : (q.role ? `Methodology probe: Evaluates institutional ${q.role.toLowerCase()} evidence and maturity.` : undefined),
     whatWeAreAsking: aruiAsking,
     whatShouldIProvide: aruiProvide,
@@ -279,7 +341,8 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
 
     // Fetch responses for this assessment
     const rRes = await query(
-      `SELECT prompt_id, state, response_value_json, notes, updated_at FROM assessment_responses WHERE assessment_id = $1`,
+      `SELECT prompt_id, state, response_value_json, structured_payload_json, notes, na_approved, updated_at
+       FROM assessment_responses WHERE assessment_id = $1`,
       [id]
     );
     const responseMap: Record<string, any> = {};
@@ -288,7 +351,10 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
         promptId: r.prompt_id,
         state: r.state,
         value: r.response_value_json,
+        structuredPayload: r.structured_payload_json || undefined,
+        naApproved: Boolean(r.na_approved),
         note: r.notes || undefined,
+        notApplicableRationale: ['na', 'not_applicable_requested'].includes(r.state) ? r.notes || undefined : undefined,
         updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
       };
     }
@@ -351,7 +417,8 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
     const targetPrompt = mappedPrompts.find((p) => p.id === promptId) || null;
 
     const rRes = await query(
-      `SELECT prompt_id, state, response_value_json, notes, updated_at FROM assessment_responses WHERE assessment_id = $1`,
+      `SELECT prompt_id, state, response_value_json, structured_payload_json, notes, na_approved, updated_at
+       FROM assessment_responses WHERE assessment_id = $1`,
       [id]
     );
     const responseMap: Record<string, any> = {};
@@ -360,7 +427,10 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
         promptId: r.prompt_id,
         state: r.state,
         value: r.response_value_json,
+        structuredPayload: r.structured_payload_json || undefined,
+        naApproved: Boolean(r.na_approved),
         note: r.notes || undefined,
+        notApplicableRationale: ['na', 'not_applicable_requested'].includes(r.state) ? r.notes || undefined : undefined,
         updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
       };
     }
@@ -389,30 +459,57 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
   }
 });
 
-// Route: Save Response for a Prompt (Preserving all four distinct response states)
+// Route: Save Response for a Prompt (Preserving all response states + V2 structured payload)
 router.put('/assessments/:id/responses/:promptId', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
   const { id, promptId } = req.params;
-  const { state, value, note, notApplicableRationale } = req.body;
+  const { state, value, structuredPayload, note, notApplicableRationale, naApproved, naReviewNote } = req.body;
 
-  // Valid states: 'not_answered' | 'not_sure' | 'na' | 'answered'
-  const validStates = ['not_answered', 'not_sure', 'na', 'answered'];
+  // Valid states: 'not_answered' | 'not_sure' | 'na' | 'not_applicable_requested' | 'answered'
+  const validStates = ['not_answered', 'not_sure', 'na', 'not_applicable_requested', 'answered'];
   if (!state || !validStates.includes(state)) {
     return res.status(400).json({ error: `Valid response state is required: ${validStates.join(', ')}` });
   }
 
+  const isNaState = state === 'na' || state === 'not_applicable_requested';
+  const combinedNotes = note || notApplicableRationale || null;
+  if (state === 'not_applicable_requested' && (!combinedNotes || !String(combinedNotes).trim())) {
+    return res.status(400).json({ error: 'A written N/A rationale is required when requesting Not Applicable.' });
+  }
+
+  const isPrivilegedReviewer = ['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(String(req.user?.role || '').toUpperCase());
+  const effectiveNaApproved = isPrivilegedReviewer && Boolean(naApproved);
+
   try {
-    const combinedNotes = note || notApplicableRationale || null;
     const upsertRes = await query(
-      `INSERT INTO assessment_responses (assessment_id, prompt_id, state, response_value_json, notes, answered_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, NOW(), NOW())
+      `INSERT INTO assessment_responses
+         (assessment_id, prompt_id, state, response_value_json, structured_payload_json, notes,
+          na_approved, na_approved_by, na_review_note, answered_by, answered_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5::jsonb, $6, $7, $8, $9, $10, NOW(), NOW())
        ON CONFLICT (assessment_id, prompt_id) DO UPDATE SET
          state = EXCLUDED.state,
          response_value_json = EXCLUDED.response_value_json,
+         structured_payload_json = COALESCE(EXCLUDED.structured_payload_json, assessment_responses.structured_payload_json),
          notes = EXCLUDED.notes,
+         na_approved = CASE WHEN $11 THEN EXCLUDED.na_approved ELSE assessment_responses.na_approved END,
+         na_approved_by = CASE WHEN $11 THEN EXCLUDED.na_approved_by ELSE assessment_responses.na_approved_by END,
+         na_review_note = CASE WHEN $11 THEN EXCLUDED.na_review_note ELSE assessment_responses.na_review_note END,
+         answered_by = EXCLUDED.answered_by,
          answered_at = NOW(),
          updated_at = NOW()
        RETURNING *`,
-      [id, promptId, state, JSON.stringify(value !== undefined ? value : null), combinedNotes]
+      [
+        id,
+        promptId,
+        state,
+        JSON.stringify(value !== undefined ? value : null),
+        JSON.stringify(structuredPayload !== undefined ? structuredPayload : null),
+        combinedNotes,
+        effectiveNaApproved,
+        effectiveNaApproved ? req.user?.id ?? null : null,
+        isPrivilegedReviewer ? (naReviewNote || null) : null,
+        req.user?.id ?? null,
+        isPrivilegedReviewer && naApproved !== undefined,
+      ]
     );
 
     const row = upsertRes.rows[0];
@@ -420,8 +517,10 @@ router.put('/assessments/:id/responses/:promptId', authenticate, requireInstitut
       promptId: row.prompt_id,
       state: row.state,
       value: row.response_value_json,
+      structuredPayload: row.structured_payload_json || undefined,
       note: row.notes || undefined,
-      notApplicableRationale: state === 'na' ? row.notes || undefined : undefined,
+      naApproved: Boolean(row.na_approved),
+      notApplicableRationale: isNaState ? row.notes || undefined : undefined,
       updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : new Date().toISOString(),
     });
   } catch (err) {

@@ -1,0 +1,17 @@
+SYNTHETIC VALIDATION EVIDENCE — NOT A REAL INSTITUTIONAL RECORD
+Institution: Nawabganj Institute of Engineering and Technology (SYN-01)
+Engine: ARUI
+Artifact: Cross-domain committee / operating record
+Evidence quality scenario: reuse
+Reporting period: 2025-2026
+Context: Lucknow, Uttar Pradesh
+
+Shared committee record. It is intentionally linked to multiple related metrics; the same event must not be double-counted as independent evidence.
+
+Purpose: Exercise evidence parsing, provenance, recency, contradiction, reuse, confidence and report-traceability controls. Do not use as real institutional evidence.
+
+Intended metric links:
+- D10-I11: IP & Knowledge Assets (D10)
+- D10-I14: Student Research Capability (D10)
+
+Synthetic scenario notes: One artifact intentionally supports multiple related metrics; check double-counting controls.

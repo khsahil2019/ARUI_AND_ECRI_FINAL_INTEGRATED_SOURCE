@@ -239,7 +239,7 @@ function WelcomePage() {
                     </span>
                     <div>
                       <span className="block text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#e7b58c]">
-                        MIRA Framework
+                        ARII Framework
                       </span>
                       <span className="block text-[11px] text-[#aab8c3]">
                         Institutional AI Resilience
@@ -254,13 +254,13 @@ function WelcomePage() {
 
                 <div className="mt-6">
                   <h3 className="font-serif text-2xl font-semibold leading-snug text-white">
-                    MIRA — Institutional AI Resilience Index
+                    ARII — Institutional AI Resilience Index
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-[#c0cbd3]">
-                    AI resilience and institutional intelligence for universities, colleges and
-                    other higher education institutions. Comprehensive evaluation measuring how
-                    institutional strategy, governance, curriculum, faculty capability, and
-                    technology infrastructure respond to artificial intelligence.
+                    AI resilience and institutional intelligence for higher education and knowledge
+                    institutions. Comprehensive evaluation measuring how institutional strategy,
+                    governance, curriculum, faculty capability, and technology infrastructure respond
+                    to artificial intelligence.
                   </p>
                 </div>
 

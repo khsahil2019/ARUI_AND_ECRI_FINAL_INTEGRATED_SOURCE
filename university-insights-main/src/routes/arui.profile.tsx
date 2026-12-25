@@ -167,7 +167,7 @@ function AruiProfilePage() {
                 className="h-11 px-6 text-[15px] bg-navy text-white hover:bg-navy-deep"
               >
                 <Link to="/arui/orientation" onClick={flush}>
-                  Continue to IAR Index Orientation <ArrowRight />
+                  Continue to ARII Orientation <ArrowRight />
                 </Link>
               </Button>
             ) : (

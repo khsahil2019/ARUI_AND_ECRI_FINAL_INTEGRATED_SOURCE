@@ -1,0 +1,56 @@
+[
+  {
+    "gateId": "G01",
+    "gate": "Metric definition",
+    "passCondition": "Unit, numerator, denominator, period, inclusion/exclusion and outcome eligibility approved",
+    "failureDisposition": "Do not freeze affected metric"
+  },
+  {
+    "gateId": "G02",
+    "gate": "Scoring configuration",
+    "passCondition": "Component anchors and metric scoring rules approved",
+    "failureDisposition": "Do not calculate final score"
+  },
+  {
+    "gateId": "G03",
+    "gate": "Evidence coverage",
+    "passCondition": "Mandatory proof points and traceability defined for every score-bearing metric",
+    "failureDisposition": "Mark unscorable or hold"
+  },
+  {
+    "gateId": "G04",
+    "gate": "Maturity",
+    "passCondition": "Current anchors and required maturity context applied",
+    "failureDisposition": "No final maturity result"
+  },
+  {
+    "gateId": "G05",
+    "gate": "Discrepancy",
+    "passCondition": "No unresolved material discrepancy affecting interpretation",
+    "failureDisposition": "Hold affected metric/report"
+  },
+  {
+    "gateId": "G06",
+    "gate": "Diagnostic",
+    "passCondition": "Root cause has evidence references and classification",
+    "failureDisposition": "Report hypothesis/unresolved if not confirmed"
+  },
+  {
+    "gateId": "G07",
+    "gate": "Roadmap",
+    "passCondition": "Action selected by priority, root cause, capacity and dependency",
+    "failureDisposition": "Do not add generic action"
+  },
+  {
+    "gateId": "G08",
+    "gate": "Report",
+    "passCondition": "Coverage, exclusions, confidence, risks and methodology disclosed",
+    "failureDisposition": "Do not release final report"
+  },
+  {
+    "gateId": "G09",
+    "gate": "Change control",
+    "passCondition": "Every override has rationale, approver, date and before/after values",
+    "failureDisposition": "Reject silent override"
+  }
+]

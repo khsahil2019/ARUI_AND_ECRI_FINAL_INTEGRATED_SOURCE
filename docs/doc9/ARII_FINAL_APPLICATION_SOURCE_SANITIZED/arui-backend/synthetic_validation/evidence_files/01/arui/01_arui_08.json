@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Nawabganj Institute of Engineering and Technology",
+  "institution_code": "SYN-01",
+  "engine": "arui",
+  "artifact": "Outdated institutional report",
+  "quality": "stale",
+  "period": "2019-2020",
+  "claim": "This document is intentionally dated 2019-2020 and should be treated as stale for current-state conclusions.",
+  "linked_metrics": [
+    {
+      "code": "D04-I07",
+      "name": "Interdisciplinary Flexibility",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I10",
+      "name": "External Learning Ecosystem",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I01",
+      "name": "Curriculum Sensing Maturity",
+      "domainCode": "D04"
+    }
+  ],
+  "notes": "Historical document outside the normal recency window; do not treat as current evidence."
+}

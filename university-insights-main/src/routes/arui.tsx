@@ -57,7 +57,7 @@ function AruiLayout() {
     <WorkspaceShell
       session={session}
       nav={aruiNav}
-      navLabel="ARUI Framework"
+      navLabel="ARII Framework"
       engine="arui"
       status={status.data ?? null}
     >

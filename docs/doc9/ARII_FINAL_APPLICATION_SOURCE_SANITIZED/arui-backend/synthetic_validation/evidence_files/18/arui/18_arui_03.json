@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Desert Gate Business School",
+  "institution_code": "SYN-18",
+  "engine": "arui",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D11-I13",
+      "name": "Institutional Learning System",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D03-I02",
+      "name": "Critical Reasoning Development",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I05",
+      "name": "Problem Formulation",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I08",
+      "name": "AI Verification Capability",
+      "domainCode": "D03"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

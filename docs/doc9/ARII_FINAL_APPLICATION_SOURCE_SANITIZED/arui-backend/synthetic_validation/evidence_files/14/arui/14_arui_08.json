@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "institution": "Sikar Innovation and Management College",
+  "institution_code": "SYN-14",
+  "engine": "arui",
+  "artifact": "High outcome claim with inconsistent denominator",
+  "quality": "inflated_claim",
+  "period": "2025-2026",
+  "claim": "Headline claim: 96% placement. Recomputable underlying data: 38 placed / 140 eligible graduates = 27.1%. The denominator and claim are intentionally inconsistent.",
+  "linked_metrics": [
+    {
+      "code": "D06-I04",
+      "name": "Independent Intellectual Agency",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I07",
+      "name": "Practical Capability",
+      "domainCode": "D06"
+    },
+    {
+      "code": "D06-I10",
+      "name": "Problem Solving & Transfer",
+      "domainCode": "D06"
+    }
+  ],
+  "notes": "Headline rate is materially higher than recomputed numerator/denominator.",
+  "reported_metrics": {
+    "placement_claim_percent": 96,
+    "placed": 38,
+    "eligible_graduates": 140
+  }
+}

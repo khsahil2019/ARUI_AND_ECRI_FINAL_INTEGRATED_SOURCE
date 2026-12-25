@@ -7,7 +7,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 const apiProxy = {
-  target: process.env.VITE_API_PROXY_TARGET || "http://localhost:4000",
+  target: process.env["VITE_API_PROXY_TARGET"] || "http://localhost:4000",
   changeOrigin: true,
   bypass: (req: any) => {
     // Static sample assets under /samples/ must always be served directly by Vite/static server
@@ -41,6 +41,7 @@ export default defineConfig({
       allowedHosts: true,
       proxy: {
         "/api": apiProxy,
+        "/arii": apiProxy,
         "/auth": apiProxy,
         "/assessments": apiProxy,
         "/methodology": apiProxy,

@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { query } from '../../db/index.js';
 import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js';
 import { requireEngineEntitlement, requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
+import { notifySubmissionForReview } from '../arii/lifecycle.service.js';
+import { evaluateAndSyncAdaptiveProbes } from '../arii/adaptiveProbes.service.js';
 
 const router = Router();
 
@@ -416,22 +418,99 @@ router.patch('/assessments/:id', authenticate, requireInstitutionAccess, require
   }
 
   const { title, stage, status, currentDomain, current_domain } = req.body;
+  const requestedStatus = status ? String(status).toUpperCase() : undefined;
+  const isPrivilegedReviewer = ['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(String(req.user?.role || '').toUpperCase());
+
+  if (requestedStatus && ['LOCKED', 'REPORT_PUBLISHED', 'ACCEPTED'].includes(requestedStatus) && !isPrivilegedReviewer) {
+    return res.status(403).json({ error: 'Only an Assessor, Lead Auditor, or Super Admin can lock or approve an assessment baseline.' });
+  }
+
   try {
+    const isSubmitting = requestedStatus === 'ASSESSOR_REVIEW' || requestedStatus === 'SUBMITTED';
     const uRes = await query(
       `UPDATE assessments 
        SET title = COALESCE($1, title),
            stage = COALESCE($2, stage),
            status = COALESCE($3, status),
            current_domain = COALESCE($4, current_domain),
+           submitted_at = CASE WHEN $6 THEN NOW() ELSE submitted_at END,
+           submitted_by = CASE WHEN $6 THEN $7 ELSE submitted_by END,
            updated_at = NOW()
        WHERE id = $5
        RETURNING *`,
-      [title, stage, status, currentDomain || current_domain, req.params.id]
+      [title, stage, status, currentDomain || current_domain, req.params.id, isSubmitting, req.user?.id ?? null]
     );
     if (uRes.rows.length === 0) return res.status(404).json({ error: 'Assessment not found' });
-    return res.json(uRes.rows[0]);
+
+    const updated = uRes.rows[0];
+    if (isSubmitting && String(updated.product_code || 'arui').toLowerCase() !== 'ecri') {
+      await notifySubmissionForReview({
+        institutionId: updated.institution_id,
+        assessmentId: updated.id,
+        cycleId: updated.baseline_cycle_id ?? null,
+        actorId: req.user?.id ?? null,
+      }).catch(() => {});
+    }
+
+    return res.json(updated);
   } catch (err) {
     return res.status(500).json({ error: 'Failed to update assessment' });
+  }
+});
+
+// Route: Institution Submit Assessment for Authoritative Assessor Review (NEVER triggers baseline acceptance)
+router.post('/assessments/:id/submit', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
+  const id = req.params.id as string;
+  try {
+    const uRes = await query(
+      `UPDATE assessments
+       SET status = 'ASSESSOR_REVIEW',
+           stage = 'review',
+           submitted_at = NOW(),
+           submitted_by = $2,
+           updated_at = NOW()
+       WHERE id = $1
+       RETURNING *`,
+      [id, req.user?.id ?? null]
+    );
+    if (!uRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
+
+    const updated = uRes.rows[0];
+    let probeSync = null;
+    if (String(updated.product_code || 'arui').toLowerCase() !== 'ecri') {
+      await notifySubmissionForReview({
+        institutionId: updated.institution_id,
+        assessmentId: updated.id,
+        cycleId: req.body?.cycleId ?? updated.baseline_cycle_id ?? null,
+        actorId: req.user?.id ?? null,
+      });
+      probeSync = await evaluateAndSyncAdaptiveProbes({
+        assessmentId: updated.id,
+        cycleId: req.body?.cycleId ?? updated.baseline_cycle_id ?? null,
+      }).catch(() => null);
+    }
+
+    await query(
+      `INSERT INTO audit_logs (institution_id, assessment_id, user_id, action, entity_type, entity_id, details_json)
+       VALUES ($1, $2, $3, 'ASSESSMENT_SUBMITTED_FOR_REVIEW', 'assessments', $5, $4::jsonb)`,
+      [
+        updated.institution_id,
+        updated.id,
+        req.user?.id ?? null,
+        JSON.stringify({ cycleId: req.body?.cycleId ?? null, note: 'Awaiting assessor verification; baseline not accepted yet.' }),
+        String(updated.id),
+      ]
+    );
+
+    return res.json({
+      submitted: true,
+      assessment: updated,
+      awaitingAssessorApproval: true,
+      adaptiveProbes: probeSync,
+    });
+  } catch (err: any) {
+    console.error('Error submitting assessment:', err);
+    return res.status(500).json({ error: err?.message || 'Failed to submit assessment' });
   }
 });
 

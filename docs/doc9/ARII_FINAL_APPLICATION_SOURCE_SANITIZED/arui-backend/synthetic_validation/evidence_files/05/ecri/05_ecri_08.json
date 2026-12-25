@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Shakti School of Business",
+  "institution_code": "SYN-05",
+  "engine": "ecri",
+  "artifact": "Conflicting claims and source records",
+  "quality": "contradiction",
+  "period": "2025-2026",
+  "claim": "Narrative claim: 92% of graduates placed. Attached numeric register indicates 41 of 120 eligible graduates placed (34.2%). These values intentionally conflict.",
+  "linked_metrics": [
+    {
+      "code": "D11-I11",
+      "name": "Institutional Learning Rate",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D08-I02",
+      "name": "Work-Sample Quality",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D08-I05",
+      "name": "CV/Resume Readiness",
+      "domainCode": "D08"
+    }
+  ],
+  "notes": "Narrative and underlying data disagree. Expected to trigger reconciliation review."
+}

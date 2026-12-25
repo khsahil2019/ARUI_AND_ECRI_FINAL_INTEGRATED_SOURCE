@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-18,arui,Dated operating record with corroboration,credible,D01-I10,Strategic Learning Rate,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-18,arui,Dated operating record with corroboration,credible,D09-I03,Industry-Validated Curriculum,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-18,arui,Dated operating record with corroboration,credible,D09-I06,Placement Outcome Quality,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

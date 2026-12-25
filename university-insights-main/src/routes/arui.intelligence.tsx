@@ -9,6 +9,7 @@ import {
   Globe2,
   RefreshCw,
   CheckCircle2,
+  ShieldAlert,
 } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { PageHeader, SectionHeading } from "@/components/ari/page-header";
@@ -41,11 +42,11 @@ export const Route = createFileRoute("/arui/intelligence")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "IAR Index Strategic Intelligence — Preliminary Analysis" },
+      { title: "ARII Strategic Intelligence — Preliminary Analysis" },
       {
         name: "description",
         content:
-          "Indicative institutional position based on the current ARUI assessment scope: domain positions, required maturity, transformation distance, and confidence signals.",
+          "Indicative institutional position based on the current ARII assessment scope: domain positions, required maturity, transformation distance, safeguard gates, and confidence signals.",
       },
     ],
   }),
@@ -63,6 +64,14 @@ function AruiIntelligencePage() {
     ...queries.status(assessmentId || ""),
     enabled: !!assessmentId,
   });
+  const safeguardsQuery = useQuery({
+    ...queries.safeguardGates(assessmentId || ""),
+    enabled: !!assessmentId,
+  });
+  const continuityQuery = useQuery({
+    ...queries.continuityReport(assessmentId || ""),
+    enabled: !!assessmentId,
+  });
 
   if (!status) {
     return <PagePending />;
@@ -75,7 +84,7 @@ function AruiIntelligencePage() {
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-blue-soft text-blue">
             <Hourglass className="size-5" />
           </span>
-          <p className="eyebrow mt-8">ARUI Assessment</p>
+          <p className="eyebrow mt-8">ARII Assessment</p>
           <h1 className="mt-3 text-3xl md:text-4xl">Results are not yet available.</h1>
           <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
             A preliminary position is prepared once the assessed domains are complete and evidence
@@ -86,7 +95,7 @@ function AruiIntelligencePage() {
               to="/arui/assessment"
               className="inline-flex h-11 items-center gap-2 rounded-md bg-navy px-6 text-[15px] font-medium text-primary-foreground shadow-raised hover:bg-navy-deep"
             >
-              Continue ARUI Assessment <ArrowRight className="size-4" />
+              Continue ARII Assessment <ArrowRight className="size-4" />
             </Link>
           </div>
         </div>
@@ -139,7 +148,7 @@ function AruiIntelligencePage() {
                 </span>
               </div>
               <h3 className="text-lg font-serif font-bold text-amber-950">
-                Overall Composite MIRA Score Withheld
+                Overall Composite ARII Score Withheld
               </h3>
               <div className="grid gap-3 pt-2 text-sm md:grid-cols-2">
                 <div className="rounded-lg bg-white/70 p-3 border border-amber-200">
@@ -212,7 +221,7 @@ function AruiIntelligencePage() {
             />
           ) : (
             <div className="mt-4 rounded border border-white/20 bg-white/10 px-3 py-2 text-xs text-primary-foreground/80">
-              Overall institution-wide ARUI score is withheld until all 11 domains are evaluated.
+              Overall institution-wide ARII score is withheld until all 11 domains are evaluated.
               Individual domain baselines are displayed below.
             </div>
           )}
@@ -459,6 +468,63 @@ function AruiIntelligencePage() {
           </div>
         </div>
       </section>
+
+      {(safeguardsQuery.data || continuityQuery.data) && (
+        <section className="mt-10 grid gap-6 lg:grid-cols-2">
+          {safeguardsQuery.data && (
+            <Panel className={safeguardsQuery.data.anyCriticalFailure ? "border-rose/50 bg-rose-soft/15 p-5" : "p-5"}>
+              <div className="flex items-start gap-3">
+                <ShieldAlert className={safeguardsQuery.data.anyCriticalFailure ? "size-5 text-rose shrink-0 mt-0.5" : "size-5 text-teal shrink-0 mt-0.5"} />
+                <div className="w-full space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-foreground">
+                      Non-Compensable Critical Safeguard Gates (GATE-01..GATE-06)
+                    </h3>
+                    <StatusBadge tone={safeguardsQuery.data.anyCriticalFailure ? "rose" : safeguardsQuery.data.blocksUnqualifiedReadinessClaim ? "amber" : "teal"}>
+                      {safeguardsQuery.data.anyCriticalFailure ? "Critical Fail" : safeguardsQuery.data.blocksUnqualifiedReadinessClaim ? "Unqualified Claim Blocked" : "Verified"}
+                    </StatusBadge>
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    High scores in capability domains never compensate for critical safeguard gaps.
+                  </p>
+                  <div className="grid gap-1.5 pt-1">
+                    {safeguardsQuery.data.gates.map((g) => (
+                      <div key={g.gateId} className="flex items-center justify-between rounded border border-border/70 bg-background/70 px-2.5 py-1.5 text-xs">
+                        <span><strong>{g.gateId}</strong> · {g.safeguardName}</span>
+                        <StatusBadge tone={g.result === "PASS" ? "teal" : g.result === "FAIL" ? "rose" : g.result === "CONDITIONAL" ? "amber" : "neutral"}>
+                          {g.result}
+                        </StatusBadge>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Panel>
+          )}
+          {continuityQuery.data && (
+            <Panel className="p-5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-foreground">P0-10 Continuity & Lifecycle Summary</h3>
+                <Link to={"/arui/lifecycle" as any} className="text-xs font-medium text-teal hover:underline">
+                  Manage Cycles →
+                </Link>
+              </div>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Active cycles: {continuityQuery.data.cycles.length} · Comparable metrics: {continuityQuery.data.comparableMetricCount} · Excluded from denominator: {continuityQuery.data.excludedFromDenominatorCount}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                {Object.entries(continuityQuery.data.stateCounts).map(([st, cnt]) =>
+                  cnt > 0 ? (
+                    <span key={st} className="rounded border border-border bg-background px-2 py-1 font-mono">
+                      {st}: {cnt}
+                    </span>
+                  ) : null,
+                )}
+              </div>
+            </Panel>
+          )}
+        </section>
+      )}
     </PageContainer>
   );
 }

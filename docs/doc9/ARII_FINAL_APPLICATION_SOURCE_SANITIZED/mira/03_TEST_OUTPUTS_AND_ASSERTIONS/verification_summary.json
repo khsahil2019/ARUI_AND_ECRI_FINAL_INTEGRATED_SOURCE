@@ -1,0 +1,62 @@
+{
+  "institutionCount": 20,
+  "assessmentCount": 40,
+  "engines": {
+    "arui": {
+      "assessmentCount": 20,
+      "metricAssessmentRows": 2860,
+      "responseRows": 1260,
+      "evidenceFiles": 148,
+      "evidenceLinks": 427,
+      "scoreRuns": 20,
+      "reports": 20
+    },
+    "ecri": {
+      "assessmentCount": 20,
+      "metricAssessmentRows": 2640,
+      "responseRows": 3060,
+      "evidenceFiles": 148,
+      "evidenceLinks": 427,
+      "scoreRuns": 20,
+      "reports": 20
+    }
+  },
+  "integrityChecks": [
+    {
+      "name": "20 synthetic institutions",
+      "pass": true,
+      "actual": 20
+    },
+    {
+      "name": "40 assessments",
+      "pass": true,
+      "actual": 40
+    },
+    {
+      "name": "arui has 20 assessments and 20 score runs/report payloads",
+      "pass": true,
+      "actual": {
+        "assessmentCount": 20,
+        "metricAssessmentRows": 2860,
+        "responseRows": 1260,
+        "evidenceFiles": 148,
+        "evidenceLinks": 427,
+        "scoreRuns": 20,
+        "reports": 20
+      }
+    },
+    {
+      "name": "ecri has 20 assessments and 20 score runs/report payloads",
+      "pass": true,
+      "actual": {
+        "assessmentCount": 20,
+        "metricAssessmentRows": 2640,
+        "responseRows": 3060,
+        "evidenceFiles": 148,
+        "evidenceLinks": 427,
+        "scoreRuns": 20,
+        "reports": 20
+      }
+    }
+  ]
+}

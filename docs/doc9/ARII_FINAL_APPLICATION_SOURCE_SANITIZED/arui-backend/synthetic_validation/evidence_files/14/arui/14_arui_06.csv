@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-14,arui,Conflicting claims and source records,contradiction,D05-I06,Peer Learning & Communities,2025-2026,0,0,,Narrative and underlying data disagree. Expected to trigger reconciliation review.
+SYN-14,arui,Conflicting claims and source records,contradiction,D05-I09,Workload & Workflow Transformation,2025-2026,0,0,,Narrative and underlying data disagree. Expected to trigger reconciliation review.
+SYN-14,arui,Conflicting claims and source records,contradiction,D05-I12,Faculty Adoption Learning Loop,2025-2026,0,0,,Narrative and underlying data disagree. Expected to trigger reconciliation review.
+SYN-14,arui,Conflicting claims and source records,contradiction,D02-I03,Responsible AI Maturity,2025-2026,0,0,,Narrative and underlying data disagree. Expected to trigger reconciliation review.

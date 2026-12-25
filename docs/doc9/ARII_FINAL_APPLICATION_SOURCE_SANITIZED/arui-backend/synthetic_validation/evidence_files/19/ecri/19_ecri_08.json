@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Central India Applied Sciences College",
+  "institution_code": "SYN-19",
+  "engine": "ecri",
+  "artifact": "Conflicting claims and source records",
+  "quality": "contradiction",
+  "period": "2025-2026",
+  "claim": "Narrative claim: 92% of graduates placed. Attached numeric register indicates 41 of 120 eligible graduates placed (34.2%). These values intentionally conflict.",
+  "linked_metrics": [
+    {
+      "code": "D11-I01",
+      "name": "Career Adaptability",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I04",
+      "name": "Occupational Mobility",
+      "domainCode": "D11"
+    },
+    {
+      "code": "D11-I07",
+      "name": "Graduate Trajectory Coverage",
+      "domainCode": "D11"
+    }
+  ],
+  "notes": "Narrative and underlying data disagree. Expected to trigger reconciliation review."
+}

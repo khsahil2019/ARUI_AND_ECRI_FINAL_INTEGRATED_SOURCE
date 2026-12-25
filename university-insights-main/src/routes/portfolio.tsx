@@ -228,7 +228,7 @@ export function InstitutionalPortfolioPage() {
 
                 <div>
                   <h3 className="text-xl font-serif font-bold text-foreground">
-                    ARUI — AI-Resilient University Index
+                    ARII — Institutional AI Resilience Index
                   </h3>
                   <p className="mt-2 text-xs text-muted-foreground leading-relaxed">
                     Institutional readiness framework for artificial intelligence adaptation,

@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-18,ecri,Outdated institutional report,stale,D06-I08,Professional Work Behaviour,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,ecri,Outdated institutional report,stale,D06-I11,Self-Management and Resilience,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,ecri,Outdated institutional report,stale,D06-I02,Teamwork Capability,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,ecri,Outdated institutional report,stale,D06-I05,Professional Judgement,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.

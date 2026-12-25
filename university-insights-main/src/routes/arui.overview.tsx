@@ -32,7 +32,7 @@ export const Route = createFileRoute("/arui/overview")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Institutional Overview — MIRA Institutional AI Resilience Index" },
+      { title: "Institutional Overview — ARII Institutional AI Resilience Index" },
       {
         name: "description",
         content:
@@ -83,13 +83,13 @@ function AruiOverviewPage() {
   return (
     <PageContainer>
       <PageHeader
-        eyebrow="MIRA Framework · Institutional Dashboard"
+        eyebrow="ARII Framework · Institutional Dashboard"
         title={status.institutionName || "Institutional Assessment Workspace"}
-        lede="AI resilience and institutional intelligence for universities, colleges and other higher education institutions across 11 critical domains and 143 metrics."
+        lede="AI resilience and institutional intelligence across 11 critical domains and 143 metrics."
         meta={
           <div className="flex items-center gap-2">
             <span className="font-bold px-2.5 py-1 rounded text-xs bg-navy/10 text-navy flex items-center gap-1.5">
-              <BrainCircuit className="size-3.5" /> MIRA Resilience Engine
+              <BrainCircuit className="size-3.5" /> ARII Resilience Engine
             </span>
             <StatusBadge tone="blue" dot>
               Status · {assessmentStatusLabels[status.status] || "Active Assessment"}
@@ -167,14 +167,14 @@ function AruiOverviewPage() {
             <DefinitionList
               className="px-6"
               items={[
-                { term: "Product", detail: "MIRA — Institutional AI Resilience Index" },
+                { term: "Product", detail: "ARII — Institutional AI Resilience Index" },
                 { term: "Cycle", detail: `${status.cycle} Assessment` },
                 { term: "Scope", detail: "11 Domains · 143 Metrics" },
                 {
                   term: "Contributors",
                   detail: formatContributors(),
                 },
-                { term: "Methodology", detail: status.methodologyVersion || "MIRA v4.0 Master" },
+                { term: "Methodology", detail: status.methodologyVersion || "ARII v4.0 Master" },
                 {
                   term: "Confidentiality",
                   detail: status.confidentiality || "Institutional Confidential",

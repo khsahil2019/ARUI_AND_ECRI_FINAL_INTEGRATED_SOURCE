@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "institution": "Desert Gate Business School",
+  "institution_code": "SYN-18",
+  "engine": "arui",
+  "artifact": "High outcome claim with inconsistent denominator",
+  "quality": "inflated_claim",
+  "period": "2025-2026",
+  "claim": "Headline claim: 96% placement. Recomputable underlying data: 38 placed / 140 eligible graduates = 27.1%. The denominator and claim are intentionally inconsistent.",
+  "linked_metrics": [
+    {
+      "code": "D02-I08",
+      "name": "Incident Responsiveness",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I11",
+      "name": "IP Governance",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I14",
+      "name": "Governance Effectiveness",
+      "domainCode": "D02"
+    }
+  ],
+  "notes": "Headline rate is materially higher than recomputed numerator/denominator.",
+  "reported_metrics": {
+    "placement_claim_percent": 96,
+    "placed": 38,
+    "eligible_graduates": 140
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "suite": "IAR/ECRI Synthetic Validation Suite v1 (Source Audit Corrections)",
+  "generatedAt": "2026-10-21T13:12:12.526Z",
+  "assessmentCount": 40,
+  "checks": [
+    {
+      "test": "40 assessment runs present",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "actual=40"
+    },
+    {
+      "test": "Both engines have 20 runs",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "ARUI/ECRI run count"
+    },
+    {
+      "test": "All runs pinned to expected metric count",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Expected 143 ARUI / 132 ECRI metric inputs"
+    },
+    {
+      "test": "Each run has at least one evidence file",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Evidence rows inserted"
+    },
+    {
+      "test": "Missing evidence scenarios inserted",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Manifest gaps preserved as absent files"
+    },
+    {
+      "test": "Contradiction evidence is recorded",
+      "status": "PASS",
+      "classification": "ASSERTION",
+      "detail": "Reconciliation rows exist for expected contradiction cases"
+    },
+    {
+      "test": "ECRI evidence links exist and resolve correctly",
+      "status": "PASS",
+      "classification": "REGISTRY_LINKAGE_GATE",
+      "detail": "427 total ECRI evidence-metric links created across 20 runs; zero unlinked runs"
+    },
+    {
+      "test": "Exact metric IDs held for contradiction scenarios",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "20/20 contradiction scenarios hold exact expected metric IDs"
+    },
+    {
+      "test": "Fail if unrelated metrics are held",
+      "status": "PASS",
+      "classification": "PRECISION_GATE",
+      "detail": "No unrelated metrics held"
+    },
+    {
+      "test": "Held metrics present in appendix and marked applicable=false",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "All expected held metrics present in appendix and explicitly marked applicable=false"
+    },
+    {
+      "test": "Held metrics excluded from score calculation and denominator",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "Held metrics excluded from applicable domain score and scoring denominator"
+    },
+    {
+      "test": "Clean scenarios have zero held metrics",
+      "status": "PASS",
+      "classification": "PRECISION_GATE",
+      "detail": "20 clean scenarios evaluated without arbitrary held metrics"
+    },
+    {
+      "test": "Stale evidence affects confidence/flags",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "20/20 stale-evidence assessments flagged"
+    },
+    {
+      "test": "Policy-only evidence does not substantiate implementation",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "10/10 policy-only assessments flagged"
+    },
+    {
+      "test": "Byte-identical duplicate evidence is detected",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "2/2 duplicate-artifact assessments flagged"
+    },
+    {
+      "test": "Report payload matches authoritative score run",
+      "status": "PASS",
+      "classification": "REPORT_TRACEABILITY_GATE",
+      "detail": "40/40 report payloads verified against authoritative score run"
+    },
+    {
+      "test": "Provisional assessments strictly withhold overall score",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "All 20 provisional assessments strictly withhold overall score across all sections"
+    },
+    {
+      "test": "Report kind and status flags consistently reflect provisional/final state",
+      "status": "PASS",
+      "classification": "REPORT_INTEGRITY_GATE",
+      "detail": "All 40 payloads (20 final, 20 provisional) consistently labelled"
+    },
+    {
+      "test": "Unvalidated outcome denominators trigger provisional status",
+      "status": "PASS",
+      "classification": "METHODOLOGY_GATE",
+      "detail": "6 denominator-flagged runs confirmed provisional with score withheld"
+    },
+    {
+      "test": "Report payloads generated and marked synthetic",
+      "status": "PASS",
+      "classification": "TRACEABILITY_GATE",
+      "detail": "40 report payload snapshots verified"
+    }
+  ],
+  "releaseGatePassed": true,
+  "criticalFailures": []
+}

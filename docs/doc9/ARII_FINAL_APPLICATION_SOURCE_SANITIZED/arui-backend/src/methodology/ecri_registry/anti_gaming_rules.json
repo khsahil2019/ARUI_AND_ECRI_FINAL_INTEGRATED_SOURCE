@@ -1,0 +1,106 @@
+[
+  {
+    "code": "AG-01",
+    "riskPattern": "Volume inflation",
+    "detectionLogic": "Check active use, recurrence, student exposure, curriculum/recruitment linkage.",
+    "evidenceSignal": "Hundreds of employer partnerships",
+    "action": "Enhanced verification if headline count is material.",
+    "scoringProtection": "No volume-only uplift."
+  },
+  {
+    "code": "AG-02",
+    "riskPattern": "Policy inflation",
+    "detectionLogic": "Trace implementation, adoption, review and operating records.",
+    "evidenceSignal": "Policy/strategy exists therefore capability is mature.",
+    "action": "Request operating evidence.",
+    "scoringProtection": "Policy-only evidence cannot establish \u22653."
+  },
+  {
+    "code": "AG-03",
+    "riskPattern": "Placement inflation",
+    "detectionLogic": "Validate denominator, eligibility, definition, time window and verification.",
+    "evidenceSignal": "95% placement",
+    "action": "Institutional research verification.",
+    "scoringProtection": "Outcome held until validated."
+  },
+  {
+    "code": "AG-04",
+    "riskPattern": "Role irrelevance",
+    "detectionLogic": "Check role relevance to programme/occupational pathway.",
+    "evidenceSignal": "Graduate employed in unrelated/low-relevance role counted as success.",
+    "action": "Outcome-quality review.",
+    "scoringProtection": "Disaggregate quality/relevance."
+  },
+  {
+    "code": "AG-05",
+    "riskPattern": "Salary inflation",
+    "detectionLogic": "Check median, denominator, sector/geography, exclusions and distribution.",
+    "evidenceSignal": "High average salary",
+    "action": "Outcome verification.",
+    "scoringProtection": "Do not rely on mean headline."
+  },
+  {
+    "code": "AG-06",
+    "riskPattern": "Participation inflation",
+    "detectionLogic": "Check meaningful completion, assessed work, application and coverage.",
+    "evidenceSignal": "100% attended career programme",
+    "action": "Deep-dive to capability evidence.",
+    "scoringProtection": "Attendance cannot establish capability."
+  },
+  {
+    "code": "AG-07",
+    "riskPattern": "Employer-name inflation",
+    "detectionLogic": "Verify actual engagement, period, scope and student contact.",
+    "evidenceSignal": "Prestigious employer logos listed as evidence.",
+    "action": "Evidence audit.",
+    "scoringProtection": "Logo/name alone receives no material credit."
+  },
+  {
+    "code": "AG-08",
+    "riskPattern": "One-off pilot inflation",
+    "detectionLogic": "Check scale, repeatability, coverage and persistence.",
+    "evidenceSignal": "Successful pilot presented as institutional capability.",
+    "action": "Request longitudinal evidence.",
+    "scoringProtection": "Pilot remains Level 1\u20132 unless broader evidence supports more."
+  },
+  {
+    "code": "AG-09",
+    "riskPattern": "Denominator manipulation",
+    "detectionLogic": "Reconstruct eligible population and exclusions.",
+    "evidenceSignal": "Only successful cohort/subset reported.",
+    "action": "Institutional research adjudication.",
+    "scoringProtection": "Use declared denominator; flag exclusions."
+  },
+  {
+    "code": "AG-10",
+    "riskPattern": "Attribution inflation",
+    "detectionLogic": "Test alternative contributors and pathway evidence.",
+    "evidenceSignal": "Outcome attributed entirely to institution.",
+    "action": "Diagnostic wording control.",
+    "scoringProtection": "Report association rather than causality unless justified."
+  },
+  {
+    "code": "AG-11",
+    "riskPattern": "Cherry-picking",
+    "detectionLogic": "Sample representative coverage.",
+    "evidenceSignal": "Only strongest programme/cohort shown.",
+    "action": "Sampling review.",
+    "scoringProtection": "Require representative evidence."
+  },
+  {
+    "code": "AG-12",
+    "riskPattern": "Stale evidence",
+    "detectionLogic": "Check date and continuity.",
+    "evidenceSignal": "Old success used as current state.",
+    "action": "Request current evidence.",
+    "scoringProtection": "Old evidence cannot substantiate current operating state alone."
+  },
+  {
+    "code": "AG-13",
+    "riskPattern": "Metric duplication",
+    "detectionLogic": "Trace evidence IDs and construct boundaries.",
+    "evidenceSignal": "Same project/event claimed under multiple metrics.",
+    "action": "Cross-domain QA.",
+    "scoringProtection": "Credit only demonstrated construct; prevent double counting."
+  }
+]

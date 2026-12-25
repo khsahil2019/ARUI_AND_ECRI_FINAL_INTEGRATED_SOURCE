@@ -335,10 +335,10 @@ const dimensionsList = domains.map((d: any) => {
 });
 
 export const ARUI_DEMO_ASSESSMENT = {
-  product: 'ARUI',
-  productName: 'AI-Resilient University Index',
-  brand: 'MIRA · AI-Resilient University Index',
-  methodologyVersion: 'ARUI v4.0',
+  product: 'ARII',
+  productName: 'Institutional AI Resilience Index (ARII)',
+  brand: 'ARII · Institutional AI Resilience Index',
+  methodologyVersion: 'ARII v4.0',
   isSample: true,
   isSynthetic: true,
   assessmentId: 'ARUI-DEMO-2026-001',

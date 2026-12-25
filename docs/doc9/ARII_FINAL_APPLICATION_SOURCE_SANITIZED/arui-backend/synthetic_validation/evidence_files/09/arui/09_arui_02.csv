@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-09,arui,Dated operating record with corroboration,credible,D11-I07,Change Management Capacity,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-09,arui,Dated operating record with corroboration,credible,D11-I10,Economic & Workforce Responsiveness,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-09,arui,Dated operating record with corroboration,credible,D11-I13,Institutional Learning System,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-10,ecri,Dated operating record with corroboration,credible,D01-I04,Emerging Skill Detection,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-10,ecri,Dated operating record with corroboration,credible,D01-I07,Employer Signal Reliability,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-10,ecri,Dated operating record with corroboration,credible,D01-I10,Employer Intelligence Decision Use,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

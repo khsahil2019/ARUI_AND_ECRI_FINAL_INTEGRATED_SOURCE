@@ -1,0 +1,72 @@
+[
+  {
+    "Test ID": "T01",
+    "Scenario": "Normal continuity",
+    "Input condition": "Year 1 score 72; actions and evidence valid; Year 2 no material context change",
+    "Expected system behaviour": "Retain Year 1 as history; run renewal continuity review; focus questions on open actions, outcomes and evidence that is due.",
+    "Acceptance test": "Pass if no blanket baseline repeat and current score is revalidated only by approved rules."
+  },
+  {
+    "Test ID": "T02",
+    "Scenario": "Completed action",
+    "Input condition": "Year 1 action completed in Q4; outcome measurable in Year 2",
+    "Expected system behaviour": "Ask for operational proof and then test outcome against target; completion alone does not raise score.",
+    "Acceptance test": "Pass if action completion and metric score are distinct."
+  },
+  {
+    "Test ID": "T03",
+    "Scenario": "Evidence expired",
+    "Input condition": "A policy / system extract used in Year 1 is now superseded",
+    "Expected system behaviour": "Refresh only affected evidence and linked metrics; preserve historical evidence version.",
+    "Acceptance test": "Pass if stale evidence is not silently reused."
+  },
+  {
+    "Test ID": "T04",
+    "Scenario": "Stable score 88",
+    "Input condition": "Score 88 across comparable cycles with strong evidence",
+    "Expected system behaviour": "Trigger plateau diagnostic; determine stable maturity vs intervention failure vs measurement ceiling.",
+    "Acceptance test": "Pass if no automatic penalty and no repetitive baseline questionnaire."
+  },
+  {
+    "Test ID": "T05",
+    "Scenario": "Score 100",
+    "Input condition": "Metric or index at maximum",
+    "Expected system behaviour": "Advanced validation; retain 100 only if current evidence passes; monitor deterioration and evidence expiry.",
+    "Acceptance test": "Pass if no score inflation above ceiling."
+  },
+  {
+    "Test ID": "T06",
+    "Scenario": "Leadership change",
+    "Input condition": "New leadership materially changes strategy and decision rights",
+    "Expected system behaviour": "Reassess affected leadership/governance/strategy metrics and comparability; do not automatically reset all domains.",
+    "Acceptance test": "Pass if scope is proportionate to impact."
+  },
+  {
+    "Test ID": "T07",
+    "Scenario": "No outcome yet",
+    "Input condition": "A long-term outcome is not due by the renewal date",
+    "Expected system behaviour": "Mark not yet observable; retain outcome contract and next observation date.",
+    "Acceptance test": "Pass if system does not force an unsupported outcome score."
+  },
+  {
+    "Test ID": "T08",
+    "Scenario": "Methodology change",
+    "Input condition": "Metric definition or rubric changes between Year 1 and Year 2",
+    "Expected system behaviour": "Version metric; bridge if defensible, otherwise mark break in comparability.",
+    "Acceptance test": "Pass if historic scores remain immutable and trend is not misleading."
+  },
+  {
+    "Test ID": "T09",
+    "Scenario": "Institution restructure",
+    "Input condition": "Merger / major campus or programme change affects denominator and profile",
+    "Expected system behaviour": "Run targeted or full re-baseline only if prior population and context are no longer comparable.",
+    "Acceptance test": "Pass if baseline reset is justified and approved."
+  },
+  {
+    "Test ID": "T10",
+    "Scenario": "No change / current evidence",
+    "Input condition": "Stable operating context, no open action, evidence remains valid",
+    "Expected system behaviour": "Use concise annual confirmation and targeted sample; no redundant questionnaire.",
+    "Acceptance test": "Pass if burden remains low but score is not blindly copied."
+  }
+]

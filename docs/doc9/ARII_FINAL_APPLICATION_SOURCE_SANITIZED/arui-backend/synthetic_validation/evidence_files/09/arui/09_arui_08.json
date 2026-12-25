@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Kosi Regional Engineering College",
+  "institution_code": "SYN-09",
+  "engine": "arui",
+  "artifact": "Outdated institutional report",
+  "quality": "stale",
+  "period": "2019-2020",
+  "claim": "This document is intentionally dated 2019-2020 and should be treated as stale for current-state conclusions.",
+  "linked_metrics": [
+    {
+      "code": "D01-I09",
+      "name": "Experimentation Effectiveness",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I02",
+      "name": "Future Foresight Maturity",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I05",
+      "name": "Strategic Differentiation Clarity",
+      "domainCode": "D01"
+    }
+  ],
+  "notes": "Historical document outside the normal recency window; do not treat as current evidence."
+}

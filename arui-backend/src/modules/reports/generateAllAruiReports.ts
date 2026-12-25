@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { AruiVectorReportBuilder, ARUI_PALETTE, AruiReportMeta } from './aruiReportBuilder.js';
 import { ARUI_DEMO_ASSESSMENT } from '../methodology/aruiDemoAssessment.js';
 import { buildAruiSampleManifest } from './aruiSampleManifest.js';
+import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -17,7 +18,7 @@ if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
 
 const canonicalMeta: AruiReportMeta = {
   productCode: 'arui',
-  productName: 'AI-Resilient University Index',
+  productName: 'Institutional AI Resilience Index (ARII)',
   productSubtitle: 'Institutional Assessment Report',
   institutionName: ARUI_DEMO_ASSESSMENT.institution.name,
   institutionMeta: `${ARUI_DEMO_ASSESSMENT.institution.subtitle} · ${ARUI_DEMO_ASSESSMENT.institution.type} · ${ARUI_DEMO_ASSESSMENT.institution.location}`,
@@ -61,7 +62,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   const d = builder.doc;
 
   // PAGE 1: COVER PAGE
-  builder.drawCoverPage('Preliminary ARUI\nAssessment Report', 'Institutional AI Resilience & Future-Readiness Assessment · Comprehensive position based on the 11-domain framework');
+  builder.drawCoverPage('ARII Institutional\nAssessment Report', 'Institutional AI Resilience & Future-Readiness Assessment · Comprehensive position based on the 11-domain framework');
 
   // PAGE 2: REPORT INFORMATION, SCOPE & READING PROTOCOLS
   builder.doc.addPage();
@@ -69,7 +70,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   y = builder.drawSectionTracker(
     'REPORT INFORMATION & SCOPE',
     'Report Overview, Reading Protocols & Scope',
-    'Executive guide to the ARUI institutional AI resilience audit structure, analytical constructs, and formal scope.',
+    'Executive guide to the ARII institutional AI resilience audit structure, analytical constructs, and formal scope.',
     y
   );
 
@@ -83,7 +84,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
     ['Methodology version', meta.methodologyVersion],
     ['Score run', meta.scoreRun],
     ['Scope', '11 Domains · 143 Canonical Metrics · Comprehensive Scope'],
-    ['Assessment Engine', 'Deterministic ARUI v4.0 Scoring Engine & AI Evidence Intelligence Service'],
+    ['Assessment Engine', 'Deterministic ARII v4.0 Scoring Engine & Evidence Intelligence Service'],
     ['Confidentiality', 'Confidential — prepared for institutional leadership. Illustrative demonstration sample.'],
   ];
 
@@ -126,7 +127,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   y += 10;
   const tocItems = [
     '1. Executive summary', '2. Institutional context and profile', '3. Assessment scope and coverage',
-    '4. Overall ARUI position', '5. Domain results — D01 through D11', '6. Cross-domain dependencies & pathways',
+    '4. Overall ARII position', '5. Domain results — D01 through D11', '6. Cross-domain dependencies & pathways',
     '7. Evidence integrity & confidence', '8. Evidence-supported observations & strengths', '9. Priority transformation actions',
     '10. 3-Horizon implementation roadmap', '11. Methodology & limitations', '12. Continuous assessment & closing'
   ];
@@ -2207,7 +2208,42 @@ export async function generateAllAruiReports(): Promise<void> {
   const manifest = buildAruiSampleManifest(samplesDir);
   const manifestPath = path.join(samplesDir, 'ARUI_report-manifest.json');
   fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-  console.log('Generated ARUI_report-manifest.json with all 9 reports.');
+
+  // Regenerate sample ARII Public Institutional Profile HTML cleanly
+  const sampleProfilePayload = {
+    institution: {
+      name: ARUI_DEMO_ASSESSMENT.institution.name,
+      type: ARUI_DEMO_ASSESSMENT.institution.type,
+    },
+    assessment: { cycle: ARUI_DEMO_ASSESSMENT.assessmentPeriod },
+    report: {
+      isPartial: false,
+      isProvisional: false,
+      methodologyVersion: 'ARII v4.0',
+    },
+    overall: {
+      domainScore: ARUI_DEMO_ASSESSMENT.overallScore,
+      currentMaturity: 4,
+    },
+    domains: ARUI_DEMO_ASSESSMENT.domainsList.map((d: any) => ({
+      code: d.code,
+      name: d.name,
+      domainScore: d.score,
+      assessed: true,
+    })),
+    safeguardGates: {
+      anyCriticalFailure: false,
+      blocksUnqualifiedReadinessClaim: false,
+      disclosures: [],
+    },
+  };
+  const profileHtml = generateAruiPublicProfileHtml(sampleProfilePayload);
+  fs.writeFileSync(path.join(samplesDir, 'ARUI_Institutional_Profile.html'), profileHtml);
+  const pkgIndex = path.join(samplesDir, 'ARUI_Website_Package/index.html');
+  if (fs.existsSync(path.dirname(pkgIndex))) {
+    fs.writeFileSync(pkgIndex, profileHtml);
+  }
+  console.log('Generated ARUI_report-manifest.json and ARUI_Institutional_Profile.html cleanly.');
 }
 
 // Auto-run if executed directly

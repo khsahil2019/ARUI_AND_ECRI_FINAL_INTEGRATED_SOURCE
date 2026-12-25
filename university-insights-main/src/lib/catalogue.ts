@@ -59,9 +59,9 @@ export type IiraDimensionCode = keyof typeof iiraDimensionNames;
 export const engineConfigs = {
   arui: {
     code: "arui",
-    name: "ARUI Framework",
-    shortTitle: "ARUI",
-    title: "AI-Resilient University Index",
+    name: "ARII Framework",
+    shortTitle: "ARII",
+    title: "Institutional AI Resilience Index (ARII)",
     subtitle: "Institutional AI Resilience Assessment",
     domainsLabel: "11 Domains · 143 Metrics",
     scopeCount: 11,
@@ -167,5 +167,7 @@ export const roleLabels = {
   contributor: "Contributor",
   viewer: "Viewer",
   assessor: "Assessor",
+  lead_auditor: "Lead Auditor",
+  super_admin: "Super Admin",
 } as const;
 export type Role = keyof typeof roleLabels;

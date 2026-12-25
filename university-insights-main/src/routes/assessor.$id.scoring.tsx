@@ -284,6 +284,33 @@ function MetricEditor({ assessmentId, metric }: { assessmentId: string; metric: 
           />
         </Field>
 
+        {(metric.selfMaturity !== undefined && metric.selfMaturity !== null) || metric.selfScore !== null ? (
+          <div className="rounded-md border border-border bg-background px-4 py-3 text-xs space-y-1">
+            <span className="font-semibold text-foreground block">
+              Institution Self-Assessment (Non-Authoritative) vs Assessor Score
+            </span>
+            <p className="text-muted-foreground">
+              Self Rating: M={metric.selfMaturity ?? "—"} / I={metric.selfImplementation ?? "—"} / O={metric.selfOutcome ?? "—"}
+              {metric.selfScore !== undefined && metric.selfScore !== null ? ` (${metric.selfScore}%)` : ""} · Status: {metric.reviewStatus || "DRAFT"}
+            </p>
+            {metric.selfRationale && (
+              <p className="text-[11px] text-muted-foreground">Institution note: {metric.selfRationale}</p>
+            )}
+          </div>
+        ) : null}
+
+        <Field
+          label="Adjudication note (Assessor / Lead Auditor authority trail)"
+          hint="Document variances vs self-rating or override/clarification justification."
+        >
+          <TextArea
+            rows={2}
+            value={v.adjudicationNote ?? ""}
+            onChange={(e) => set("adjudicationNote", e.target.value)}
+            placeholder="e.g. Verified E2 operational evidence aligns with M=3 rather than self-reported M=4."
+          />
+        </Field>
+
         <div className="flex flex-wrap gap-1.5">
           {metric.linkedResponseIds.map((r) => (
             <Chip key={r}>{r}</Chip>

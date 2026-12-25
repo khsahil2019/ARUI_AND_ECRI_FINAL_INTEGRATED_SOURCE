@@ -1,6 +1,8 @@
 import { query } from '../../db/index.js';
 import { calculateEcriMetricPerformance, calculateWeightedMean, ECRI_DIMENSION_WEIGHTS, ECRI_REQUIRED_MATURITY_TARGETS, ECRI_MATURITY_LABELS } from './methodologyFormula.js';
 import { assessEvidenceGuard, type EvidenceAssessment, type EvidenceDecision } from '../evidence/guard.js';
+import { evaluateSafeguardGates, type SafeguardGateSummary } from '../arii/safeguards.service.js';
+import { EXCLUDED_CONTINUITY_STATES, type ContinuityState } from '../arii/continuity.service.js';
 
 export interface ScoreRunCalculationResult {
   overallScore: number | null;
@@ -23,6 +25,12 @@ export interface ScoreRunCalculationResult {
   isProvisional: boolean;
   heldMetrics: string[];
   evidenceCutoffAt: string;
+  safeguardSummary?: SafeguardGateSummary;
+  continuitySummary?: {
+    activeCycleId: string | null;
+    stateCounts: Record<string, number>;
+    excludedFromDenominatorMetrics: string[];
+  };
 }
 
 export interface ScoreRunOptions {
@@ -210,6 +218,42 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
 
   const antiGamingFlagsRes = await query(`SELECT * FROM anti_gaming_flags WHERE assessment_id = $1`, [assessmentId]);
 
+  let safeguardSummary: SafeguardGateSummary | undefined;
+  const cycleStateMap = new Map<string, any>();
+  let activeCycleId: string | null = null;
+  const continuityStateCounts: Record<string, number> = {};
+  const excludedFromDenominatorMetrics: string[] = [];
+
+  if (!isEcri) {
+    try {
+      safeguardSummary = await evaluateSafeguardGates(assessmentId);
+    } catch {
+      safeguardSummary = undefined;
+    }
+    try {
+      const cycleRes = await query(
+        `SELECT id FROM arii_assessment_cycles
+         WHERE assessment_id = $1
+         ORDER BY cycle_number DESC, created_at DESC LIMIT 1`,
+        [assessmentId]
+      );
+      activeCycleId = cycleRes.rows[0]?.id ?? null;
+      if (activeCycleId) {
+        const cmsRes = await query(
+          `SELECT metric_code, continuity_state, prior_score, current_score, plateau_classification, ceiling_validated, durability_verified
+           FROM arii_cycle_metric_states WHERE cycle_id = $1`,
+          [activeCycleId]
+        );
+        for (const cms of cmsRes.rows) {
+          cycleStateMap.set(cms.metric_code, cms);
+          continuityStateCounts[cms.continuity_state] = (continuityStateCounts[cms.continuity_state] || 0) + 1;
+        }
+      }
+    } catch {
+      // Table may not be seeded on isolated unit tests
+    }
+  }
+
   const contradictoryMetricSet = new Set<string>();
   const unvalidatedDenominatorMetricSet = new Set<string>();
   let hasAssessmentContradiction = false;
@@ -329,44 +373,55 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       maturity = sm.maturity !== undefined && sm.maturity !== null ? Number(sm.maturity) : null;
       implementation = sm.implementation !== undefined && sm.implementation !== null ? Number(sm.implementation) : null;
       outcomes = sm.outcomes !== undefined && sm.outcomes !== null ? Number(sm.outcomes) : null;
+    }
 
-      if (!isNa && maturity !== null) {
-        // Enforce evidence guard by default unless explicitly disabled
-        const shouldEnforceGuard = options.enforceEvidenceGuard !== false;
-        const isHeld = guardDecision.status === 'held_contradiction';
+    const cycleStateRow = cycleStateMap.get(m.full_code);
+    const continuityState = (cycleStateRow?.continuity_state as ContinuityState | undefined) ?? null;
+    const continuityExcluded = Boolean(continuityState && EXCLUDED_CONTINUITY_STATES.has(continuityState));
+    if (continuityExcluded) {
+      excludedFromDenominatorMetrics.push(m.full_code);
+    }
 
-        if (isHeld && shouldEnforceGuard) {
-          // Held metric: exclude from applicable score calculation
-          score = null;
+    const explicitGate06Fail = Boolean(
+      safeguardSummary?.gates?.some((g) => g.gateId === 'GATE-06' && g.result === 'FAIL' && g.source === 'REVIEWER_EXPLICIT')
+    );
+
+    if (sm && !continuityExcluded && !isNa && maturity !== null) {
+      // Enforce evidence guard by default unless explicitly disabled
+      const shouldEnforceGuard = options.enforceEvidenceGuard !== false;
+      const isHeld = guardDecision.status === 'held_contradiction' || explicitGate06Fail;
+
+      if (isHeld && shouldEnforceGuard) {
+        // Held metric: exclude from applicable score calculation
+        score = null;
+      } else {
+        const activeMaturity = shouldEnforceGuard
+          ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
+          : maturity;
+
+        if (isEcri) {
+          score = calculateEcriMetricPerformance({
+            maturity: activeMaturity,
+            implementation,
+            outcome: outcomes,
+            hasOutcome: !!m.has_outcome,
+          });
         } else {
-          const activeMaturity = shouldEnforceGuard
-            ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
-            : maturity;
-
-          if (isEcri) {
-            score = calculateEcriMetricPerformance({
-              maturity: activeMaturity,
-              implementation,
-              outcome: outcomes,
-              hasOutcome: !!m.has_outcome,
-            });
+          // ARUI Canonical P0-3 Metric Calculation
+          const mat = Math.max(0, Math.min(5, activeMaturity));
+          const imp = implementation !== null ? Math.max(0, Math.min(5, implementation)) : mat;
+          if (m.has_outcome && outcomes !== null && outcomes !== undefined) {
+            const outVal = Number(outcomes);
+            const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
+            score = Math.round(((100 * (0.45 * mat + 0.30 * imp + 0.25 * outNorm)) / 5) * 100) / 100;
           } else {
-            // ARUI Canonical P0-3 Metric Calculation
-            const mat = Math.max(0, Math.min(5, activeMaturity));
-            const imp = implementation !== null ? Math.max(0, Math.min(5, implementation)) : mat;
-            if (m.has_outcome && outcomes !== null && outcomes !== undefined) {
-              const outVal = Number(outcomes);
-              const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
-              score = Math.round(((100 * (0.45 * mat + 0.30 * imp + 0.25 * outNorm)) / 5) * 100) / 100;
-            } else {
-              score = Math.round(((100 * (0.60 * mat + 0.40 * imp)) / 5) * 100) / 100;
-            }
+            score = Math.round(((100 * (0.60 * mat + 0.40 * imp)) / 5) * 100) / 100;
           }
         }
       }
     }
 
-    const isHeldMetric = guardDecision.status === 'held_contradiction';
+    const isHeldMetric = guardDecision.status === 'held_contradiction' || explicitGate06Fail;
     if (isHeldMetric) {
       heldMetrics.push(m.full_code);
       isProvisional = true;
@@ -384,9 +439,15 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       defensibleMaturity: guardDecision.maximumPermittedMaturity,
       implementation,
       outcomes,
-      isNa,
+      isNa: isNa || continuityExcluded,
+      continuityState,
+      continuityExcluded,
+      plateauClassification: cycleStateRow?.plateau_classification ?? null,
+      ceilingValidated: Boolean(cycleStateRow?.ceiling_validated),
       isHeld: isHeldMetric,
-      heldReason: isHeldMetric ? (guardDecision.reason.join('; ') || 'Held due to material contradiction') : null,
+      heldReason: isHeldMetric
+        ? (explicitGate06Fail ? 'Suspended pending GATE-06 evidence integrity investigation' : (guardDecision.reason.join('; ') || 'Held due to material contradiction'))
+        : null,
       score,
       rationale: sm?.rationale || null,
       evidenceGuard: guardDecision,
@@ -651,12 +712,20 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     isProvisional = true;
   }
 
+  const hasExplicitCriticalSafeguardFail = Boolean(
+    safeguardSummary?.gates?.some((g) => g.result === 'FAIL' && g.source === 'REVIEWER_EXPLICIT')
+  );
+  if (hasExplicitCriticalSafeguardFail && !allGuardFlags.includes('CRITICAL_SAFEGUARD_GATE_FAILURE')) {
+    allGuardFlags.push('CRITICAL_SAFEGUARD_GATE_FAILURE');
+  }
+
   const isProvisionalAssessment = Boolean(
     isProvisional ||
     heldMetrics.length > 0 ||
     hasAssessmentContradiction ||
     allGuardFlags.includes('MATERIAL_CONTRADICTION') ||
-    hasUnvalidatedDenominator
+    hasUnvalidatedDenominator ||
+    hasExplicitCriticalSafeguardFail
   );
   const isPartial = assessedDomainsCount < domainsRes.rows.length;
   const shouldWithholdOverall = isPartial || isProvisionalAssessment;
@@ -760,5 +829,13 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     isProvisional: isProvisionalAssessment,
     heldMetrics,
     evidenceCutoffAt: new Date().toISOString(),
+    safeguardSummary,
+    continuitySummary: !isEcri
+      ? {
+          activeCycleId,
+          stateCounts: continuityStateCounts,
+          excludedFromDenominatorMetrics,
+        }
+      : undefined,
   };
 }

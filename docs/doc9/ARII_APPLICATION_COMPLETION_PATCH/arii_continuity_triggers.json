@@ -1,0 +1,68 @@
+[
+  {
+    "Trigger": "Open action",
+    "When it fires": "An action remains open or is overdue",
+    "What the system does": "Ask for status, blockers, owner, revised date and proof; retain the original commitment and reason for change.",
+    "Timing": "Y2-Q1"
+  },
+  {
+    "Trigger": "Action completed",
+    "When it fires": "Action marked complete",
+    "What the system does": "Ask for completion proof; move to effectiveness review rather than automatically increase score.",
+    "Timing": "Y2-Q1 / Q2"
+  },
+  {
+    "Trigger": "Expected outcome due",
+    "When it fires": "Outcome milestone date reached",
+    "What the system does": "Compare actual result with baseline and target; explain variance.",
+    "Timing": "Y2-Q2 / Q4"
+  },
+  {
+    "Trigger": "Evidence expiry",
+    "When it fires": "Evidence validity period ends or evidence is superseded",
+    "What the system does": "Request updated evidence only for affected claims/metrics.",
+    "Timing": "At expiry / next cycle"
+  },
+  {
+    "Trigger": "Contradiction",
+    "When it fires": "New evidence conflicts with accepted finding",
+    "What the system does": "Reopen only affected metric and related dependencies; record resolution.",
+    "Timing": "Triggered review"
+  },
+  {
+    "Trigger": "Material context change",
+    "When it fires": "Leadership, institution structure, programme mix, systems, scale, policy or operating model changes materially",
+    "What the system does": "Recheck affected metric applicability, denominator and comparability; broaden only if change is systemic.",
+    "Timing": "Triggered review"
+  },
+  {
+    "Trigger": "Score movement",
+    "When it fires": "Metric score rises or falls materially",
+    "What the system does": "Require rationale and evidence delta; investigate large movements and potential scoring drift.",
+    "Timing": "Quarterly / annual"
+  },
+  {
+    "Trigger": "Plateau",
+    "When it fires": "Comparable score stable for 3 cycles or no movement despite interventions",
+    "What the system does": "Run plateau diagnosis; do not repeat full baseline.",
+    "Timing": "Triggered diagnostic"
+  },
+  {
+    "Trigger": "Ceiling / high score",
+    "When it fires": "Metric at maximum or exceptional high maturity",
+    "What the system does": "Run advanced validation of durability, spread, resilience and independent corroboration.",
+    "Timing": "Annual / triggered"
+  },
+  {
+    "Trigger": "New risk / incident",
+    "When it fires": "New risk or incident affects construct",
+    "What the system does": "Run focused reassessment and evidence capture for affected metric(s).",
+    "Timing": "Immediate / triggered"
+  },
+  {
+    "Trigger": "No meaningful change",
+    "When it fires": "No triggers, evidence current, stable operating context",
+    "What the system does": "Reaffirm score only if the approved revalidation rule permits; do not ask redundant questions.",
+    "Timing": "Annual confirmation"
+  }
+]

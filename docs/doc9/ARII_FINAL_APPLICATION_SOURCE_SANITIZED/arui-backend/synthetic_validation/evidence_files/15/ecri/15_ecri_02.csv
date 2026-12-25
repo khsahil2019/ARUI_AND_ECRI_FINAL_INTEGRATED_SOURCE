@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-15,ecri,Dated operating record with corroboration,credible,D09-I03,Advisory Engagement Effectiveness,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-15,ecri,Dated operating record with corroboration,credible,D09-I06,Recruitment Ecosystem Strength,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-15,ecri,Dated operating record with corroboration,credible,D09-I09,Employer Confidence,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

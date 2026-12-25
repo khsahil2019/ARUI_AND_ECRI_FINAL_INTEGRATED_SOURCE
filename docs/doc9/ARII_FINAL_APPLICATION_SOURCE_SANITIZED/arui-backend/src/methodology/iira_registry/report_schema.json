@@ -1,0 +1,146 @@
+[
+  {
+    "sectionId": "R01",
+    "section": "Assessment and context",
+    "requiredContent": "Assessment ID, institution type/mission, geography, scope, reporting period, assessor/reviewer, version",
+    "requiredness": "Mandatory",
+    "location": "Metadata",
+    "validationRule": "Required fields validated; missing context flagged."
+  },
+  {
+    "sectionId": "R02",
+    "section": "Release decision",
+    "requiredContent": "GO/CONDITIONAL/HOLD, scoreable metrics, unscorable metrics, discrepancies, critical risks, approvals",
+    "requiredness": "Mandatory",
+    "location": "Before scores",
+    "validationRule": "HOLD on material unresolved discrepancy affecting interpretation; critical risk separately flagged."
+  },
+  {
+    "sectionId": "R03",
+    "section": "Executive summary",
+    "requiredContent": "Overall score only if release gate passes; dimension profile; maturity gaps; evidence confidence; strengths; top 3\u20135 priorities",
+    "requiredness": "Mandatory",
+    "location": "Executive summary",
+    "validationRule": "Never merge confidence and performance; explain score exclusions."
+  },
+  {
+    "sectionId": "R04",
+    "section": "Dimension scorecard",
+    "requiredContent": "D1\u2013D11 score, maturity, required maturity, gap, confidence, scoreability and critical-risk marker",
+    "requiredness": "Mandatory",
+    "location": "Overview",
+    "validationRule": "Aggregate only scoreable metrics; disclose weighting and coverage."
+  },
+  {
+    "sectionId": "R05",
+    "section": "Metric scorecard",
+    "requiredContent": "Metric ID/name, unit, numerator, denominator, period, component scores/weights, composite, maturity, required maturity, evidence refs",
+    "requiredness": "Mandatory",
+    "location": "Detailed findings",
+    "validationRule": "Reproducible calculations; blank/NA/unscorable distinct."
+  },
+  {
+    "sectionId": "R06",
+    "section": "Evidence confidence",
+    "requiredContent": "Traceability, source quality, recency, corroboration, consistency, completeness, reviewer decision",
+    "requiredness": "Mandatory",
+    "location": "Evidence",
+    "validationRule": "Confidence separate from performance."
+  },
+  {
+    "sectionId": "R07",
+    "section": "Claim reconciliation",
+    "requiredContent": "Claimed/extracted/canonical values, variance, scope, period, duplicate treatment, clarification, adjudication",
+    "requiredness": "Conditional",
+    "location": "Evidence audit",
+    "validationRule": "Preserve audit trail; no silent overwrite."
+  },
+  {
+    "sectionId": "R08",
+    "section": "Root-cause findings",
+    "requiredContent": "Observed symptom, component, investigation performed, competing causes, root-cause status, evidence references, confidence",
+    "requiredness": "Conditional",
+    "location": "Diagnostics",
+    "validationRule": "No confirmed cause without direct evidence and corroboration."
+  },
+  {
+    "sectionId": "R09",
+    "section": "Risk and dependencies",
+    "requiredContent": "Risk, severity, likelihood, exposure, owner, mitigation, due date, residual risk, escalation",
+    "requiredness": "Mandatory",
+    "location": "Risk section",
+    "validationRule": "Critical risk not averaged away."
+  },
+  {
+    "sectionId": "R10",
+    "section": "Priority portfolio",
+    "requiredContent": "Priority score/band, gap, impact, urgency, risk, feasibility, rationale, owner, dependency",
+    "requiredness": "Mandatory",
+    "location": "Transformation plan",
+    "validationRule": "Only select justified actions; evidence actions separate."
+  },
+  {
+    "sectionId": "R11",
+    "section": "90-day plan",
+    "requiredContent": "Selected actions, 0\u201330/31\u201360/61\u201390 phases, deliverables, owners, measures, evidence and decision gates",
+    "requiredness": "Mandatory",
+    "location": "Transformation plan",
+    "validationRule": "No all-metric checklist; include stop/redesign/scale gates."
+  },
+  {
+    "sectionId": "R12",
+    "section": "12-month roadmap",
+    "requiredContent": "Selected workstreams, months 1\u20133/4\u20136/7\u20139/10\u201312, outcomes, dependencies, resources and review gates",
+    "requiredness": "Mandatory",
+    "location": "Transformation roadmap",
+    "validationRule": "Scale only after pilot evidence; re-prioritise quarterly."
+  },
+  {
+    "sectionId": "R13",
+    "section": "Required maturity and target",
+    "requiredContent": "Context overlays, current/required/target maturity, rationale, approver, review date",
+    "requiredness": "Mandatory",
+    "location": "Target setting",
+    "validationRule": "No unapproved maturity override."
+  },
+  {
+    "sectionId": "R14",
+    "section": "Outcome and value",
+    "requiredContent": "Baseline, numerator/denominator, period, verified result, partner/user validation, attribution limits",
+    "requiredness": "Where applicable",
+    "location": "Outcome section",
+    "validationRule": "Distinguish output, outcome and impact."
+  },
+  {
+    "sectionId": "R15",
+    "section": "Methodology and limitations",
+    "requiredContent": "Metric definitions, weights, aggregation, NA, evidence gates, sample, source limitations, version",
+    "requiredness": "Mandatory",
+    "location": "Appendix",
+    "validationRule": "Explicitly list unscorable metrics."
+  },
+  {
+    "sectionId": "R16",
+    "section": "Evidence index",
+    "requiredContent": "Evidence pack, file ID, source/page/row, extracted facts, validation, reviewer disposition",
+    "requiredness": "Mandatory",
+    "location": "Appendix",
+    "validationRule": "Access-control sensitive evidence."
+  },
+  {
+    "sectionId": "R17",
+    "section": "Adjudication and changes",
+    "requiredContent": "Original claim, changed value, rationale, reviewer, timestamp, before/after score and approval",
+    "requiredness": "Conditional",
+    "location": "Appendix",
+    "validationRule": "No silent overrides."
+  },
+  {
+    "sectionId": "R18",
+    "section": "Reassessment and learning",
+    "requiredContent": "Intervention status, completion evidence, metric movement, outcome horizon, revised priorities",
+    "requiredness": "Mandatory",
+    "location": "Closing",
+    "validationRule": "Task completion alone does not raise score."
+  }
+]

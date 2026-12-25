@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Skills and Technology University",
+  "institution_code": "SYN-20",
+  "engine": "arui",
+  "artifact": "Conflicting claims and source records",
+  "quality": "contradiction",
+  "period": "2025-2026",
+  "claim": "Narrative claim: 92% of graduates placed. Attached numeric register indicates 41 of 120 eligible graduates placed (34.2%). These values intentionally conflict.",
+  "linked_metrics": [
+    {
+      "code": "D04-I12",
+      "name": "Portfolio Foresight",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D01-I03",
+      "name": "Strategic Translation Rate",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I06",
+      "name": "Foresight Response Architecture",
+      "domainCode": "D01"
+    }
+  ],
+  "notes": "Narrative and underlying data disagree. Expected to trigger reconciliation review."
+}

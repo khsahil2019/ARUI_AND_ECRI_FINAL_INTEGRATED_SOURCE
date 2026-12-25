@@ -17,7 +17,7 @@ export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | "iir
   if (typeof window !== "undefined") {
     if (window.location.pathname.startsWith("/ecri")) return "ecri";
     if (window.location.pathname.startsWith("/iira")) return "iira";
-    if (window.location.pathname.startsWith("/arui")) return "arui";
+    if (window.location.pathname.startsWith("/arui") || window.location.pathname.startsWith("/arii")) return "arui";
   }
   return undefined;
 }
@@ -223,13 +223,13 @@ export function createHttpApi(baseUrl: string): ArUiApi {
             status: "assessment",
             cycle: "2026 Reassessment",
             submittedAt: "2026-09-30T10:00:00Z",
-            domainsInScope: ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"],
+            domainsInScope: ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11"],
             openFlags: 0,
             assignedTo: "Lead Assessor",
           },
           {
             assessmentId: "asm-demo-2026-a",
-            institutionName: "Riverside Institute of Technology (ARUI)",
+            institutionName: "Riverside Institute of Technology (ARII)",
             status: "assessment",
             cycle: "2026 Baseline",
             submittedAt: "2026-03-03T14:10:00Z",
@@ -307,5 +307,52 @@ export function createHttpApi(baseUrl: string): ArUiApi {
         "GET",
         `/benchmarking/peer-groups${productCode ? `?product_code=${encodeURIComponent(productCode)}` : ""}`,
       ),
+
+    /* ARII Lifecycle, Notifications, Adaptive Probes, Safeguards, P0-9 & P0-10 Continuity */
+    getAriiCycles: (assessmentId) =>
+      call("GET", `/arii/cycles${assessmentId ? `?assessmentId=${encodeURIComponent(assessmentId)}` : ""}`),
+    getAriiNotifications: () => call("GET", "/arii/notifications"),
+    markNotificationRead: (notificationId) =>
+      call("POST", `/arii/notifications/${encodeURIComponent(notificationId)}/read`),
+    submitAssessmentForReview: (assessmentId, cycleId) =>
+      call("POST", `${a(assessmentId)}/submit`, cycleId ? { cycleId } : {}),
+    getAdaptiveProbes: (assessmentId, cycleId) =>
+      call(
+        "GET",
+        `/arii${a(assessmentId)}/adaptive-probes${cycleId ? `?cycleId=${encodeURIComponent(cycleId)}` : ""}`,
+      ),
+    evaluateAdaptiveProbes: (assessmentId, cycleId) =>
+      call("POST", `/arii${a(assessmentId)}/adaptive-probes/evaluate`, cycleId ? { cycleId } : {}),
+    respondToAdaptiveProbe: (assessmentId, probeId, responseJson, evidenceRefs = []) =>
+      call(
+        "POST",
+        `/arii${a(assessmentId)}/adaptive-probes/${encodeURIComponent(probeId)}/respond`,
+        { response: responseJson, evidenceRefs },
+      ),
+    verifyAdaptiveProbe: (assessmentId, probeId, status, reviewNotes) =>
+      call(
+        "POST",
+        `/arii${a(assessmentId)}/adaptive-probes/${encodeURIComponent(probeId)}/verify`,
+        { status, reviewNotes },
+      ),
+    getSafeguardGates: (assessmentId) => call("GET", `/arii${a(assessmentId)}/safeguard-gates`),
+    saveSafeguardGate: (assessmentId, gateId, input) =>
+      call("PUT", `/arii${a(assessmentId)}/safeguard-gates/${encodeURIComponent(gateId)}`, input),
+    getP09Snapshot: (assessmentId) => call("GET", `/arii${a(assessmentId)}/p09`),
+    generateP09Snapshot: (assessmentId, scoreRunId, cycleId) =>
+      call("POST", `/arii${a(assessmentId)}/p09/generate`, { scoreRunId, cycleId }),
+    updateP09RoadmapItem: (assessmentId, itemId, input) =>
+      call("PATCH", `/arii${a(assessmentId)}/p09/roadmap/${encodeURIComponent(itemId)}`, input),
+    getContinuityReport: (assessmentId) =>
+      call(
+        "GET",
+        `/arii/continuity-report${assessmentId ? `?assessmentId=${encodeURIComponent(assessmentId)}` : ""}`,
+      ),
+    recordMetricContinuityState: (cycleId, input) =>
+      call("POST", `/arii/cycles/${encodeURIComponent(cycleId)}/metric-state`, input),
+    approveAssessmentBaseline: (assessmentId, input = {}) =>
+      call("POST", `/assessor${a(assessmentId)}/approve`, input),
+    returnAssessmentForClarification: (assessmentId, reason) =>
+      call("POST", `/assessor${a(assessmentId)}/return`, { reason }),
   };
 }

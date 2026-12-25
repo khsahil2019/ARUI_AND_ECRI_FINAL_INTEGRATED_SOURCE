@@ -25,11 +25,14 @@ import { Route as WorkspaceOrientationRouteImport } from './routes/_workspace.or
 import { Route as WorkspaceOverviewRouteImport } from './routes/_workspace.overview'
 import { Route as WorkspaceProfileRouteImport } from './routes/_workspace.profile'
 import { Route as WorkspacePulseRouteImport } from './routes/_workspace.pulse'
+import { Route as AriiIndexRouteImport } from './routes/arii.index'
+import { Route as AriiSplatRouteImport } from './routes/arii.$'
 import { Route as AruiIndexRouteImport } from './routes/arui.index'
 import { Route as AruiAudienceReportsRouteImport } from './routes/arui.audience-reports'
 import { Route as AruiEvidenceRouteImport } from './routes/arui.evidence'
 import { Route as AruiForgotPasswordRouteImport } from './routes/arui.forgot-password'
 import { Route as AruiIntelligenceRouteImport } from './routes/arui.intelligence'
+import { Route as AruiLifecycleRouteImport } from './routes/arui.lifecycle'
 import { Route as AruiLoginRouteImport } from './routes/arui.login'
 import { Route as AruiOrientationRouteImport } from './routes/arui.orientation'
 import { Route as AruiOverviewRouteImport } from './routes/arui.overview'
@@ -187,6 +190,16 @@ const WorkspacePulseRoute = WorkspacePulseRouteImport.update({
   path: '/pulse',
   getParentRoute: () => WorkspaceRoute,
 } as any)
+const AriiIndexRoute = AriiIndexRouteImport.update({
+  id: '/arii/',
+  path: '/arii/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AriiSplatRoute = AriiSplatRouteImport.update({
+  id: '/arii/$',
+  path: '/arii/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AruiIndexRoute = AruiIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -210,6 +223,11 @@ const AruiForgotPasswordRoute = AruiForgotPasswordRouteImport.update({
 const AruiIntelligenceRoute = AruiIntelligenceRouteImport.update({
   id: '/intelligence',
   path: '/intelligence',
+  getParentRoute: () => AruiRoute,
+} as any)
+const AruiLifecycleRoute = AruiLifecycleRouteImport.update({
+  id: '/lifecycle',
+  path: '/lifecycle',
   getParentRoute: () => AruiRoute,
 } as any)
 const AruiLoginRoute = AruiLoginRouteImport.update({
@@ -616,10 +634,12 @@ export interface FileRoutesByFullPath {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
+  '/arii/$': typeof AriiSplatRoute
   '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
+  '/arui/lifecycle': typeof AruiLifecycleRoute
   '/arui/login': typeof AruiLoginRoute
   '/arui/orientation': typeof AruiOrientationRoute
   '/arui/overview': typeof AruiOverviewRoute
@@ -650,6 +670,7 @@ export interface FileRoutesByFullPath {
   '/iira/profile': typeof IiraProfileRoute
   '/iira/sample': typeof IiraSampleRouteWithChildren
   '/iira/transformation': typeof IiraTransformationRoute
+  '/arii/': typeof AriiIndexRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
   '/ecri/': typeof EcriIndexRoute
@@ -711,10 +732,12 @@ export interface FileRoutesByTo {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
+  '/arii/$': typeof AriiSplatRoute
   '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
+  '/arui/lifecycle': typeof AruiLifecycleRoute
   '/arui/login': typeof AruiLoginRoute
   '/arui/orientation': typeof AruiOrientationRoute
   '/arui/overview': typeof AruiOverviewRoute
@@ -741,6 +764,7 @@ export interface FileRoutesByTo {
   '/iira/overview': typeof IiraOverviewRoute
   '/iira/profile': typeof IiraProfileRoute
   '/iira/transformation': typeof IiraTransformationRoute
+  '/arii': typeof AriiIndexRoute
   '/arui': typeof AruiIndexRoute
   '/assessor': typeof AssessorIndexRoute
   '/ecri': typeof EcriIndexRoute
@@ -808,10 +832,12 @@ export interface FileRoutesById {
   '/_workspace/overview': typeof WorkspaceOverviewRoute
   '/_workspace/profile': typeof WorkspaceProfileRoute
   '/_workspace/pulse': typeof WorkspacePulseRoute
+  '/arii/$': typeof AriiSplatRoute
   '/arui/audience-reports': typeof AruiAudienceReportsRoute
   '/arui/evidence': typeof AruiEvidenceRoute
   '/arui/forgot-password': typeof AruiForgotPasswordRoute
   '/arui/intelligence': typeof AruiIntelligenceRoute
+  '/arui/lifecycle': typeof AruiLifecycleRoute
   '/arui/login': typeof AruiLoginRoute
   '/arui/orientation': typeof AruiOrientationRoute
   '/arui/overview': typeof AruiOverviewRoute
@@ -842,6 +868,7 @@ export interface FileRoutesById {
   '/iira/profile': typeof IiraProfileRoute
   '/iira/sample': typeof IiraSampleRouteWithChildren
   '/iira/transformation': typeof IiraTransformationRoute
+  '/arii/': typeof AriiIndexRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
   '/ecri/': typeof EcriIndexRoute
@@ -909,10 +936,12 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
+    | '/arii/$'
     | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
+    | '/arui/lifecycle'
     | '/arui/login'
     | '/arui/orientation'
     | '/arui/overview'
@@ -943,6 +972,7 @@ export interface FileRouteTypes {
     | '/iira/profile'
     | '/iira/sample'
     | '/iira/transformation'
+    | '/arii/'
     | '/arui/'
     | '/assessor/'
     | '/ecri/'
@@ -1004,10 +1034,12 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
+    | '/arii/$'
     | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
+    | '/arui/lifecycle'
     | '/arui/login'
     | '/arui/orientation'
     | '/arui/overview'
@@ -1034,6 +1066,7 @@ export interface FileRouteTypes {
     | '/iira/overview'
     | '/iira/profile'
     | '/iira/transformation'
+    | '/arii'
     | '/arui'
     | '/assessor'
     | '/ecri'
@@ -1100,10 +1133,12 @@ export interface FileRouteTypes {
     | '/_workspace/overview'
     | '/_workspace/profile'
     | '/_workspace/pulse'
+    | '/arii/$'
     | '/arui/audience-reports'
     | '/arui/evidence'
     | '/arui/forgot-password'
     | '/arui/intelligence'
+    | '/arui/lifecycle'
     | '/arui/login'
     | '/arui/orientation'
     | '/arui/overview'
@@ -1134,6 +1169,7 @@ export interface FileRouteTypes {
     | '/iira/profile'
     | '/iira/sample'
     | '/iira/transformation'
+    | '/arii/'
     | '/arui/'
     | '/assessor/'
     | '/ecri/'
@@ -1195,6 +1231,8 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PortfolioRoute: typeof PortfolioRoute
   SyntheticValidationRoute: typeof SyntheticValidationRoute
+  AriiSplatRoute: typeof AriiSplatRoute
+  AriiIndexRoute: typeof AriiIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1311,6 +1349,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspacePulseRouteImport
       parentRoute: typeof WorkspaceRoute
     }
+    '/arii/': {
+      id: '/arii/'
+      path: '/arii'
+      fullPath: '/arii/'
+      preLoaderRoute: typeof AriiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arii/$': {
+      id: '/arii/$'
+      path: '/arii/$'
+      fullPath: '/arii/$'
+      preLoaderRoute: typeof AriiSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/arui/': {
       id: '/arui/'
       path: '/'
@@ -1344,6 +1396,13 @@ declare module '@tanstack/react-router' {
       path: '/intelligence'
       fullPath: '/arui/intelligence'
       preLoaderRoute: typeof AruiIntelligenceRouteImport
+      parentRoute: typeof AruiRoute
+    }
+    '/arui/lifecycle': {
+      id: '/arui/lifecycle'
+      path: '/lifecycle'
+      fullPath: '/arui/lifecycle'
+      preLoaderRoute: typeof AruiLifecycleRouteImport
       parentRoute: typeof AruiRoute
     }
     '/arui/login': {
@@ -1953,6 +2012,7 @@ interface AruiRouteChildren {
   AruiEvidenceRoute: typeof AruiEvidenceRoute
   AruiForgotPasswordRoute: typeof AruiForgotPasswordRoute
   AruiIntelligenceRoute: typeof AruiIntelligenceRoute
+  AruiLifecycleRoute: typeof AruiLifecycleRoute
   AruiLoginRoute: typeof AruiLoginRoute
   AruiOrientationRoute: typeof AruiOrientationRoute
   AruiOverviewRoute: typeof AruiOverviewRoute
@@ -1973,6 +2033,7 @@ const AruiRouteChildren: AruiRouteChildren = {
   AruiEvidenceRoute: AruiEvidenceRoute,
   AruiForgotPasswordRoute: AruiForgotPasswordRoute,
   AruiIntelligenceRoute: AruiIntelligenceRoute,
+  AruiLifecycleRoute: AruiLifecycleRoute,
   AruiLoginRoute: AruiLoginRoute,
   AruiOrientationRoute: AruiOrientationRoute,
   AruiOverviewRoute: AruiOverviewRoute,
@@ -2159,6 +2220,8 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PortfolioRoute: PortfolioRoute,
   SyntheticValidationRoute: SyntheticValidationRoute,
+  AriiSplatRoute: AriiSplatRoute,
+  AriiIndexRoute: AriiIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

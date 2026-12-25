@@ -1,0 +1,123 @@
+[
+  {
+    "Intervention ID": "INT01",
+    "Root-Cause Class": "Strategy / leadership alignment",
+    "Intervention": "Institutional AI/future strategy reset with explicit decision portfolio and resource alignment",
+    "Primary Domains": "D01,D11",
+    "Typical Horizon": "90 days",
+    "Expected Mechanism": "Converts future signals into named decisions, owners, experiments and resource choices.",
+    "Required Evidence of Change": "Decision log; portfolio changes; resource reallocations; leadership alignment evidence.",
+    "Owner": "VC/Provost/Strategy",
+    "Anti-Pattern": "Strategy document without changed decisions."
+  },
+  {
+    "Intervention ID": "INT02",
+    "Root-Cause Class": "Governance / decision rights / controls",
+    "Intervention": "Responsible AI governance operating model and consequential-decision controls",
+    "Primary Domains": "D02,D08",
+    "Typical Horizon": "90–180 days",
+    "Expected Mechanism": "Creates decision rights, escalation, human oversight and vendor/data controls.",
+    "Required Evidence of Change": "Approved controls; tested workflows; incident/escalation records.",
+    "Owner": "Registrar/CIO/AI Governance",
+    "Anti-Pattern": "Policy publication without operational testing."
+  },
+  {
+    "Intervention ID": "INT03",
+    "Root-Cause Class": "Capability architecture / learning design",
+    "Intervention": "Graduate capability architecture mapped to curriculum and assessment",
+    "Primary Domains": "D03,D04,D07",
+    "Typical Horizon": "3–12 months",
+    "Expected Mechanism": "Moves from content coverage to deliberate capability development and proof.",
+    "Required Evidence of Change": "Capability maps; redesigned assessments; demonstrated student work.",
+    "Owner": "Academic leadership",
+    "Anti-Pattern": "Adding generic AI courses only."
+  },
+  {
+    "Intervention ID": "INT04",
+    "Root-Cause Class": "Curriculum / programme architecture",
+    "Intervention": "Future-resilient programme review and portfolio redesign",
+    "Primary Domains": "D04,D09,D11",
+    "Typical Horizon": "6–18 months",
+    "Expected Mechanism": "Uses discipline, employer and technology signals to alter programme outcomes and structure.",
+    "Required Evidence of Change": "Programme changes; external validation; outcome evidence.",
+    "Owner": "Deans/Academic Council",
+    "Anti-Pattern": "Annual review as compliance ritual."
+  },
+  {
+    "Intervention ID": "INT05",
+    "Root-Cause Class": "Faculty capability / workload / support",
+    "Intervention": "Faculty practice transformation system",
+    "Primary Domains": "D05,D07",
+    "Typical Horizon": "3–12 months",
+    "Expected Mechanism": "Aligns capability development, pedagogy, assessment, workload and peer learning.",
+    "Required Evidence of Change": "Observed practice; assessment redesign; support usage; outcomes.",
+    "Owner": "Deans/HR/Teaching Centre",
+    "Anti-Pattern": "Training attendance treated as transformation."
+  },
+  {
+    "Intervention ID": "INT06",
+    "Root-Cause Class": "Student agency / access / capability development",
+    "Intervention": "Student agency and AI-era capability development pathway",
+    "Primary Domains": "D03,D06,D09",
+    "Typical Horizon": "3–12 months",
+    "Expected Mechanism": "Builds independent judgement, verification, communication, transfer and career adaptability.",
+    "Required Evidence of Change": "Student demonstrations; portfolios; transfer tasks; career signals.",
+    "Owner": "Student Affairs/Academic leadership",
+    "Anti-Pattern": "AI usage volume treated as capability."
+  },
+  {
+    "Intervention ID": "INT07",
+    "Root-Cause Class": "Assessment / evidence architecture",
+    "Intervention": "Assessment redesign and capability-proof system",
+    "Primary Domains": "D07,D02,D03",
+    "Typical Horizon": "90–180 days",
+    "Expected Mechanism": "Makes consequential learning claims demonstrable through authentic evidence and defence.",
+    "Required Evidence of Change": "Assessment maps; student artefacts; oral/defence evidence; reliability data.",
+    "Owner": "Academic leadership",
+    "Anti-Pattern": "Assuming any single anti-AI format is foolproof."
+  },
+  {
+    "Intervention ID": "INT08",
+    "Root-Cause Class": "Data / technology / process architecture",
+    "Intervention": "Institutional intelligence and data journey redesign",
+    "Primary Domains": "D08,D01,D09,D11",
+    "Typical Horizon": "6–18 months",
+    "Expected Mechanism": "Improves data quality, interoperability and decision intelligence so signals lead to action.",
+    "Required Evidence of Change": "Data lineage; decision use cases; system integration; quality metrics.",
+    "Owner": "CIO/Institutional Planning",
+    "Anti-Pattern": "Dashboard proliferation without decisions."
+  },
+  {
+    "Intervention ID": "INT09",
+    "Root-Cause Class": "Industry interface / employability system",
+    "Intervention": "Employer signal and capability-to-career intelligence loop",
+    "Primary Domains": "D09,D04,D06",
+    "Typical Horizon": "3–12 months",
+    "Expected Mechanism": "Connects employer demand, curriculum, student capability and alumni outcomes.",
+    "Required Evidence of Change": "Employer validation; placement quality; alumni career data; curriculum changes.",
+    "Owner": "Career Services/Deans",
+    "Anti-Pattern": "Placement count alone."
+  },
+  {
+    "Intervention ID": "INT10",
+    "Root-Cause Class": "Research / innovation system",
+    "Intervention": "Research-to-value and AI research capability portfolio",
+    "Primary Domains": "D10,D03,D09,D11",
+    "Typical Horizon": "6–24 months",
+    "Expected Mechanism": "Connects research direction, researcher capability, infrastructure, translation and external value.",
+    "Required Evidence of Change": "Portfolio shifts; grants; IP/translation; external impact evidence.",
+    "Owner": "Research Office/Deans",
+    "Anti-Pattern": "Publication volume alone."
+  },
+  {
+    "Intervention ID": "INT11",
+    "Root-Cause Class": "Adaptation / change system",
+    "Intervention": "Institutional adaptation operating loop",
+    "Primary Domains": "D11,D01,D04,D05,D06",
+    "Typical Horizon": "3–18 months",
+    "Expected Mechanism": "Creates sensing, decision, experimentation, reallocation and learning loops.",
+    "Required Evidence of Change": "Change-to-action logs; stopped/scaled pilots; reallocation evidence; learning reviews.",
+    "Owner": "VC/COO/Strategy",
+    "Anti-Pattern": "Change programme with no learning loop."
+  }
+]

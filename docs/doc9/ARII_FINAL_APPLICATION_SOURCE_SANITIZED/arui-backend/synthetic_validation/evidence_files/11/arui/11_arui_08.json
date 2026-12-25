@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Rural Technology Institute",
+  "institution_code": "SYN-11",
+  "engine": "arui",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D03-I11",
+      "name": "Communication & Defence",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I14",
+      "name": "Ethical/Social Judgement",
+      "domainCode": "D03"
+    },
+    {
+      "code": "D03-I17",
+      "name": "Non-Technical Discipline AI Capability",
+      "domainCode": "D03"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

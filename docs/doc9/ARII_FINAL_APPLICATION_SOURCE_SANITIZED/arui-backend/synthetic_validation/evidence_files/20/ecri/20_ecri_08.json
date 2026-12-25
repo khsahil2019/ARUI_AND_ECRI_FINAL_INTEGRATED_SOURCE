@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Skills and Technology University",
+  "institution_code": "SYN-20",
+  "engine": "ecri",
+  "artifact": "Conflicting claims and source records",
+  "quality": "contradiction",
+  "period": "2025-2026",
+  "claim": "Narrative claim: 92% of graduates placed. Attached numeric register indicates 41 of 120 eligible graduates placed (34.2%). These values intentionally conflict.",
+  "linked_metrics": [
+    {
+      "code": "D01-I08",
+      "name": "Demand-to-Programme Translation",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I11",
+      "name": "Demand Data Governance",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D04-I02",
+      "name": "Work-Integrated Learning Coverage",
+      "domainCode": "D04"
+    }
+  ],
+  "notes": "Narrative and underlying data disagree. Expected to trigger reconciliation review."
+}

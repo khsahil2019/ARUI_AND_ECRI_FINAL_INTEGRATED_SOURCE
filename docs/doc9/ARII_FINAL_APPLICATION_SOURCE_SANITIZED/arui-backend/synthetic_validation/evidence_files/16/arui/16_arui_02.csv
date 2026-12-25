@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-16,arui,Dated operating record with corroboration,credible,D10-I02,Research Portfolio Balance,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-16,arui,Dated operating record with corroboration,credible,D10-I05,Research Infrastructure Readiness,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-16,arui,Dated operating record with corroboration,credible,D10-I08,Knowledge Translation Capability,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

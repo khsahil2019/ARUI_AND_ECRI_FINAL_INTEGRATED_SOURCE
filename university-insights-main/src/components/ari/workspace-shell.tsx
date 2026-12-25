@@ -1,7 +1,8 @@
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  Bell,
   Check,
   ClipboardList,
   Compass,
@@ -11,6 +12,7 @@ import {
   LayoutDashboard,
   LogOut,
   Radio,
+  RefreshCw,
   SlidersHorizontal,
 } from "lucide-react";
 import { StatusBadge } from "./status-badge";
@@ -18,7 +20,7 @@ import { DemoBanner } from "./demo-banner";
 import { cn } from "@/lib/utils";
 import { assessmentStatusLabels } from "@/lib/catalogue";
 import { apiMode } from "@/api/client";
-import { useLogout } from "@/api/hooks";
+import { queries, useLogout, useMarkNotificationRead } from "@/api/hooks";
 import type { AssessmentStatusView, Session } from "@/api/types";
 
 export type NavStatus = "complete" | "current" | "pending" | "disabled";
@@ -53,8 +55,8 @@ export function getEngineConfig(engine?: EngineType | string): EngineConfig {
   }
   return {
     code: "arui",
-    title: "MIRA — Institutional AI Resilience Index",
-    shortTitle: "MIRA Resilience",
+    title: "ARII — Institutional AI Resilience Index",
+    shortTitle: "ARII",
     domainsLabel: "11 Domains · 143 Metrics",
   };
 }
@@ -73,6 +75,8 @@ const roleLabels: Record<string, string> = {
   institution_admin: "Institutional Lead",
   contributor: "Domain Contributor",
   assessor: "Independent Assessor",
+  lead_auditor: "Lead Auditor",
+  super_admin: "Platform Administrator",
   superadmin: "Platform Administrator",
 };
 
@@ -88,8 +92,9 @@ export const aruiNav: NavItem[] = [
     stage: "assessment",
   },
   { to: "/arui/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
+  { to: "/arui/lifecycle", label: "Lifecycle & Adaptive Probes", icon: RefreshCw },
   { to: "/arui/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
-  { to: "/arui/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
+  { to: "/arui/transformation", label: "Transformation & Continuity", icon: Route, stage: "results" },
   { to: "/arui/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
 ];
 
@@ -247,7 +252,7 @@ export function WorkspaceShell({
     title:
       status?.institutionName ??
       session.institution?.name ??
-      (engine === "ecri" ? "Institutional ECRI Workspace" : engine === "iira" ? "Institutional IIRA Workspace" : "Institutional MIRA Workspace"),
+      (engine === "ecri" ? "Institutional ECRI Workspace" : engine === "iira" ? "Institutional IIRA Workspace" : "Institutional ARII Workspace"),
     subtitle: `${engineConfig.shortTitle} Cycle · 2026`,
     badge: status ? (
       <StatusBadge tone="outline" className="border-sidebar-border text-sidebar-foreground/80">
@@ -275,6 +280,15 @@ export function WorkspaceShell({
     window.location.href = dest;
   };
 
+  const [notifOpen, setNotifOpen] = useState(false);
+  const notificationsQuery = useQuery({
+    ...queries.ariiNotifications(),
+    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
+  });
+  const markRead = useMarkNotificationRead();
+  const notifications = notificationsQuery.data?.notifications ?? [];
+  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
+
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[16.5rem_1fr]">
       <aside className="hidden border-r border-sidebar-border bg-sidebar text-sidebar-foreground lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
@@ -288,7 +302,16 @@ export function WorkspaceShell({
             {items.map((item) => {
               const active = item.exact ? pathname === resolve(item) : isActive(resolve(item));
               const Icon = item.icon;
-              return (
+              const [notifOpen, setNotifOpen] = useState(false);
+  const notificationsQuery = useQuery({
+    ...queries.ariiNotifications(),
+    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
+  });
+  const markRead = useMarkNotificationRead();
+  const notifications = notificationsQuery.data?.notifications ?? [];
+  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
+
+  return (
                 <li key={item.to}>
                   <Link
                     to={item.to}
@@ -344,6 +367,70 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
+              {engine === "arui" && (
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setNotifOpen((o) => !o)}
+                    aria-label="ARII notifications"
+                    className="relative inline-flex cursor-pointer items-center justify-center rounded-md border border-border p-1.5 text-foreground hover:bg-ivory-deep"
+                  >
+                    <Bell className="size-4" />
+                    {unreadCount > 0 && (
+                      <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-4 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-white">
+                        {unreadCount}
+                      </span>
+                    )}
+                  </button>
+                  {notifOpen && (
+                    <div className="absolute right-0 mt-2 w-80 rounded-lg border border-border bg-card p-3 shadow-lg z-50">
+                      <div className="flex items-center justify-between border-b border-border pb-2">
+                        <span className="text-xs font-semibold text-foreground">
+                          ARII Lifecycle Notifications
+                        </span>
+                        <Link
+                          to={"/arui/lifecycle" as any}
+                          onClick={() => setNotifOpen(false)}
+                          className="text-[11px] font-medium text-teal hover:underline"
+                        >
+                          Open inbox →
+                        </Link>
+                      </div>
+                      <div className="mt-2 max-h-64 space-y-2 overflow-y-auto">
+                        {notifications.length === 0 ? (
+                          <p className="py-3 text-center text-xs text-muted-foreground">
+                            No lifecycle notifications yet.
+                          </p>
+                        ) : (
+                          notifications.slice(0, 6).map((n) => (
+                            <div
+                              key={n.id}
+                              className={cn(
+                                "rounded-md border p-2.5 text-xs",
+                                n.read_at ? "border-border bg-background/60 opacity-75" : "border-teal/40 bg-teal-soft/20",
+                              )}
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <span className="font-semibold text-foreground">{n.title}</span>
+                                {!n.read_at && (
+                                  <button
+                                    type="button"
+                                    onClick={() => markRead.mutate(n.id)}
+                                    className="shrink-0 text-[10px] font-medium text-teal hover:underline"
+                                  >
+                                    Mark read
+                                  </button>
+                                )}
+                              </div>
+                              <p className="mt-1 text-[11px] text-muted-foreground">{n.body}</p>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
               <StatusBadge tone="demo">
                 {isDemo ? "Demo Mode" : apiMode === "mock" ? "Mock data" : "Live"}
               </StatusBadge>
@@ -365,7 +452,16 @@ export function WorkspaceShell({
             <ul className="flex min-w-max gap-1 px-3">
               {items.map((item) => {
                 const active = item.exact ? pathname === resolve(item) : isActive(resolve(item));
-                return (
+                const [notifOpen, setNotifOpen] = useState(false);
+  const notificationsQuery = useQuery({
+    ...queries.ariiNotifications(),
+    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
+  });
+  const markRead = useMarkNotificationRead();
+  const notifications = notificationsQuery.data?.notifications ?? [];
+  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
+
+  return (
                   <li key={item.to}>
                     <Link
                       to={item.to}

@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-14,ecri,Dated operating record with corroboration,credible,D05-I08,Occupational Information Quality,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-14,ecri,Dated operating record with corroboration,credible,D05-I11,Career Service Utilisation,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-14,ecri,Dated operating record with corroboration,credible,D08-I02,Work-Sample Quality,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

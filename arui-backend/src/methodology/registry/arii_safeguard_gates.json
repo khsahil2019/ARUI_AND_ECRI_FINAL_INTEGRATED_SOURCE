@@ -1,0 +1,50 @@
+[
+  {
+    "Gate ID": "GATE-01",
+    "Safeguard": "Sensitive data protection",
+    "Pass condition": "Institution has an approved and operational process governing sensitive/personal data use in AI systems.",
+    "Minimum verification evidence": "Policy plus operational sample; verify data flow, access controls, retention and incident handling.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "Critical failure cannot be offset by high scores elsewhere; disclose prominently and require remediation."
+  },
+  {
+    "Gate ID": "GATE-02",
+    "Safeguard": "Human accountability and oversight",
+    "Pass condition": "Named accountable human authority exists for material AI-supported institutional decisions and high-impact use cases.",
+    "Minimum verification evidence": "Decision ownership, escalation/appeal route and sampled decisions showing human review.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "No score compensation; critical decision pathways require human accountability."
+  },
+  {
+    "Gate ID": "GATE-03",
+    "Safeguard": "Student protection and transparency",
+    "Pass condition": "Students receive understandable guidance on permitted AI use, data handling, support and routes to challenge consequential decisions.",
+    "Minimum verification evidence": "Student-facing guidance plus sampled student confirmation and complaint/appeal route.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "Policy publication alone is insufficient; student awareness must be sampled."
+  },
+  {
+    "Gate ID": "GATE-04",
+    "Safeguard": "Academic integrity and assessment safeguards",
+    "Pass condition": "Institution has fair, transparent AI-aware academic integrity and assessment practices; AI detection is not the sole basis for adverse action.",
+    "Minimum verification evidence": "Policy, assessment instructions, case handling samples, appeal process and faculty/student validation.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "Critical procedural failure is disclosed separately and blocks an unqualified readiness claim."
+  },
+  {
+    "Gate ID": "GATE-05",
+    "Safeguard": "High-risk AI use governance",
+    "Pass condition": "High-impact/high-risk AI use cases are inventoried, assessed, approved, monitored and subject to review.",
+    "Minimum verification evidence": "Use-case register, risk assessments, approval records, monitoring and incident/appeal samples.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "If no high-risk use cases exist, require documented screening rationale; N/A requires reviewer approval."
+  },
+  {
+    "Gate ID": "GATE-06",
+    "Safeguard": "Evidence integrity and assessment honesty",
+    "Pass condition": "Submitted evidence is authentic, traceable, in-scope and not materially misleading; conflicts and exclusions are disclosed.",
+    "Minimum verification evidence": "Source provenance, sampling trail, version/date, independent corroboration and contradiction log.",
+    "Allowed result": "Pass / Conditional / Fail / Not evidenced",
+    "Scoring and reporting treatment": "Material integrity failure suspends affected metric claims pending investigation."
+  }
+]

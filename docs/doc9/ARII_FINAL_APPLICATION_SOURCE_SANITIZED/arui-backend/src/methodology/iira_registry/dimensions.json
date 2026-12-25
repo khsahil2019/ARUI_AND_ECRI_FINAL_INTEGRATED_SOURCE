@@ -1,0 +1,79 @@
+[
+  {
+    "code": "D1",
+    "name": "Industry Intelligence & Foresight",
+    "whatItMeasures": "Understanding present industry conditions, emerging sectors, technologies, roles and future signals.",
+    "weightNormalized": 9.090909,
+    "architectureNote": "Dimensions are intentionally designed as different stages/roles in the industry relationship lifecycle, not as ten versions of the same partnership question."
+  },
+  {
+    "code": "D2",
+    "name": "Industry Strategy & Future Engagement",
+    "whatItMeasures": "Identifying priority current/future industries and maintaining a deliberate engagement roadmap.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D3",
+    "name": "Industry Ecosystem & Relationship Depth",
+    "whatItMeasures": "Building meaningful relationships across employers, startups, SMEs, technology firms, public organisations and other ecosystem players.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D4",
+    "name": "Industry-Integrated Education",
+    "whatItMeasures": "Integrating industry input, expertise and real-world problems into programmes and learning.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D5",
+    "name": "Work-Integrated Learning & Student Exposure",
+    "whatItMeasures": "Providing meaningful student exposure to workplaces, projects, internships and work-based learning.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D6",
+    "name": "Faculty\u2013Industry Integration",
+    "whatItMeasures": "Keeping faculty connected to current professional practice, technologies and industry problems.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D7",
+    "name": "Research, Knowledge & Technology Exchange",
+    "whatItMeasures": "Creating two-way movement of knowledge, expertise, research and technology between institution and industry.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D8",
+    "name": "Industry-Funded Innovation & Venture Collaboration",
+    "whatItMeasures": "Enabling industry to fund, co-develop, pilot, adopt or commercialise university technologies, startups and solutions.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D9",
+    "name": "Industry Outcomes & Strategic Value",
+    "whatItMeasures": "Measuring value created for students, institution, industry and the wider ecosystem.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D10",
+    "name": "Institutional Adaptation & Continuous Renewal",
+    "whatItMeasures": "Turning industry intelligence and feedback into institutional change and continuous renewal.",
+    "weightNormalized": 9.090909,
+    "architectureNote": ""
+  },
+  {
+    "code": "D11",
+    "name": "International & Future Industry Positioning",
+    "whatItMeasures": "Building substantive cross-border industry relationships and actively positioning for future industries, emerging companies and strategic opportunities.",
+    "weightNormalized": 9.090909,
+    "architectureNote": "Added in V2.3 audit: dimension integrated into the scoring architecture."
+  }
+]

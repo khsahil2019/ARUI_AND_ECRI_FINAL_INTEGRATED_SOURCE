@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-18,arui,Outdated institutional report,stale,D06-I12,Digital Citizenship & Responsible Use,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,arui,Outdated institutional report,stale,D06-I01,Student AI Literacy,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,arui,Outdated institutional report,stale,D06-I04,Independent Intellectual Agency,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.
+SYN-18,arui,Outdated institutional report,stale,D06-I07,Practical Capability,2019-2020,0,0,,Historical document outside the normal recency window; do not treat as current evidence.

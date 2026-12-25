@@ -112,6 +112,36 @@ export const queries = {
       queryKey: ["assessor", id, "log"],
       queryFn: () => getApi().getExecutionLog(id),
     }),
+  ariiCycles: (assessmentId?: string) =>
+    queryOptions({
+      queryKey: ["arii", "cycles", assessmentId ?? "institution"],
+      queryFn: () => getApi().getAriiCycles(assessmentId),
+    }),
+  ariiNotifications: () =>
+    queryOptions({
+      queryKey: ["arii", "notifications"],
+      queryFn: () => getApi().getAriiNotifications(),
+    }),
+  adaptiveProbes: (assessmentId: string, cycleId?: string | null) =>
+    queryOptions({
+      queryKey: ["arii", assessmentId, "adaptive-probes", cycleId ?? "latest"],
+      queryFn: () => getApi().getAdaptiveProbes(assessmentId, cycleId),
+    }),
+  safeguardGates: (assessmentId: string) =>
+    queryOptions({
+      queryKey: ["arii", assessmentId, "safeguard-gates"],
+      queryFn: () => getApi().getSafeguardGates(assessmentId),
+    }),
+  p09Snapshot: (assessmentId: string) =>
+    queryOptions({
+      queryKey: ["arii", assessmentId, "p09"],
+      queryFn: () => getApi().getP09Snapshot(assessmentId),
+    }),
+  continuityReport: (assessmentId?: string) =>
+    queryOptions({
+      queryKey: ["arii", "continuity-report", assessmentId ?? "latest"],
+      queryFn: () => getApi().getContinuityReport(assessmentId),
+    }),
 };
 
 export function useSession() {
@@ -246,5 +276,68 @@ export function useForgotPassword() {
 export function useResetPassword() {
   return useMutation({
     mutationFn: (input: import("./types").ResetPasswordInput) => getApi().resetPassword(input),
+  });
+}
+
+export function useMarkNotificationRead() {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (notificationId: string) => getApi().markNotificationRead(notificationId),
+    onSuccess: () => invalidate(["arii", "notifications"]),
+  });
+}
+
+export function useSubmitAssessment(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (cycleId?: string) => getApi().submitAssessmentForReview(assessmentId, cycleId),
+    onSuccess: () =>
+      invalidate(
+        ["assessment"],
+        ["arii", "cycles"],
+        ["arii", "notifications"],
+        ["arii", assessmentId, "adaptive-probes"],
+      ),
+  });
+}
+
+export function useRespondAdaptiveProbe(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (v: { probeId: string; responseJson: Record<string, unknown>; evidenceRefs?: string[] }) =>
+      getApi().respondToAdaptiveProbe(assessmentId, v.probeId, v.responseJson, v.evidenceRefs),
+    onSuccess: () => invalidate(["arii", assessmentId, "adaptive-probes"]),
+  });
+}
+
+export function useSaveSafeguardGate(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (v: {
+      gateId: string;
+      result: string;
+      disclosureText?: string | null;
+      evidenceRefs?: string[];
+      naRationale?: string | null;
+      naApproved?: boolean;
+    }) => getApi().saveSafeguardGate(assessmentId, v.gateId, v),
+    onSuccess: () => invalidate(["arii", assessmentId, "safeguard-gates"], ["assessor", assessmentId]),
+  });
+}
+
+export function useApproveBaseline(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (input?: { scoreRunId?: string; cycleId?: string; adjudicationSummary?: string }) =>
+      getApi().approveAssessmentBaseline(assessmentId, input),
+    onSuccess: () => invalidate(["assessor", assessmentId], ["arii"]),
+  });
+}
+
+export function useReturnAssessment(assessmentId: string) {
+  const invalidate = useInvalidate();
+  return useMutation({
+    mutationFn: (reason: string) => getApi().returnAssessmentForClarification(assessmentId, reason),
+    onSuccess: () => invalidate(["assessor", assessmentId], ["arii"]),
   });
 }

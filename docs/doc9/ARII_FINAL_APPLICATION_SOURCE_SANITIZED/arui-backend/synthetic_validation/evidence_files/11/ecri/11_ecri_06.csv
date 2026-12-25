@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-11,ecri,Partial implementation extract,partial,D10-I07,Time-to-Employment,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,ecri,Partial implementation extract,partial,D10-I10,Further Study and Entrepreneurship Outcomes,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,ecri,Partial implementation extract,partial,D10-I01,Employment Outcome Coverage,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-11,ecri,Partial implementation extract,partial,D10-I04,Compensation Quality,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.

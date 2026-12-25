@@ -1,0 +1,668 @@
+{
+  "engine": "ECRI",
+  "canonicalMetricCount": 132,
+  "canonicalMetrics": [
+    {
+      "fullCode": "D01-I01",
+      "name": "Employer Demand Coverage",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I02",
+      "name": "Employer Intelligence Recency",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I03",
+      "name": "Occupational Demand Mapping",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I04",
+      "name": "Emerging Skill Detection",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I05",
+      "name": "Regional Labour-Market Relevance",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I06",
+      "name": "Sector Demand Diversity",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I07",
+      "name": "Employer Signal Reliability",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I08",
+      "name": "Demand-to-Programme Translation",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I09",
+      "name": "Future Demand Scenario Use",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I10",
+      "name": "Employer Intelligence Decision Use",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I11",
+      "name": "Demand Data Governance",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D01-I12",
+      "name": "Demand Intelligence Improvement Rate",
+      "domainCode": "D01"
+    },
+    {
+      "fullCode": "D02-I01",
+      "name": "Capability Taxonomy Completeness",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I02",
+      "name": "Capability-to-Occupation Mapping",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I03",
+      "name": "Capability Proficiency Definition",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I04",
+      "name": "Programme Capability Mapping Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I05",
+      "name": "Capability Assessment Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I06",
+      "name": "Capability Gap Detection",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I07",
+      "name": "Capability Progression Design",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I08",
+      "name": "Employability Credential Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I09",
+      "name": "Employer Validation of Capabilities",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I10",
+      "name": "Capability Equity Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I11",
+      "name": "Capability Governance",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D02-I12",
+      "name": "Capability Framework Refresh Rate",
+      "domainCode": "D02"
+    },
+    {
+      "fullCode": "D03-I01",
+      "name": "Industry-Informed Learning Outcomes",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I02",
+      "name": "Occupational Curriculum Alignment",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I03",
+      "name": "Curriculum Currency",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I04",
+      "name": "Professional Content Relevance",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I05",
+      "name": "Industry Validation Coverage",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I06",
+      "name": "Future Skills Integration",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I07",
+      "name": "Programme Review Effectiveness",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I08",
+      "name": "Curriculum Flexibility",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I09",
+      "name": "Professional Standards Alignment",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I10",
+      "name": "Work-Context Learning Coherence",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I11",
+      "name": "Programme Employability Accountability",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D03-I12",
+      "name": "Curriculum Change Responsiveness",
+      "domainCode": "D03"
+    },
+    {
+      "fullCode": "D04-I01",
+      "name": "Authentic Project Coverage",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I02",
+      "name": "Work-Integrated Learning Coverage",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I03",
+      "name": "Internship/Placement Quality",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I04",
+      "name": "Live Industry Brief Coverage",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I05",
+      "name": "Practice Environment Quality",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I06",
+      "name": "Experiential Supervision Quality",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I07",
+      "name": "Practice-Based Assessment",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I08",
+      "name": "Reflection and Transfer Quality",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I09",
+      "name": "Project Employer Relevance",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I10",
+      "name": "Equitable Access to Experience",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I11",
+      "name": "Employer Participation in Learning",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D04-I12",
+      "name": "Experiential Learning Outcome Quality",
+      "domainCode": "D04"
+    },
+    {
+      "fullCode": "D05-I01",
+      "name": "Career Service Capacity",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I02",
+      "name": "Career Guidance Coverage",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I03",
+      "name": "Career Coaching Access",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I04",
+      "name": "Career Exploration Coverage",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I05",
+      "name": "Job-Search Readiness",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I06",
+      "name": "Selection/Interview Readiness",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I07",
+      "name": "Placement Preparation",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I08",
+      "name": "Occupational Information Quality",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I09",
+      "name": "Employer Exposure Access",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I10",
+      "name": "Career Support Equity",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I11",
+      "name": "Career Service Utilisation",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D05-I12",
+      "name": "Transition Support Effectiveness",
+      "domainCode": "D05"
+    },
+    {
+      "fullCode": "D06-I01",
+      "name": "Communication Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I02",
+      "name": "Teamwork Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I03",
+      "name": "Problem-Solving Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I04",
+      "name": "Critical-Thinking Capability",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I05",
+      "name": "Professional Judgement",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I06",
+      "name": "Leadership and Initiative",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I07",
+      "name": "Adaptability and Learning Agility",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I08",
+      "name": "Professional Work Behaviour",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I09",
+      "name": "Creativity and Innovation",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I10",
+      "name": "Ethical Judgement",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I11",
+      "name": "Self-Management and Resilience",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D06-I12",
+      "name": "Interpersonal Effectiveness",
+      "domainCode": "D06"
+    },
+    {
+      "fullCode": "D07-I01",
+      "name": "Digital Work Literacy",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I02",
+      "name": "AI Work Literacy",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I03",
+      "name": "AI Productivity Capability",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I04",
+      "name": "AI Verification and Judgement",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I05",
+      "name": "Digital Collaboration",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I06",
+      "name": "Workplace Data Literacy",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I07",
+      "name": "Digital Problem Solving",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I08",
+      "name": "Cyber/Privacy Work Readiness",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I09",
+      "name": "Tool Adaptability",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I10",
+      "name": "Human-AI Collaboration",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I11",
+      "name": "AI-Era Role Awareness",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D07-I12",
+      "name": "Digital/AI Capability Validation",
+      "domainCode": "D07"
+    },
+    {
+      "fullCode": "D08-I01",
+      "name": "Portfolio Coverage",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I02",
+      "name": "Work-Sample Quality",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I03",
+      "name": "Project Evidence Quality",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I04",
+      "name": "Capability Narrative Quality",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I05",
+      "name": "CV/Resume Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I06",
+      "name": "Interview Evidence Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I07",
+      "name": "Professional Digital Presence",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I08",
+      "name": "Credential Signal Strength",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I09",
+      "name": "Employer-Facing Signal Quality",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I10",
+      "name": "Student Evidence Ownership",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I11",
+      "name": "Evidence Authenticity",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D08-I12",
+      "name": "Capability Signal Effectiveness",
+      "domainCode": "D08"
+    },
+    {
+      "fullCode": "D09-I01",
+      "name": "Employer Network Breadth",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I02",
+      "name": "Employer Relationship Depth",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I03",
+      "name": "Advisory Engagement Effectiveness",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I04",
+      "name": "Industry Co-Creation",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I05",
+      "name": "Recruiter Engagement",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I06",
+      "name": "Recruitment Ecosystem Strength",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I07",
+      "name": "Internship Partnership Strength",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I08",
+      "name": "Mentoring/Networking Access",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I09",
+      "name": "Employer Confidence",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I10",
+      "name": "Repeat Employer Engagement",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I11",
+      "name": "Employer Diversity",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D09-I12",
+      "name": "Employer Ecosystem Governance",
+      "domainCode": "D09"
+    },
+    {
+      "fullCode": "D10-I01",
+      "name": "Employment Outcome Coverage",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I02",
+      "name": "Relevant Employment Rate",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I03",
+      "name": "Role Quality",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I04",
+      "name": "Compensation Quality",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I05",
+      "name": "Employer Quality",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I06",
+      "name": "Sector/Role Distribution",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I07",
+      "name": "Time-to-Employment",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I08",
+      "name": "Outcome Transparency",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I09",
+      "name": "Underemployment/Mismatch Rate",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I10",
+      "name": "Further Study and Entrepreneurship Outcomes",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I11",
+      "name": "Outcome Durability",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D10-I12",
+      "name": "Outcome Equity",
+      "domainCode": "D10"
+    },
+    {
+      "fullCode": "D11-I01",
+      "name": "Career Adaptability",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I02",
+      "name": "Career Self-Management",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I03",
+      "name": "Lifelong Learning Readiness",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I04",
+      "name": "Occupational Mobility",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I05",
+      "name": "Transition Readiness",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I06",
+      "name": "Alumni Career Intelligence",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I07",
+      "name": "Graduate Trajectory Coverage",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I08",
+      "name": "Outcome Feedback Loop",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I09",
+      "name": "Employability Intelligence Use",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I10",
+      "name": "Post-Graduation Support",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I11",
+      "name": "Institutional Learning Rate",
+      "domainCode": "D11"
+    },
+    {
+      "fullCode": "D11-I12",
+      "name": "Continuous Employability Improvement",
+      "domainCode": "D11"
+    }
+  ],
+  "existingEvidenceRequirementCount": 132,
+  "note": "Coverage mapping must be explicitly validated before claiming complete 25-pack coverage. A request cap is not proof of complete coverage."
+}

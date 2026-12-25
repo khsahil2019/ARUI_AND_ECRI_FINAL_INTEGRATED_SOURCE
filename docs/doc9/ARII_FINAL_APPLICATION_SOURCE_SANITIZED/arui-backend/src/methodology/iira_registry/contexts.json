@@ -1,0 +1,66 @@
+[
+  {
+    "contextCode": "CTX-TEACH",
+    "context": "Teaching-led institution",
+    "definition": "Primary institutional mission is teaching/learner capability; no material research-commercialisation mandate.",
+    "requiredMaturityRule": "M3: curriculum integration, work-based learning, employer feedback, student outcomes; M2 for international and IP transfer unless strategic mandate exists.",
+    "adjustmentRule": "Use programme/student denominators; do not penalise non-mission research/IP volumes.",
+    "approvalControl": "Institution head + quality lead approve once per assessment cycle."
+  },
+  {
+    "contextCode": "CTX-RESEARCH",
+    "context": "Research-intensive institution",
+    "definition": "Applied research, doctoral research, sponsored research and translation are explicit mission priorities.",
+    "requiredMaturityRule": "M3 minimum for industry-funded research and partner value; M3\u2013M4 for transfer/deployment where strategic; M2 for low-priority work-based mobility if justified.",
+    "adjustmentRule": "Require separation of proposed/awarded/contracted/received funding and stage-gated IP/deployment evidence.",
+    "approvalControl": "Research lead + industry engagement lead approve."
+  },
+  {
+    "contextCode": "CTX-INNOVATION",
+    "context": "Technology transfer / innovation-led institution",
+    "definition": "Startup, IP, applied innovation, licensing or commercialisation is an explicit strategic mandate.",
+    "requiredMaturityRule": "M3 minimum for innovation pipeline, IP status integrity, pilot/deployment and partner value; M4 where targets and repeatable commercial outcomes are mandated.",
+    "adjustmentRule": "Use stage-specific cohorts; require acceptance/transaction evidence for deployment/commercialisation claims.",
+    "approvalControl": "Innovation/IP lead + leadership approve."
+  },
+  {
+    "contextCode": "CTX-REGIONAL",
+    "context": "Regional and SME ecosystem institution",
+    "definition": "Regional employers, SMEs and local economic development are central to institutional mission.",
+    "requiredMaturityRule": "M3 for regional partner relationships, curriculum relevance, work-based learning and feedback; M2 for global engagement absent explicit strategy.",
+    "adjustmentRule": "Prioritise verified regional employer participation and value; do not benchmark raw volumes against large institutions.",
+    "approvalControl": "Leadership + regional industry lead approve."
+  },
+  {
+    "contextCode": "CTX-GLOBAL",
+    "context": "Global positioning institution",
+    "definition": "Approved global industry engagement or internationalisation strategy with resources and targets.",
+    "requiredMaturityRule": "M3 for active international engagement and global pipeline conversion; M2\u2013M3 for cross-border mobility according to mission and cohort.",
+    "adjustmentRule": "MoUs, logos and visits are not active outcome; require substantive activity/output and next milestone.",
+    "approvalControl": "International office + leadership approve."
+  },
+  {
+    "contextCode": "CTX-SMALL",
+    "context": "Small/new or resource-constrained institution",
+    "definition": "Small scale, young ecosystem or limited institutional resources materially affect feasible volumes.",
+    "requiredMaturityRule": "M2 minimum for emerging capabilities; M3 for safety, legal, data and mission-critical capabilities; targets expressed as quality/coverage rather than raw volume.",
+    "adjustmentRule": "No raw-count penalty without denominators/context; set staged targets and review annually.",
+    "approvalControl": "Leadership + quality lead approve."
+  },
+  {
+    "contextCode": "CTX-MULTI",
+    "context": "Multi-disciplinary / multi-campus institution",
+    "definition": "Institution has materially different programmes, campuses or sector ecosystems.",
+    "requiredMaturityRule": "M3 for core capabilities across priority campuses/programmes; report distribution and variance, not only institution-wide average.",
+    "adjustmentRule": "Stratify coverage by campus/discipline/partner sector; avoid aggregate scores masking weak units.",
+    "approvalControl": "Institution quality lead + campus owners approve."
+  },
+  {
+    "contextCode": "CTX-RISK",
+    "context": "High-risk operational overlay",
+    "definition": "Student safety, regulated data, IP, research integrity, confidentiality or contract risk is material.",
+    "requiredMaturityRule": "M3 operational controls minimum for applicable risk areas; higher where law, contract or sector standard requires.",
+    "adjustmentRule": "Critical unresolved risk overrides composite score and triggers containment/hold independent of average maturity.",
+    "approvalControl": "Risk/legal owner + authorised leadership approve."
+  }
+]

@@ -1,5 +1,7 @@
 import { query } from '../../db/index.js';
 import { calculateScoreRun } from '../scoring/engine.js';
+import { buildContinuityReport } from '../arii/continuity.service.js';
+import { generateAndPersistP09Snapshot, getLatestP09Snapshot } from '../arii/diagnosisRoadmap.service.js';
 
 export async function buildAssessmentReportPayload(
   assessmentId: string,
@@ -23,9 +25,9 @@ export async function buildAssessmentReportPayload(
   const assessment = aRes.rows[0];
   const isEcri = assessment.product_code === 'ecri' || assessment.mv_product_code === 'ecri';
   const productCode = isEcri ? 'ecri' : 'arui';
-  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'Institutional AI Resilience Index (IAR Index)';
-  // Keep productCode='arui' internally for backward compatibility; IAR is the public brand.
-  const productAcronym = isEcri ? 'ECRI' : 'IAR';
+  const productName = isEcri ? 'Employability & Career Readiness Index (ECRI)' : 'Institutional AI Resilience Index (ARII)';
+  // Keep productCode='arui' internally for backward compatibility; ARII is the user-facing brand.
+  const productAcronym = isEcri ? 'ECRI' : 'ARII';
 
   // 1. Fetch Dynamic Brand Configuration (Admin Controlled)
   const brandRes = await query(
@@ -36,10 +38,10 @@ export async function buildAssessmentReportPayload(
   );
   const brandConfig = brandRes.rows[0] || {
     logo_url: null,
-    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'IAR Index — Institutional AI Resilience Index',
-    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Higher Education Benchmark' : 'Institutional AI Resilience Index (IAR Index) · Developmental Assessment',
+    header_text: isEcri ? 'ECRI — Employability & Career Readiness Index' : 'ARII — Institutional AI Resilience Index',
+    footer_text: isEcri ? 'Confidential & Proprietary © ECRI Global Institutional Benchmark' : 'Institutional AI Resilience Index (ARII) · Developmental Assessment',
     contact_email: isEcri ? 'evaluations@ecri.org' : 'institutional-assessment-contact@example.org',
-    contact_phone: '+1 (800) 555-ARUI',
+    contact_phone: '+1 (800) 555-ARII',
   };
 
   // 2. Fetch 25-Field Institutional Profile
@@ -422,8 +424,11 @@ export async function buildAssessmentReportPayload(
     verificationStatus = (computedConfidence === 'corroborated' ? 'Evidence Corroborated' : 'Preliminary Self-Assessment');
   }
 
-  // Institution-wide overall score is strictly withheld (null) for ALL provisional, partial, or non-final assessments
-  const authoritativeOverallScore = (isProvisional || isPartial || !hasValidOverallScore) ? null : calculation.overallScore;
+  // Institution-wide overall score is strictly withheld (null) for ALL provisional, partial, or non-final assessments,
+  // or when a Critical Safeguard Gate failure is active.
+  const hasCriticalSafeguardFail = Boolean(calculation.safeguardSummary?.anyCriticalFailure);
+  const authoritativeOverallScore =
+    (isProvisional || isPartial || !hasValidOverallScore || hasCriticalSafeguardFail) ? null : calculation.overallScore;
 
   // 10. Public Profile Slice
   const publicProfile = {
@@ -436,10 +441,30 @@ export async function buildAssessmentReportPayload(
     evaluatedDimensionsCount: assessedCount,
     totalDimensionsCount: 11,
     dimensionHighlights: domainsList.filter(d => (d.domainScore || 0) >= 75).map(d => ({ code: d.code, name: d.name, score: d.domainScore })),
-    badges: earnedBadges,
+    badges: (isProvisional || isPartial || hasCriticalSafeguardFail) ? [] : earnedBadges,
     verificationStatus,
+    blocksUnqualifiedReadinessClaim: Boolean(calculation.safeguardSummary?.blocksUnqualifiedReadinessClaim),
+    safeguardDisclosures: calculation.safeguardSummary?.disclosures || [],
     publishedDate: new Date().toISOString()
   };
+
+  let p09Data: any = null;
+  let continuityReport: any = null;
+  if (!isEcri) {
+    try {
+      const existingP09 = await getLatestP09Snapshot(assessmentId);
+      p09Data = existingP09.diagnoses.length > 0
+        ? existingP09
+        : await generateAndPersistP09Snapshot({ assessmentId, scoreRunId: null, calc: calculation, actorId: null });
+    } catch {
+      p09Data = null;
+    }
+    try {
+      continuityReport = await buildContinuityReport(assessment.institution_id, assessmentId);
+    } catch {
+      continuityReport = null;
+    }
+  }
 
   // Transformation continuity records are included in the same report payload. They never alter scores.
   const trackingRes = await query(
@@ -558,6 +583,10 @@ export async function buildAssessmentReportPayload(
     gapAnalysis,
     transformationRoadmap,
     transformationTracking,
+    safeguardGates: calculation.safeguardSummary || null,
+    continuitySummary: calculation.continuitySummary || null,
+    continuityReport,
+    p09Snapshot: p09Data,
     badges: earnedBadges,
     publicProfile,
     priorities: {

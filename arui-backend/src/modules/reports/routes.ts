@@ -46,11 +46,12 @@ import {
 } from './v2ReportGenerators.js';
 import { assertReportable } from './report-contract.js';
 import { query } from '../../db/index.js';
+import { buildContinuityReport } from '../arii/continuity.service.js';
 
 const router = Router();
 
 // Route: Get Sample Reports Manifest with verified physical page counts
-router.get(['/arui/reports/manifest', '/api/v1/arui/reports/manifest'], (req, res) => {
+router.get(['/arui/reports/manifest', '/api/v1/arui/reports/manifest', '/arii/reports/manifest', '/api/v1/arii/reports/manifest'], (req, res) => {
   const samplesDir = path.resolve(process.cwd(), '../university-insights-main/public/samples');
   return res.json(buildAruiSampleManifest(samplesDir));
 });
@@ -408,6 +409,19 @@ router.patch('/assessments/:id/transformation/actions/:actionId', authenticateRe
     return res.json(result.rows[0]);
   } catch (err: any) {
     return res.status(500).json({ error: err.message || 'Could not update transformation action' });
+  }
+});
+
+// Year-on-Year Longitudinal Continuity & Annual Renewal Report (P0-10)
+router.get('/assessments/:id/continuity-report', authenticateReportAccess, async (req, res) => {
+  try {
+    const assessmentId = req.params.id as string;
+    const aRes = await query(`SELECT institution_id FROM assessments WHERE id = $1`, [assessmentId]);
+    if (!aRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
+    const report = await buildContinuityReport(aRes.rows[0].institution_id, assessmentId);
+    return res.json(report);
+  } catch (err: any) {
+    return res.status(500).json({ error: err.message || 'Failed to build continuity report' });
   }
 });
 

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Desert Edge Institute of Management",
+  "institution_code": "SYN-10",
+  "engine": "arui",
+  "artifact": "Narrative self-report without corroboration",
+  "quality": "narrative",
+  "period": "2025-2026",
+  "claim": "Narrative self-report: the institution states that the practice is fully established. No supporting sample is attached.",
+  "linked_metrics": [
+    {
+      "code": "D02-I08",
+      "name": "Incident Responsiveness",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I11",
+      "name": "IP Governance",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I14",
+      "name": "Governance Effectiveness",
+      "domainCode": "D02"
+    }
+  ],
+  "notes": "Narrative assertion without independent corroboration."
+}

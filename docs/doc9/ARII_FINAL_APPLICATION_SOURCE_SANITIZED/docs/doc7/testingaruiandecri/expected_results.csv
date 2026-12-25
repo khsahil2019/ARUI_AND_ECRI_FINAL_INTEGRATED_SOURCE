@@ -1,0 +1,41 @@
+institution_code,institution_name,category,city,state,engine,expected_domain_scores_D01_to_D11,missing_evidence_expected,contradiction_expected,reuse_expected,stale_evidence_expected,low_confidence_expected,policy_only_cap_expected,expected_test_notes
+SYN-01,Nawabganj Institute of Engineering and Technology,Strong institution,Lucknow,Uttar Pradesh,arui,4;4;4;3;4;3;4;4;3;4;3,True,False,True,True,True,False,"Strong outcomes, uneven AI governance"
+SYN-01,Nawabganj Institute of Engineering and Technology,Strong institution,Lucknow,Uttar Pradesh,ecri,4;4;4;3;4;3;4;4;3;4;3,True,False,True,True,True,False,"Strong outcomes, uneven AI governance"
+SYN-02,Gomti Valley School of Management,Strong institution,Lucknow,Uttar Pradesh,arui,4;3;4;3;4;4;2;3;4;3;3,True,False,True,False,True,True,"Strong employer links, weak outcome verification"
+SYN-02,Gomti Valley School of Management,Strong institution,Lucknow,Uttar Pradesh,ecri,4;3;4;3;4;4;2;3;4;3;3,True,False,True,False,True,True,"Strong employer links, weak outcome verification"
+SYN-03,Sarayu Technical University,Strong institution,Sultanpur,Uttar Pradesh,arui,4;4;3;4;3;2;4;3;3;4;4,False,True,True,True,True,False,Research and faculty strong; student support uneven
+SYN-03,Sarayu Technical University,Strong institution,Sultanpur,Uttar Pradesh,ecri,4;4;3;4;3;2;4;3;3;4;4,False,True,True,True,True,False,Research and faculty strong; student support uneven
+SYN-04,Aravali Institute of Technology,Strong institution,Sikar,Rajasthan,arui,4;3;4;3;3;3;4;2;3;3;3,True,False,True,False,True,False,"Strong teaching systems, modest industry outcomes"
+SYN-04,Aravali Institute of Technology,Strong institution,Sikar,Rajasthan,ecri,4;3;4;3;3;3;4;2;3;3;3,True,False,True,False,True,False,"Strong teaching systems, modest industry outcomes"
+SYN-05,Shakti School of Business,Policy-rich / implementation-poor,Nagpur,Maharashtra,arui,4;3;3;2;3;2;2;3;2;3;2,False,True,True,False,True,True,"Policy-rich, limited proof of implementation"
+SYN-05,Shakti School of Business,Policy-rich / implementation-poor,Nagpur,Maharashtra,ecri,4;3;3;2;3;2;2;3;2;3;2,False,True,True,False,True,True,"Policy-rich, limited proof of implementation"
+SYN-06,Eastern Corridor Engineering College,Policy-rich / implementation-poor,Sambalpur,Odisha,arui,4;3;2;2;2;2;3;2;2;3;2,True,False,True,True,True,True,"Well-written policies, sparse operating records"
+SYN-06,Eastern Corridor Engineering College,Policy-rich / implementation-poor,Sambalpur,Odisha,ecri,4;3;2;2;2;2;3;2;2;3;2,True,False,True,True,True,True,"Well-written policies, sparse operating records"
+SYN-07,Vindhya Institute of Management,Policy-rich / implementation-poor,Rewa,Madhya Pradesh,arui,3;4;2;2;3;2;2;3;2;2;2,False,True,True,False,True,False,Governance documents complete; weak outcome data
+SYN-07,Vindhya Institute of Management,Policy-rich / implementation-poor,Rewa,Madhya Pradesh,ecri,3;4;2;2;3;2;2;3;2;2;2,False,True,True,False,True,False,Governance documents complete; weak outcome data
+SYN-08,Coastal Odisha Institute of Technology,Policy-rich / implementation-poor,Berhampur,Odisha,arui,4;4;2;3;3;2;3;3;2;3;3,False,False,True,True,True,True,Compliance mature; inconsistent implementation
+SYN-08,Coastal Odisha Institute of Technology,Policy-rich / implementation-poor,Berhampur,Odisha,ecri,4;4;2;3;3;2;3;3;2;3;3,False,False,True,True,True,True,Compliance mature; inconsistent implementation
+SYN-09,Kosi Regional Engineering College,Resource-constrained,Sultanpur,Uttar Pradesh,arui,2;2;3;2;3;3;2;2;2;2;3,True,False,True,True,True,False,"Resource constrained, committed faculty"
+SYN-09,Kosi Regional Engineering College,Resource-constrained,Sultanpur,Uttar Pradesh,ecri,2;2;3;2;3;3;2;2;2;2;3,True,False,True,True,True,False,"Resource constrained, committed faculty"
+SYN-10,Desert Edge Institute of Management,Resource-constrained,Sikar,Rajasthan,arui,2;2;3;3;4;3;2;3;4;2;3,True,True,True,False,True,False,"Remote, strong local employer engagement"
+SYN-10,Desert Edge Institute of Management,Resource-constrained,Sikar,Rajasthan,ecri,2;2;3;3;4;3;2;3;4;2;3,True,True,True,False,True,False,"Remote, strong local employer engagement"
+SYN-11,Mahanadi Rural Technology Institute,Resource-constrained,Kalahandi,Odisha,arui,2;1;2;2;2;3;2;2;2;2;3,True,False,True,False,True,False,"Small rural college, weak systems but improving"
+SYN-11,Mahanadi Rural Technology Institute,Resource-constrained,Kalahandi,Odisha,ecri,2;1;2;2;2;3;2;2;2;2;3,True,False,True,False,True,False,"Small rural college, weak systems but improving"
+SYN-12,Vidarbha Applied Learning College,Resource-constrained,Nagpur,Maharashtra,arui,2;2;4;3;3;4;2;3;3;2;3,True,True,True,False,True,False,"Low funding, excellent project learning"
+SYN-12,Vidarbha Applied Learning College,Resource-constrained,Nagpur,Maharashtra,ecri,2;2;4;3;3;4;2;3;3;2;3,True,True,True,False,True,False,"Low funding, excellent project learning"
+SYN-13,Awadh Institute of Technology and Business,Mixed-performance,Lucknow,Uttar Pradesh,arui,4;3;4;2;4;3;4;3;2;4;3,False,False,True,True,True,True,"Mixed: strong academics, poor employer feedback loop"
+SYN-13,Awadh Institute of Technology and Business,Mixed-performance,Lucknow,Uttar Pradesh,ecri,4;3;4;2;4;3;4;3;2;4;3,False,False,True,True,True,True,"Mixed: strong academics, poor employer feedback loop"
+SYN-14,Sikar Innovation and Management College,Mixed-performance,Sikar,Rajasthan,arui,3;3;3;4;4;3;3;4;3;4;2,True,True,True,False,True,False,"Strong placement claims, inconsistent denominator"
+SYN-14,Sikar Innovation and Management College,Mixed-performance,Sikar,Rajasthan,ecri,3;3;3;4;4;3;3;4;3;4;2,True,True,True,False,True,False,"Strong placement claims, inconsistent denominator"
+SYN-15,Nagpur Central Engineering University,Mixed-performance,Nagpur,Maharashtra,arui,4;4;3;4;3;2;4;4;3;4;4,True,False,True,False,True,False,"Strong research, uneven AI adoption and career services"
+SYN-15,Nagpur Central Engineering University,Mixed-performance,Nagpur,Maharashtra,ecri,4;4;3;4;3;2;4;4;3;4;4,True,False,True,False,True,False,"Strong research, uneven AI adoption and career services"
+SYN-16,Odisha Frontier Technical College,Mixed-performance,Koraput,Odisha,arui,2;2;3;2;3;3;2;3;3;2;3,True,False,True,True,True,False,"Remote, good community engagement, thin data systems"
+SYN-16,Odisha Frontier Technical College,Mixed-performance,Koraput,Odisha,ecri,2;2;3;2;3;3;2;3;3;2;3,True,False,True,True,True,False,"Remote, good community engagement, thin data systems"
+SYN-17,North Star Institute of Technology,Adversarial / anti-gaming,Lucknow,Uttar Pradesh,arui,4;2;3;2;4;2;3;4;2;4;2,False,True,True,True,True,False,Inflated claims and selective evidence
+SYN-17,North Star Institute of Technology,Adversarial / anti-gaming,Lucknow,Uttar Pradesh,ecri,4;2;3;2;4;2;3;4;2;4;2,False,True,True,True,True,False,Inflated claims and selective evidence
+SYN-18,Desert Gate Business School,Adversarial / anti-gaming,Sikar,Rajasthan,arui,3;2;3;2;4;3;2;3;2;4;2,False,True,True,True,True,False,Contradictory placement data and stale reports
+SYN-18,Desert Gate Business School,Adversarial / anti-gaming,Sikar,Rajasthan,ecri,3;2;3;2;4;3;2;3;2;4;2,False,True,True,True,True,False,Contradictory placement data and stale reports
+SYN-19,Central India Applied Sciences College,Evidence-quality stress case,Nagpur,Maharashtra,arui,3;4;4;3;3;3;4;3;3;3;4,False,True,True,True,True,False,"Good operational systems, weak independent corroboration"
+SYN-19,Central India Applied Sciences College,Evidence-quality stress case,Nagpur,Maharashtra,ecri,3;4;4;3;3;3;4;3;3;3;4,False,True,True,True,True,False,"Good operational systems, weak independent corroboration"
+SYN-20,Mahanadi Skills and Technology University,Missing-data / reuse stress case,Bargarh,Odisha,arui,3;3;3;3;3;3;3;3;3;3;3,True,True,True,False,True,False,"Mixed maturity, missing responses and duplicated evidence"
+SYN-20,Mahanadi Skills and Technology University,Missing-data / reuse stress case,Bargarh,Odisha,ecri,3;3;3;3;3;3;3;3;3;3;3,True,True,True,False,True,False,"Mixed maturity, missing responses and duplicated evidence"

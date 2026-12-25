@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-03,ecri,Partial implementation extract,partial,D02-I11,Capability Governance,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-03,ecri,Partial implementation extract,partial,D02-I02,Capability-to-Occupation Mapping,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-03,ecri,Partial implementation extract,partial,D02-I05,Capability Assessment Coverage,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.
+SYN-03,ecri,Partial implementation extract,partial,D02-I08,Employability Credential Coverage,2025-2026,0,0,,Only selected pages or departments are represented; denominator is incomplete.

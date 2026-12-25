@@ -19,10 +19,10 @@ export const Route = createFileRoute("/arui/orientation")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "IAR Index Orientation — How to Complete Your Assessment" },
+      { title: "ARII Orientation — How to Complete Your Assessment" },
       {
         name: "description",
-        content: "Overview of ARUI assessment methodology, confidentiality, and data handling.",
+        content: "Overview of ARII assessment methodology, confidentiality, and data handling.",
       },
     ],
   }),
@@ -44,7 +44,7 @@ function AruiOrientationPage() {
   return (
     <PageContainer width="wide">
       <PageHeader
-        eyebrow="IAR Index Orientation"
+        eyebrow="ARII Orientation"
         title="How to complete and interpret your assessment"
         lede="This guided orientation explains what each question is asking, what evidence can demonstrate a capability, how maturity and evidence confidence differ, and how the results become a practical transformation roadmap."
       />

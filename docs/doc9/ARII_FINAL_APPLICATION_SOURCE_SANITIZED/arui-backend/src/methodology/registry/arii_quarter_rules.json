@@ -1,0 +1,66 @@
+[
+  {
+    "Cycle": "Baseline",
+    "Purpose": "Onboarding / first full assessment",
+    "Who is assessed": "All applicable metrics",
+    "Core question logic": "Full construct, context, applicability, ownership, denominator, maturity, evidence and score.",
+    "Expected output": "Create immutable baseline snapshot; capture confidence and limitations.",
+    "Control / guardrail": "No quarterly progress claim before baseline is accepted."
+  },
+  {
+    "Cycle": "Q1",
+    "Purpose": "Implementation review",
+    "Who is assessed": "Only metrics tied to active actions, priority risks, weak evidence, contradictions or material changes.",
+    "Core question logic": "What was done, by whom, when, where, and what operating proof exists?",
+    "Expected output": "Action completion; implementation depth; evidence status; no automatic score uplift.",
+    "Control / guardrail": "Skip unrelated metrics; retain baseline score unless metric evidence supports rescoring."
+  },
+  {
+    "Cycle": "Q2",
+    "Purpose": "Effectiveness review",
+    "Who is assessed": "Metrics where Q1 implementation exists or operational signals should be observable.",
+    "Core question logic": "What changed in operations? Compare baseline and current period; identify no-effect or unintended effects.",
+    "Expected output": "Early effect, trend, denominator integrity, attribution caveats.",
+    "Control / guardrail": "Do not ask baseline questions again unless contradiction or material change requires revalidation."
+  },
+  {
+    "Cycle": "Q3",
+    "Purpose": "Institutionalisation review",
+    "Who is assessed": "Metrics with practices claimed as embedded, scaled or repeatable.",
+    "Core question logic": "Is practice routine, owned, resourced, used across units, and resilient to staff/leadership change?",
+    "Expected output": "Spread, consistency, governance, recurring budget/process and operational evidence.",
+    "Control / guardrail": "Pilot activity alone cannot substantiate institutionalisation."
+  },
+  {
+    "Cycle": "Q4",
+    "Purpose": "Impact and sustainability review",
+    "Who is assessed": "Metrics with sufficient elapsed time and outcome eligibility.",
+    "Core question logic": "What outcomes persisted? What changed versus baseline and prior quarters? What did not work?",
+    "Expected output": "Outcome trend, durability, unintended effects, sustainability and next-year priority.",
+    "Control / guardrail": "If outcome horizon is too short, record 'not yet observable' rather than force a result."
+  },
+  {
+    "Cycle": "Annual renewal",
+    "Purpose": "Full revalidation",
+    "Who is assessed": "All applicable metrics; deeper sampling for high-risk, high-score, stale or changed constructs.",
+    "Core question logic": "Revalidate construct, applicability, context, ownership, measurement, evidence, maturity and outcomes.",
+    "Expected output": "New annual score, confidence, trend, refreshed roadmap, renewal decision.",
+    "Control / guardrail": "Do not roll forward last year's score without fresh evidence checks."
+  },
+  {
+    "Cycle": "Advanced / ceiling",
+    "Purpose": "Triggered diagnostic",
+    "Who is assessed": "Metrics at maximum/high score, exceptional claims, material changes or annual renewal.",
+    "Core question logic": "Test durability, breadth, independent corroboration, failure cases, adaptation and sustained outcomes.",
+    "Expected output": "Validated ceiling status, confidence, vulnerabilities and maintenance actions.",
+    "Control / guardrail": "No artificial score inflation; retain maximum only while evidence remains current and sufficient."
+  },
+  {
+    "Cycle": "Plateau diagnostic",
+    "Purpose": "Triggered diagnostic",
+    "Who is assessed": "Stable score across 3 comparable cycles, or no progress despite agreed interventions.",
+    "Core question logic": "Is stability genuine maturity, action stagnation, measurement insensitivity, context constraint, evidence weakness or a true ceiling?",
+    "Expected output": "Plateau classification, root cause, decision and revised intervention.",
+    "Control / guardrail": "A plateau is a signal for diagnosis, not automatic penalty or forced score change."
+  }
+]

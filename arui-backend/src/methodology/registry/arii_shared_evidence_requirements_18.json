@@ -1,0 +1,146 @@
+[
+  {
+    "Domain": "D01",
+    "ID": "E01",
+    "Evidence": "Strategic plan/AI strategy",
+    "Quantity": "1-2",
+    "Requirement": "If exists",
+    "Metric": "I01/I02"
+  },
+  {
+    "Domain": "D01",
+    "ID": "E02",
+    "Evidence": "Material strategic decision influenced by AI",
+    "Quantity": "Up to 3",
+    "Requirement": "Full assessment",
+    "Metric": "I03"
+  },
+  {
+    "Domain": "D01",
+    "ID": "E03",
+    "Evidence": "Programme review showing future/AI consideration",
+    "Quantity": "1-2",
+    "Requirement": "Sample",
+    "Metric": "I04"
+  },
+  {
+    "Domain": "D01",
+    "ID": "E04",
+    "Evidence": "Foresight/scenario process",
+    "Quantity": "1",
+    "Requirement": "If exists",
+    "Metric": "I02/I06"
+  },
+  {
+    "Domain": "D01",
+    "ID": "E05",
+    "Evidence": "Pilot evaluation/scaling decision",
+    "Quantity": "Up to 3",
+    "Requirement": "If pilots exist",
+    "Metric": "I09"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E01",
+    "Evidence": "AI governance framework/policy",
+    "Quantity": "1-3",
+    "Requirement": "If exists",
+    "Metric": "I01/I03"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E02",
+    "Evidence": "AI approval/review workflow",
+    "Quantity": "1",
+    "Requirement": "Full assessment",
+    "Metric": "I02"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E03",
+    "Evidence": "Data/privacy control evidence",
+    "Quantity": "1",
+    "Requirement": "Representative system",
+    "Metric": "I04"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E04",
+    "Evidence": "Academic integrity/AI guidance",
+    "Quantity": "1",
+    "Requirement": "If exists",
+    "Metric": "I05"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E05",
+    "Evidence": "AI-affected assessment example",
+    "Quantity": "1",
+    "Requirement": "Representative",
+    "Metric": "I06"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E06",
+    "Evidence": "Incident/test evidence",
+    "Quantity": "1",
+    "Requirement": "If exists",
+    "Metric": "I08/I14"
+  },
+  {
+    "Domain": "D02",
+    "ID": "E07",
+    "Evidence": "Vendor/tool review",
+    "Quantity": "Up to 3",
+    "Requirement": "Representative",
+    "Metric": "I10"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E01",
+    "Evidence": "Graduate capability framework",
+    "Quantity": "1",
+    "Requirement": "If claimed",
+    "Metric": "I01"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E02",
+    "Evidence": "Representative assessment/activity",
+    "Quantity": "3-5",
+    "Requirement": "Full assessment",
+    "Metric": "I02/I04/I07"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E03",
+    "Evidence": "Rubric/capability criteria",
+    "Quantity": "1-3",
+    "Requirement": "If used",
+    "Metric": "I02/I04"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E04",
+    "Evidence": "AI verification activity",
+    "Quantity": "1",
+    "Requirement": "If claimed",
+    "Metric": "I08"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E05",
+    "Evidence": "Non-technical discipline sample",
+    "Quantity": "Up to 3",
+    "Requirement": "Where applicable",
+    "Metric": "I17"
+  },
+  {
+    "Domain": "D03",
+    "ID": "E06",
+    "Evidence": "Capability outcome evidence",
+    "Quantity": "1",
+    "Requirement": "If available",
+    "Metric": "I07"
+  }
+]

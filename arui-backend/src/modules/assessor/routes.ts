@@ -4,6 +4,10 @@ import { query } from '../../db/index.js';
 import { calculateScoreRun } from '../scoring/engine.js';
 import { authenticate, requireInstitutionAccess, requireRole } from '../../middleware/auth.js';
 import { validateScoreRunMetadata, ScoreChangeReason } from '../evidence/guard.js';
+import { acceptBaselineAndSchedule, completeCycleAndScheduleNext, notifySubmissionForReview } from '../arii/lifecycle.service.js';
+import { evaluateAndSyncAdaptiveProbes } from '../arii/adaptiveProbes.service.js';
+import { evaluateSafeguardGates } from '../arii/safeguards.service.js';
+import { generateAndPersistP09Snapshot } from '../arii/diagnosisRoadmap.service.js';
 import crypto from 'crypto';
 
 const router = Router();
@@ -71,7 +75,7 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
       `SELECT
          (SELECT count(*) FROM assessment_responses WHERE assessment_id = $1 AND state = 'answered') as responses,
          (SELECT count(*) FROM assessment_responses WHERE assessment_id = $1 AND state = 'not_sure') as not_sure,
-         (SELECT count(*) FROM assessment_responses WHERE assessment_id = $1 AND state = 'na') as na_requested,
+         (SELECT count(*) FROM assessment_responses WHERE assessment_id = $1 AND state IN ('na', 'not_applicable_requested')) as na_requested,
          (SELECT count(*) FROM evidence_items WHERE assessment_id = $1) as evidence,
          (SELECT count(*) FROM metric_assessments WHERE assessment_id = $1) as metrics_scored,
          (SELECT count(*) FROM metrics) as metrics_total,
@@ -117,7 +121,11 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
 router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const qRes = await query(`SELECT * FROM questions ORDER BY domain_code, sort_order ASC`);
+    const aRes = await query(`SELECT methodology_version_id FROM assessments WHERE id = $1`, [id]);
+    const mvId = aRes.rows[0]?.methodology_version_id;
+    const qRes = mvId
+      ? await query(`SELECT * FROM questions WHERE methodology_version_id = $1 ORDER BY domain_code, sort_order ASC`, [mvId])
+      : await query(`SELECT * FROM questions ORDER BY domain_code, sort_order ASC`);
     const rRes = await query(`SELECT * FROM assessment_responses WHERE assessment_id = $1`, [id]);
     const responseMap: Record<string, any> = {};
     for (const r of rRes.rows) {
@@ -125,10 +133,12 @@ router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses']
     }
 
     const items = qRes.rows.map((q: any) => {
-      const promptId = q.code || q.id;
-      const saved = responseMap[promptId] || responseMap[q.id];
-      const isScreening = q.role === 'Diagnostic' || ['Q01', 'Q02', 'Q03', 'Q04', 'Q05'].includes(q.code);
-      const domainCode = isScreening ? null : (q.domain_code || null);
+      const promptId = q.code && q.domain_code && !String(q.code).startsWith(q.domain_code)
+        ? `${q.domain_code}-${q.code}`
+        : (q.code || q.id);
+      const saved = responseMap[promptId] || responseMap[q.code] || responseMap[q.id];
+      const isScreening = q.role === 'Diagnostic' || q.role === 'Screening';
+      const domainCode = q.domain_code || null;
 
       let promptResponse = null;
       if (saved) {
@@ -136,23 +146,25 @@ router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses']
           promptId,
           state: saved.state || 'answered',
           value: saved.response_value_json,
+          structuredPayload: saved.structured_payload_json || undefined,
+          naApproved: Boolean(saved.na_approved),
           answeredAt: saved.answered_at ? new Date(saved.answered_at).toISOString() : new Date().toISOString(),
           updatedAt: saved.updated_at ? new Date(saved.updated_at).toISOString() : new Date().toISOString(),
           note: saved.notes || undefined,
-          notApplicableRationale: saved.state === 'na' ? saved.notes || undefined : undefined,
+          notApplicableRationale: ['na', 'not_applicable_requested'].includes(saved.state) ? saved.notes || undefined : undefined,
         };
       }
 
       return {
         promptId,
         domainCode,
-        theme: q.card_code ? `Strategic Area ${q.card_code}` : 'Governance, Strategy & Capability',
+        theme: q.card_code ? `Resilience Lens ${q.card_code}` : 'Governance, Strategy & Capability',
         prompt: q.prompt,
         origin: isScreening ? 'screening' : 'core',
         response: promptResponse,
         informsMetricIds: q.metric_link ? [q.metric_link] : (domainCode ? [`${domainCode}-I01`] : ['D01-I01']),
-        reviewNote: saved?.review_note || '',
-        reviewState: saved ? 'reviewed' : 'unreviewed',
+        reviewNote: saved?.na_review_note || saved?.review_note || '',
+        reviewState: saved ? (saved.state === 'not_applicable_requested' && !saved.na_approved ? 'na_pending_approval' : 'reviewed') : 'unreviewed',
       };
     });
 
@@ -163,36 +175,66 @@ router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses']
   }
 });
 
-// Route: Assessor Evidence Review (List all submitted evidence items)
+// Route: Assessor Evidence Review (List all submitted evidence items with real metric links & reviews)
 router.get('/assessor/assessments/:id/evidence', authenticate, requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']), async (req, res) => {
   const { id } = req.params;
   try {
     const evRes = await query(`SELECT * FROM evidence_items WHERE assessment_id = $1 ORDER BY created_at DESC`, [id]);
-    const rows = evRes.rows;
+    const linksRes = await query(
+      `SELECT l.evidence_id, l.metric_full_code, l.is_primary
+       FROM evidence_metric_links l
+       JOIN evidence_items e ON e.id = l.evidence_id
+       WHERE e.assessment_id = $1`,
+      [id]
+    );
+    const reviewsRes = await query(
+      `SELECT DISTINCT ON (r.evidence_id) r.evidence_id, r.level, r.authenticity_status, r.temporal_validity_status, r.comments, r.created_at
+       FROM evidence_reviews r
+       JOIN evidence_items e ON e.id = r.evidence_id
+       WHERE e.assessment_id = $1
+       ORDER BY r.evidence_id, r.created_at DESC`,
+      [id]
+    );
 
-    const reviewItems = rows.map((ev: any) => ({
-      evidence: {
-        id: ev.id,
-        kind: 'document',
-        title: ev.title,
-        filename: ev.file_name || 'Evidence_Document.pdf',
-        fileSizeBytes: Number(ev.file_size) || 2048000,
-        mimeType: 'application/pdf',
-        periodStart: ev.period_covered?.split(' to ')[0] || '2025-01',
-        periodEnd: ev.period_covered?.split(' to ')[1] || 'Present',
-        description: ev.description || '',
-        scope: 'Whole institution',
-        status: (ev.status ? ev.status.toLowerCase() : 'submitted'),
-        submittedAt: ev.created_at ? new Date(ev.created_at).toISOString() : new Date().toISOString(),
-        proposedSupports: ['D01-I01'],
-        confirmedSupports: ev.status === 'REVIEWED' ? ['D01-I01'] : [],
-        fulfilsRequestIds: [],
-      },
-      assessorFinding: 'Document verified: meets institutional authenticity standards and corroborates stated capability levels.',
-      evidenceLevel: ev.evidence_level || 'E2',
-      authenticityCheck: 'passed',
-      linkedMetricIds: ['D01-I01'],
-    }));
+    const linksByEv = new Map<string, string[]>();
+    for (const l of linksRes.rows) {
+      if (!linksByEv.has(l.evidence_id)) linksByEv.set(l.evidence_id, []);
+      linksByEv.get(l.evidence_id)!.push(l.metric_full_code);
+    }
+    const reviewByEv = new Map<string, any>();
+    for (const r of reviewsRes.rows) reviewByEv.set(r.evidence_id, r);
+
+    const reviewItems = evRes.rows.map((ev: any) => {
+      const linked = linksByEv.get(ev.id) || [];
+      const rev = reviewByEv.get(ev.id);
+      const effectiveStatus = String(ev.status || 'submitted').toLowerCase();
+      return {
+        evidence: {
+          id: ev.id,
+          kind: 'document',
+          title: ev.title,
+          filename: ev.file_name || 'Evidence_Document.pdf',
+          fileSizeBytes: Number(ev.file_size) || 0,
+          mimeType: ev.mime_type || 'application/pdf',
+          periodStart: ev.period_covered?.split(' to ')[0] || null,
+          periodEnd: ev.period_covered?.split(' to ')[1] || null,
+          description: ev.description || '',
+          scope: ev.population_scope || 'Whole institution',
+          status: effectiveStatus,
+          submittedAt: ev.created_at ? new Date(ev.created_at).toISOString() : new Date().toISOString(),
+          proposedSupports: linked,
+          confirmedSupports: ['reviewed', 'corroborated'].includes(effectiveStatus) ? linked : [],
+          fulfilsRequestIds: ev.evidence_item_code ? [ev.evidence_item_code] : [],
+        },
+        assessorFinding: rev?.comments || (['reviewed', 'corroborated'].includes(effectiveStatus)
+          ? 'Reviewed against ARII evidence criteria.'
+          : 'Awaiting assessor verification review.'),
+        evidenceLevel: rev?.level || ev.evidence_level || 'E1',
+        authenticityCheck: rev?.authenticity_status || 'pending',
+        temporalValidity: rev?.temporal_validity_status || 'valid',
+        linkedMetricIds: linked,
+      };
+    });
 
     return res.json(reviewItems);
   } catch (err) {
@@ -205,30 +247,55 @@ router.get('/assessor/assessments/:id/evidence', authenticate, requireRole(['ASS
 router.get(['/assessor/assessments/:id/execution-log', '/assessments/:id/execution-log'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const runsRes = await query(
-      `SELECT sr.*, mv.version as methodology_version FROM score_runs sr
-       JOIN methodology_versions mv ON mv.id = sr.methodology_version_id
-       WHERE sr.assessment_id = $1 ORDER BY sr.created_at DESC`,
-      [id]
-    );
+    const [runsRes, auditRes] = await Promise.all([
+      query(
+        `SELECT sr.*, mv.version as methodology_version FROM score_runs sr
+         JOIN methodology_versions mv ON mv.id = sr.methodology_version_id
+         WHERE sr.assessment_id = $1 ORDER BY sr.created_at DESC`,
+        [id]
+      ),
+      query(
+        `SELECT al.*, u.name AS actor_name, u.role AS actor_role
+         FROM audit_logs al
+         LEFT JOIN users u ON u.id = al.user_id
+         WHERE al.assessment_id = $1
+         ORDER BY al.created_at DESC LIMIT 100`,
+        [id]
+      ),
+    ]);
 
     const logs: any[] = [];
     let logIdx = 1;
 
     for (const r of runsRes.rows) {
       logs.push({
-        id: `log-${logIdx++}`,
+        id: `run-log-${logIdx++}`,
         timestamp: r.created_at ? new Date(r.created_at).toISOString() : new Date().toISOString(),
         stage: 'Aggregation',
         domainCode: null,
         metricOrRule: 'SCORE_RUN_CALCULATION',
-        status: 'Success',
+        status: r.score_status || (r.is_locked ? 'ACCEPTED' : 'Success'),
         evidenceRef: null,
-        actor: 'ARUI Scoring Engine',
-        decision: `Score Run #${r.run_number} computed. Overall preliminary index: ${r.overall_score}%.`,
+        actor: 'ARII Scoring Engine',
+        decision: `Score Run #${r.run_number} computed (${r.score_status || 'DRAFT'}). Overall index: ${r.overall_score !== null ? r.overall_score + '%' : 'Withheld/Provisional'}.`,
       });
     }
 
+    for (const a of auditRes.rows) {
+      logs.push({
+        id: `audit-${a.id}`,
+        timestamp: a.created_at ? new Date(a.created_at).toISOString() : new Date().toISOString(),
+        stage: 'Adjudication & Audit',
+        domainCode: a.details_json?.domainCode || null,
+        metricOrRule: a.action,
+        status: 'Recorded',
+        evidenceRef: a.entity_id || null,
+        actor: a.actor_name ? `${a.actor_name} (${a.actor_role})` : 'System',
+        decision: typeof a.details_json === 'object' ? JSON.stringify(a.details_json) : String(a.details_json || a.action),
+      });
+    }
+
+    logs.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
     return res.json(logs);
   } catch (err) {
     console.error('Error fetching execution log:', err);
@@ -280,6 +347,15 @@ router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assess
         maturity: saved?.maturity ?? null,
         implementation: saved?.implementation ?? null,
         outcome: saved?.outcomes ?? null,
+        selfMaturity: saved?.self_maturity ?? null,
+        selfImplementation: saved?.self_implementation ?? null,
+        selfOutcome: saved?.self_outcomes ?? null,
+        selfScore: saved?.self_score !== null && saved?.self_score !== undefined ? Number(saved.self_score) : null,
+        selfRationale: saved?.self_rationale || '',
+        reviewStatus: saved?.review_status || 'DRAFT',
+        adjudicationNote: saved?.adjudication_note || '',
+        adjudicatedAt: saved?.adjudicated_at ? new Date(saved.adjudicated_at).toISOString() : null,
+        naApproved: Boolean(saved?.na_approved),
         outcomeNotApplicable: saved ? saved.outcomes === null : false,
         outcomeNotApplicableRationale: '',
         evidenceLevel: 'E2',
@@ -298,38 +374,181 @@ router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assess
   }
 });
 
-// Route: Update Metric Scoring (Assessor M/I/O Scoring)
+// Route: Institution Self-Assessment Metric Submission (NEVER overwrites authoritative assessor score)
+router.put('/assessments/:id/self-metrics/:metricId', authenticate, requireInstitutionAccess, async (req, res) => {
+  const id = req.params.id as string;
+  const metricId = req.params.metricId as string;
+  const { maturity, implementation, outcome, rationale } = req.body || {};
+
+  try {
+    const asmRes = await query(
+      `SELECT a.product_code, mv.version, mv.product_code AS mv_product_code,
+              (SELECT has_outcome FROM metrics WHERE full_code = $2 LIMIT 1) AS has_outcome
+       FROM assessments a
+       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       WHERE a.id = $1`,
+      [id, metricId]
+    );
+    if (!asmRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
+    const row = asmRes.rows[0];
+    const isEcri = row.product_code === 'ecri' || row.mv_product_code === 'ecri' || String(row.version || '').startsWith('ecri');
+    const hasOutcome = Boolean(row.has_outcome);
+
+    let selfScore: number | null = null;
+    if (maturity !== null && maturity !== undefined) {
+      const mVal = Math.max(0, Math.min(5, Number(maturity)));
+      const iVal = implementation !== null && implementation !== undefined ? Math.max(0, Math.min(5, Number(implementation))) : mVal;
+      if (isEcri) {
+        selfScore = calculateEcriMetricPerformance({
+          maturity: mVal,
+          implementation: iVal,
+          outcome: outcome !== null && outcome !== undefined ? Number(outcome) : null,
+          hasOutcome,
+        });
+      } else if (hasOutcome && outcome !== null && outcome !== undefined) {
+        const outVal = Number(outcome);
+        const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
+        selfScore = Math.round(((100 * (0.45 * mVal + 0.30 * iVal + 0.25 * outNorm)) / 5) * 100) / 100;
+      } else {
+        selfScore = Math.round(((100 * (0.60 * mVal + 0.40 * iVal)) / 5) * 100) / 100;
+      }
+    }
+
+    const domainCode = metricId.split('-')[0] || 'D01';
+    const upsertRes = await query(
+      `INSERT INTO metric_assessments
+         (assessment_id, metric_full_code, domain_code, self_maturity, self_implementation, self_outcomes, self_score, self_rationale, review_status, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'SUBMITTED', NOW())
+       ON CONFLICT (assessment_id, metric_full_code) DO UPDATE SET
+         self_maturity = EXCLUDED.self_maturity,
+         self_implementation = EXCLUDED.self_implementation,
+         self_outcomes = EXCLUDED.self_outcomes,
+         self_score = EXCLUDED.self_score,
+         self_rationale = EXCLUDED.self_rationale,
+         review_status = CASE WHEN metric_assessments.review_status IN ('ADJUDICATED','APPROVED') THEN metric_assessments.review_status ELSE 'SUBMITTED' END,
+         updated_at = NOW()
+       RETURNING *`,
+      [id, metricId, domainCode, maturity ?? null, implementation ?? null, outcome ?? null, selfScore, rationale || '']
+    );
+
+    return res.json({ success: true, item: upsertRes.rows[0], selfScore });
+  } catch (err) {
+    console.error('Error saving self metric rating:', err);
+    return res.status(500).json({ error: 'Failed to save self metric rating' });
+  }
+});
+
+// Route: Update Metric Scoring (Authoritative Assessor / Lead Auditor M/I/O Scoring & Adjudication)
 router.patch(['/assessor/assessments/:id/metrics/:metricId', '/assessments/:id/metric-assessments/:metricId'], authenticate, requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']), async (req, res) => {
   const id = req.params.id as string;
   const metricId = req.params.metricId as string;
-  const { maturity, implementation, outcome, applicable, notApplicableRationale, rationale } = req.body;
+  const { maturity, implementation, outcome, applicable, notApplicableRationale, rationale, adjudicationNote, reviewStatus } = req.body;
 
   try {
     const isNa = applicable === false;
-    let score = null;
+    if (isNa && (!notApplicableRationale || !String(notApplicableRationale).trim())) {
+      return res.status(400).json({ error: 'Written N/A rationale is required when marking a metric Not Applicable.' });
+    }
 
+    const asmMeta = await query(
+      `SELECT a.product_code, mv.version, mv.product_code AS mv_product_code,
+              (SELECT has_outcome FROM metrics WHERE full_code = $2 LIMIT 1) AS has_outcome
+       FROM assessments a
+       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       WHERE a.id = $1`,
+      [id, metricId]
+    );
+    const row = asmMeta.rows[0] || {};
+    const isEcri = row.product_code === 'ecri' || row.mv_product_code === 'ecri' || String(row.version || '').startsWith('ecri');
+    const hasOutcome = !!row.has_outcome;
+
+    let score: number | null = null;
     if (!isNa && maturity !== null && maturity !== undefined) {
-      const metricMeta = await query(`SELECT has_outcome FROM metrics WHERE full_code = $1 LIMIT 1`, [metricId]);
-      const hasOutcome = !!metricMeta.rows[0]?.has_outcome;
-      score = calculateEcriMetricPerformance({ maturity: Number(maturity), implementation: implementation === null || implementation === undefined ? null : Number(implementation), outcome: outcome === null || outcome === undefined ? null : Number(outcome), hasOutcome });
+      const mat = Math.max(0, Math.min(5, Number(maturity)));
+      const imp = implementation !== null && implementation !== undefined ? Math.max(0, Math.min(5, Number(implementation))) : mat;
+      if (isEcri) {
+        score = calculateEcriMetricPerformance({
+          maturity: mat,
+          implementation: imp,
+          outcome: outcome === null || outcome === undefined ? null : Number(outcome),
+          hasOutcome,
+        });
+      } else if (hasOutcome && outcome !== null && outcome !== undefined) {
+        const outVal = Number(outcome);
+        const outNorm = outVal > 5 ? outVal / 20.0 : Math.max(0, Math.min(5, outVal));
+        score = Math.round(((100 * (0.45 * mat + 0.30 * imp + 0.25 * outNorm)) / 5) * 100) / 100;
+      } else {
+        score = Math.round(((100 * (0.60 * mat + 0.40 * imp)) / 5) * 100) / 100;
+      }
     }
 
     const domainCode = typeof metricId === 'string' ? metricId.split('-')[0] || 'D01' : 'D01';
+    const nextReviewStatus = reviewStatus || 'ADJUDICATED';
 
     const upsertRes = await query(
-      `INSERT INTO metric_assessments (assessment_id, metric_full_code, domain_code, maturity, implementation, outcomes, is_na, na_reason, score, rationale, updated_at)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW())
+      `INSERT INTO metric_assessments
+         (assessment_id, metric_full_code, domain_code, maturity, implementation, outcomes, is_na, na_reason,
+          na_approved, na_approved_by, na_approved_at, assessor_id, score, rationale,
+          review_status, adjudication_note, adjudicated_by, adjudicated_at, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,NOW(),NOW())
        ON CONFLICT (assessment_id, metric_full_code) DO UPDATE SET
          maturity = EXCLUDED.maturity,
          implementation = EXCLUDED.implementation,
          outcomes = EXCLUDED.outcomes,
          is_na = EXCLUDED.is_na,
          na_reason = EXCLUDED.na_reason,
+         na_approved = EXCLUDED.na_approved,
+         na_approved_by = EXCLUDED.na_approved_by,
+         na_approved_at = EXCLUDED.na_approved_at,
+         assessor_id = EXCLUDED.assessor_id,
          score = EXCLUDED.score,
          rationale = EXCLUDED.rationale,
+         review_status = EXCLUDED.review_status,
+         adjudication_note = COALESCE(EXCLUDED.adjudication_note, metric_assessments.adjudication_note),
+         adjudicated_by = EXCLUDED.adjudicated_by,
+         adjudicated_at = NOW(),
          updated_at = NOW()
        RETURNING *`,
-      [id, metricId, domainCode, maturity ?? null, implementation ?? null, outcome ?? null, isNa, notApplicableRationale || null, score, rationale || '']
+      [
+        id,
+        metricId,
+        domainCode,
+        maturity ?? null,
+        implementation ?? null,
+        outcome ?? null,
+        isNa,
+        notApplicableRationale || null,
+        isNa,
+        isNa ? req.user?.id ?? null : null,
+        isNa ? new Date() : null,
+        req.user?.id ?? null,
+        score,
+        rationale || '',
+        nextReviewStatus,
+        adjudicationNote || null,
+        req.user?.id ?? null,
+      ]
+    );
+
+    await query(
+      `INSERT INTO audit_logs (assessment_id, user_id, action, entity_type, entity_id, details_json)
+       VALUES ($1, $2, 'METRIC_ADJUDICATED', 'metric_assessments', $3, $4::jsonb)`,
+      [
+        id,
+        req.user?.id ?? null,
+        upsertRes.rows[0].id,
+        JSON.stringify({
+          metricCode: metricId,
+          domainCode,
+          maturity,
+          implementation,
+          outcome,
+          isNa,
+          score,
+          reviewStatus: nextReviewStatus,
+          adjudicationNote: adjudicationNote || null,
+        }),
+      ]
     );
 
     return res.json({ success: true, item: upsertRes.rows[0], score });
@@ -432,9 +651,10 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
          assessment_id, methodology_version_id, run_number, input_hash, overall_score,
          domain_results_json, metric_results_json, context_results_json, cross_domain_results_json,
          evidence_cutoff_at, previous_score_run_id, score_change_reason, changed_evidence_ids,
-         evidence_confidence, flags_json, is_provisional, metadata_json
+         evidence_confidence, flags_json, is_provisional, metadata_json,
+         score_status, safeguard_results_json, continuity_results_json
        )
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, 'UNDER_REVIEW', $18::jsonb, $19::jsonb)
        RETURNING *`,
       [
         id,
@@ -454,10 +674,22 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
         JSON.stringify(calculation.flags),
         calculation.isProvisional,
         JSON.stringify(req.body?.metadata || {}),
+        JSON.stringify(calculation.safeguardSummary?.gates || []),
+        JSON.stringify(calculation.continuitySummary || {}),
       ]
     );
 
     const savedRun = insRes.rows[0];
+    if (!isEcri) {
+      await generateAndPersistP09Snapshot({
+        assessmentId: id,
+        scoreRunId: savedRun.id,
+        cycleId: calculation.continuitySummary?.activeCycleId ?? null,
+        calc: calculation,
+        actorId: req.user?.id ?? null,
+      }).catch(() => {});
+      await evaluateAndSyncAdaptiveProbes({ assessmentId: id }).catch(() => {});
+    }
 
     return res.status(201).json({
       id: savedRun.id,
@@ -502,6 +734,9 @@ router.get(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs
       scope: ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11'],
       triggeredBy: 'Assessor Lead',
       summary: `Score run #${r.run_number} (${r.overall_score !== null ? Number(r.overall_score) + '%' : 'Partial'})`,
+      scoreStatus: r.score_status || (r.is_locked ? 'ACCEPTED' : 'DRAFT'),
+      isLocked: Boolean(r.is_locked),
+      authoritativeAt: r.authoritative_at ? new Date(r.authoritative_at).toISOString() : null,
     }));
 
     return res.json(runs);
@@ -510,12 +745,192 @@ router.get(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs
   }
 });
 
+// Route: Authoritative Assessor / Lead Auditor Acceptance & Baseline/Cycle Lock
+router.post(
+  ['/assessor/assessments/:id/approve', '/assessments/:id/approve'],
+  authenticate,
+  requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']),
+  async (req, res) => {
+    const id = req.params.id as string;
+    const { scoreRunId, cycleId, adjudicationSummary, completedAt } = req.body || {};
+    try {
+      const asmRes = await query(
+        `SELECT a.*, mv.version AS methodology_version, mv.product_code AS mv_product_code
+         FROM assessments a
+         LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+         WHERE a.id = $1`,
+        [id]
+      );
+      if (!asmRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
+      const asm = asmRes.rows[0];
+
+      const isEcri = asm.product_code === 'ecri' || asm.mv_product_code === 'ecri';
+      if (!isEcri) {
+        await evaluateSafeguardGates(id);
+      }
+
+      let activeScoreRunId = scoreRunId as string | undefined;
+      if (!activeScoreRunId) {
+        const srRes = await query(
+          `SELECT id FROM score_runs WHERE assessment_id = $1 ORDER BY run_number DESC, created_at DESC LIMIT 1`,
+          [id]
+        );
+        activeScoreRunId = srRes.rows[0]?.id;
+      }
+
+      let latestCalculation: any = null;
+      if (!activeScoreRunId) {
+        latestCalculation = await calculateScoreRun(id, asm.methodology_version_id, { enforceEvidenceGuard: true });
+        const inputHash = crypto
+          .createHash('sha256')
+          .update(JSON.stringify(latestCalculation.metricResults) + (asm.methodology_version || 'v4.0'))
+          .digest('hex');
+        const createdRun = await query(
+          `INSERT INTO score_runs (
+             assessment_id, methodology_version_id, run_number, input_hash, overall_score,
+             domain_results_json, metric_results_json, context_results_json, cross_domain_results_json,
+             evidence_cutoff_at, evidence_confidence, flags_json, is_provisional, metadata_json,
+             score_status, is_locked, locked_at, authoritative_by, authoritative_at, adjudication_summary,
+             safeguard_results_json, continuity_results_json
+           )
+           VALUES ($1,$2,1,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'{}'::jsonb,'ACCEPTED',true,NOW(),$13,NOW(),$14,$15::jsonb,$16::jsonb)
+           RETURNING id`,
+          [
+            id,
+            asm.methodology_version_id,
+            inputHash,
+            latestCalculation.overallScore,
+            JSON.stringify(latestCalculation.domainResults),
+            JSON.stringify(latestCalculation.metricResults),
+            JSON.stringify(latestCalculation.contextResults),
+            JSON.stringify(latestCalculation.crossDomainFindings),
+            latestCalculation.evidenceCutoffAt,
+            latestCalculation.overallEvidenceConfidence,
+            JSON.stringify(latestCalculation.flags),
+            latestCalculation.isProvisional,
+            req.user!.id,
+            adjudicationSummary || 'Authoritative assessor sign-off.',
+            JSON.stringify(latestCalculation.safeguardSummary?.gates || []),
+            JSON.stringify(latestCalculation.continuitySummary || {}),
+          ]
+        );
+        activeScoreRunId = createdRun.rows[0].id;
+      } else {
+        await query(
+          `UPDATE score_runs
+           SET score_status = 'ACCEPTED',
+               is_locked = true,
+               locked_at = COALESCE(locked_at, NOW()),
+               authoritative_by = $2,
+               authoritative_at = NOW(),
+               adjudication_summary = COALESCE($3, adjudication_summary)
+           WHERE id = $1 AND assessment_id = $4`,
+          [activeScoreRunId, req.user!.id, adjudicationSummary || null, id]
+        );
+        latestCalculation = await calculateScoreRun(id, asm.methodology_version_id, { enforceEvidenceGuard: true });
+      }
+
+      let lifecycleResult: any = null;
+      if (!isEcri) {
+        if (cycleId) {
+          lifecycleResult = await completeCycleAndScheduleNext({
+            institutionId: asm.institution_id,
+            cycleId,
+            scoreRunId: activeScoreRunId,
+            methodologyVersion: asm.methodology_version || 'ARII v4.0',
+            completedAt: completedAt ? new Date(completedAt) : new Date(),
+            actorId: req.user!.id,
+          });
+        } else {
+          lifecycleResult = await acceptBaselineAndSchedule({
+            institutionId: asm.institution_id,
+            assessmentId: id,
+            methodologyVersion: asm.methodology_version || 'ARII v4.0',
+            scoreRunId: activeScoreRunId,
+            completedAt: completedAt ? new Date(completedAt) : new Date(),
+            acceptedBy: req.user!.id,
+            requireAuthoritativeApproval: true,
+          });
+        }
+        await generateAndPersistP09Snapshot({
+          assessmentId: id,
+          scoreRunId: activeScoreRunId,
+          cycleId: cycleId || lifecycleResult?.cycleId || null,
+          calc: latestCalculation,
+          actorId: req.user!.id,
+        });
+      } else {
+        await query(
+          `UPDATE assessments
+           SET accepted_score_run_id = $2, accepted_at = NOW(), accepted_by = $3, status = 'LOCKED', updated_at = NOW()
+           WHERE id = $1`,
+          [id, activeScoreRunId, req.user!.id]
+        );
+      }
+
+      await query(
+        `INSERT INTO audit_logs (institution_id, assessment_id, user_id, action, entity_type, entity_id, details_json)
+         VALUES ($1, $2, $3, 'ASSESSMENT_AUTHORITATIVE_APPROVED', 'assessments', $5, $4::jsonb)`,
+        [
+          asm.institution_id,
+          id,
+          req.user!.id,
+          JSON.stringify({ scoreRunId: activeScoreRunId, cycleId: cycleId || null, adjudicationSummary: adjudicationSummary || null }),
+          String(id),
+        ]
+      );
+
+      return res.json({
+        approved: true,
+        assessmentId: id,
+        scoreRunId: activeScoreRunId,
+        lifecycle: lifecycleResult,
+      });
+    } catch (err: any) {
+      console.error('Error approving assessment:', err);
+      return res.status(400).json({ error: err?.message || 'Failed to approve assessment' });
+    }
+  }
+);
+
+// Route: Return Assessment to Institution for Clarification (Never accepts/completes cycle)
+router.post(
+  ['/assessor/assessments/:id/return', '/assessments/:id/return'],
+  authenticate,
+  requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']),
+  async (req, res) => {
+    const id = req.params.id as string;
+    const { reason } = req.body || {};
+    if (!reason || !String(reason).trim()) {
+      return res.status(400).json({ error: 'A clarification reason is required when returning an assessment.' });
+    }
+    try {
+      const updated = await query(
+        `UPDATE assessments SET status = 'ASSESSMENT', stage = 'assessment', updated_at = NOW()
+         WHERE id = $1 RETURNING id, institution_id, status`,
+        [id]
+      );
+      if (!updated.rowCount) return res.status(404).json({ error: 'Assessment not found' });
+
+      await query(
+        `INSERT INTO audit_logs (institution_id, assessment_id, user_id, action, entity_type, entity_id, details_json)
+         VALUES ($1, $2, $3, 'ASSESSMENT_RETURNED_FOR_CLARIFICATION', 'assessments', $5, $4::jsonb)`,
+        [updated.rows[0].institution_id, id, req.user!.id, JSON.stringify({ reason }), String(id)]
+      );
+
+      return res.json({ returned: true, assessment: updated.rows[0], reason });
+    } catch (err: any) {
+      return res.status(500).json({ error: err?.message || 'Failed to return assessment' });
+    }
+  }
+);
+
 // Route: Preliminary Results (Respondent-Facing)
 router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
     const asmRes = await query(
-      `SELECT a.*, i.name as institution_name, i.is_demo, mv.product_code as mv_product_code, mv.version as mv_version
+      `SELECT a.*, i.name as institution_name, mv.product_code as mv_product_code, mv.version as mv_version
        FROM assessments a
        JOIN institutions i ON i.id = a.institution_id
        LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
@@ -529,7 +944,7 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
 
     const asm = asmRes.rows[0];
     const isEcri = (asm.product_code === 'ecri') || (asm.mv_product_code === 'ecri') || (asm.mv_version && asm.mv_version.startsWith('ecri'));
-    const isDemo = Boolean(asm.type === 'demo' || asm.is_demo || /metropolitan apex/i.test(asm.institution_name || ''));
+    const isDemo = Boolean(asm.type === 'demo' || /metropolitan apex/i.test(asm.institution_name || ''));
 
     if (isDemo) {
       // Canonical completed demonstration results
@@ -638,9 +1053,11 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
 
     const assessedCount = domainsList.filter((d) => d.assessed).length;
     const isPartial = assessedCount < 11;
+    const hasCriticalSafeguardFail = Boolean(calc.safeguardSummary?.anyCriticalFailure);
+    const isWithheld = isPartial || Boolean(calc.isProvisional) || hasCriticalSafeguardFail;
 
     return res.json({
-      label: isEcri ? 'Preliminary ECRI Assessment' : 'Preliminary MIRA Assessment',
+      label: isEcri ? 'Preliminary ECRI Assessment' : 'Preliminary ARII Assessment',
       scopeNote: isPartial
         ? `Partial Assessment Baseline (${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} assessed)`
         : `D01–D11 Comprehensive Assessment Baseline`,
@@ -652,28 +1069,36 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
       scoreRunId: 'sr-latest',
       generatedAt: new Date().toISOString(),
       overall: {
-        current: isPartial ? null : calc.overallCurrentMaturity,
+        current: isWithheld ? null : calc.overallCurrentMaturity,
         required: calc.overallRequiredMaturity,
-        transformationDistance: isPartial ? null : calc.overallTransformationDistance,
-        confidence: isPartial ? 'preliminary' : 'high',
+        transformationDistance: isWithheld ? null : calc.overallTransformationDistance,
+        confidence: isWithheld ? 'preliminary' : 'high',
         evidenceCoverage: isPartial ? Math.round((assessedCount / 11) * 100) : 85,
-        narrative: isPartial
-          ? `Overall ${isEcri ? 'ECRI' : 'MIRA'} benchmark score is withheld until all 11 evaluation areas are completed. Currently ${assessedCount} of 11 are assessed.`
-          : `Institutional capability profile demonstrates comprehensive evaluation across all 11 ${isEcri ? 'dimensions' : 'domains'} with calibrated maturity baselines.`,
+        narrative: hasCriticalSafeguardFail
+          ? `Overall ${isEcri ? 'ECRI' : 'ARII'} composite score is withheld due to critical safeguard gate failure or suspension.`
+          : isWithheld
+            ? `Overall ${isEcri ? 'ECRI' : 'ARII'} benchmark score is withheld until all 11 evaluation areas are completed. Currently ${assessedCount} of 11 are assessed.`
+            : `Institutional capability profile demonstrates comprehensive evaluation across all 11 ${isEcri ? 'dimensions' : 'domains'} with calibrated maturity baselines.`,
       },
       withheldExplanation: {
-        isWithheld: isPartial,
-        whatIsWithheld: isPartial ? `Overall ${isEcri ? 'ECRI' : 'MIRA'} Composite Benchmark Score` : null,
-        why: isPartial
-          ? `Assessment in progress: only ${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} have been evaluated. Computing an institutional index requires comprehensive coverage.`
-          : null,
-        whatMustBeCompleted: isPartial
-          ? `Complete the remaining ${11 - assessedCount} ${isEcri ? 'dimensions' : 'domains'} in the assessment runner and upload supporting operational evidence.`
-          : null,
+        isWithheld,
+        whatIsWithheld: isWithheld ? `Overall ${isEcri ? 'ECRI' : 'ARII'} Composite Benchmark Score` : null,
+        why: hasCriticalSafeguardFail
+          ? 'Critical safeguard gate failure or suspension (GATE-01 to GATE-06) withholds the certified institutional composite score until remediated and adjudicated.'
+          : isWithheld
+            ? `Assessment in progress: only ${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} have been evaluated. Computing an institutional index requires comprehensive coverage.`
+            : null,
+        whatMustBeCompleted: hasCriticalSafeguardFail
+          ? 'Remediate failing safeguard gates (GATE-01 to GATE-06) and complete lead assessor adjudication.'
+          : isWithheld
+            ? `Complete the remaining ${11 - assessedCount} ${isEcri ? 'dimensions' : 'domains'} in the assessment runner and upload supporting operational evidence.`
+            : null,
         whereToComplete: isEcri ? '/ecri/assessment' : '/arui/assessment',
         samplePreviewLink: isEcri ? '/ecri/sample' : '/arui/sample',
       },
       domains: domainsList,
+      safeguardGates: calc.safeguardSummary || null,
+      continuitySummary: calc.continuitySummary || null,
       strengths: calc.strengths,
       vulnerabilities: calc.vulnerabilities,
       contradictions: calc.contradictions,

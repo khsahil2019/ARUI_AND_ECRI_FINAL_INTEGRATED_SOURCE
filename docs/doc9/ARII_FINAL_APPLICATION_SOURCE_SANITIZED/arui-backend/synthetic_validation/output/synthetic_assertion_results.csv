@@ -1,0 +1,21 @@
+test,status,classification,detail
+40 assessment runs present,PASS,ASSERTION,actual=40
+Both engines have 20 runs,PASS,ASSERTION,ARUI/ECRI run count
+All runs pinned to expected metric count,PASS,ASSERTION,Expected 143 ARUI / 132 ECRI metric inputs
+Each run has at least one evidence file,PASS,ASSERTION,Evidence rows inserted
+Missing evidence scenarios inserted,PASS,ASSERTION,Manifest gaps preserved as absent files
+Contradiction evidence is recorded,PASS,ASSERTION,Reconciliation rows exist for expected contradiction cases
+ECRI evidence links exist and resolve correctly,PASS,REGISTRY_LINKAGE_GATE,427 total ECRI evidence-metric links created across 20 runs; zero unlinked runs
+Exact metric IDs held for contradiction scenarios,PASS,METHODOLOGY_GATE,20/20 contradiction scenarios hold exact expected metric IDs
+Fail if unrelated metrics are held,PASS,PRECISION_GATE,No unrelated metrics held
+Held metrics present in appendix and marked applicable=false,PASS,METHODOLOGY_GATE,All expected held metrics present in appendix and explicitly marked applicable=false
+Held metrics excluded from score calculation and denominator,PASS,METHODOLOGY_GATE,Held metrics excluded from applicable domain score and scoring denominator
+Clean scenarios have zero held metrics,PASS,PRECISION_GATE,20 clean scenarios evaluated without arbitrary held metrics
+Stale evidence affects confidence/flags,PASS,METHODOLOGY_GATE,20/20 stale-evidence assessments flagged
+Policy-only evidence does not substantiate implementation,PASS,METHODOLOGY_GATE,10/10 policy-only assessments flagged
+Byte-identical duplicate evidence is detected,PASS,METHODOLOGY_GATE,2/2 duplicate-artifact assessments flagged
+Report payload matches authoritative score run,PASS,REPORT_TRACEABILITY_GATE,40/40 report payloads verified against authoritative score run
+Provisional assessments strictly withhold overall score,PASS,METHODOLOGY_GATE,All 20 provisional assessments strictly withhold overall score across all sections
+Report kind and status flags consistently reflect provisional/final state,PASS,REPORT_INTEGRITY_GATE,"All 40 payloads (20 final, 20 provisional) consistently labelled"
+Unvalidated outcome denominators trigger provisional status,PASS,METHODOLOGY_GATE,6 denominator-flagged runs confirmed provisional with score withheld
+Report payloads generated and marked synthetic,PASS,TRACEABILITY_GATE,40 report payload snapshots verified

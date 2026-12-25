@@ -24,7 +24,7 @@ export const Route = createFileRoute("/assessor")({
     if (!session) {
       throw redirect({ to: "/login", search: { redirect: location.href } });
     }
-    if (session.user?.role !== "assessor") {
+    if (!["assessor", "lead_auditor", "super_admin"].includes(String(session.user?.role || "").toLowerCase())) {
       const target =
         session.engine === "iira"
           ? "/iira/overview"

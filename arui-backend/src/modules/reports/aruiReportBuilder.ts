@@ -63,7 +63,7 @@ export class AruiVectorReportBuilder {
       bufferPages: true,
       info: {
         Title: `${meta.productName} — ${meta.institutionName}`,
-        Author: 'MIRA Institutional Intelligence & Higher Education Advisory',
+        Author: 'ARII Institutional Intelligence & Advisory',
         Subject: meta.productSubtitle,
       },
     });
@@ -111,7 +111,7 @@ export class AruiVectorReportBuilder {
       .fontSize(6.5)
       .font('Helvetica-Bold')
       .text(
-        `ARUI · ${this.meta.productSubtitle.toUpperCase()}`,
+        `ARII · ${this.meta.productSubtitle.toUpperCase()}`,
         26,
         25.5,
         { width: maxTitleW, lineBreak: false, ellipsis: true }
@@ -162,10 +162,10 @@ export class AruiVectorReportBuilder {
     d.fillColor('#94a3b8')
       .fontSize(9)
       .font('Helvetica-Bold')
-      .text('MIRA · AI-RESILIENT UNIVERSITY INDEX', 40, 160);
+      .text('ARII · INSTITUTIONAL AI RESILIENCE INDEX', 40, 160);
 
     // Large Elegant Serif Title
-    const titleText = reportTitle || 'Preliminary ARUI\nAssessment Report';
+    const titleText = reportTitle || 'ARII Institutional\nAssessment Report';
     d.fillColor(ARUI_PALETTE.WHITE)
       .fontSize(32)
       .font('Times-Bold')

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Odisha Frontier Technical College",
+  "institution_code": "SYN-16",
+  "engine": "ecri",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D08-I04",
+      "name": "Capability Narrative Quality",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D08-I07",
+      "name": "Professional Digital Presence",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D08-I10",
+      "name": "Student Evidence Ownership",
+      "domainCode": "D08"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

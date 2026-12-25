@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Nawabganj Institute of Engineering and Technology",
+  "institution_code": "SYN-01",
+  "engine": "arui",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D08-I06",
+      "name": "AI Enablement Readiness",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D08-I09",
+      "name": "Digital Equity & Access",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D08-I12",
+      "name": "Institutional Intelligence Capability",
+      "domainCode": "D08"
+    },
+    {
+      "code": "D05-I03",
+      "name": "AI-Enhanced Pedagogy",
+      "domainCode": "D05"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "Step": "1",
+    "Renewal activity": "Reconfirm institution profile and context",
+    "Required work": "Update ownership, size, programme mix, governance, operating model and material changes.",
+    "Output": "Profile delta log"
+  },
+  {
+    "Step": "2",
+    "Renewal activity": "Reconfirm metric applicability",
+    "Required work": "Reassess applicable / N/A / deferred status with reasons.",
+    "Output": "Applicability decision"
+  },
+  {
+    "Step": "3",
+    "Renewal activity": "Revalidate constructs and versions",
+    "Required work": "Confirm metric definitions, denominators, observation windows and scoring rubric remain valid.",
+    "Output": "Versioned methodology map"
+  },
+  {
+    "Step": "4",
+    "Renewal activity": "Refresh evidence",
+    "Required work": "Check evidence freshness, directness, authenticity, operational use, outcomes and independence.",
+    "Output": "Evidence confidence refresh"
+  },
+  {
+    "Step": "5",
+    "Renewal activity": "Reassess all applicable metrics",
+    "Required work": "Full annual re-score against approved rubric; targeted deeper sampling for high-risk/high-score metrics.",
+    "Output": "Annual metric score set"
+  },
+  {
+    "Step": "6",
+    "Renewal activity": "Compare longitudinally",
+    "Required work": "Compare baseline, quarters and prior annual cycles only where comparable.",
+    "Output": "Trend and change narrative"
+  },
+  {
+    "Step": "7",
+    "Renewal activity": "Review plateau / ceiling",
+    "Required work": "Apply plateau and advanced validation rules where triggered.",
+    "Output": "Plateau / ceiling decision"
+  },
+  {
+    "Step": "8",
+    "Renewal activity": "Refresh diagnosis and roadmap",
+    "Required work": "Revisit root causes, intervention effectiveness, 90-day actions and 12-month roadmap.",
+    "Output": "Updated institutional improvement plan"
+  },
+  {
+    "Step": "9",
+    "Renewal activity": "Renewal recommendation",
+    "Required work": "Renew / renew with conditions / targeted re-baseline / pause pending evidence / exit.",
+    "Output": "Documented renewal decision"
+  },
+  {
+    "Step": "10",
+    "Renewal activity": "Freeze and archive cycle",
+    "Required work": "Lock accepted score run, evidence references, methodology version and reviewer approvals.",
+    "Output": "Immutable annual record"
+  }
+]

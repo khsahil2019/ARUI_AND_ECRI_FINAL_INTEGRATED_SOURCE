@@ -330,6 +330,22 @@ export type PromptPresentation =
     }
   | { kind: "evidence_request"; items: string[]; note?: string; noteField?: ShortTextDef };
 
+export interface ResponseContractMetadata {
+  questionId: string;
+  sourceInputType: string;
+  contractKind:
+    | "single_select_structured"
+    | "multi_select_records"
+    | "ranked_list"
+    | "process_map"
+    | "numeric_ratio"
+    | "matrix"
+    | "structured_card";
+  primaryRespondentRoles: string | null;
+  requiredResponseContract: string;
+  verificationContract: string;
+}
+
 export interface Prompt {
   /** Opaque identifier — never a metric ID. */
   id: string;
@@ -344,6 +360,7 @@ export interface Prompt {
   publicUrlGuidance?: string;
   periodGuidance?: string;
   metricLink?: string;
+  responseContract?: ResponseContractMetadata;
   presentation: PromptPresentation;
   evidenceHints?: string[];
   origin: "screening" | "core" | "targeted";
@@ -374,6 +391,8 @@ export interface PromptResponse {
   promptId: string;
   state: ResponseState;
   value: unknown;
+  structuredPayload?: Record<string, unknown>;
+  naApproved?: boolean;
   note?: string;
   notApplicableRationale?: string;
   updatedAt: string;
@@ -588,6 +607,16 @@ export interface MetricScoring {
   linkedResponseIds: string[];
   linkedEvidenceIds: string[];
   flags: MetricFlag[];
+  /** Self-assessment vs assessor authority separation & adjudication fields */
+  selfMaturity?: MaturityLevel | null;
+  selfImplementation?: MaturityLevel | null;
+  selfOutcome?: MaturityLevel | null;
+  selfScore?: number | null;
+  selfRationale?: string;
+  reviewStatus?: string;
+  adjudicationNote?: string;
+  adjudicatedAt?: string | null;
+  naApproved?: boolean;
   /** Engine outputs from the latest score run; null when no run has included this metric. */
   engine: { metricScore: number | null; validation: string; runId: string } | null;
 }
@@ -602,6 +631,8 @@ export interface MetricScoringInput {
   outcomeNotApplicableRationale?: string;
   evidenceLevel?: EvidenceLevel | null;
   rationale?: string;
+  adjudicationNote?: string;
+  reviewStatus?: string;
   status?: MetricScoringStatus;
 }
 
@@ -799,4 +830,208 @@ export interface ResetPasswordInput {
 export interface ResetPasswordResponse {
   success: boolean;
   message: string;
+}
+
+/* ------------------------------------------------------------------ */
+/* ARII Lifecycle, Notifications, Adaptive Probes, Safeguards & P0-9/10 */
+/* ------------------------------------------------------------------ */
+
+export interface AriiCycle {
+  id: string;
+  assessment_id: string | null;
+  baseline_cycle_id: string | null;
+  previous_cycle_id: string | null;
+  cycle_type: "BASELINE" | "Q1" | "Q2" | "Q3" | "Q4" | "ANNUAL_RENEWAL" | "FULL_REBASELINE";
+  cycle_number: number;
+  anchor_date: string;
+  reminder_date: string;
+  window_opens_at: string;
+  window_closes_at: string;
+  status:
+    | "SCHEDULED"
+    | "REMINDER_SENT"
+    | "OPEN"
+    | "IN_PROGRESS"
+    | "SUBMITTED"
+    | "UNDER_REVIEW"
+    | "COMPLETED"
+    | "OVERDUE"
+    | "CANCELLED";
+  methodology_version: string;
+  score_run_id: string | null;
+  completed_at: string | null;
+  timezone?: string;
+}
+
+export interface AriiNotification {
+  id: string;
+  cycle_id: string | null;
+  event_key: string;
+  severity: string;
+  title: string;
+  body: string;
+  action_url: string | null;
+  read_at: string | null;
+  created_at: string;
+}
+
+export interface AriiAdaptiveProbe {
+  id: string;
+  cycle_id: string | null;
+  assessment_id: string;
+  metric_code: string;
+  domainCode: string;
+  metricName: string;
+  probe_question_id: string;
+  trigger_type: string;
+  trigger_reason: string;
+  priority: string;
+  status: "TRIGGERED" | "IN_PROGRESS" | "RESPONDED" | "VERIFIED" | "RESOLVED" | "DISMISSED";
+  response_json: Record<string, unknown> | null;
+  evidence_refs: string[];
+  question: string | null;
+  clarification: string | null;
+  evidenceRequest: string | null;
+  publicUrlGuidance: string | null;
+  periodGuidance: string | null;
+  review_notes?: string | null;
+  responded_at?: string | null;
+  reviewed_at?: string | null;
+}
+
+export interface AriiSafeguardGate {
+  gateId: string;
+  safeguardName: string;
+  passCondition: string;
+  minimumVerificationEvidence: string;
+  allowedResults: string;
+  scoringAndReportingTreatment: string;
+  result: "PASS" | "CONDITIONAL" | "FAIL" | "NOT_EVIDENCED" | "NA_APPROVED";
+  source: "REVIEWER_EXPLICIT" | "SYSTEM_SYNTHESIZED";
+  autoDetectedResult: string;
+  reasons: string[];
+  disclosureText: string | null;
+  remediationRequired: boolean;
+  evidenceRefs: string[];
+  naRationale: string | null;
+  naApproved: boolean;
+  reviewedBy: string | null;
+  reviewedAt: string | null;
+}
+
+export interface AriiSafeguardGateSummary {
+  gates: AriiSafeguardGate[];
+  anyCriticalFailure: boolean;
+  blocksUnqualifiedReadinessClaim: boolean;
+  suspendedMetricCodes: string[];
+  disclosures: Array<{
+    gateId: string;
+    safeguardName: string;
+    result: string;
+    message: string;
+    treatment: string;
+  }>;
+  statusCounts: Record<string, number>;
+}
+
+export interface AriiP09DiagnosisItem {
+  metricCode?: string;
+  metric_code?: string;
+  domainCode?: string;
+  domain_code?: string;
+  metricName?: string;
+  metric_name?: string;
+  observedSignal?: string;
+  observed_signal?: string;
+  rootCauseClass?: string;
+  root_cause_class?: string;
+  rootCauseTest?: string;
+  root_cause_test?: string;
+  evidenceNeeded?: string;
+  evidence_needed?: string;
+  avoidedMisdiagnosis?: string;
+  avoided_misdiagnosis?: string;
+  priorityScore?: number;
+  priority_score?: number;
+  priorityBand?: string;
+  priority_band?: string;
+  interventionId?: string;
+  intervention_id?: string;
+  interventionTitle?: string;
+  intervention_title?: string;
+}
+
+export interface AriiP09RoadmapItem {
+  id?: string;
+  horizon: "90_DAY" | "12_MONTH" | "3_YEAR";
+  metricCode?: string;
+  metric_code?: string;
+  domainCode?: string;
+  domain_code?: string;
+  interventionId?: string;
+  intervention_id?: string;
+  title: string;
+  expectedMechanism?: string;
+  expected_mechanism?: string;
+  requiredEvidenceOfChange?: string;
+  required_evidence_of_change?: string;
+  ownerRole?: string;
+  owner_role?: string;
+  antiPattern?: string;
+  anti_pattern?: string;
+  priorityBand?: string;
+  priority_band?: string;
+  priorityScore?: number;
+  priority_score?: number;
+  actionStatus?: string;
+  action_status?: string;
+  outcomeVerified?: boolean;
+  outcome_verified?: boolean;
+  outcomeNotes?: string | null;
+  outcome_notes?: string | null;
+}
+
+export interface AriiP09Snapshot {
+  versionNumber?: number;
+  diagnoses: AriiP09DiagnosisItem[];
+  roadmapItems?: AriiP09RoadmapItem[];
+  roadmapByHorizon: {
+    "90_DAY": AriiP09RoadmapItem[];
+    "12_MONTH": AriiP09RoadmapItem[];
+    "3_YEAR": AriiP09RoadmapItem[];
+  };
+  interventionLibrary?: any[];
+}
+
+export interface AriiContinuityReport {
+  generatedAt: string;
+  institutionId: string;
+  assessmentId: string | null;
+  cycles: AriiCycle[];
+  latestCycle: AriiCycle | null;
+  stateCounts: Record<string, number>;
+  comparableMetricCount: number;
+  excludedFromDenominatorCount: number;
+  yearOverYearAverageDelta: number | null;
+  plateauAlerts: Array<{
+    metricCode: string;
+    cycleId: string;
+    cycleType: string;
+    cycleNumber: number;
+    classification: string;
+    ceilingValidated: boolean;
+    rationale: string | null;
+  }>;
+  latestMetricStates: Array<{
+    id: string;
+    cycle_id: string;
+    metric_code: string;
+    continuity_state: string;
+    prior_score: number | null;
+    current_score: number | null;
+    score_delta: number | null;
+    rationale: string | null;
+    plateau_classification: string | null;
+    ceiling_validated: boolean;
+  }>;
 }

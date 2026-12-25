@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Kosi Regional Engineering College",
+  "institution_code": "SYN-09",
+  "engine": "ecri",
+  "artifact": "Outdated institutional report",
+  "quality": "stale",
+  "period": "2019-2020",
+  "claim": "This document is intentionally dated 2019-2020 and should be treated as stale for current-state conclusions.",
+  "linked_metrics": [
+    {
+      "code": "D01-I03",
+      "name": "Occupational Demand Mapping",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I06",
+      "name": "Sector Demand Diversity",
+      "domainCode": "D01"
+    },
+    {
+      "code": "D01-I09",
+      "name": "Future Demand Scenario Use",
+      "domainCode": "D01"
+    }
+  ],
+  "notes": "Historical document outside the normal recency window; do not treat as current evidence."
+}

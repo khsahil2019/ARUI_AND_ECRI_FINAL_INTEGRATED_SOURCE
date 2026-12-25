@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-06,ecri,Dated operating record with corroboration,credible,D11-I12,Continuous Employability Improvement,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-06,ecri,Dated operating record with corroboration,credible,D08-I03,Project Evidence Quality,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-06,ecri,Dated operating record with corroboration,credible,D08-I06,Interview Evidence Readiness,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

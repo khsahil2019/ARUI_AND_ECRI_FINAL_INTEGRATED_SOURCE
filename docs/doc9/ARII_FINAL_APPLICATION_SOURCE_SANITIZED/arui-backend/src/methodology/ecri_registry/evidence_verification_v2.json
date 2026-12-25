@@ -1,0 +1,130 @@
+[
+  {
+    "controlId": "V01",
+    "control": "Source provenance",
+    "implementationRequirement": "Capture file hash, original filename, source URL where applicable, upload time, reporting period, uploader/owner and version. A hash detects later change; it does not prove authenticity.",
+    "appliesTo": "All evidence items",
+    "scoringTrustGuardrail": "Store metadata and preserve the original. Never represent metadata alone as proof of truth.",
+    "owner": "Engineering"
+  },
+  {
+    "controlId": "V02",
+    "control": "AI extraction",
+    "implementationRequirement": "Extract dates, entities, counts, scope, claims and cited passages. Each extracted fact must point to a page/section/table or URL location.",
+    "appliesTo": "Documents, spreadsheets, PDFs, public pages",
+    "scoringTrustGuardrail": "AI output is a proposed extraction, not a verified fact. Preserve source spans and allow correction with audit trail.",
+    "owner": "Engineering + QA"
+  },
+  {
+    "controlId": "V03",
+    "control": "Public-source verification",
+    "implementationRequirement": "For relevant metrics, request direct URLs to official institutional pages, reports, employer pages, research indexes or other suitable public sources. Crawl only permitted/public pages and record retrieval date.",
+    "appliesTo": "Publicly verifiable claims",
+    "scoringTrustGuardrail": "A missing public page is not proof a claim is false; use an appropriate alternative for confidential/internal processes.",
+    "owner": "Engineering"
+  },
+  {
+    "controlId": "V04",
+    "control": "Independent corroboration",
+    "implementationRequirement": "Require a second source that is independent in origin, not merely another document copied from the same source. Examples include system export plus approval record, employer confirmation plus internal record, or outcome dataset plus sampled source records.",
+    "appliesTo": "Level 3+ and material claims",
+    "scoringTrustGuardrail": "Do not count duplicated documents as independent corroboration.",
+    "owner": "Scoring/QA"
+  },
+  {
+    "controlId": "V05",
+    "control": "Denominator and coverage",
+    "implementationRequirement": "For rates, request numerator, denominator, population definition, exclusions, reporting period and source. Recalculate the rate rather than trusting a written percentage.",
+    "appliesTo": "All count/rate/outcome metrics",
+    "scoringTrustGuardrail": "If denominator cannot be checked, mark result provisional and restrict confidence.",
+    "owner": "Scoring/QA"
+  },
+  {
+    "controlId": "V06",
+    "control": "Temporal validity",
+    "implementationRequirement": "Apply metric-specific freshness windows. Keep old evidence for history, but do not treat expired evidence as proof of current operation without a justified exception.",
+    "appliesTo": "All evidence",
+    "scoringTrustGuardrail": "Expiry reduces current-state confidence; it does not delete the historical record.",
+    "owner": "Methodology owner"
+  },
+  {
+    "controlId": "V07",
+    "control": "Contradiction detection",
+    "implementationRequirement": "Compare responses, files, public sources, previous submissions and dependent metrics. Record both conflicting sources and the exact conflict.",
+    "appliesTo": "All high-risk claims and sampled routine claims",
+    "scoringTrustGuardrail": "Material unresolved contradiction holds the affected metric score provisional; do not silently choose the favourable source.",
+    "owner": "QA/adjudicator"
+  },
+  {
+    "controlId": "V08",
+    "control": "Policy vs practice",
+    "implementationRequirement": "Policy/strategy alone may support the existence of a formal commitment but cannot establish mature implementation. Require dated operating records for Level 3+ and outcome evidence for outcome claims.",
+    "appliesTo": "Governance, strategy and all capability claims",
+    "scoringTrustGuardrail": "Policy-only evidence caps maturity at Level 2 unless the approved metric rubric explicitly sets a stricter rule.",
+    "owner": "Scoring"
+  },
+  {
+    "controlId": "V09",
+    "control": "Sample verification",
+    "implementationRequirement": "Select a risk-based and random sample of underlying records for manual checks. Contact employers or other parties only where lawful, proportionate and consent/privacy requirements are met.",
+    "appliesTo": "High-stakes claims and periodic audits",
+    "scoringTrustGuardrail": "Record sample selection, result, reviewer and date.",
+    "owner": "Human assessor"
+  },
+  {
+    "controlId": "V10",
+    "control": "Duplicate evidence and double counting",
+    "implementationRequirement": "Detect identical hashes, near-duplicate files and same event reused across metrics. Reuse may support multiple constructs only when each construct is independently demonstrated.",
+    "appliesTo": "All evidence reuse",
+    "scoringTrustGuardrail": "Apply metric linkage and double-count rules; do not award multiple points for one achievement without construct-specific proof.",
+    "owner": "Engineering + scoring"
+  },
+  {
+    "controlId": "V11",
+    "control": "Score change governance",
+    "implementationRequirement": "Keep immutable score runs. Any score change must identify whether it resulted from new capability, newly verified evidence, correction, changed applicability or a new methodology version.",
+    "appliesTo": "Continuous reassessment",
+    "scoringTrustGuardrail": "Never silently overwrite a prior score; show delta and reason code.",
+    "owner": "Engineering"
+  },
+  {
+    "controlId": "V12",
+    "control": "No fabricated certainty",
+    "implementationRequirement": "Show separate performance score, evidence confidence and unresolved flags. AI must not certify authenticity or automatically award score uplift.",
+    "appliesTo": "All scores",
+    "scoringTrustGuardrail": "Use labels such as verified, corroborated, unverified, contradictory and provisional precisely; do not call a claim verified merely because AI extracted it.",
+    "owner": "Product + QA"
+  },
+  {
+    "controlId": "V13",
+    "control": "High-score escalation",
+    "implementationRequirement": "Claims that would materially raise the index, exceptional outcomes, or unusual cross-domain combinations trigger stronger corroboration and/or assessor review.",
+    "appliesTo": "High-impact score claims",
+    "scoringTrustGuardrail": "No automatic uplift until the required checks pass.",
+    "owner": "QA/adjudicator"
+  },
+  {
+    "controlId": "V14",
+    "control": "N/A protection",
+    "implementationRequirement": "Missing evidence or weak performance must not be converted into not-applicable. Require reason, context basis and approval for N/A.",
+    "appliesTo": "All metrics",
+    "scoringTrustGuardrail": "Record approved N/A separately from missing/unverified.",
+    "owner": "Scoring"
+  },
+  {
+    "controlId": "V15",
+    "control": "Privacy and security",
+    "implementationRequirement": "Request only necessary evidence. Support redaction of personal/sensitive data; do not request credentials, API keys or unnecessary student/employer personal information.",
+    "appliesTo": "All evidence intake",
+    "scoringTrustGuardrail": "Use role-based access, private storage and audit logs.",
+    "owner": "Engineering/security"
+  },
+  {
+    "controlId": "V16",
+    "control": "Public web crawler limitations",
+    "implementationRequirement": "Respect robots.txt, site terms, rate limits, authentication boundaries and applicable law. Record URL, retrieval timestamp and extracted passage. Do not bypass access controls.",
+    "appliesTo": "Public URLs",
+    "scoringTrustGuardrail": "Public evidence corroborates only what it actually states; it cannot prove private internal implementation by itself.",
+    "owner": "Engineering"
+  }
+]

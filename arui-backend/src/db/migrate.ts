@@ -866,6 +866,20 @@ CREATE TABLE IF NOT EXISTS brand_configs (
       UNIQUE (assessment_id, gate_id)
     );
   `);
+
+  const migrationDirs = [
+    path.resolve(__dirname, 'migrations'),
+    path.resolve(__dirname, '../../src/db/migrations'),
+  ];
+  const migrationsDir = migrationDirs.find((dir) => fs.existsSync(dir));
+  if (migrationsDir) {
+    const lifecycleFile = path.join(migrationsDir, '20261223_arii_application_lifecycle.sql');
+    if (fs.existsSync(lifecycleFile)) {
+      const migrationSql = fs.readFileSync(lifecycleFile, 'utf8');
+      await query(migrationSql);
+    }
+  }
+
   console.log('PostgreSQL schema migrations successfully applied.');
 }
 

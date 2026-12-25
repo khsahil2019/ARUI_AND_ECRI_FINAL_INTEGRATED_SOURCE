@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-05,arui,Approved policy without operating proof,policy_only,D07-I01,Assessment Design Maturity,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,arui,Approved policy without operating proof,policy_only,D07-I04,AI-Aware Assessment Maturity,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,arui,Approved policy without operating proof,policy_only,D07-I07,Evidence of Learning,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,arui,Approved policy without operating proof,policy_only,D07-I10,Assessment Governance,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.

@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Central India Applied Sciences College",
+  "institution_code": "SYN-19",
+  "engine": "arui",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D04-I02",
+      "name": "Future Learning Outcome Alignment",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I05",
+      "name": "Content Obsolescence Response",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I08",
+      "name": "Programme Agility",
+      "domainCode": "D04"
+    },
+    {
+      "code": "D04-I11",
+      "name": "Transfer Capability",
+      "domainCode": "D04"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

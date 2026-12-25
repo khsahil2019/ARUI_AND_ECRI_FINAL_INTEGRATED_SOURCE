@@ -32,25 +32,52 @@ export function ResponsePanel({
   const [draft, setDraft] = useState<unknown>(
     existing?.state === "answered" ? existing.value : null,
   );
+  const existingStructured = (existing?.structuredPayload ?? {}) as Record<string, string>;
+  const [structured, setStructured] = useState<Record<string, string>>(existingStructured);
   const [dirty, setDirty] = useState(false);
+
   useEffect(() => {
     setDraft(existing?.state === "answered" ? existing.value : null);
+    setStructured((existing?.structuredPayload ?? {}) as Record<string, string>);
     setDirty(false);
   }, [prompt.id, existing?.updatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const contract = prompt.responseContract;
   const pres = prompt.presentation;
-  const plainChoice = pres.kind === "single_choice" && !pres.allowOther && !pres.nuance;
+  const plainChoice = pres.kind === "single_choice" && !pres.allowOther && !pres.nuance && !contract;
   const change = (v: unknown, meta: ChangeMeta) => {
     setDraft(v);
-    if (autosaveChoices && meta.commit) {
-      onSave({ state: "answered", value: v });
+    if (autosaveChoices && meta.commit && !contract) {
+      onSave({ state: "answered", value: v, structuredPayload: structured });
       setDirty(false);
     } else setDirty(true);
+  };
+  const setStructField = (key: string, val: string) => {
+    setStructured((prev) => ({ ...prev, [key]: val }));
+    setDirty(true);
   };
   const declined = existing?.state === "not_sure" || existing?.state === "not_applicable_requested";
 
   return (
     <div className={cn("space-y-4", declined && "opacity-60")}>
+      {contract && (
+        <div className="rounded-md border border-border bg-ivory-deep/50 px-3.5 py-2.5 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold text-foreground">
+              Input Contract · {contract.sourceInputType}
+            </span>
+            {contract.primaryRespondentRoles && (
+              <span className="text-[11px] text-muted-foreground">
+                Recommended owners: {contract.primaryRespondentRoles}
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-[11px] text-muted-foreground">
+            {contract.requiredResponseContract}
+          </p>
+        </div>
+      )}
+
       <PromptInput
         presentation={pres}
         value={draft}
@@ -58,6 +85,116 @@ export function ResponsePanel({
         priorRows={priorRows}
         disabled={saving}
       />
+
+      {contract && !declined && (
+        <div className="grid gap-3 rounded-md border border-border/80 bg-card/60 p-3.5 sm:grid-cols-2">
+          <label className="block text-xs">
+            <span className="font-medium text-foreground">Responsible owner / office</span>
+            <input
+              type="text"
+              value={structured["owner"] || ""}
+              onChange={(e) => setStructField("owner", e.target.value)}
+              placeholder="e.g. Provost / IQAC / Dean"
+              className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+            />
+          </label>
+          <label className="block text-xs">
+            <span className="font-medium text-foreground">Scope / covered units</span>
+            <input
+              type="text"
+              value={structured["scopeUnit"] || ""}
+              onChange={(e) => setStructField("scopeUnit", e.target.value)}
+              placeholder="e.g. Whole institution / 6 of 8 schools"
+              className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+            />
+          </label>
+          <label className="block text-xs">
+            <span className="font-medium text-foreground">Reference period</span>
+            <input
+              type="text"
+              value={structured["referencePeriod"] || ""}
+              onChange={(e) => setStructField("referencePeriod", e.target.value)}
+              placeholder="e.g. AY 2025–26"
+              className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+            />
+          </label>
+          <label className="block text-xs">
+            <span className="font-medium text-foreground">Supporting evidence IDs / refs</span>
+            <input
+              type="text"
+              value={structured["evidenceIds"] || ""}
+              onChange={(e) => setStructField("evidenceIds", e.target.value)}
+              placeholder="e.g. D01-E01, Policy-v2.pdf"
+              className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+            />
+          </label>
+
+          {contract.contractKind === "numeric_ratio" && (
+            <>
+              <label className="block text-xs">
+                <span className="font-medium text-foreground">Numerator & value</span>
+                <input
+                  type="text"
+                  value={structured["numerator"] || ""}
+                  onChange={(e) => setStructField("numerator", e.target.value)}
+                  placeholder="Count / figure"
+                  className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+                />
+              </label>
+              <label className="block text-xs">
+                <span className="font-medium text-foreground">Denominator / total population</span>
+                <input
+                  type="text"
+                  value={structured["denominator"] || ""}
+                  onChange={(e) => setStructField("denominator", e.target.value)}
+                  placeholder="Total cohort / units & exclusions"
+                  className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+                />
+              </label>
+            </>
+          )}
+
+          {contract.contractKind === "process_map" && (
+            <label className="block text-xs sm:col-span-2">
+              <span className="font-medium text-foreground">Trigger, escalation & output sample</span>
+              <input
+                type="text"
+                value={structured["processMapSummary"] || ""}
+                onChange={(e) => setStructField("processMapSummary", e.target.value)}
+                placeholder="Trigger -> approval steps -> escalation owner -> timing -> operating record"
+                className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+              />
+            </label>
+          )}
+
+          {contract.contractKind === "ranked_list" && (
+            <label className="block text-xs sm:col-span-2">
+              <span className="font-medium text-foreground">Ranked priorities & horizon</span>
+              <input
+                type="text"
+                value={structured["rankedSummary"] || ""}
+                onChange={(e) => setStructField("rankedSummary", e.target.value)}
+                placeholder="1) ... 2) ... 3) ... (include rationale & time horizon)"
+                className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+              />
+            </label>
+          )}
+
+          {(contract.contractKind === "matrix" || contract.contractKind === "multi_select_records") && (
+            <label className="block text-xs sm:col-span-2">
+              <span className="font-medium text-foreground">Unit / example breakdown</span>
+              <input
+                type="text"
+                value={structured["unitExamples"] || ""}
+                onChange={(e) => setStructField("unitExamples", e.target.value)}
+                placeholder="Unit / faculty, date, decision/action, owner, status"
+                className="mt-1 w-full rounded border border-border bg-background px-2.5 py-1.5 text-xs"
+              />
+            </label>
+          )}
+        </div>
+      )}
+
       {!(autosaveChoices && plainChoice) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className="text-xs text-muted-foreground" aria-live="polite">
@@ -66,9 +203,9 @@ export function ResponsePanel({
                 <Check className="size-3.5" /> Response recorded
               </span>
             ) : dirty ? (
-              "Unsaved text — save when ready"
+              "Unsaved changes — save when ready"
             ) : autosaveChoices ? (
-              "Selections save automatically. Complete what you can — partial responses are fine."
+              "Selections and structured metadata save together cleanly."
             ) : (
               "Complete what you can — partial responses are fine."
             )}
@@ -77,9 +214,9 @@ export function ResponsePanel({
             type="button"
             variant={dirty ? "default" : "outline"}
             className="h-9 px-4"
-            disabled={!dirty || saving || draft === null}
+            disabled={!dirty || saving || (draft === null && Object.keys(structured).length === 0)}
             onClick={() => {
-              onSave({ state: "answered", value: draft });
+              onSave({ state: "answered", value: draft, structuredPayload: structured });
               setDirty(false);
             }}
           >

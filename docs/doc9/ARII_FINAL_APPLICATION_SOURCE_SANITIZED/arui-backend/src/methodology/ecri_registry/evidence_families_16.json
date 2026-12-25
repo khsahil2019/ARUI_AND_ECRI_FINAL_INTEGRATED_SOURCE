@@ -1,0 +1,82 @@
+[
+  {
+    "number": 1,
+    "name": "Strategy and approved plans",
+    "description": "Approved strategy/plan, objectives, accountable roles, targets and review dates."
+  },
+  {
+    "number": 2,
+    "name": "Policies and governance",
+    "description": "Current policy, approval record, committee decision, risk/control register and named owner."
+  },
+  {
+    "number": 3,
+    "name": "Operating records",
+    "description": "Dated record showing a process actually took place: completed workflow, case record, review log or action tracker."
+  },
+  {
+    "number": 4,
+    "name": "Institutional datasets",
+    "description": "Structured extract with field definitions, source, reporting period, denominator, exclusions and data owner."
+  },
+  {
+    "number": 5,
+    "name": "Financial and resource records",
+    "description": "Approved allocation and utilisation record for relevant budget, staffing, infrastructure or time."
+  },
+  {
+    "number": 6,
+    "name": "Meeting and decision trails",
+    "description": "Minutes plus decision, action owner, due date and evidence of follow-up."
+  },
+  {
+    "number": 7,
+    "name": "Implementation samples",
+    "description": "Actual curriculum, teaching, work product, system output, completed project or operational sample."
+  },
+  {
+    "number": 8,
+    "name": "Participation and coverage records",
+    "description": "Eligible population and covered population, programme/department scope, dates and sampling method."
+  },
+  {
+    "number": 9,
+    "name": "Assessment and capability results",
+    "description": "Rubric, representative assessed work, results, moderation and cohort/sample information."
+  },
+  {
+    "number": 10,
+    "name": "Student and alumni outcomes",
+    "description": "Cohort-level placement/progression/employment data, definitions, follow-up method and unknown outcomes."
+  },
+  {
+    "number": 11,
+    "name": "Employer and industry evidence",
+    "description": "Employer survey/interview, advisory records, job/vacancy analysis, internship/recruitment evidence or confirmable employer source."
+  },
+  {
+    "number": 12,
+    "name": "Research and innovation records",
+    "description": "Publication/output/grant/patent/startup registers, identifiers, status and evidence of use or impact where claimed."
+  },
+  {
+    "number": 13,
+    "name": "Digital and system records",
+    "description": "Dated exports, audit logs, workflow events, configuration/control tests and usage records; no secrets or credentials."
+  },
+  {
+    "number": 14,
+    "name": "Stakeholder feedback",
+    "description": "Instrument, dates, respondent count, response rate, results, analysis and actions taken."
+  },
+  {
+    "number": 15,
+    "name": "Public and external sources",
+    "description": "Direct URLs to official websites, public reports, LinkedIn/company pages, recognised indexes or relevant datasets where appropriate."
+  },
+  {
+    "number": 16,
+    "name": "Results over time",
+    "description": "Comparable results across reporting periods, documented change, learning, corrective action and follow-up measurement."
+  }
+]

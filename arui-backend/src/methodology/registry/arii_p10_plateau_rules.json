@@ -1,0 +1,50 @@
+[
+  {
+    "Rule ID": "P1",
+    "Trigger": "Stable metric score for 3 consecutive comparable cycles",
+    "Classification": "Watch only",
+    "Required diagnostic / decision": "Check methodology comparability, confidence, evidence freshness and context."
+  },
+  {
+    "Rule ID": "P2",
+    "Trigger": "No score movement despite agreed actions across 2 review cycles",
+    "Classification": "Diagnostic trigger",
+    "Required diagnostic / decision": "Check whether actions were completed, adequate, targeted and resourced."
+  },
+  {
+    "Rule ID": "P3",
+    "Trigger": "Score stable but outcomes and evidence remain strong",
+    "Classification": "Stable maturity / possible ceiling",
+    "Required diagnostic / decision": "Validate durability, breadth, independent corroboration and risk exposure."
+  },
+  {
+    "Rule ID": "P4",
+    "Trigger": "Score stable and evidence confidence falling",
+    "Classification": "Evidence degradation",
+    "Required diagnostic / decision": "Refresh evidence, resample, resolve contradiction; do not treat score as reliable."
+  },
+  {
+    "Rule ID": "P5",
+    "Trigger": "Score stable because denominator, cohort or institutional context changed",
+    "Classification": "Non-comparable cycle",
+    "Required diagnostic / decision": "Recalculate or mark non-comparable; explain context shift."
+  },
+  {
+    "Rule ID": "P6",
+    "Trigger": "Score stable at maximum/high level",
+    "Classification": "Ceiling validation",
+    "Required diagnostic / decision": "Run advanced questions; maintain score only if the high-maturity evidence gate is passed."
+  },
+  {
+    "Rule ID": "P7",
+    "Trigger": "Score declines after leadership, technology, policy or operating change",
+    "Classification": "Deterioration / resilience test",
+    "Required diagnostic / decision": "Assess whether capability was person-dependent, pilot-only or not institutionalised."
+  },
+  {
+    "Rule ID": "P8",
+    "Trigger": "No improvement because external constraint is binding",
+    "Classification": "Context-constrained plateau",
+    "Required diagnostic / decision": "Record constraint and institution-controlled levers; avoid unfair penalty without transparent calibration."
+  }
+]

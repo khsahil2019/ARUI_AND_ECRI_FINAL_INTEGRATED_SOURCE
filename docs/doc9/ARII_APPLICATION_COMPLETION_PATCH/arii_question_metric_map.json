@@ -1,0 +1,1559 @@
+[
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I01",
+    "Metric": "Strategic AI Integration",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "How is AI currently positioned in institutional decision-making?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I08",
+    "Metric": "Leadership Alignment",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "How is AI currently positioned in institutional decision-making?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I01",
+    "Metric": "Strategic AI Integration",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "Which institutional decisions have actually changed in the last 18 months because of AI or anticipated AI-driven changes?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I03",
+    "Metric": "Strategic Translation Rate",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "Which institutional decisions have actually changed in the last 18 months because of AI or anticipated AI-driven changes?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I02",
+    "Metric": "Future Foresight Maturity",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Which assumptions underlying the current institutional model could be materially affected by AI in the next 3–5 years?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I02",
+    "Metric": "Future Foresight Maturity",
+    "Question ID": "Q04",
+    "Assessment Card": "A05",
+    "Question Prompt": "When a significant external change is detected, what normally happens from detection to institutional action?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I06",
+    "Metric": "Foresight Response Architecture",
+    "Question ID": "Q04",
+    "Assessment Card": "A05",
+    "Question Prompt": "When a significant external change is detected, what normally happens from detection to institutional action?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I09",
+    "Metric": "Experimentation Effectiveness",
+    "Question ID": "Q05",
+    "Assessment Card": "A06",
+    "Question Prompt": "How many AI pilots were conducted, evaluated, scaled or stopped in the last 24 months?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I08",
+    "Metric": "Leadership Alignment",
+    "Question ID": "Q06",
+    "Assessment Card": "A08",
+    "Question Prompt": "A major AI development threatens a major programme within three years. What would the institution do first, who initiates it, and through what mechanism?"
+  },
+  {
+    "Domain": "D01",
+    "Dimension": "Institutional Strategy, Foresight & AI Direction",
+    "Metric ID": "I05",
+    "Metric": "Strategic Differentiation Clarity",
+    "Question ID": "Q07",
+    "Assessment Card": "A09",
+    "Question Prompt": "What distinctive institutional value does the Institution intend to strengthen as AI makes information and routine content increasingly abundant?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I01",
+    "Metric": "Governance Ownership",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "A new AI system processing student information is proposed. Who can authorise institutional deployment?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I02",
+    "Metric": "Decision Architecture",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "What steps actually occur before a consequential AI system is approved?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I03",
+    "Metric": "Responsible AI Maturity",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Which AI governance policies are approved, implemented and reviewed?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I13",
+    "Metric": "Governance Review Adaptability",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Which AI governance policies are approved, implemented and reviewed?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I08",
+    "Metric": "Incident Responsiveness",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "An AI system produces a harmful or discriminatory outcome affecting a student. What happens next?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I04",
+    "Metric": "Data Governance Readiness",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "For approved AI tools, how many process personal/student data and how many have undergone defined privacy/data review?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I05",
+    "Metric": "Academic Integrity Governance",
+    "Question ID": "Q06",
+    "Assessment Card": "A06",
+    "Question Prompt": "How does the institution determine whether student generative-AI use is appropriate?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I09",
+    "Metric": "Human Accountability",
+    "Question ID": "Q07",
+    "Assessment Card": "A07",
+    "Question Prompt": "For consequential AI-assisted decisions, where can a human review or override the output?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I10",
+    "Metric": "Vendor/Tool Governance",
+    "Question ID": "Q08",
+    "Assessment Card": "A08",
+    "Question Prompt": "For the three most consequential external AI systems, what due diligence and monitoring has occurred?"
+  },
+  {
+    "Domain": "D02",
+    "Dimension": "Governance, Responsible AI & Institutional Risk",
+    "Metric ID": "I14",
+    "Metric": "Governance Effectiveness",
+    "Question ID": "Q09",
+    "Assessment Card": "A09",
+    "Question Prompt": "Has the institution tested its AI governance process? What changed as a result?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I01",
+    "Metric": "Foundational Knowledge Depth",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I02",
+    "Metric": "Critical Reasoning Development",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I03",
+    "Metric": "Question Formulation",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I04",
+    "Metric": "Analytical Reasoning",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I05",
+    "Metric": "Problem Formulation",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I06",
+    "Metric": "Creativity & Originality",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I07",
+    "Metric": "Judgement Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I08",
+    "Metric": "AI Verification Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I09",
+    "Metric": "Metacognitive Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I10",
+    "Metric": "Human-AI Collaboration",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I11",
+    "Metric": "Communication & Defence",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I12",
+    "Metric": "Collaboration Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I13",
+    "Metric": "Practical Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I14",
+    "Metric": "Ethical/Social Judgement",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I15",
+    "Metric": "Intellectual Agency",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I16",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I17",
+    "Metric": "Non-Technical Discipline AI Capability",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Which graduate capabilities does the institution explicitly intend students to develop in the AI era?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I01",
+    "Metric": "Foundational Knowledge Depth",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I02",
+    "Metric": "Critical Reasoning Development",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I03",
+    "Metric": "Question Formulation",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I04",
+    "Metric": "Analytical Reasoning",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I05",
+    "Metric": "Problem Formulation",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I06",
+    "Metric": "Creativity & Originality",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I07",
+    "Metric": "Judgement Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I08",
+    "Metric": "AI Verification Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I09",
+    "Metric": "Metacognitive Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I10",
+    "Metric": "Human-AI Collaboration",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I11",
+    "Metric": "Communication & Defence",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I12",
+    "Metric": "Collaboration Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I13",
+    "Metric": "Practical Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I14",
+    "Metric": "Ethical/Social Judgement",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I15",
+    "Metric": "Intellectual Agency",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I16",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I17",
+    "Metric": "Non-Technical Discipline AI Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For representative programmes, where is each selected capability intended, developed, demonstrated and assessed?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I02",
+    "Metric": "Critical Reasoning Development",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Provide one representative student activity/work sample demonstrating each of 3–5 selected capabilities."
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I04",
+    "Metric": "Analytical Reasoning",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Provide one representative student activity/work sample demonstrating each of 3–5 selected capabilities."
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I07",
+    "Metric": "Judgement Capability",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Provide one representative student activity/work sample demonstrating each of 3–5 selected capabilities."
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I15",
+    "Metric": "Intellectual Agency",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Provide one representative student activity/work sample demonstrating each of 3–5 selected capabilities."
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I16",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "Provide one representative student activity/work sample demonstrating each of 3–5 selected capabilities."
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I02",
+    "Metric": "Critical Reasoning Development",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How are students required to demonstrate capability rather than simply produce an answer?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I04",
+    "Metric": "Analytical Reasoning",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How are students required to demonstrate capability rather than simply produce an answer?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I07",
+    "Metric": "Judgement Capability",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How are students required to demonstrate capability rather than simply produce an answer?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I08",
+    "Metric": "AI Verification Capability",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Where are students expected to verify, challenge or contextualise AI-generated output?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I05",
+    "Metric": "Problem Formulation",
+    "Question ID": "Q06",
+    "Assessment Card": "A06",
+    "Question Prompt": "How often do students work on unfamiliar or ambiguous problems with no single prepared answer?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I16",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q06",
+    "Assessment Card": "A06",
+    "Question Prompt": "How often do students work on unfamiliar or ambiguous problems with no single prepared answer?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I07",
+    "Metric": "Judgement Capability",
+    "Question ID": "Q07",
+    "Assessment Card": "A07",
+    "Question Prompt": "Where available, what proportion of students meet defined competency thresholds for selected capabilities?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I17",
+    "Metric": "Non-Technical Discipline AI Capability",
+    "Question ID": "Q08",
+    "Assessment Card": "A08",
+    "Question Prompt": "For non-technical disciplines, how are students developing AI capability relevant to their discipline?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I15",
+    "Metric": "Intellectual Agency",
+    "Question ID": "Q09",
+    "Assessment Card": "A10",
+    "Question Prompt": "Which three graduate capabilities are least convincingly demonstrated today, and what evidence led to that conclusion?"
+  },
+  {
+    "Domain": "D03",
+    "Dimension": "Human Capability, Cognitive Readiness & AI-Ready Education",
+    "Metric ID": "I16",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q09",
+    "Assessment Card": "A10",
+    "Question Prompt": "Which three graduate capabilities are least convincingly demonstrated today, and what evidence led to that conclusion?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I01",
+    "Metric": "Curriculum Sensing Maturity",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When a programme changes because the discipline or work environment is changing, what most often triggers the change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I03",
+    "Metric": "Programme Review Effectiveness",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When a programme changes because the discipline or work environment is changing, what most often triggers the change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I05",
+    "Metric": "Content Obsolescence Response",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When a programme changes because the discipline or work environment is changing, what most often triggers the change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I02",
+    "Metric": "Future Learning Outcome Alignment",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For a representative programme, where are the capabilities students will need in five years deliberately developed and where are they actually demonstrated?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I11",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "For a representative programme, where are the capabilities students will need in five years deliberately developed and where are they actually demonstrated?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I05",
+    "Metric": "Content Obsolescence Response",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "A core task taught in a programme can now be performed reliably by AI. How would the institution decide whether to retain it, redesign it, or remove it from the learning experience?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I08",
+    "Metric": "Programme Agility",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "A core task taught in a programme can now be performed reliably by AI. How would the institution decide whether to retain it, redesign it, or remove it from the learning experience?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I12",
+    "Metric": "Portfolio Foresight",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "A core task taught in a programme can now be performed reliably by AI. How would the institution decide whether to retain it, redesign it, or remove it from the learning experience?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I07",
+    "Metric": "Interdisciplinary Flexibility",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How quickly can a programme respond when external evidence shows that a major graduate capability or learning component needs to change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I08",
+    "Metric": "Programme Agility",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How quickly can a programme respond when external evidence shows that a major graduate capability or learning component needs to change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I09",
+    "Metric": "External Validation Strength",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How quickly can a programme respond when external evidence shows that a major graduate capability or learning component needs to change?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I03",
+    "Metric": "Programme Review Effectiveness",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Select 3–5 programmes and identify one meaningful change made because of AI, changing professional practice, or changing learner/work requirements. What evidence shows the change is real?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I04",
+    "Metric": "Disciplinary AI Integration Depth",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Select 3–5 programmes and identify one meaningful change made because of AI, changing professional practice, or changing learner/work requirements. What evidence shows the change is real?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I06",
+    "Metric": "Experiential Learning Strength",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Select 3–5 programmes and identify one meaningful change made because of AI, changing professional practice, or changing learner/work requirements. What evidence shows the change is real?"
+  },
+  {
+    "Domain": "D04",
+    "Dimension": "Curriculum & Programme Future Resilience",
+    "Metric ID": "I11",
+    "Metric": "Transfer Capability",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Select 3–5 programmes and identify one meaningful change made because of AI, changing professional practice, or changing learner/work requirements. What evidence shows the change is real?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I01",
+    "Metric": "Faculty AI Literacy Maturity",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Where are faculty currently using AI in their actual academic work, and what is the most meaningful change it has produced?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I02",
+    "Metric": "Discipline-Specific AI Practice",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Where are faculty currently using AI in their actual academic work, and what is the most meaningful change it has produced?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I03",
+    "Metric": "AI-Enhanced Pedagogy",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "Where are faculty currently using AI in their actual academic work, and what is the most meaningful change it has produced?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I05",
+    "Metric": "Faculty Learning & Development Effectiveness",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "After faculty receive AI-related development, what usually happens to the practice they were expected to change?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I06",
+    "Metric": "Peer Learning & Communities",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "After faculty receive AI-related development, what usually happens to the practice they were expected to change?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I12",
+    "Metric": "Faculty Adoption Learning Loop",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "After faculty receive AI-related development, what usually happens to the practice they were expected to change?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I03",
+    "Metric": "AI-Enhanced Pedagogy",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "If an AI system can perform a significant part of an activity faculty currently teach, what would you expect the faculty member to change in the learning experience?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I04",
+    "Metric": "Assessment Redesign Capability",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "If an AI system can perform a significant part of an activity faculty currently teach, what would you expect the faculty member to change in the learning experience?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I08",
+    "Metric": "Academic Role Redesign",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "If an AI system can perform a significant part of an activity faculty currently teach, what would you expect the faculty member to change in the learning experience?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I08",
+    "Metric": "Academic Role Redesign",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "Which parts of academic work are changing because of AI, and how is the institution supporting faculty through those changes?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I09",
+    "Metric": "Workload & Workflow Transformation",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "Which parts of academic work are changing because of AI, and how is the institution supporting faculty through those changes?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I10",
+    "Metric": "Faculty Support Infrastructure",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "Which parts of academic work are changing because of AI, and how is the institution supporting faculty through those changes?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I11",
+    "Metric": "Academic Leadership for AI",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "Which parts of academic work are changing because of AI, and how is the institution supporting faculty through those changes?"
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I01",
+    "Metric": "Faculty AI Literacy Maturity",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Provide a representative example of faculty practice where AI has improved, challenged or changed teaching, assessment or research—and show how the institution learned from it."
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I02",
+    "Metric": "Discipline-Specific AI Practice",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Provide a representative example of faculty practice where AI has improved, challenged or changed teaching, assessment or research—and show how the institution learned from it."
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I07",
+    "Metric": "AI Research & Knowledge Creation",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Provide a representative example of faculty practice where AI has improved, challenged or changed teaching, assessment or research—and show how the institution learned from it."
+  },
+  {
+    "Domain": "D05",
+    "Dimension": "Faculty Capability & Academic Workforce Transformation",
+    "Metric ID": "I12",
+    "Metric": "Faculty Adoption Learning Loop",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Provide a representative example of faculty practice where AI has improved, challenged or changed teaching, assessment or research—and show how the institution learned from it."
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I01",
+    "Metric": "Student AI Literacy",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When students use AI for learning, what does the institution expect them to be able to do themselves before the work can be considered credible?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I02",
+    "Metric": "Critical AI Evaluation",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When students use AI for learning, what does the institution expect them to be able to do themselves before the work can be considered credible?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I03",
+    "Metric": "Learning Agency",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When students use AI for learning, what does the institution expect them to be able to do themselves before the work can be considered credible?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I04",
+    "Metric": "Independent Intellectual Agency",
+    "Question ID": "Q01",
+    "Assessment Card": "A01",
+    "Question Prompt": "When students use AI for learning, what does the institution expect them to be able to do themselves before the work can be considered credible?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I02",
+    "Metric": "Critical AI Evaluation",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "A student submits a polished AI-generated answer. What would you need to see to determine whether the student actually understands and can defend the work?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I04",
+    "Metric": "Independent Intellectual Agency",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "A student submits a polished AI-generated answer. What would you need to see to determine whether the student actually understands and can defend the work?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I05",
+    "Metric": "Communication & Defence",
+    "Question ID": "Q02",
+    "Assessment Card": "A02",
+    "Question Prompt": "A student submits a polished AI-generated answer. What would you need to see to determine whether the student actually understands and can defend the work?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I07",
+    "Metric": "Practical Capability",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "How often are students required to apply knowledge to unfamiliar, ambiguous or real situations where AI can assist but cannot simply supply the finished answer?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I10",
+    "Metric": "Problem Solving & Transfer",
+    "Question ID": "Q03",
+    "Assessment Card": "A03",
+    "Question Prompt": "How often are students required to apply knowledge to unfamiliar, ambiguous or real situations where AI can assist but cannot simply supply the finished answer?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I08",
+    "Metric": "Career Adaptability",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How is the institution helping students understand changing work requirements and build credible evidence of capability for employers, further study or entrepreneurship?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I09",
+    "Metric": "Portfolio & Capability Signalling",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How is the institution helping students understand changing work requirements and build credible evidence of capability for employers, further study or entrepreneurship?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I11",
+    "Metric": "Creator & Entrepreneurial Agency",
+    "Question ID": "Q04",
+    "Assessment Card": "A04",
+    "Question Prompt": "How is the institution helping students understand changing work requirements and build credible evidence of capability for employers, further study or entrepreneurship?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I13",
+    "Metric": "Equitable AI Access",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Which student groups are least able to access or benefit from AI-enabled learning, and what has the institution actually done in response?"
+  },
+  {
+    "Domain": "D06",
+    "Dimension": "Student Capability, Agency & Future Readiness",
+    "Metric ID": "I14",
+    "Metric": "Student Voice & Feedback Loop",
+    "Question ID": "Q05",
+    "Assessment Card": "A05",
+    "Question Prompt": "Which student groups are least able to access or benefit from AI-enabled learning, and what has the institution actually done in response?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I01",
+    "Metric": "Assessment Design Maturity",
+    "Question ID": "D07.1",
+    "Assessment Card": "Assessment Reality Test",
+    "Question Prompt": "Across representative programmes, what do students actually have to demonstrate to complete major assessments?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I02",
+    "Metric": "Cognitive Demonstration Depth",
+    "Question ID": "D07.1",
+    "Assessment Card": "Assessment Reality Test",
+    "Question Prompt": "Across representative programmes, what do students actually have to demonstrate to complete major assessments?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I03",
+    "Metric": "Authenticity of Demonstration",
+    "Question ID": "D07.1",
+    "Assessment Card": "Assessment Reality Test",
+    "Question Prompt": "Across representative programmes, what do students actually have to demonstrate to complete major assessments?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I04",
+    "Metric": "AI-Aware Assessment Maturity",
+    "Question ID": "D07.2",
+    "Assessment Card": "AI Substitution Test",
+    "Question Prompt": "If generative AI could produce a plausible answer to a major assessment today, what would still make the assessment academically meaningful?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I05",
+    "Metric": "Verification & Defence",
+    "Question ID": "D07.2",
+    "Assessment Card": "AI Substitution Test",
+    "Question Prompt": "If generative AI could produce a plausible answer to a major assessment today, what would still make the assessment academically meaningful?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I07",
+    "Metric": "Evidence of Learning",
+    "Question ID": "D07.3",
+    "Assessment Card": "Capability Proof Test",
+    "Question Prompt": "How does the institution know that students possess the capabilities its programmes say they develop?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I08",
+    "Metric": "Capability Outcome Measurement",
+    "Question ID": "D07.3",
+    "Assessment Card": "Capability Proof Test",
+    "Question Prompt": "How does the institution know that students possess the capabilities its programmes say they develop?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I03",
+    "Metric": "Authenticity of Demonstration",
+    "Question ID": "D07.4",
+    "Assessment Card": "Unfamiliar Problem Test",
+    "Question Prompt": "How often are students asked to solve unfamiliar or ambiguous problems where there is no prepared model answer?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I02",
+    "Metric": "Cognitive Demonstration Depth",
+    "Question ID": "D07.4",
+    "Assessment Card": "Unfamiliar Problem Test",
+    "Question Prompt": "How often are students asked to solve unfamiliar or ambiguous problems where there is no prepared model answer?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I06",
+    "Metric": "Feedback Intelligence",
+    "Question ID": "D07.5",
+    "Assessment Card": "Assessment Learning Loop",
+    "Question Prompt": "When assessment evidence shows students are weak in an important capability, what normally happens?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I09",
+    "Metric": "Assessment Equity & Access",
+    "Question ID": "D07.5",
+    "Assessment Card": "Assessment Learning Loop",
+    "Question Prompt": "When assessment evidence shows students are weak in an important capability, what normally happens?"
+  },
+  {
+    "Domain": "D07",
+    "Dimension": "Learning, Assessment & Evidence of Capability",
+    "Metric ID": "I11",
+    "Metric": "Assessment Innovation",
+    "Question ID": "D07.5",
+    "Assessment Card": "Assessment Learning Loop",
+    "Question Prompt": "When assessment evidence shows students are weak in an important capability, what normally happens?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I02",
+    "Metric": "Institutional Data Architecture",
+    "Question ID": "D08.1",
+    "Assessment Card": "Data Reality Test",
+    "Question Prompt": "If leadership needs a reliable answer about students, programmes, faculty, placements or research today, how quickly can the institution produce it?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I05",
+    "Metric": "Decision Intelligence",
+    "Question ID": "D08.1",
+    "Assessment Card": "Data Reality Test",
+    "Question Prompt": "If leadership needs a reliable answer about students, programmes, faculty, placements or research today, how quickly can the institution produce it?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I12",
+    "Metric": "Institutional Intelligence Capability",
+    "Question ID": "D08.1",
+    "Assessment Card": "Data Reality Test",
+    "Question Prompt": "If leadership needs a reliable answer about students, programmes, faculty, placements or research today, how quickly can the institution produce it?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I02",
+    "Metric": "Institutional Data Architecture",
+    "Question ID": "D08.2",
+    "Assessment Card": "Data Journey Test",
+    "Question Prompt": "What normally happens to an important institutional data point from its creation to its use in a decision?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I03",
+    "Metric": "Data Quality & Integrity",
+    "Question ID": "D08.2",
+    "Assessment Card": "Data Journey Test",
+    "Question Prompt": "What normally happens to an important institutional data point from its creation to its use in a decision?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I04",
+    "Metric": "System Interoperability",
+    "Question ID": "D08.2",
+    "Assessment Card": "Data Journey Test",
+    "Question Prompt": "What normally happens to an important institutional data point from its creation to its use in a decision?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I01",
+    "Metric": "Digital Environment Readiness",
+    "Question ID": "D08.3",
+    "Assessment Card": "AI Infrastructure Test",
+    "Question Prompt": "Which institutional capabilities are currently sufficient to support responsible AI-enabled academic or administrative use?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I06",
+    "Metric": "AI Enablement Readiness",
+    "Question ID": "D08.3",
+    "Assessment Card": "AI Infrastructure Test",
+    "Question Prompt": "Which institutional capabilities are currently sufficient to support responsible AI-enabled academic or administrative use?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I07",
+    "Metric": "Cyber & Information Security",
+    "Question ID": "D08.3",
+    "Assessment Card": "AI Infrastructure Test",
+    "Question Prompt": "Which institutional capabilities are currently sufficient to support responsible AI-enabled academic or administrative use?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I08",
+    "Metric": "Data Privacy Readiness",
+    "Question ID": "D08.3",
+    "Assessment Card": "AI Infrastructure Test",
+    "Question Prompt": "Which institutional capabilities are currently sufficient to support responsible AI-enabled academic or administrative use?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I09",
+    "Metric": "Digital Equity & Access",
+    "Question ID": "D08.3",
+    "Assessment Card": "AI Infrastructure Test",
+    "Question Prompt": "Which institutional capabilities are currently sufficient to support responsible AI-enabled academic or administrative use?"
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I05",
+    "Metric": "Decision Intelligence",
+    "Question ID": "D08.4",
+    "Assessment Card": "Decision Intelligence Test",
+    "Question Prompt": "Give one recent leadership decision where institutional data or analytics materially changed the decision."
+  },
+  {
+    "Domain": "D08",
+    "Dimension": "Digital, Data & Institutional Intelligence",
+    "Metric ID": "I12",
+    "Metric": "Institutional Intelligence Capability",
+    "Question ID": "D08.4",
+    "Assessment Card": "Decision Intelligence Test",
+    "Question Prompt": "Give one recent leadership decision where institutional data or analytics materially changed the decision."
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I01",
+    "Metric": "Employer Demand Sensing",
+    "Question ID": "D09.1",
+    "Assessment Card": "Employer Signal Test",
+    "Question Prompt": "How does the institution identify what employers and professional sectors will expect from graduates over the next 3–5 years?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I02",
+    "Metric": "Employability Capability Architecture",
+    "Question ID": "D09.2",
+    "Assessment Card": "Capability-to-Career Test",
+    "Question Prompt": "For a representative programme, how clearly can the institution connect intended graduate capabilities to actual occupational or professional requirements?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I03",
+    "Metric": "Industry-Validated Curriculum",
+    "Question ID": "D09.2",
+    "Assessment Card": "Capability-to-Career Test",
+    "Question Prompt": "For a representative programme, how clearly can the institution connect intended graduate capabilities to actual occupational or professional requirements?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I08",
+    "Metric": "AI-Era Employability Readiness",
+    "Question ID": "D09.2",
+    "Assessment Card": "Capability-to-Career Test",
+    "Question Prompt": "For a representative programme, how clearly can the institution connect intended graduate capabilities to actual occupational or professional requirements?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I03",
+    "Metric": "Industry-Validated Curriculum",
+    "Question ID": "D09.3",
+    "Assessment Card": "AI Work Redesign Test",
+    "Question Prompt": "Where AI is changing entry-level work in a major sector relevant to the institution, what has the institution changed for students?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I04",
+    "Metric": "Practice-Based Learning",
+    "Question ID": "D09.3",
+    "Assessment Card": "AI Work Redesign Test",
+    "Question Prompt": "Where AI is changing entry-level work in a major sector relevant to the institution, what has the institution changed for students?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I07",
+    "Metric": "Career Adaptability",
+    "Question ID": "D09.3",
+    "Assessment Card": "AI Work Redesign Test",
+    "Question Prompt": "Where AI is changing entry-level work in a major sector relevant to the institution, what has the institution changed for students?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I10",
+    "Metric": "Industry Co-Creation",
+    "Question ID": "D09.3",
+    "Assessment Card": "AI Work Redesign Test",
+    "Question Prompt": "Where AI is changing entry-level work in a major sector relevant to the institution, what has the institution changed for students?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I05",
+    "Metric": "Recruiter Confidence",
+    "Question ID": "D09.4",
+    "Assessment Card": "Recruiter Confidence Test",
+    "Question Prompt": "What evidence does the institution use to determine whether recruiters trust the capabilities of its graduates?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I06",
+    "Metric": "Placement Outcome Quality",
+    "Question ID": "D09.4",
+    "Assessment Card": "Recruiter Confidence Test",
+    "Question Prompt": "What evidence does the institution use to determine whether recruiters trust the capabilities of its graduates?"
+  },
+  {
+    "Domain": "D09",
+    "Dimension": "Employability, Industry & Economic Relevance",
+    "Metric ID": "I12",
+    "Metric": "Alumni Career Intelligence",
+    "Question ID": "D09.4",
+    "Assessment Card": "Recruiter Confidence Test",
+    "Question Prompt": "What evidence does the institution use to determine whether recruiters trust the capabilities of its graduates?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I01",
+    "Metric": "Research Strategy Maturity",
+    "Question ID": "D10.1",
+    "Assessment Card": "Research Direction Test",
+    "Question Prompt": "What research questions or themes does the institution believe will matter most to its disciplines, region or society over the next 5–10 years?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I02",
+    "Metric": "Research Portfolio Balance",
+    "Question ID": "D10.1",
+    "Assessment Card": "Research Direction Test",
+    "Question Prompt": "What research questions or themes does the institution believe will matter most to its disciplines, region or society over the next 5–10 years?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I08",
+    "Metric": "Knowledge Translation Capability",
+    "Question ID": "D10.2",
+    "Assessment Card": "Research-to-Value Test",
+    "Question Prompt": "Take one significant research activity. What happened after the research generated a meaningful finding?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I10",
+    "Metric": "Research-to-Innovation Pipeline",
+    "Question ID": "D10.2",
+    "Assessment Card": "Research-to-Value Test",
+    "Question Prompt": "Take one significant research activity. What happened after the research generated a meaningful finding?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I13",
+    "Metric": "Research Impact Evidence",
+    "Question ID": "D10.2",
+    "Assessment Card": "Research-to-Value Test",
+    "Question Prompt": "Take one significant research activity. What happened after the research generated a meaningful finding?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I03",
+    "Metric": "Interdisciplinary Research Capability",
+    "Question ID": "D10.3",
+    "Assessment Card": "Interdisciplinary Collision Test",
+    "Question Prompt": "When a major problem crosses disciplinary boundaries, how does the institution bring the required expertise together?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I04",
+    "Metric": "AI-Enabled Research Capability",
+    "Question ID": "D10.4",
+    "Assessment Card": "AI Research Judgement Test",
+    "Question Prompt": "Where AI is used in research, how does the institution protect research quality, provenance, integrity and human judgement?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I12",
+    "Metric": "Research Integrity & Responsible AI",
+    "Question ID": "D10.4",
+    "Assessment Card": "AI Research Judgement Test",
+    "Question Prompt": "Where AI is used in research, how does the institution protect research quality, provenance, integrity and human judgement?"
+  },
+  {
+    "Domain": "D10",
+    "Dimension": "Research, Innovation & Knowledge Creation",
+    "Metric ID": "I14",
+    "Metric": "Student Research Capability",
+    "Question ID": "D10.5",
+    "Assessment Card": "Student Creator Test",
+    "Question Prompt": "How are students enabled to move from consuming existing knowledge to creating new knowledge, prototypes, evidence or solutions?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I01",
+    "Metric": "External Change Sensing",
+    "Question ID": "D11.1",
+    "Assessment Card": "Change-to-Action Test",
+    "Question Prompt": "When a development could materially affect the institution, what normally happens between first awareness and an institutional response?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I02",
+    "Metric": "Strategic Response Agility",
+    "Question ID": "D11.1",
+    "Assessment Card": "Change-to-Action Test",
+    "Question Prompt": "When a development could materially affect the institution, what normally happens between first awareness and an institutional response?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I03",
+    "Metric": "Adaptive Decision Architecture",
+    "Question ID": "D11.1",
+    "Assessment Card": "Change-to-Action Test",
+    "Question Prompt": "When a development could materially affect the institution, what normally happens between first awareness and an institutional response?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I04",
+    "Metric": "Resource Reallocation Agility",
+    "Question ID": "D11.2",
+    "Assessment Card": "Resource Reallocation Test",
+    "Question Prompt": "If leadership decides that an emerging capability has become strategically important, how can resources actually be redirected?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I06",
+    "Metric": "Failure-to-Learning Capability",
+    "Question ID": "D11.3",
+    "Assessment Card": "Failure Learning Test",
+    "Question Prompt": "When an important institutional experiment does not work, what usually happens?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I13",
+    "Metric": "Institutional Learning System",
+    "Question ID": "D11.3",
+    "Assessment Card": "Failure Learning Test",
+    "Question Prompt": "When an important institutional experiment does not work, what usually happens?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I02",
+    "Metric": "Strategic Response Agility",
+    "Question ID": "D11.4",
+    "Assessment Card": "Future Shock Test",
+    "Question Prompt": "Imagine that within five years AI materially changes 20–30% of entry-level tasks across several major sectors relevant to your institution. Which five institutional responses would leadership prioritise first?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I04",
+    "Metric": "Resource Reallocation Agility",
+    "Question ID": "D11.4",
+    "Assessment Card": "Future Shock Test",
+    "Question Prompt": "Imagine that within five years AI materially changes 20–30% of entry-level tasks across several major sectors relevant to your institution. Which five institutional responses would leadership prioritise first?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I07",
+    "Metric": "Change Management Capacity",
+    "Question ID": "D11.4",
+    "Assessment Card": "Future Shock Test",
+    "Question Prompt": "Imagine that within five years AI materially changes 20–30% of entry-level tasks across several major sectors relevant to your institution. Which five institutional responses would leadership prioritise first?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I10",
+    "Metric": "Economic & Workforce Responsiveness",
+    "Question ID": "D11.4",
+    "Assessment Card": "Future Shock Test",
+    "Question Prompt": "Imagine that within five years AI materially changes 20–30% of entry-level tasks across several major sectors relevant to your institution. Which five institutional responses would leadership prioritise first?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I14",
+    "Metric": "Future Transformation Capacity",
+    "Question ID": "D11.4",
+    "Assessment Card": "Future Shock Test",
+    "Question Prompt": "Imagine that within five years AI materially changes 20–30% of entry-level tasks across several major sectors relevant to your institution. Which five institutional responses would leadership prioritise first?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I12",
+    "Metric": "Institutional Resilience",
+    "Question ID": "D11.5",
+    "Assessment Card": "Adaptation Reality Test",
+    "Question Prompt": "Which statement best describes the institution today?"
+  },
+  {
+    "Domain": "D11",
+    "Dimension": "Institutional Adaptability & AI Resilience",
+    "Metric ID": "I14",
+    "Metric": "Future Transformation Capacity",
+    "Question ID": "D11.5",
+    "Assessment Card": "Adaptation Reality Test",
+    "Question Prompt": "Which statement best describes the institution today?"
+  }
+]

@@ -1,0 +1,5 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-05,ecri,Approved policy without operating proof,policy_only,D07-I01,Digital Work Literacy,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,ecri,Approved policy without operating proof,policy_only,D07-I04,AI Verification and Judgement,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,ecri,Approved policy without operating proof,policy_only,D07-I07,Digital Problem Solving,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.
+SYN-05,ecri,Approved policy without operating proof,policy_only,D07-I10,Human-AI Collaboration,2025-2026,0,0,,Policy text proves approval/existence only; does not establish implementation.

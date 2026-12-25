@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "institution": "Gomti Valley School of Management",
+  "institution_code": "SYN-02",
+  "engine": "ecri",
+  "artifact": "Unverified internal summary",
+  "quality": "weak_source",
+  "period": "2025-2026",
+  "claim": "Management-prepared summary; no underlying register or independent corroboration is included.",
+  "linked_metrics": [
+    {
+      "code": "D05-I02",
+      "name": "Career Guidance Coverage",
+      "domainCode": "D05"
+    },
+    {
+      "code": "D05-I05",
+      "name": "Job-Search Readiness",
+      "domainCode": "D05"
+    },
+    {
+      "code": "D05-I08",
+      "name": "Occupational Information Quality",
+      "domainCode": "D05"
+    }
+  ],
+  "notes": "Internal summary with no independent source attached."
+}

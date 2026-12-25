@@ -1,0 +1,1436 @@
+{
+  "version": "ARII v4.0",
+  "metrics": [
+    {
+      "id": "I01",
+      "domain": "D01",
+      "name": "Strategic AI Integration",
+      "definition": "Actual AI/future influence on institutional decisions",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D01",
+      "name": "Future Foresight Maturity",
+      "definition": "Ability to test assumptions and detect change early",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D01",
+      "name": "Strategic Translation Rate",
+      "definition": "Identified issues translated into actual decisions",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D01",
+      "name": "Programme Future-Review Coverage",
+      "definition": "Programme reviews considering AI/future-of-work",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D01",
+      "name": "Strategic Differentiation Clarity",
+      "definition": "Evidence-backed future value proposition",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D01",
+      "name": "Foresight Response Architecture",
+      "definition": "Detect→interpret→decide→act→learn mechanism",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D01",
+      "name": "Resource Alignment",
+      "definition": "Strategic priority vs resource movement",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D01",
+      "name": "Leadership Alignment",
+      "definition": "Cross-functional strategic ownership",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D01",
+      "name": "Experimentation Effectiveness",
+      "definition": "Pilot evaluation, scaling/stopping and learning",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D01",
+      "name": "Strategic Learning Rate",
+      "definition": "Strategy changes after evidence/review",
+      "owner": "Strategy/Planning Office with academic leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D02",
+      "name": "Governance Ownership",
+      "definition": "Decision rights for consequential AI",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D02",
+      "name": "Decision Architecture",
+      "definition": "Approval/review/escalation workflow",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D02",
+      "name": "Responsible AI Maturity",
+      "definition": "Operational ethics, fairness, transparency, accountability",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D02",
+      "name": "Data Governance Readiness",
+      "definition": "Controls for data used by AI",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D02",
+      "name": "Academic Integrity Governance",
+      "definition": "AI-use rules and institutional response",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D02",
+      "name": "Assessment Governance",
+      "definition": "Validity/human oversight under AI",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D02",
+      "name": "AI Risk Management",
+      "definition": "Identify, assess, treat and monitor risk",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D02",
+      "name": "Incident Responsiveness",
+      "definition": "Detection→action→learning",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D02",
+      "name": "Human Accountability",
+      "definition": "Review/override of consequential outputs",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D02",
+      "name": "Vendor/Tool Governance",
+      "definition": "Lifecycle due diligence",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D02",
+      "name": "IP Governance",
+      "definition": "AI-related IP/copyright/authorship",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D02",
+      "name": "Research AI Governance",
+      "definition": "Responsible AI in research",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I13",
+      "domain": "D02",
+      "name": "Governance Review Adaptability",
+      "definition": "Review frequency and change triggers",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I14",
+      "domain": "D02",
+      "name": "Governance Effectiveness",
+      "definition": "Functioning governance vs paper policy",
+      "owner": "Governance/Risk/Academic Integrity owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D03",
+      "name": "Foundational Knowledge Depth",
+      "definition": "Knowledge substrate for judgement",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D03",
+      "name": "Critical Reasoning Development",
+      "definition": "Development and demonstration of reasoning",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D03",
+      "name": "Question Formulation",
+      "definition": "Ability to formulate meaningful inquiry",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D03",
+      "name": "Analytical Reasoning",
+      "definition": "Evidence-based reasoning",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D03",
+      "name": "Problem Formulation",
+      "definition": "Framing ambiguous problems",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D03",
+      "name": "Creativity & Originality",
+      "definition": "Creation of original value",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D03",
+      "name": "Judgement Capability",
+      "definition": "Contextual/professional/ethical decisions",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D03",
+      "name": "AI Verification Capability",
+      "definition": "Challenge, verify, contextualise AI output",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D03",
+      "name": "Metacognitive Capability",
+      "definition": "Reflection and self-correction",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D03",
+      "name": "Human-AI Collaboration",
+      "definition": "Appropriate task allocation and iteration",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D03",
+      "name": "Communication & Defence",
+      "definition": "Explain and defend reasoning",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D03",
+      "name": "Collaboration Capability",
+      "definition": "Human/interdisciplinary collaboration",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I13",
+      "domain": "D03",
+      "name": "Practical Capability",
+      "definition": "Real-world/embodied competence",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I14",
+      "domain": "D03",
+      "name": "Ethical/Social Judgement",
+      "definition": "Consequences, values, responsibility",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I15",
+      "domain": "D03",
+      "name": "Intellectual Agency",
+      "definition": "Independent inquiry and challenge",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I16",
+      "domain": "D03",
+      "name": "Transfer Capability",
+      "definition": "Unfamiliar/ambiguous application",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I17",
+      "domain": "D03",
+      "name": "Non-Technical Discipline AI Capability",
+      "definition": "Discipline-relevant AI capability beyond prompting",
+      "owner": "Academic/Teaching-Learning leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D04",
+      "name": "Curriculum Sensing Maturity",
+      "definition": "How systematically programme teams detect disciplinary, technological and labour-market change",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D04",
+      "name": "Future Learning Outcome Alignment",
+      "definition": "Extent to which outcomes reflect future professional/human capabilities",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D04",
+      "name": "Programme Review Effectiveness",
+      "definition": "Whether review produces substantive AI/future-related changes",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D04",
+      "name": "Disciplinary AI Integration Depth",
+      "definition": "AI integration appropriate to discipline rather than generic AI exposure",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D04",
+      "name": "Content Obsolescence Response",
+      "definition": "Speed and quality of response when content/tasks become less valuable",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D04",
+      "name": "Experiential Learning Strength",
+      "definition": "Extent of projects, labs, fieldwork, practice and authentic tasks",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D04",
+      "name": "Interdisciplinary Flexibility",
+      "definition": "Ability for students to learn/work across boundaries",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D04",
+      "name": "Programme Agility",
+      "definition": "Ability to modify modules, electives, pathways and learning experiences",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D04",
+      "name": "External Validation Strength",
+      "definition": "Use of employers/professionals/alumni/disciplinary experts in programme evolution",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D04",
+      "name": "External Learning Ecosystem",
+      "definition": "Use of industry, research, community and external platforms as learning environments",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D04",
+      "name": "Transfer Capability",
+      "definition": "Extent students apply learning to unfamiliar/real situations",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D04",
+      "name": "Portfolio Foresight",
+      "definition": "Whether programme portfolio remains aligned with institutional future direction",
+      "owner": "Academic Affairs/Programme Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D05",
+      "name": "Faculty AI Literacy Maturity",
+      "definition": "Ability to understand AI capabilities, limits, risks and appropriate use",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D05",
+      "name": "Discipline-Specific AI Practice",
+      "definition": "Use of AI in ways meaningful to the discipline",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D05",
+      "name": "AI-Enhanced Pedagogy",
+      "definition": "Ability to redesign learning around AI rather than merely add tools",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D05",
+      "name": "Assessment Redesign Capability",
+      "definition": "Faculty ability to redesign tasks so genuine capability remains visible",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D05",
+      "name": "Faculty Learning & Development Effectiveness",
+      "definition": "Conversion of training into sustained academic practice",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D05",
+      "name": "Peer Learning & Communities",
+      "definition": "Institutional mechanisms for sharing AI practice",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D05",
+      "name": "AI Research & Knowledge Creation",
+      "definition": "Faculty use AI responsibly for research, analysis, scholarship and knowledge creation",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D05",
+      "name": "Academic Role Redesign",
+      "definition": "Whether AI-driven changes in academic work are anticipated and supported",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D05",
+      "name": "Workload & Workflow Transformation",
+      "definition": "Use of AI to reduce low-value work while protecting academic quality",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D05",
+      "name": "Faculty Support Infrastructure",
+      "definition": "Access to tools, guidance, help, exemplars and technical support",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Coverage/access + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D05",
+      "name": "Academic Leadership for AI",
+      "definition": "Department/school leaders translating AI change into academic action",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D05",
+      "name": "Faculty Adoption Learning Loop",
+      "definition": "Institution learns from adoption, resistance, failure and emerging practice",
+      "owner": "Faculty Development/Academic HR with academic leadership",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D06",
+      "name": "Student AI Literacy",
+      "definition": "Students understand capabilities, limits, responsible use and verification",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D06",
+      "name": "Critical AI Evaluation",
+      "definition": "Students can interrogate, verify and challenge AI outputs",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D06",
+      "name": "Learning Agency",
+      "definition": "Students use AI to extend learning without surrendering intellectual responsibility",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D06",
+      "name": "Independent Intellectual Agency",
+      "definition": "Students can formulate positions, questions and solutions independently",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D06",
+      "name": "Communication & Defence",
+      "definition": "Students can explain and defend their reasoning, sources and decisions",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D06",
+      "name": "Collaboration Capability",
+      "definition": "Students collaborate with people and AI appropriately",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D06",
+      "name": "Practical Capability",
+      "definition": "Students can act in real or simulated contexts beyond content generation",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D06",
+      "name": "Career Adaptability",
+      "definition": "Students can interpret changing work requirements and update capabilities",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D06",
+      "name": "Portfolio & Capability Signalling",
+      "definition": "Students can show credible evidence of what they can do",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D06",
+      "name": "Problem Solving & Transfer",
+      "definition": "Students apply learning to unfamiliar/ambiguous problems",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D06",
+      "name": "Creator & Entrepreneurial Agency",
+      "definition": "Students use AI to create, prototype, innovate or build value",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D06",
+      "name": "Digital Citizenship & Responsible Use",
+      "definition": "Students understand privacy, IP, bias, integrity and social consequences",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I13",
+      "domain": "D06",
+      "name": "Equitable AI Access",
+      "definition": "Institution identifies and mitigates unequal access/capability barriers",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Coverage/access + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I14",
+      "domain": "D06",
+      "name": "Student Voice & Feedback Loop",
+      "definition": "Student experience informs AI-era curriculum and capability design",
+      "owner": "Student Success/Academic leadership with programme owners",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D07",
+      "name": "Assessment Design Maturity",
+      "definition": "Whether assessment is deliberately designed around intended capabilities rather than answer production.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D07",
+      "name": "Cognitive Demonstration Depth",
+      "definition": "Extent to which students must demonstrate reasoning, judgement, interpretation and problem-solving.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D07",
+      "name": "Authenticity of Demonstration",
+      "definition": "Use of real, unfamiliar, contextual and practice-linked tasks.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D07",
+      "name": "AI-Aware Assessment Maturity",
+      "definition": "Extent to which assessment design responds intelligently to generative AI availability.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D07",
+      "name": "Verification & Defence",
+      "definition": "Ability of students to explain, defend and interrogate their own work.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D07",
+      "name": "Feedback Intelligence",
+      "definition": "Use of feedback to improve capability rather than merely correct answers.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D07",
+      "name": "Evidence of Learning",
+      "definition": "Quality of institutional evidence showing that intended learning actually occurred.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D07",
+      "name": "Capability Outcome Measurement",
+      "definition": "Extent to which learning outcomes are measured with meaningful evidence.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D07",
+      "name": "Assessment Equity & Access",
+      "definition": "Ability to assess capability fairly across diverse student contexts and access conditions.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Coverage/access + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D07",
+      "name": "Assessment Governance",
+      "definition": "Institutional oversight of assessment quality, integrity and consistency.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D07",
+      "name": "Assessment Innovation",
+      "definition": "Ability to experiment with and evaluate new assessment models.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D07",
+      "name": "Learning Evidence Analytics",
+      "definition": "Use of data to identify capability gaps and improve learning design.",
+      "owner": "Assessment/Academic Quality owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D08",
+      "name": "Digital Environment Readiness",
+      "definition": "Suitability of the institutional digital environment for emerging academic and administrative needs.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D08",
+      "name": "Institutional Data Architecture",
+      "definition": "Degree to which important institutional data are structured, connected and usable.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D08",
+      "name": "Data Quality & Integrity",
+      "definition": "Reliability, completeness, consistency and stewardship of institutional data.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Validated outcome/evidence + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D08",
+      "name": "System Interoperability",
+      "definition": "Ability of institutional systems to exchange and use information coherently.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D08",
+      "name": "Decision Intelligence",
+      "definition": "Use of institutional data and analytics in leadership and operational decisions.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D08",
+      "name": "AI Enablement Readiness",
+      "definition": "Whether infrastructure and data can responsibly support AI-enabled activity.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D08",
+      "name": "Cyber & Information Security",
+      "definition": "Protection of institutional information, systems and users.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D08",
+      "name": "Data Privacy Readiness",
+      "definition": "Controls governing sensitive student, faculty and research information.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D08",
+      "name": "Digital Equity & Access",
+      "definition": "Ability to provide appropriate digital/AI access across student groups.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Coverage/access + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D08",
+      "name": "Technology Decision Governance",
+      "definition": "How technology choices are evaluated, prioritised and governed.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D08",
+      "name": "Digital Process Maturity",
+      "definition": "Extent to which institutional workflows are digitally enabled and intelligently designed.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D08",
+      "name": "Institutional Intelligence Capability",
+      "definition": "Ability to turn fragmented data into actionable institutional understanding.",
+      "owner": "CIO/CTO/Data Governance owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D09",
+      "name": "Employer Demand Sensing",
+      "definition": "How systematically the institution understands changing employer and sector capability needs.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D09",
+      "name": "Employability Capability Architecture",
+      "definition": "Clarity of capabilities graduates are expected to possess beyond credentials.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D09",
+      "name": "Industry-Validated Curriculum",
+      "definition": "Depth of meaningful industry/professional input into programme design.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D09",
+      "name": "Practice-Based Learning",
+      "definition": "Extent of authentic projects, internships, field exposure and live problem-solving.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D09",
+      "name": "Recruiter Confidence",
+      "definition": "Strength and quality of recurring employer relationships.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Validated outcome/evidence + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D09",
+      "name": "Placement Outcome Quality",
+      "definition": "Quality, relevance and transparency of employment outcomes.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Validated outcome/evidence + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D09",
+      "name": "Career Adaptability",
+      "definition": "Preparation for changing roles, sectors and skill requirements.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D09",
+      "name": "AI-Era Employability Readiness",
+      "definition": "Preparation for AI-augmented and AI-disrupted work.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D09",
+      "name": "Capability Signalling",
+      "definition": "Student ability to demonstrate capability through portfolios, projects and evidence.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D09",
+      "name": "Industry Co-Creation",
+      "definition": "Extent to which industry participates in learning, projects, mentoring and innovation.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D09",
+      "name": "Regional/Economic Relevance",
+      "definition": "Alignment with the economic and social context in which the institution operates.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D09",
+      "name": "Alumni Career Intelligence",
+      "definition": "Use of alumni trajectories to understand and improve graduate outcomes.",
+      "owner": "Career/Industry Engagement owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D10",
+      "name": "Research Strategy Maturity",
+      "definition": "Whether research priorities are strategically defined and connected to institutional purpose and emerging needs.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D10",
+      "name": "Research Portfolio Balance",
+      "definition": "Breadth, depth, concentration and strategic coherence of the research portfolio.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D10",
+      "name": "Interdisciplinary Research Capability",
+      "definition": "Ability to bring disciplines together around meaningful questions.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D10",
+      "name": "AI-Enabled Research Capability",
+      "definition": "Responsible use of AI across discovery, analysis, experimentation and knowledge creation.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D10",
+      "name": "Research Infrastructure Readiness",
+      "definition": "Adequacy and accessibility of research infrastructure, data and tools.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Coverage/access + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D10",
+      "name": "Researcher Capability",
+      "definition": "Ability to develop and retain researchers and research-active faculty.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D10",
+      "name": "Research Funding Capability",
+      "definition": "Ability to identify, develop and secure competitive research resources.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Pipeline/outcome + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D10",
+      "name": "Knowledge Translation Capability",
+      "definition": "Movement from research findings to application, policy, practice or public value.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D10",
+      "name": "Industry-Linked Research",
+      "definition": "Depth of meaningful research collaboration with industry and external organisations.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D10",
+      "name": "Research-to-Innovation Pipeline",
+      "definition": "Ability to move promising research toward prototypes, ventures, IP or implementation.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D10",
+      "name": "IP & Knowledge Assets",
+      "definition": "Quality and strategic management of intellectual property and other knowledge assets.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D10",
+      "name": "Research Integrity & Responsible AI",
+      "definition": "Integrity, reproducibility, ethics, authorship, data and responsible AI practices.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Control-effectiveness rubric + evidence-coded score",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I13",
+      "domain": "D10",
+      "name": "Research Impact Evidence",
+      "definition": "Evidence of scholarly, economic, social, technological or policy impact.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Validated outcome/evidence + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I14",
+      "domain": "D10",
+      "name": "Student Research Capability",
+      "definition": "Extent to which students participate meaningfully in research and knowledge creation.",
+      "owner": "Research Office/Research leadership",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I01",
+      "domain": "D11",
+      "name": "External Change Sensing",
+      "definition": "Ability to detect technological, economic, demographic, policy and learner changes.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I02",
+      "domain": "D11",
+      "name": "Strategic Response Agility",
+      "definition": "Speed and quality with which significant changes become institutional decisions.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Coverage/rate + 0–5 rubric",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I03",
+      "domain": "D11",
+      "name": "Adaptive Decision Architecture",
+      "definition": "Clarity of who can act, escalate and allocate resources when circumstances change.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I04",
+      "domain": "D11",
+      "name": "Resource Reallocation Agility",
+      "definition": "Ability to redirect people, money, infrastructure and attention toward emerging priorities.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I05",
+      "domain": "D11",
+      "name": "Institutional Experimentation",
+      "definition": "Ability to test new approaches without turning every experiment into a large programme.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I06",
+      "domain": "D11",
+      "name": "Failure-to-Learning Capability",
+      "definition": "Whether unsuccessful initiatives produce institutional learning and changed practice.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I07",
+      "domain": "D11",
+      "name": "Change Management Capacity",
+      "definition": "Ability to move people and systems through meaningful institutional change.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I08",
+      "domain": "D11",
+      "name": "Adaptive Leadership Alignment",
+      "definition": "Extent to which leadership can align around changing priorities.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I09",
+      "domain": "D11",
+      "name": "Learner Signal Responsiveness",
+      "definition": "Ability to detect and respond to changing student expectations and experience.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I10",
+      "domain": "D11",
+      "name": "Economic & Workforce Responsiveness",
+      "definition": "Ability to respond to changing industry and workforce conditions.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I11",
+      "domain": "D11",
+      "name": "Scenario Planning Capability",
+      "definition": "Ability to prepare for multiple plausible futures rather than one forecast.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I12",
+      "domain": "D11",
+      "name": "Institutional Resilience",
+      "definition": "Ability to maintain core educational quality while adapting to disruption.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I13",
+      "domain": "D11",
+      "name": "Institutional Learning System",
+      "definition": "Ability to turn evidence, experience and external signals into repeated improvement.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Process-to-action rubric + event evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    },
+    {
+      "id": "I14",
+      "domain": "D11",
+      "name": "Future Transformation Capacity",
+      "definition": "Overall ability to redesign the institution before external pressure forces change.",
+      "owner": "Institutional Strategy/Transformation owner",
+      "measurement_type": "Capability/process demonstration rubric + evidence",
+      "calculation_rule": "Use direct metric evidence and a pre-declared denominator where applicable. For ordinal constructs, assessor records a 0–5 score against the domain anchor and metric rubric. For rates/coverage, calculate numerator/denominator first, then map the observed result and implementation quality to 0–5.",
+      "evidence_requirement": ""
+    }
+  ],
+  "expected": 143
+}

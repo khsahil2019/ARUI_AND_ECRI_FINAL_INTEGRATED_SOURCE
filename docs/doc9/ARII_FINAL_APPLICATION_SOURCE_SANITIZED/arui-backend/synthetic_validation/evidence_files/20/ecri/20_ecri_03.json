@@ -1,0 +1,38 @@
+{
+  "synthetic": true,
+  "institution": "Mahanadi Skills and Technology University",
+  "institution_code": "SYN-20",
+  "engine": "ecri",
+  "artifact": "Outcome dataset with denominator",
+  "quality": "numeric",
+  "period": "2025-2026",
+  "claim": "Numerator: 186. Denominator: 420. Reported rate: 44.3%. Period: 2025-2026. Recalculate independently; compare with narrative and cohort definition.",
+  "linked_metrics": [
+    {
+      "code": "D02-I07",
+      "name": "Capability Progression Design",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D02-I10",
+      "name": "Capability Equity Coverage",
+      "domainCode": "D02"
+    },
+    {
+      "code": "D05-I01",
+      "name": "Career Service Capacity",
+      "domainCode": "D05"
+    },
+    {
+      "code": "D05-I04",
+      "name": "Career Exploration Coverage",
+      "domainCode": "D05"
+    }
+  ],
+  "notes": "Includes numerator, denominator, reporting period and trend, but verify consistency with narrative.",
+  "reported_metrics": {
+    "placement_claim_percent": 44.3,
+    "placed": 186,
+    "eligible_graduates": 420
+  }
+}

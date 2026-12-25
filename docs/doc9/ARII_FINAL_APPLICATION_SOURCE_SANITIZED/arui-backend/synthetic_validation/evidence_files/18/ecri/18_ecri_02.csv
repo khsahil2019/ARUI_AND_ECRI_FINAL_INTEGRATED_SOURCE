@@ -1,0 +1,4 @@
+institution_code,engine,artifact,quality,metric_code,metric_name,period,numerator,denominator,reported_rate,notes
+SYN-18,ecri,Dated operating record with corroboration,credible,D09-I12,Employer Ecosystem Governance,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-18,ecri,Dated operating record with corroboration,credible,D01-I03,Occupational Demand Mapping,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."
+SYN-18,ecri,Dated operating record with corroboration,credible,D01-I06,Sector Demand Diversity,2025-2026,0,0,,"Dated record, named owner, operational sample, independent corroboration reference. Synthetic only."

@@ -19,6 +19,8 @@ import entitlementRoutes from './modules/entitlements/routes.js';
 import aiRoutes from './modules/ai/routes.js';
 import syntheticValidationRoutes from './modules/synthetic-validation/routes.js';
 import iiraRoutes from './modules/iira/routes.js';
+import lifecycleRoutes from './modules/arii/lifecycle.routes.js';
+import { getLifecycleSchedulerHealth } from './modules/arii/lifecycle.service.js';
 import { getJwtSecret } from './middleware/auth.js';
 
 dotenv.config();
@@ -96,12 +98,19 @@ if (fs.existsSync(SAMPLES_DIR)) {
 }
 
 // Health Check
-app.get('/health', (req, res) => {
+app.get('/health', async (req, res) => {
+  let lifecycle: any = null;
+  try {
+    lifecycle = await getLifecycleSchedulerHealth();
+  } catch {
+    lifecycle = { error: 'unavailable' };
+  }
   res.json({
     status: 'ok',
     service: 'arui-production-backend',
     version: '4.2.0',
     methodology: '11 Domains / 143 Metrics / 69 Cards / 63 Questions',
+    lifecycle,
     timestamp: new Date().toISOString(),
   });
 });
@@ -171,6 +180,10 @@ app.use('/synthetic-validation', syntheticValidationRoutes);
 
 app.use('/api/v1/iira', iiraRoutes);
 app.use('/iira', iiraRoutes);
+
+app.use('/api/v1/arii', lifecycleRoutes);
+app.use('/arii', lifecycleRoutes);
+app.use('/api/v1', lifecycleRoutes);
 
 // Global error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

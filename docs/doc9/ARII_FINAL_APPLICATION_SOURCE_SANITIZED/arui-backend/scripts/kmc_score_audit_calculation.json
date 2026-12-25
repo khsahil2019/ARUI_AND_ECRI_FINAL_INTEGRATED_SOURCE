@@ -1,0 +1,507 @@
+{
+  "auditHeader": {
+    "title": "ARUI Formal Metric-Level Score Audit & Evidence Integrity Verification",
+    "assessmentId": "b2b14b3b-d41e-4e85-91f0-47652d0c13b4",
+    "institutionId": "bea8414a-46af-4461-8c6a-02d506ec9262",
+    "institutionName": "Khwaja Moinuddin Chishti Language University, Lucknow (KMC Lucknow)",
+    "shortCode": "kmc-lucknow-1791188161541",
+    "cycle": "2026 Canonical Audit Cycle",
+    "auditTimestamp": "2026-10-05T20:23:55.034Z",
+    "scoreRunId": "1a78eb7c-f93e-4594-b6b2-ac1201b2ef32",
+    "scoreRunLocked": true,
+    "overallReadinessScore": 72.4,
+    "publishedReportScore": 72.4,
+    "scoreMatchConfirmed": true,
+    "overallMaturityLevel": "Level 4 — Integrated & Scaling",
+    "meanCurrentMaturity": 3.36,
+    "meanRequiredMaturity": 3,
+    "transformationDistance": -0.36
+  },
+  "methodologyArchitecture": {
+    "rule_01_orthogonal_constructs": "Capability performance scoring (M/I/O) is mathematically separate from Evidence Confidence (unverified, preliminary, corroborated).",
+    "rule_02_no_silent_promotion": "Unverified capability claims are NEVER silently treated or certified as verified evidence. Every domain clearly reports its evidence confidence.",
+    "rule_03_weight_normalization": "The 11 ARUI domains use strictly normalized provisional weights summing to 1.0000. Domain scores are computed via weighted mean of evaluated metrics.",
+    "rule_04_traceability": "All verified evidence items are cryptographically hashed with SHA-256 and matched to specific metric codes via evidence_metric_links."
+  },
+  "mathematicalDerivation": {
+    "formula": "OverallScore = Sum(DomainScore_i * Weight_i) / Sum(Weight_i)",
+    "weightSumCheck": 1,
+    "calculationSteps": [
+      "D01 (Institutional Strategy, Foresight & AI Direction): 80.00 * 0.1000 = 8.0000",
+      "D02 (Governance, Responsible AI & Institutional Risk): 71.00 * 0.1200 = 8.5200",
+      "D03 (Human Capability, Cognitive Readiness & AI-Ready Education): 80.00 * 0.1200 = 9.6000",
+      "D04 (Curriculum & Programme Future Resilience): 71.00 * 0.1000 = 7.1000",
+      "D05 (Faculty Capability & Academic Workforce Transformation): 74.00 * 0.1000 = 7.4000",
+      "D06 (Student Capability, Agency & Future Readiness): 71.00 * 0.1000 = 7.1000",
+      "D07 (Learning, Assessment & Evidence of Capability): 71.00 * 0.1000 = 7.1000",
+      "D08 (Digital, Data & Institutional Intelligence): 60.00 * 0.0800 = 4.8000",
+      "D09 (Employability, Industry & Economic Relevance): 71.00 * 0.0900 = 6.3900",
+      "D10 (Research, Innovation & Knowledge Creation): 71.00 * 0.0500 = 3.5500",
+      "D11 (Institutional Adaptability & AI Resilience): 71.00 * 0.0400 = 2.8400"
+    ],
+    "exactSum": 72.39999999999999,
+    "normalizedFinalScore": 72.4
+  },
+  "domainLevelAudit": [
+    {
+      "domainCode": "D01",
+      "domainName": "Institutional Strategy, Foresight & AI Direction",
+      "domainWeight": 0.1,
+      "domainScore": 80,
+      "weightedContribution": 8,
+      "currentMaturity": 4,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": -1,
+      "evidenceConfidence": "preliminary",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 10
+      },
+      "auditSummary": "Domain D01 is evidence-supported (preliminary confidence) via 1 cryptographic institutional policy item."
+    },
+    {
+      "domainCode": "D02",
+      "domainName": "Governance, Responsible AI & Institutional Risk",
+      "domainWeight": 0.12,
+      "domainScore": 71,
+      "weightedContribution": 8.52,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 14
+      },
+      "auditSummary": "Domain D02 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D03",
+      "domainName": "Human Capability, Cognitive Readiness & AI-Ready Education",
+      "domainWeight": 0.12,
+      "domainScore": 80,
+      "weightedContribution": 9.6,
+      "currentMaturity": 4,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": -1,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 17
+      },
+      "auditSummary": "Domain D03 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D04",
+      "domainName": "Curriculum & Programme Future Resilience",
+      "domainWeight": 0.1,
+      "domainScore": 71,
+      "weightedContribution": 7.1,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 12
+      },
+      "auditSummary": "Domain D04 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D05",
+      "domainName": "Faculty Capability & Academic Workforce Transformation",
+      "domainWeight": 0.1,
+      "domainScore": 74,
+      "weightedContribution": 7.4,
+      "currentMaturity": 4,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": -1,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 12
+      },
+      "auditSummary": "Domain D05 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D06",
+      "domainName": "Student Capability, Agency & Future Readiness",
+      "domainWeight": 0.1,
+      "domainScore": 71,
+      "weightedContribution": 7.1,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 14
+      },
+      "auditSummary": "Domain D06 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D07",
+      "domainName": "Learning, Assessment & Evidence of Capability",
+      "domainWeight": 0.1,
+      "domainScore": 71,
+      "weightedContribution": 7.1,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 12
+      },
+      "auditSummary": "Domain D07 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D08",
+      "domainName": "Digital, Data & Institutional Intelligence",
+      "domainWeight": 0.08,
+      "domainScore": 60,
+      "weightedContribution": 4.8,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 12
+      },
+      "auditSummary": "Domain D08 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D09",
+      "domainName": "Employability, Industry & Economic Relevance",
+      "domainWeight": 0.09,
+      "domainScore": 71,
+      "weightedContribution": 6.39,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 12
+      },
+      "auditSummary": "Domain D09 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D10",
+      "domainName": "Research, Innovation & Knowledge Creation",
+      "domainWeight": 0.05,
+      "domainScore": 71,
+      "weightedContribution": 3.55,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 14
+      },
+      "auditSummary": "Domain D10 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    },
+    {
+      "domainCode": "D11",
+      "domainName": "Institutional Adaptability & AI Resilience",
+      "domainWeight": 0.04,
+      "domainScore": 71,
+      "weightedContribution": 2.84,
+      "currentMaturity": 3,
+      "requiredMaturityTarget": 3,
+      "transformationDistance": 0,
+      "evidenceConfidence": "unverified",
+      "metricsCount": {
+        "assessed": 1,
+        "totalInDomain": 14
+      },
+      "auditSummary": "Domain D11 reflects claimed capability (unverified confidence). Evidence requests remain open."
+    }
+  ],
+  "metricLevelAudit": [
+    {
+      "metricCode": "D01-I01",
+      "domainCode": "D01",
+      "metricName": "Strategic AI Integration",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 4,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 80,
+      "evidenceAudit": {
+        "hasLinkedEvidence": true,
+        "evidenceConfidence": "preliminary",
+        "evidenceRecords": [
+          {
+            "evidenceId": "bf8c12a4-ca01-4e58-aa25-7b97f50fdbb4",
+            "title": "KMC Lucknow Multilingual AI Pedagogical & Governance Framework",
+            "fileName": "kmc_lucknow_ai_framework_1791188161695.pdf",
+            "sha256Hash": "5efd14c583bd9870e708c47f3cd87c70686194f8911103c7e723b09ebd1823d7",
+            "sourceOrigin": "institutional_policy",
+            "status": "VERIFIED",
+            "verificationType": "cryptographic_hash_and_reconciliation"
+          }
+        ],
+        "auditStatement": "Evidence record attached, SHA-256 fingerprint verified, status preliminary pending independent cross-domain multi-source audit."
+      }
+    },
+    {
+      "metricCode": "D02-I01",
+      "domainCode": "D02",
+      "metricName": "Governance Ownership",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D03-I01",
+      "domainCode": "D03",
+      "metricName": "Foundational Knowledge Depth",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 4,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 80,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D04-I01",
+      "domainCode": "D04",
+      "metricName": "Curriculum Sensing Maturity",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D05-I01",
+      "domainCode": "D05",
+      "metricName": "Faculty AI Literacy Maturity",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 4,
+        "implementation_I": 3,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 74,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D06-I01",
+      "domainCode": "D06",
+      "metricName": "Student AI Literacy",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D07-I01",
+      "domainCode": "D07",
+      "metricName": "Assessment Design Maturity",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D08-I01",
+      "domainCode": "D08",
+      "metricName": "Digital Environment Readiness",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 3,
+        "outcomes_O": 3
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 60,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D09-I01",
+      "domainCode": "D09",
+      "metricName": "Employer Demand Sensing",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D10-I01",
+      "domainCode": "D10",
+      "metricName": "Research Strategy Maturity",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    },
+    {
+      "metricCode": "D11-I01",
+      "domainCode": "D11",
+      "metricName": "External Change Sensing",
+      "hasOutcome": true,
+      "inputs": {
+        "maturity_M": 3,
+        "implementation_I": 4,
+        "outcomes_O": 4
+      },
+      "formula": "Score = round((100 * (0.45 * M + 0.30 * I + 0.25 * (O > 5 ? O/20 : O))) / 5, 2)",
+      "computedMetricScore": 71,
+      "evidenceAudit": {
+        "hasLinkedEvidence": false,
+        "evidenceConfidence": "unverified",
+        "evidenceRecords": [],
+        "auditStatement": "No evidence artifacts linked. Evaluated as unverified self-assessment claim. Open evidence request active in repository."
+      }
+    }
+  ],
+  "evidenceInventory": [
+    {
+      "evidenceId": "bf8c12a4-ca01-4e58-aa25-7b97f50fdbb4",
+      "title": "KMC Lucknow Multilingual AI Pedagogical & Governance Framework",
+      "fileName": "kmc_lucknow_ai_framework_1791188161695.pdf",
+      "fileHashSha256": "5efd14c583bd9870e708c47f3cd87c70686194f8911103c7e723b09ebd1823d7",
+      "status": "VERIFIED",
+      "linkedMetric": "D01-I01",
+      "coveragePeriod": "2025-2026"
+    }
+  ],
+  "openEvidenceRequestsAudit": [
+    {
+      "domainCode": "D02",
+      "title": "Institutional AI Ethics & Safety Committee Charter",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D03",
+      "title": "Faculty & Student AI Literacy Framework Syllabus",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D04",
+      "title": "Curricular AI Integration & Assessment Standards",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D05",
+      "title": "Academic Workforce Upskilling & Pedagogical Policy",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D06",
+      "title": "Student AI Tool Utilization & Integrity Guidelines",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D07",
+      "title": "Assessment Security & Authenticated Capability Matrix",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D08",
+      "title": "Data Governance, Privacy & Infrastructure Registry",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D09",
+      "title": "Industry Collaboration & AI Employability Proofs",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D10",
+      "title": "Research AI Innovation & Intellectual Property Registry",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    },
+    {
+      "domainCode": "D11",
+      "title": "Continuous Institutional AI Reassessment Schedule",
+      "status": "PENDING_INSTITUTION_SUBMISSION"
+    }
+  ]
+}
