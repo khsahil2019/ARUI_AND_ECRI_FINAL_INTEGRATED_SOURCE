@@ -125,7 +125,9 @@ function IiraLoginPage() {
               <Network className="size-3.5" />
               <span>IIRA Methodology v3.0</span>
             </div>
-            <h2 className="text-2xl font-serif font-bold text-foreground">Sign in to your account</h2>
+            <h2 className="text-2xl font-serif font-bold text-foreground">
+              Sign in to your account
+            </h2>
             <p className="mt-1 text-sm text-muted-foreground">
               Access the Industry Integration Readiness Assessment workspace.
             </p>
@@ -206,55 +208,57 @@ function IiraLoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Sign-In Options */}
-          <div className="mt-8 rounded-xl border border-line dark:border-white/15 bg-cream-2 dark:bg-navy-2 p-4">
-            <p className="text-xs font-bold text-navy dark:text-[#f39a4b] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <Building2 className="size-4" /> 1-Click IIRA Demo Credentials
-            </p>
-            <div className="grid gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("admin@iira.org");
-                  setPassword("admin123");
-                  handleLogin("admin@iira.org", "admin123");
-                }}
-                disabled={login.isPending}
-                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left shadow-sm"
-              >
-                <div>
-                  <p className="font-bold text-navy dark:text-[#f39a4b]">
-                    🏛️ Metropolitan Apex University (Institutional Lead)
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    admin@iira.org / admin123 · 11 Dimensions · 55 Metrics
-                  </p>
-                </div>
-                <ArrowRight className="size-4 text-orange shrink-0" />
-              </button>
+          {/* Quick Demo Sign-In Options (Strictly Development-Only) */}
+          {import.meta.env.DEV && import.meta.env["VITE_ENABLE_DEMO_CREDENTIALS"] === "true" && (
+            <div className="mt-8 rounded-xl border border-line dark:border-white/15 bg-cream-2 dark:bg-navy-2 p-4">
+              <p className="text-xs font-bold text-navy dark:text-[#f39a4b] uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                <Building2 className="size-4" /> 1-Click IIRA Demo Credentials
+              </p>
+              <div className="grid gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail("admin@iira.org");
+                    setPassword("admin123");
+                    handleLogin("admin@iira.org", "admin123");
+                  }}
+                  disabled={login.isPending}
+                  className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2.5 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left shadow-sm"
+                >
+                  <div>
+                    <p className="font-bold text-navy dark:text-[#f39a4b]">
+                      🏛️ Metropolitan Apex University (Institutional Lead)
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      admin@iira.org / admin123 · 11 Dimensions · 55 Metrics
+                    </p>
+                  </div>
+                  <ArrowRight className="size-4 text-orange shrink-0" />
+                </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setEmail("assessor@iira.org");
-                  setPassword("assessor123");
-                  handleLogin("assessor@iira.org", "assessor123");
-                }}
-                disabled={login.isPending}
-                className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left"
-              >
-                <div>
-                  <p className="font-semibold text-foreground">
-                    🔍 Independent Assessor (Verification Lead)
-                  </p>
-                  <p className="text-[11px] text-muted-foreground">
-                    assessor@iira.org / assessor123 · Audit & Discrepancy Gates
-                  </p>
-                </div>
-                <ArrowRight className="size-4 text-orange shrink-0" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail("assessor@iira.org");
+                    setPassword("assessor123");
+                    handleLogin("assessor@iira.org", "assessor123");
+                  }}
+                  disabled={login.isPending}
+                  className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-orange hover:bg-card/80 transition-all cursor-pointer text-left"
+                >
+                  <div>
+                    <p className="font-semibold text-foreground">
+                      🔍 Independent Assessor (Verification Lead)
+                    </p>
+                    <p className="text-[11px] text-muted-foreground">
+                      assessor@iira.org / assessor123 · Audit & Discrepancy Gates
+                    </p>
+                  </div>
+                  <ArrowRight className="size-4 text-orange shrink-0" />
+                </button>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         <div className="flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">

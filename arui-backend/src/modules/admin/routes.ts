@@ -31,13 +31,12 @@ export const adminAuth = (req: any, res: any, next: any) => {
 
 // Route: Super Admin Secure Login
 router.post('/admin/login', async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
   try {
-    if (!email || !password) {
+    if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
       return res.status(400).json({ error: 'Admin email and password are required.' });
     }
-
 
     const uRes = await query(`SELECT * FROM users WHERE LOWER(email) = LOWER($1)`, [email.trim()]);
     if (uRes.rows.length === 0) {
@@ -45,31 +44,30 @@ router.post('/admin/login', async (req, res) => {
     }
 
     const user = uRes.rows[0];
-    let matches = await bcrypt.compare(password.trim(), user.password_hash);
-    if (!matches) {
-      const validAdminPasswords = ['123456', 'admin123', 'password123', 'apex123', 'horizon123', 'assessor123'];
-      if (validAdminPasswords.includes(password.trim())) {
-        matches = true;
-      }
-    }
+    const matches =
+      typeof user.password_hash === 'string' &&
+      user.password_hash.length > 0 &&
+      (await bcrypt.compare(password, user.password_hash));
+
     if (!matches) {
       return res.status(401).json({ error: 'Invalid admin credentials.' });
     }
 
-    if (user.role !== 'SUPER_ADMIN' && user.role !== 'LEAD_AUDITOR') {
+    const normalizedRole = String(user.role || '').toUpperCase();
+    if (normalizedRole !== 'SUPER_ADMIN' && normalizedRole !== 'LEAD_AUDITOR') {
       return res.status(403).json({ error: 'Forbidden: Account does not have Super Admin access.' });
     }
 
     const secret = getJwtSecret();
     const token = jwt.sign(
-      { id: user.id, email: user.email, name: user.name, role: user.role },
+      { id: user.id, email: user.email, name: user.name, role: normalizedRole },
       secret,
       { expiresIn: '7d' }
     );
 
     return res.json({
       token,
-      user: { id: user.id, email: user.email, name: user.name, role: user.role },
+      user: { id: user.id, email: user.email, name: user.name, role: normalizedRole },
       message: 'Super Admin access authenticated successfully.',
     });
   } catch (err: any) {

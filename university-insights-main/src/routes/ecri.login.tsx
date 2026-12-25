@@ -204,8 +204,8 @@ function EcriLoginPage() {
             </div>
           </form>
 
-          {/* Quick Demo Sign-In Options for ECRI (Environment-Gated for Security) */}
-          {(import.meta.env.DEV || import.meta.env["VITE_ENABLE_DEMO_CREDENTIALS"] === "true") && (
+          {/* Quick Demo Sign-In Options for ECRI (Strictly Development-Only) */}
+          {import.meta.env.DEV && import.meta.env["VITE_ENABLE_DEMO_CREDENTIALS"] === "true" && (
             <div className="mt-6 rounded-xl border border-emerald-500/20 bg-emerald-50/50 p-4">
               <p className="text-xs font-bold text-teal uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <Briefcase className="size-4" /> 1-Click ECRI Demo Credentials

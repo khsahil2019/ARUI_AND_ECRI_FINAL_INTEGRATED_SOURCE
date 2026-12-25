@@ -180,8 +180,8 @@ function LoginPage() {
             </button>
           </form>
 
-          {/* Quick Demo Sign-In Options (Environment-Gated for Security) */}
-          {(import.meta.env.DEV || import.meta.env["VITE_ENABLE_DEMO_CREDENTIALS"] === "true") && (
+          {/* Quick Demo Sign-In Options (Strictly Development-Only) */}
+          {import.meta.env.DEV && import.meta.env["VITE_ENABLE_DEMO_CREDENTIALS"] === "true" && (
             <div className="mt-6 rounded-xl border border-border bg-slate-50 dark:bg-slate-900/50 p-4">
               <p className="text-xs font-bold text-navy uppercase tracking-wider mb-2 flex items-center gap-1.5">
                 <ShieldCheck className="size-4" /> Instant Demo Access

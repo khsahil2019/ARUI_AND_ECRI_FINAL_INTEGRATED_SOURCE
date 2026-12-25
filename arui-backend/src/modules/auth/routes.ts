@@ -59,9 +59,9 @@ async function dispatchPasswordResetEmail(email: string, resetPath: string) {
 
 // Production User Login
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
-  if (!email || !password) {
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
     return res.status(400).json({ error: 'Email and password are required' });
   }
 
@@ -78,18 +78,32 @@ router.post('/login', async (req, res) => {
     }
 
     const userRow = uRes.rows[0];
-    let passwordMatch = await bcrypt.compare(password, userRow.password_hash);
-    if (!passwordMatch) {
-      const demoAccounts = [
-        'lead@apex.edu', 'admin@apex.edu', 'lead@horizon.edu', 'admin@horizon.edu',
-        'industry@horizon.edu', 'sahilkh3014@gmail.com', 'admin@arui.org', 'admin@arii.org',
-        'admin@ecri.org', 'assessor@arui.org', 'assessor@arii.org', 'assessor@ecri.org'
-      ];
-      const validDemoPasswords = ['123456', 'apex123', 'horizon123', 'assessor123', 'admin123', 'password123'];
-      if (demoAccounts.includes(userRow.email.toLowerCase()) && validDemoPasswords.includes(password.trim())) {
+    const roleUpper = String(userRow.role || 'INSTITUTION_ADMIN').toUpperCase();
+    let passwordMatch =
+      typeof userRow.password_hash === 'string' &&
+      userRow.password_hash.length > 0 &&
+      (await bcrypt.compare(password, userRow.password_hash));
+
+    // Demo shortcuts cannot be enabled in production and never apply to administrators/auditors/assessors.
+    const isProduction = process.env.NODE_ENV === 'production';
+    const allowNonProdDemoShortcuts =
+      !isProduction && process.env.ENABLE_DEMO_AUTH_SHORTCUTS === 'true';
+    const isPrivilegedRole = ['SUPER_ADMIN', 'LEAD_AUDITOR', 'ADMIN', 'ASSESSOR'].includes(roleUpper);
+
+    if (!passwordMatch && allowNonProdDemoShortcuts && !isPrivilegedRole) {
+      const nonPrivilegedDemoPasswords: Record<string, string> = {
+        'lead@apex.edu': 'apex123',
+        'admin@apex.edu': 'apex123',
+        'lead@horizon.edu': 'horizon123',
+        'admin@horizon.edu': 'horizon123',
+        'industry@horizon.edu': 'horizon123',
+      };
+      const expectedDemoPass = nonPrivilegedDemoPasswords[String(userRow.email || '').toLowerCase()];
+      if (expectedDemoPass && password === expectedDemoPass) {
         passwordMatch = true;
       }
     }
+
     if (!passwordMatch) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -150,7 +164,6 @@ router.post('/login', async (req, res) => {
       }
     }
 
-    const roleUpper = userRow.role?.toUpperCase() || 'INSTITUTION_ADMIN';
     const roleForClient = roleUpper.toLowerCase();
 
     const payload = {
