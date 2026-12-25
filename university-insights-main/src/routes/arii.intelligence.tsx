@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -53,9 +54,65 @@ export const Route = createFileRoute("/arii/intelligence")({
   component: AruiIntelligencePage,
 });
 
+function readAriiToken(): string | undefined {
+  try {
+    const raw =
+      typeof window !== "undefined"
+        ? window.localStorage.getItem("arii.session") || window.localStorage.getItem("arui.session")
+        : null;
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    return typeof parsed?.token === "string" && parsed.token.trim()
+      ? parsed.token.trim()
+      : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function AruiIntelligencePage() {
   const ctx = Route.useRouteContext();
   const assessmentId = (ctx as any)?.assessmentId;
+  const [downloadingReport, setDownloadingReport] = useState<string | null>(null);
+  const [reportError, setReportError] = useState<string | null>(null);
+
+  async function downloadPrivateReport(reportSlug: string, filename: string) {
+    if (!assessmentId) return;
+    setDownloadingReport(reportSlug);
+    setReportError(null);
+    try {
+      const token = readAriiToken();
+      const response = await fetch(
+        `/api/v1/assessments/${encodeURIComponent(assessmentId)}/reports/${reportSlug}`,
+        {
+          headers: {
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            "x-engine": "arii",
+          },
+        },
+      );
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(
+          errData?.error ||
+            `Report download failed (${response.status}). Please sign in with an authorized account.`,
+        );
+      }
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (err: any) {
+      setReportError(err?.message || "Failed to download report.");
+    } finally {
+      setDownloadingReport(null);
+    }
+  }
   const { data: results } = useQuery({
     ...queries.results(assessmentId || ""),
     enabled: !!assessmentId,
@@ -335,6 +392,15 @@ function AruiIntelligencePage() {
           description="Five distinct substantive reports generated directly from the canonical frozen score run. Zero recalculated values."
         />
 
+        {reportError && (
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-medium text-rose-800 dark:border-rose-800/40 dark:bg-rose-950/30 dark:text-rose-200"
+          >
+            {reportError}
+          </div>
+        )}
+
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {/* Report 1: Executive Intelligence */}
           <div className="rounded-2xl border border-border bg-card p-6 flex flex-col justify-between">
@@ -346,14 +412,17 @@ function AruiIntelligencePage() {
                 findings, and transformation priorities.
               </p>
             </div>
-            <a
-              href={`/api/v1/assessments/${assessmentId}/reports/executive.pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep"
+            <button
+              type="button"
+              disabled={!!downloadingReport}
+              onClick={() =>
+                downloadPrivateReport("executive.pdf", "ARII_Executive_Intelligence_Report.pdf")
+              }
+              className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep disabled:opacity-60"
             >
-              <Download className="size-3.5" /> Download Executive PDF
-            </a>
+              <Download className="size-3.5" />{" "}
+              {downloadingReport === "executive.pdf" ? "Generating…" : "Download Executive PDF"}
+            </button>
           </div>
 
           {/* Report 2: Detailed 143-Metric Diagnostic */}
@@ -366,14 +435,17 @@ function AruiIntelligencePage() {
                 M/I/O calibration.
               </p>
             </div>
-            <a
-              href={`/api/v1/assessments/${assessmentId}/reports/diagnostic.pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep"
+            <button
+              type="button"
+              disabled={!!downloadingReport}
+              onClick={() =>
+                downloadPrivateReport("diagnostic.pdf", "ARII_Detailed_Metric_Diagnostic.pdf")
+              }
+              className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep disabled:opacity-60"
             >
-              <Download className="size-3.5" /> Download 143-Metric PDF
-            </a>
+              <Download className="size-3.5" />{" "}
+              {downloadingReport === "diagnostic.pdf" ? "Generating…" : "Download 143-Metric PDF"}
+            </button>
           </div>
 
           {/* Report 3: Board & Leadership Scorecard */}
@@ -386,14 +458,15 @@ function AruiIntelligencePage() {
                 flags, and resource envelopes.
               </p>
             </div>
-            <a
-              href={`/api/v1/assessments/${assessmentId}/reports/board.pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep"
+            <button
+              type="button"
+              disabled={!!downloadingReport}
+              onClick={() => downloadPrivateReport("board.pdf", "ARII_Board_Scorecard.pdf")}
+              className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep disabled:opacity-60"
             >
-              <Download className="size-3.5" /> Download Board PDF
-            </a>
+              <Download className="size-3.5" />{" "}
+              {downloadingReport === "board.pdf" ? "Generating…" : "Download Board PDF"}
+            </button>
           </div>
 
           {/* Report 4: Evidence & Integrity Dossier */}
@@ -406,14 +479,17 @@ function AruiIntelligencePage() {
                 and anti-gaming verification.
               </p>
             </div>
-            <a
-              href={`/api/v1/assessments/${assessmentId}/reports/dossier.pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep"
+            <button
+              type="button"
+              disabled={!!downloadingReport}
+              onClick={() =>
+                downloadPrivateReport("dossier.pdf", "ARII_Evidence_Integrity_Dossier.pdf")
+              }
+              className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep disabled:opacity-60"
             >
-              <Download className="size-3.5" /> Download Evidence Dossier
-            </a>
+              <Download className="size-3.5" />{" "}
+              {downloadingReport === "dossier.pdf" ? "Generating…" : "Download Evidence Dossier"}
+            </button>
           </div>
 
           {/* Report 5: Transformation Roadmap */}
@@ -426,14 +502,17 @@ function AruiIntelligencePage() {
                 institutional milestones.
               </p>
             </div>
-            <a
-              href={`/api/v1/assessments/${assessmentId}/reports/roadmap.pdf`}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep"
+            <button
+              type="button"
+              disabled={!!downloadingReport}
+              onClick={() =>
+                downloadPrivateReport("roadmap.pdf", "ARII_Transformation_Roadmap.pdf")
+              }
+              className="mt-5 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-xs font-bold text-white hover:bg-navy-deep disabled:opacity-60"
             >
-              <Download className="size-3.5" /> Download Roadmap PDF
-            </a>
+              <Download className="size-3.5" />{" "}
+              {downloadingReport === "roadmap.pdf" ? "Generating…" : "Download Roadmap PDF"}
+            </button>
           </div>
 
           {/* Standalone Public Profile & Website Package */}
@@ -472,16 +551,40 @@ function AruiIntelligencePage() {
       {(safeguardsQuery.data || continuityQuery.data) && (
         <section className="mt-10 grid gap-6 lg:grid-cols-2">
           {safeguardsQuery.data && (
-            <Panel className={safeguardsQuery.data.anyCriticalFailure ? "border-rose/50 bg-rose-soft/15 p-5" : "p-5"}>
+            <Panel
+              className={
+                safeguardsQuery.data.anyCriticalFailure
+                  ? "border-rose/50 bg-rose-soft/15 p-5"
+                  : "p-5"
+              }
+            >
               <div className="flex items-start gap-3">
-                <ShieldAlert className={safeguardsQuery.data.anyCriticalFailure ? "size-5 text-rose shrink-0 mt-0.5" : "size-5 text-teal shrink-0 mt-0.5"} />
+                <ShieldAlert
+                  className={
+                    safeguardsQuery.data.anyCriticalFailure
+                      ? "size-5 text-rose shrink-0 mt-0.5"
+                      : "size-5 text-teal shrink-0 mt-0.5"
+                  }
+                />
                 <div className="w-full space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold text-foreground">
                       Non-Compensable Critical Safeguard Gates (GATE-01..GATE-06)
                     </h3>
-                    <StatusBadge tone={safeguardsQuery.data.anyCriticalFailure ? "rose" : safeguardsQuery.data.blocksUnqualifiedReadinessClaim ? "amber" : "teal"}>
-                      {safeguardsQuery.data.anyCriticalFailure ? "Critical Fail" : safeguardsQuery.data.blocksUnqualifiedReadinessClaim ? "Unqualified Claim Blocked" : "Verified"}
+                    <StatusBadge
+                      tone={
+                        safeguardsQuery.data.anyCriticalFailure
+                          ? "rose"
+                          : safeguardsQuery.data.blocksUnqualifiedReadinessClaim
+                            ? "amber"
+                            : "teal"
+                      }
+                    >
+                      {safeguardsQuery.data.anyCriticalFailure
+                        ? "Critical Fail"
+                        : safeguardsQuery.data.blocksUnqualifiedReadinessClaim
+                          ? "Unqualified Claim Blocked"
+                          : "Verified"}
                     </StatusBadge>
                   </div>
                   <p className="text-xs text-muted-foreground">
@@ -489,9 +592,24 @@ function AruiIntelligencePage() {
                   </p>
                   <div className="grid gap-1.5 pt-1">
                     {safeguardsQuery.data.gates.map((g) => (
-                      <div key={g.gateId} className="flex items-center justify-between rounded border border-border/70 bg-background/70 px-2.5 py-1.5 text-xs">
-                        <span><strong>{g.gateId}</strong> · {g.safeguardName}</span>
-                        <StatusBadge tone={g.result === "PASS" ? "teal" : g.result === "FAIL" ? "rose" : g.result === "CONDITIONAL" ? "amber" : "neutral"}>
+                      <div
+                        key={g.gateId}
+                        className="flex items-center justify-between rounded border border-border/70 bg-background/70 px-2.5 py-1.5 text-xs"
+                      >
+                        <span>
+                          <strong>{g.gateId}</strong> · {g.safeguardName}
+                        </span>
+                        <StatusBadge
+                          tone={
+                            g.result === "PASS"
+                              ? "teal"
+                              : g.result === "FAIL"
+                                ? "rose"
+                                : g.result === "CONDITIONAL"
+                                  ? "amber"
+                                  : "neutral"
+                          }
+                        >
                           {g.result}
                         </StatusBadge>
                       </div>
@@ -504,18 +622,28 @@ function AruiIntelligencePage() {
           {continuityQuery.data && (
             <Panel className="p-5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-foreground">P0-10 Continuity & Lifecycle Summary</h3>
-                <Link to={"/arii/lifecycle" as any} className="text-xs font-medium text-teal hover:underline">
+                <h3 className="text-sm font-semibold text-foreground">
+                  P0-10 Continuity & Lifecycle Summary
+                </h3>
+                <Link
+                  to={"/arii/lifecycle" as any}
+                  className="text-xs font-medium text-teal hover:underline"
+                >
                   Manage Cycles →
                 </Link>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
-                Active cycles: {continuityQuery.data.cycles.length} · Comparable metrics: {continuityQuery.data.comparableMetricCount} · Excluded from denominator: {continuityQuery.data.excludedFromDenominatorCount}
+                Active cycles: {continuityQuery.data.cycles.length} · Comparable metrics:{" "}
+                {continuityQuery.data.comparableMetricCount} · Excluded from denominator:{" "}
+                {continuityQuery.data.excludedFromDenominatorCount}
               </p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 {Object.entries(continuityQuery.data.stateCounts).map(([st, cnt]) =>
                   cnt > 0 ? (
-                    <span key={st} className="rounded border border-border bg-background px-2 py-1 font-mono">
+                    <span
+                      key={st}
+                      className="rounded border border-border bg-background px-2 py-1 font-mono"
+                    >
                       {st}: {cnt}
                     </span>
                   ) : null,

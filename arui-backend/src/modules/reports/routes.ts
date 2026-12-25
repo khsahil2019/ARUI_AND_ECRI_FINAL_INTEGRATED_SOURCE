@@ -49,6 +49,14 @@ import { query } from '../../db/index.js';
 import { buildContinuityReport } from '../arii/continuity.service.js';
 
 const router = Router();
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function sendReportError(res: any, err: any, fallbackMessage: string) {
+  if (err?.message === 'Assessment not found') {
+    return res.status(404).json({ error: 'Assessment report not found' });
+  }
+  return res.status(500).json({ error: err?.message || fallbackMessage });
+}
 
 // Route: Get Sample Reports Manifest with verified physical page counts
 router.get(['/arui/reports/manifest', '/api/v1/arui/reports/manifest', '/arii/reports/manifest', '/api/v1/arii/reports/manifest'], (req, res) => {
@@ -108,11 +116,15 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      if (!req.path.endsWith('.pdf') && String(req.query.format || '').toLowerCase() === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(generateV2ExecutiveHtml(payload));
+      }
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'inline; filename="ARII_Executive_Intelligence_Report.pdf"');
       generateAruiExecutiveReport(payload, res);
     } catch (err: any) {
-      return res.status(500).json({ error: err.message || 'Failed to generate Executive report' });
+      return sendReportError(res, err, 'Failed to generate Executive report');
     }
   }
 );
@@ -123,11 +135,15 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      if (!req.path.endsWith('.pdf') && String(req.query.format || '').toLowerCase() === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(generateV2DiagnosticHtml(payload));
+      }
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'inline; filename="ARII_Detailed_Metric_Diagnostic.pdf"');
       generateAruiDetailedDiagnosticReport(payload, res);
     } catch (err: any) {
-      return res.status(500).json({ error: err.message || 'Failed to generate Diagnostic report' });
+      return sendReportError(res, err, 'Failed to generate Diagnostic report');
     }
   }
 );
@@ -138,11 +154,15 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      if (!req.path.endsWith('.pdf') && String(req.query.format || '').toLowerCase() === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(generateV2BoardHtml(payload));
+      }
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'inline; filename="ARII_Board_Scorecard.pdf"');
       generateAruiBoardScorecard(payload, res);
     } catch (err: any) {
-      return res.status(500).json({ error: err.message || 'Failed to generate Board Scorecard' });
+      return sendReportError(res, err, 'Failed to generate Board Scorecard');
     }
   }
 );
@@ -153,11 +173,15 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      if (!req.path.endsWith('.pdf') && String(req.query.format || '').toLowerCase() === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(generateV2EvidenceDossierHtml(payload));
+      }
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', 'inline; filename="ARII_Evidence_Integrity_Dossier.pdf"');
       generateAruiEvidenceDossier(payload, res);
     } catch (err: any) {
-      return res.status(500).json({ error: err.message || 'Failed to generate Evidence Dossier' });
+      return sendReportError(res, err, 'Failed to generate Evidence Dossier');
     }
   }
 );
@@ -168,27 +192,41 @@ router.get(
   async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
+      if (!req.path.endsWith('.pdf') && String(req.query.format || '').toLowerCase() === 'html') {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(generateTransformationRoadmapHtml(payload));
+      }
       const isEcri = payload.report?.productCode === 'ecri';
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `inline; filename="${isEcri ? 'ECRI' : 'ARII'}_Transformation_Roadmap.pdf"`);
       return isEcri ? generateEcriTransformationRoadmap(payload, res) : generateAruiTransformationRoadmap(payload, res);
     } catch (err: any) {
-      return res.status(500).json({ error: err.message || 'Failed to generate Transformation Roadmap' });
+      return sendReportError(res, err, 'Failed to generate Transformation Roadmap');
     }
   }
 );
 
-// Route: Standalone Public Institutional HTML Profile (Point 35)
-
+// Route: Standalone Public Institutional HTML Profile (Explicitly designated unauthenticated public endpoint)
 router.get(
   ['/assessments/:id/profile/html', '/assessments/:id/public-profile'],
   async (req, res) => {
+    const id = String(req.params.id || '');
+    if (!UUID_RE.test(id)) {
+      return res.status(404).send('<h3>Institutional public profile not found</h3>');
+    }
     try {
-      const payload = await buildAssessmentReportPayload(req.params.id as string);
+      const existsRes = await query(`SELECT id FROM assessments WHERE id = $1`, [id]);
+      if (existsRes.rows.length === 0) {
+        return res.status(404).send('<h3>Institutional public profile not found</h3>');
+      }
+      const payload = await buildAssessmentReportPayload(id);
       const html = generateAruiPublicProfileHtml(payload);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.send(html);
     } catch (err: any) {
+      if (err?.message === 'Assessment not found') {
+        return res.status(404).send('<h3>Institutional public profile not found</h3>');
+      }
       return res.status(500).send('<h3>Error loading institutional public profile</h3>');
     }
   }
@@ -201,7 +239,7 @@ router.get('/assessments/:id/transformation/roadmap.html', authenticateReportAcc
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARII'}_Transformation_Roadmap.html"`);
     return res.send(generateTransformationRoadmapHtml(payload));
-  } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not generate transformation roadmap' }); }
+  } catch (err: any) { return sendReportError(res, err, 'Could not generate transformation roadmap'); }
 });
 
 // Unified production report endpoint: GET /api/assessments/:id/reports/:reportType?format=html|pdf
@@ -210,8 +248,14 @@ router.get(
   authenticateReportAccess,
   async (req, res) => {
     const id = String(req.params.id);
-    const reportType = String(req.params.reportType).toLowerCase();
-    const format = String(req.query.format || (req.headers.accept?.includes('text/html') ? 'html' : 'pdf')).toLowerCase();
+    const rawReportType = String(req.params.reportType || '').toLowerCase();
+    const extMatch = rawReportType.match(/\.(pdf|html)$/i);
+    const reportType = rawReportType.replace(/\.(pdf|html)$/i, '');
+    const format = String(
+      req.query.format ||
+        extMatch?.[1]?.toLowerCase() ||
+        (req.headers.accept?.includes('text/html') ? 'html' : 'pdf')
+    ).toLowerCase();
     
     try {
       const payload = await buildAssessmentReportPayload(id);
@@ -297,7 +341,7 @@ router.get(
       return generateAssessmentPdfStream(payload, res);
     } catch (err: any) {
       console.error(`Error generating report ${reportType}:`, err);
-      return res.status(500).json({ error: err.message || `Failed to generate ${reportType} report` });
+      return sendReportError(res, err, `Failed to generate ${reportType} report`);
     }
   }
 );

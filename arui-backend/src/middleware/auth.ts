@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { query } from '../db/index.js';
+import { displayEngineCode, normalizeProductCode, sameEngine } from '../engines/index.js';
 
 export function getJwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -34,100 +35,170 @@ declare global {
   }
 }
 
-export const authenticate = (req: Request, res: Response, next: NextFunction) => {
-  let token: string | undefined;
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    token = authHeader.split(' ')[1];
-  } else if (req.query?.token && typeof req.query.token === 'string') {
-    token = req.query.token;
-  } else if ((req as any).cookies?.token) {
-    token = (req as any).cookies.token;
-  } else if ((req as any).cookies?.arii_token) {
-    token = (req as any).cookies.arii_token;
-  } else if ((req as any).cookies?.arui_token) {
-    token = (req as any).cookies.arui_token;
-  }
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SESSION_COOKIE_KEYS = ['token', 'arii_token', 'arui_token', 'ecri_token', 'iira_token', 'auth_token'] as const;
+const REVIEWER_ROLES = new Set<string>(['SUPER_ADMIN', 'LEAD_AUDITOR', 'ASSESSOR']);
+const REPORT_ALLOWED_ROLES = new Set<string>(['INSTITUTION_ADMIN', 'ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']);
 
-  if (!token) {
-    return res.status(401).json({ error: 'Authentication required: missing or invalid Bearer token' });
-  }
-
-  try {
-    const secret = getJwtSecret();
-    const decoded = jwt.verify(token, secret) as any;
-    
-    // Normalize role
-    const normalizedRole = (decoded.role?.toUpperCase() || 'INSTITUTION_ADMIN') as UserRole;
-    
-    req.user = {
-      id: decoded.id,
-      email: decoded.email,
-      name: decoded.name,
-      role: normalizedRole,
-      institutionId: decoded.institutionId || null,
-      assessmentId: decoded.assessmentId || null,
-      engine: decoded.engine || decoded.productCode || 'arii',
-      productCode: decoded.productCode || decoded.engine || 'arii',
-    };
-    next();
-  } catch (err: any) {
-    return res.status(401).json({ error: 'Invalid or expired token', message: err.message });
-  }
-};
-
-/**
- * Report Access Authentication:
- * Supports Bearer header, query param ?token=..., and direct browser viewing for valid assessments.
- */
-export const authenticateReportAccess = async (req: Request, res: Response, next: NextFunction) => {
-  let token: string | undefined;
-  const authHeader = req.headers.authorization;
-  if (authHeader && authHeader.startsWith('Bearer ')) {
-    token = authHeader.split(' ')[1];
-  } else if (req.query?.token && typeof req.query.token === 'string') {
-    token = req.query.token;
-  } else if ((req as any).cookies?.token) {
-    token = (req as any).cookies.token;
-  } else if ((req as any).cookies?.arii_token) {
-    token = (req as any).cookies.arii_token;
-  } else if ((req as any).cookies?.arui_token) {
-    token = (req as any).cookies.arui_token;
-  }
-
-  if (token) {
+function parseCookieHeader(cookieHeader: string | undefined): Record<string, string> {
+  const parsed: Record<string, string> = {};
+  if (!cookieHeader || typeof cookieHeader !== 'string') return parsed;
+  for (const part of cookieHeader.split(';')) {
+    const eqIdx = part.indexOf('=');
+    if (eqIdx <= 0) continue;
+    const key = part.slice(0, eqIdx).trim();
+    const rawVal = part.slice(eqIdx + 1).trim();
+    if (!key) continue;
     try {
-      const secret = getJwtSecret();
-      const decoded = jwt.verify(token, secret) as any;
-      const normalizedRole = (decoded.role?.toUpperCase() || 'INSTITUTION_ADMIN') as UserRole;
-      req.user = {
-        id: decoded.id,
-        email: decoded.email,
-        name: decoded.name,
-        role: normalizedRole,
-        institutionId: decoded.institutionId || null,
-        assessmentId: decoded.assessmentId || null,
-        engine: decoded.engine || decoded.productCode || 'arui',
-        productCode: decoded.productCode || decoded.engine || 'arui',
-      };
-      return requireInstitutionAccess(req, res, next);
+      parsed[key] = decodeURIComponent(rawVal);
     } catch {
-      // If token expired or invalid, fall through to assessment existence verification
+      parsed[key] = rawVal;
+    }
+  }
+  return parsed;
+}
+
+function buildAuthenticatedUser(claims: Record<string, any>): AuthenticatedUser | null {
+  const id = typeof claims.id === 'string' ? claims.id.trim() : '';
+  const rawRole = typeof claims.role === 'string' ? claims.role.trim() : '';
+  if (!id || !rawRole) return null;
+
+  const normalizedRole = rawRole.toUpperCase() as UserRole;
+  const institutionId =
+    typeof claims.institutionId === 'string' && claims.institutionId.trim().length > 0
+      ? claims.institutionId.trim()
+      : null;
+  const assessmentId =
+    typeof claims.assessmentId === 'string' && claims.assessmentId.trim().length > 0
+      ? claims.assessmentId.trim()
+      : null;
+  const engine =
+    typeof claims.engine === 'string' && claims.engine.trim().length > 0
+      ? claims.engine.trim()
+      : typeof claims.productCode === 'string' && claims.productCode.trim().length > 0
+        ? claims.productCode.trim()
+        : undefined;
+  const productCode =
+    typeof claims.productCode === 'string' && claims.productCode.trim().length > 0
+      ? claims.productCode.trim()
+      : engine;
+
+  return {
+    id,
+    email: typeof claims.email === 'string' ? claims.email : '',
+    name: typeof claims.name === 'string' ? claims.name : '',
+    role: normalizedRole,
+    institutionId,
+    assessmentId,
+    engine,
+    productCode,
+  };
+}
+
+type AuthVerificationResult =
+  | { ok: true; user: AuthenticatedUser }
+  | { ok: false; status: number; error: string; message?: string };
+
+function verifyRequestCredentials(req: Request): AuthVerificationResult {
+  const authHeader = req.headers.authorization;
+  let token: string | undefined;
+
+  if (typeof authHeader === 'string' && authHeader.trim().length > 0) {
+    const match = authHeader.trim().match(/^Bearer\s+(\S+)$/i);
+    if (!match) {
+      return { ok: false, status: 401, error: 'Authentication required: missing or invalid Bearer token' };
+    }
+    token = match[1];
+  } else {
+    const sessionUser = (req as any).session?.user;
+    if (sessionUser && typeof sessionUser === 'object') {
+      const builtSessionUser = buildAuthenticatedUser(sessionUser);
+      if (!builtSessionUser) {
+        return { ok: false, status: 401, error: 'Invalid authenticated session claims' };
+      }
+      return { ok: true, user: builtSessionUser };
+    }
+
+    const cookieMap = {
+      ...parseCookieHeader(req.headers.cookie),
+      ...((req as any).cookies && typeof (req as any).cookies === 'object' ? (req as any).cookies : {}),
+    };
+    for (const key of SESSION_COOKIE_KEYS) {
+      const val = cookieMap[key];
+      if (typeof val === 'string' && val.trim().length > 0) {
+        token = val.trim();
+        break;
+      }
+    }
+
+    if (!token && typeof req.query?.token === 'string' && req.query.token.trim().length > 0) {
+      token = req.query.token.trim();
     }
   }
 
-  // Direct client browser access: verify assessment exists in database
+  if (!token) {
+    return { ok: false, status: 401, error: 'Authentication required: missing or invalid Bearer token' };
+  }
+
+  try {
+    const decoded = jwt.verify(token, getJwtSecret());
+    if (!decoded || typeof decoded !== 'object') {
+      return { ok: false, status: 401, error: 'Invalid authentication token claims' };
+    }
+    const user = buildAuthenticatedUser(decoded as Record<string, any>);
+    if (!user) {
+      return { ok: false, status: 401, error: 'Invalid authentication token claims' };
+    }
+    return { ok: true, user };
+  } catch (err: any) {
+    return { ok: false, status: 401, error: 'Invalid or expired token', message: err?.message };
+  }
+}
+
+export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+  const result = verifyRequestCredentials(req);
+  if (!result.ok) {
+    return res.status(result.status).json({
+      error: result.error,
+      ...(result.message ? { message: result.message } : {}),
+    });
+  }
+  req.user = result.user;
+  return next();
+};
+
+/**
+ * Report Access Authentication & Authorization:
+ * Requires a valid JWT (Bearer header, authenticated session cookie, or verified ?token=)
+ * and verifies role permissions, institution ownership, cross-engine isolation, and entitlement.
+ */
+export const authenticateReportAccess = async (req: Request, res: Response, next: NextFunction) => {
+  const auth = verifyRequestCredentials(req);
+  if (!auth.ok) {
+    return res.status(auth.status).json({
+      error: auth.error,
+      ...(auth.message ? { message: auth.message } : {}),
+    });
+  }
+
+  req.user = auth.user;
+
+  if (!REPORT_ALLOWED_ROLES.has(auth.user.role)) {
+    return res.status(403).json({ error: 'Forbidden: Insufficient permissions to access institutional reports.' });
+  }
+
   const assessmentId = req.params?.assessmentId || req.params?.id;
-  if (!assessmentId) {
+  if (typeof assessmentId !== 'string' || !assessmentId.trim()) {
     return res.status(400).json({ error: 'Assessment ID required for report' });
+  }
+
+  if (!UUID_RE.test(assessmentId)) {
+    return res.status(404).json({ error: 'Assessment report not found' });
   }
 
   try {
     const aRes = await query(
-      `SELECT a.id, a.institution_id, a.product_code as engine, i.name as institution_name
-       FROM assessments a
-       JOIN institutions i ON i.id = a.institution_id
-       WHERE a.id = $1`,
+      `SELECT id, institution_id, product_code FROM assessments WHERE id = $1`,
       [assessmentId]
     );
 
@@ -135,20 +206,64 @@ export const authenticateReportAccess = async (req: Request, res: Response, next
       return res.status(404).json({ error: 'Assessment report not found' });
     }
 
+    if (REVIEWER_ROLES.has(auth.user.role)) {
+      return next();
+    }
+
     const row = aRes.rows[0];
-    req.user = {
-      id: 'client-report-viewer',
-      email: 'client@institution.edu',
-      name: `${row.institution_name} Client`,
-      role: 'INSTITUTION_ADMIN',
-      institutionId: row.institution_id,
-      assessmentId: row.id,
-      engine: row.engine || 'arui',
-      productCode: row.engine || 'arui',
-    };
+    if (!auth.user.institutionId) {
+      return res.status(403).json({ error: 'Forbidden: Account is not bound to an institution.' });
+    }
+
+    if (row.institution_id !== auth.user.institutionId) {
+      return res.status(403).json({
+        error: 'Forbidden: Cross-tenant access denied. You can only access your own institution reports.',
+      });
+    }
+
+    const targetProduct = normalizeProductCode(row.product_code || 'arui');
+    const userEngine = String(auth.user.engine || auth.user.productCode || '').trim().toLowerCase();
+    if (userEngine && !sameEngine(userEngine, targetProduct)) {
+      return res.status(403).json({
+        error: 'CROSS_ENGINE_ACCESS_DENIED',
+        message: `Assessment ${assessmentId} belongs to engine ${displayEngineCode(targetProduct)}, but active session is for engine ${displayEngineCode(userEngine)}.`,
+      });
+    }
+
+    const headerEngine = String(req.headers['x-engine'] || '').trim().toLowerCase();
+    if (headerEngine && !sameEngine(headerEngine, targetProduct)) {
+      return res.status(403).json({
+        error: 'CROSS_ENGINE_ACCESS_DENIED',
+        message: `Assessment ${assessmentId} belongs to engine ${displayEngineCode(targetProduct)}, but request x-engine header is ${displayEngineCode(headerEngine)}.`,
+      });
+    }
+
+    // If the institution manages engine entitlements, ensure this product entitlement is ACTIVE and valid.
+    const entRes = await query(
+      `SELECT product_code, status, expires_at FROM engine_entitlements WHERE institution_id = $1`,
+      [auth.user.institutionId]
+    );
+    if (entRes.rows.length > 0) {
+      const matching = entRes.rows.filter(
+        (e: any) => normalizeProductCode(e.product_code) === targetProduct
+      );
+      const hasActive = matching.some(
+        (e: any) =>
+          e.status === 'ACTIVE' &&
+          (!e.expires_at || new Date(e.expires_at) >= new Date())
+      );
+      if (!hasActive) {
+        return res.status(403).json({
+          error: 'ENGINE_NOT_PURCHASED',
+          productCode: targetProduct,
+          message: `${displayEngineCode(targetProduct)} report access is not active for this institution.`,
+        });
+      }
+    }
+
     return next();
   } catch (err: any) {
-    console.error('Failed to verify assessment for report access:', err);
+    console.error('Failed to authorize report access:', err);
     return res.status(500).json({ error: 'Failed to authenticate report access' });
   }
 };
@@ -176,9 +291,13 @@ export const requireInstitutionAccess = async (req: Request, res: Response, next
     return res.status(401).json({ error: 'Authentication required' });
   }
 
-  const role = req.user.role;
-  if (['SUPER_ADMIN', 'LEAD_AUDITOR', 'ASSESSOR'].includes(role)) {
+  const role = req.user.role.toUpperCase();
+  if (REVIEWER_ROLES.has(role)) {
     return next();
+  }
+
+  if (!req.user.institutionId) {
+    return res.status(403).json({ error: 'Forbidden: Account is not bound to an institution.' });
   }
 
   // For INSTITUTION_ADMIN, determine target institution
@@ -187,8 +306,14 @@ export const requireInstitutionAccess = async (req: Request, res: Response, next
   const institutionId = req.params?.institutionId || req.body?.institutionId || (req.query?.institutionId as string);
 
   if (institutionId) {
+    if (typeof institutionId !== 'string' || !UUID_RE.test(institutionId)) {
+      return res.status(404).json({ error: 'Assessment or institution resource not found' });
+    }
     targetInstitutionId = institutionId;
   } else if (assessmentId) {
+    if (typeof assessmentId !== 'string' || !UUID_RE.test(assessmentId)) {
+      return res.status(404).json({ error: 'Assessment or institution resource not found' });
+    }
     try {
       const aRes = await query(`SELECT institution_id FROM assessments WHERE id = $1`, [assessmentId]);
       if (aRes.rows.length > 0) {
@@ -207,7 +332,7 @@ export const requireInstitutionAccess = async (req: Request, res: Response, next
     }
   }
 
-  if (targetInstitutionId && req.user.institutionId && targetInstitutionId !== req.user.institutionId) {
+  if (targetInstitutionId && targetInstitutionId !== req.user.institutionId) {
     return res.status(403).json({ error: 'Forbidden: Cross-tenant access denied. You can only access your own institution data.' });
   }
 
