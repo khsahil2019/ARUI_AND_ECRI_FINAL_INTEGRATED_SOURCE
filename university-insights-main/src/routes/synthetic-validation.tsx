@@ -39,7 +39,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/synthetic-validation")({
   head: () => ({
     meta: [
-      { title: "Synthetic Testing Workspace — ARUI & ECRI Quality Assurance" },
+      { title: "Synthetic Testing Workspace — ARII & ECRI Quality Assurance" },
       {
         name: "description",
         content:
@@ -225,13 +225,13 @@ export function SyntheticValidationPage() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-teal/20 bg-teal/5 px-3 py-1 text-xs font-bold uppercase tracking-wider text-teal mb-3">
               <ShieldCheck className="size-3.5 text-teal" />
-              <span>ARUI/IAR + ECRI Synthetic Validation Suite v1</span>
+              <span>ARII + ECRI Synthetic Validation Suite v1</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-foreground">
               Synthetic Institutions & Testing Workspace
             </h1>
             <p className="mt-2 text-sm text-muted-foreground max-w-3xl leading-relaxed">
-              Explore individual institution profiles, run ARUI (143 metrics) and ECRI (132 metrics) assessments,
+              Explore individual institution profiles, run ARII (143 metrics) and ECRI (132 metrics) assessments,
               inspect uploaded evidence and missing-evidence flags, and review scored report payloads.
             </p>
           </div>
@@ -266,7 +266,7 @@ export function SyntheticValidationPage() {
               <Layers className="size-4 text-navy" />
             </div>
             <div className="text-2xl font-serif font-bold text-foreground">40</div>
-            <p className="text-[11px] text-muted-foreground mt-0.5">20 ARUI (143) · 20 ECRI (132)</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">20 ARII (143) · 20 ECRI (132)</p>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
@@ -436,7 +436,7 @@ export function SyntheticValidationPage() {
                       <div className="grid grid-cols-2 gap-2 text-xs mb-4">
                         <div className="rounded-xl border border-border/80 bg-background/60 p-2.5">
                           <div className="flex items-center justify-between mb-1">
-                            <span className="font-mono text-[10px] font-bold text-navy">ARUI / IAR</span>
+                            <span className="font-mono text-[10px] font-bold text-navy">ARII</span>
                             <span className="font-mono font-bold text-foreground">
                               {aruiAsm?.guardedScore ?? "—"}
                             </span>
@@ -498,7 +498,7 @@ export function SyntheticValidationPage() {
 
               <div className="flex items-center gap-2">
                 <div className="inline-flex rounded-lg border border-border bg-card p-1 text-xs">
-                  {["ALL", "ARUI", "ECRI"].map((eng) => (
+                  {["ALL", "ARII", "ECRI"].map((eng) => (
                     <button
                       key={eng}
                       onClick={() => setSelectedEngine(eng)}
@@ -692,7 +692,7 @@ export function SyntheticValidationPage() {
             <div>
               <h2 className="text-xl font-serif font-bold text-foreground">Synthetic Suite Deliverables</h2>
               <p className="text-xs text-muted-foreground mt-1">
-                Official output files and test payloads generated from the ARUI/IAR + ECRI Synthetic Validation Suite v1 run.
+                Official output files and test payloads generated from the ARII + ECRI Synthetic Validation Suite v1 run.
               </p>
             </div>
 
@@ -710,7 +710,7 @@ export function SyntheticValidationPage() {
                     arui_ecri_source_code_validated.zip
                   </h3>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                    Complete, current ARUI/IAR and ECRI source code (backend scoring engine, report payloads, methodology
+                    Complete, current ARII and ECRI source code (backend scoring engine, report payloads, methodology
                     question banks, validation test harness, and frontend workspace) exactly as used to run the 40 synthetic assessments.
                   </p>
                 </div>
@@ -740,7 +740,7 @@ export function SyntheticValidationPage() {
                     synthetic_test_outputs.zip
                   </h3>
                   <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
-                    Contains all 40 individual report JSON payloads (20 ARUI and 20 ECRI), run_summary.json, verification_summary.json,
+                    Contains all 40 individual report JSON payloads (20 ARII and 20 ECRI), run_summary.json, verification_summary.json,
                     synthetic_assertion_results (JSON & CSV), assessment_results.csv, and expected_vs_actual_comparison.csv.
                   </p>
                 </div>
@@ -902,7 +902,7 @@ export function SyntheticValidationPage() {
                 }`}
               >
                 <Layers className="size-3.5 text-navy" />
-                <span>ARUI Assessment (143 Metrics)</span>
+                <span>ARII Assessment (143 Metrics)</span>
               </button>
 
               <button
@@ -999,7 +999,7 @@ export function SyntheticValidationPage() {
                     </div>
                   )}
 
-                  {/* SUB-TAB 2: ARUI ASSESSMENT */}
+                  {/* SUB-TAB 2: ARII ASSESSMENT */}
                   {detailTab === "arui" && (
                     <div className="space-y-6">
                       {(() => {
@@ -1007,7 +1007,7 @@ export function SyntheticValidationPage() {
                         if (!asm) {
                           return (
                             <div className="text-center py-10 text-muted-foreground text-xs">
-                              No ARUI assessment found for this synthetic institution.
+                              No ARII assessment found for this synthetic institution.
                             </div>
                           );
                         }
@@ -1065,7 +1065,7 @@ export function SyntheticValidationPage() {
                             {/* Domains Breakdown */}
                             <div>
                               <h3 className="text-sm font-serif font-bold text-foreground mb-3">
-                                ARUI / IAR Domain Capability Breakdown (D01 – D11)
+                                ARII Domain Capability Breakdown (D01 – D11)
                               </h3>
                               <div className="space-y-2">
                                 {domains.map((dKey) => {
@@ -1342,11 +1342,11 @@ export function SyntheticValidationPage() {
                   {detailTab === "reports" && (
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {/* ARUI Report Card */}
+                        {/* ARII Report Card */}
                         <div className="rounded-xl border border-navy/30 bg-navy/5 p-5 space-y-3">
                           <div className="flex items-center justify-between">
                             <span className="font-mono text-xs font-bold text-navy px-2 py-0.5 rounded bg-navy/10">
-                              ARUI / IAR REPORT
+                              ARII REPORT
                             </span>
                             <span className="text-[10px] text-muted-foreground">Scored Snapshot</span>
                           </div>

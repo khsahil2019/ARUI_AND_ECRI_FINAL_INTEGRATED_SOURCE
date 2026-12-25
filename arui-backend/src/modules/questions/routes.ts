@@ -3,6 +3,7 @@ import { query } from '../../db/index.js';
 import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js';
 import { requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
 import { loadAriiRegistryJson } from '../arii/registryLoader.js';
+import { normalizeProductCode } from '../../engines/index.js';
 
 const router = Router();
 
@@ -108,7 +109,7 @@ function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' =
   const cardCode = q.card_code || '';
   const nameMap = String(productCode || '').toLowerCase() === 'ecri' ? ECRI_DOMAIN_NAMES : DOMAIN_NAMES;
   const domainDisplayName = q.domain_name || (q.domain_code ? (nameMap[q.domain_code] || `Dimension ${q.domain_code}`) : 'Institutional Screening');
-  const isArui = String(productCode || '').toLowerCase() === 'arui';
+  const isArui = normalizeProductCode(productCode) === 'arui';
   const theme = cardCode ? `${isArui ? 'Resilience Lens' : 'Strategic Area'} ${cardCode}` : `${domainDisplayName} Focus`;
   const aruiAsking = q.what_we_are_asking || `We are looking for what the institution actually does in practice for ${String(q.prompt || q.code).replace(/\?$/, '').toLowerCase()}.`;
   const aruiProvide = q.what_should_i_provide || 'Please upload 2–3 recent records from the last 12–24 months that show this is actually being used. A policy alone is not enough when implementation evidence is available.';

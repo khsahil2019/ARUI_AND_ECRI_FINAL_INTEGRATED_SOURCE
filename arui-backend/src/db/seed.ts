@@ -26,7 +26,7 @@ export async function seed() {
        is_active = EXCLUDED.is_active`,
     [
       'arui',
-      'AI-Resilient University Index (ARUI)',
+      'Institutional AI Resilience Index (ARII)',
       'Institutional Benchmark for AI Resilience, Governance & Transformation',
       'An exhaustive, evidence-backed evaluation framework assessing higher education institutions across 11 critical domains of artificial intelligence readiness, academic integrity, pedagogical adaptation, and administrative transformation.',
       'Higher Education',
@@ -39,7 +39,7 @@ export async function seed() {
       true
     ]
   );
-  console.log('Seeded Products Master (ARUI & ECRI).');
+  console.log('Seeded Products Master (ARII & ECRI).');
 
   // Seed Product Pricing
   await query(
@@ -54,8 +54,8 @@ export async function seed() {
   await query(
     `INSERT INTO cta_configs (product_code, cta_text, cta_link, cta_visibility)
      VALUES 
-       ('arui', 'Begin Institutional AI Assessment', '/assessment/arui', true),
-       ('ecri', 'Begin Institutional ECRI Assessment', '/assessment/ecri', true)
+       ('arui', 'Begin Institutional AI Assessment', '/arii/assessment', true),
+       ('ecri', 'Begin Institutional ECRI Assessment', '/ecri/assessment', true)
      ON CONFLICT DO NOTHING`
   );
 
@@ -63,18 +63,18 @@ export async function seed() {
   await query(
     `INSERT INTO brand_configs (product_code, header_text, footer_text, contact_email, contact_phone)
      VALUES 
-       ('arui', 'AI-Resilient University Index — Global Assessment Framework', 'Confidential & Proprietary © ARUI Global Higher Education Advisory', 'evaluations@arui.org', '+1 (800) 555-ARUI'),
+       ('arui', 'Institutional AI Resilience Index (ARII) — Global Assessment Framework', 'Confidential & Proprietary © ARII Global Higher Education Advisory', 'evaluations@miraedu.org', '+1 (800) 555-ARII'),
        ('ecri', 'Employability & Career Readiness Index — Institutional Assessment Framework', 'Confidential & Proprietary © ECRI Global Higher Education Benchmark', 'evaluations@ecri.org', '+1 (800) 555-ECRI')
      ON CONFLICT DO NOTHING`
   );
 
-  // 2. Seed ARUI Methodology Version 'v4.0'
+  // 2. Seed ARII Methodology Version 'v4.0'
   const mvRes = await query(
     `INSERT INTO methodology_versions (product_code, version, name, is_active)
      VALUES ($1, $2, $3, $4)
      ON CONFLICT (version) DO UPDATE SET is_active = true, product_code = EXCLUDED.product_code
      RETURNING id`,
-    ['arui', 'v4.0', 'ARUI Master v4.0 - Exhaustive 11 Domains & 143 Metrics', true]
+    ['arui', 'v4.0', 'ARII Master v4.0 - Exhaustive 11 Domains & 143 Metrics', true]
   );
   const versionId = mvRes.rows[0].id;
 

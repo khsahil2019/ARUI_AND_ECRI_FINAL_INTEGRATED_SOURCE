@@ -9,15 +9,16 @@
 import type { ArUiApi } from "./client";
 import type { LoginRequest, Session } from "./types";
 
-export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | "iira" | undefined {
+export function getActiveEngine(explicitEngine?: string): "arii" | "ecri" | "iira" | undefined {
   if (explicitEngine) {
     const norm = explicitEngine.toLowerCase();
-    if (norm === "ecri" || norm === "arui" || norm === "iira") return norm;
+    if (norm === "ecri" || norm === "iira") return norm;
+    if (norm === "arii" || norm === "arui") return "arii";
   }
   if (typeof window !== "undefined") {
     if (window.location.pathname.startsWith("/ecri")) return "ecri";
     if (window.location.pathname.startsWith("/iira")) return "iira";
-    if (window.location.pathname.startsWith("/arui") || window.location.pathname.startsWith("/arii")) return "arui";
+    if (window.location.pathname.startsWith("/arii") || window.location.pathname.startsWith("/arui")) return "arii";
   }
   return undefined;
 }
@@ -25,7 +26,7 @@ export function getActiveEngine(explicitEngine?: string): "arui" | "ecri" | "iir
 function getStorageKey(engine?: string): string {
   const active = getActiveEngine(engine);
   if (active) return `${active}.session`;
-  return "arui.session";
+  return "arii.session";
 }
 
 function readSession(engine?: string): Session | null {
@@ -34,20 +35,23 @@ function readSession(engine?: string): Session | null {
   // Strict isolation: if an engine is specified or matched by path, only return that engine's session
   if (active) {
     const key = `${active}.session`;
-    const raw = window.localStorage.getItem(key);
+    const raw = window.localStorage.getItem(key) || (active === "arii" ? window.localStorage.getItem("arui.session") : null);
     if (raw) {
       try {
         const s = JSON.parse(raw) as Session;
-        if (s && (s.engine === active || s.productCode === active)) {
-          return s;
+        if (s) {
+          const eng = String(s.engine || s.productCode || "").toLowerCase();
+          if (eng === active || (active === "arii" && (eng === "arui" || eng === "arii"))) {
+            return { ...s, engine: active, productCode: active };
+          }
         }
       } catch {}
     }
     return null;
   }
 
-  // If on generic/shared route without engine prefix, try arui then ecri then iira
-  for (const fk of ["arui.session", "ecri.session", "iira.session"]) {
+  // If on generic/shared route without engine prefix, try arii (or legacy arui) then ecri then iira
+  for (const fk of ["arii.session", "arui.session", "ecri.session", "iira.session"]) {
     const raw = window.localStorage.getItem(fk);
     if (raw) {
       try {
@@ -67,7 +71,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     body?: unknown,
   ): Promise<T> {
     const activeEngine = getActiveEngine(
-      path.includes("/ecri") ? "ecri" : path.includes("/iira") ? "iira" : path.includes("/arui") ? "arui" : undefined,
+      path.includes("/ecri") ? "ecri" : path.includes("/iira") ? "iira" : path.includes("/arii") || path.includes("/arui") ? "arii" : undefined,
     );
     const session = readSession(activeEngine);
     const init: RequestInit = {
@@ -84,7 +88,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     if (res.status === 204) return undefined as T;
     if (!res.ok) {
       const text = await res.text().catch(() => "");
-      throw new Error(`ARUI API ${method} ${path} failed (${res.status}): ${text}`);
+      throw new Error(`ARII API ${method} ${path} failed (${res.status}): ${text}`);
     }
     return (await res.json()) as T;
   }
@@ -93,7 +97,8 @@ export function createHttpApi(baseUrl: string): ArUiApi {
 
   return {
     async login(input: LoginRequest) {
-      const targetEngine = (input.engine || input.productCode || "arui").toLowerCase();
+      const rawEngine = (input.engine || input.productCode || "arii").toLowerCase();
+      const targetEngine = rawEngine === "arui" ? "arii" : rawEngine;
       const session = await call<Session>("POST", "/auth/login", {
         ...input,
         engine: targetEngine,
@@ -106,7 +111,8 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       return session;
     },
     async register(input) {
-      const targetEngine = (input.productCode || "ecri").toLowerCase();
+      const rawEngine = (input.productCode || "ecri").toLowerCase();
+      const targetEngine = rawEngine === "arui" ? "arii" : rawEngine;
       const session = await call<Session>("POST", "/auth/register", {
         ...input,
         productCode: targetEngine,
@@ -120,13 +126,13 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     async requestAccess(input) {
       return call("POST", "/auth/request-access", {
         ...input,
-        productCode: input.productCode || "arui",
+        productCode: input.productCode === "arui" ? "arii" : input.productCode || "arii",
       });
     },
     async forgotPassword(input) {
       return call("POST", "/auth/forgot-password", {
         ...input,
-        productCode: input.productCode || "arui",
+        productCode: input.productCode === "arui" ? "arii" : input.productCode || "arii",
       });
     },
     async resetPassword(input) {
@@ -137,6 +143,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     async logout(engine?: string) {
       await call<void>("POST", "/auth/logout").catch(() => undefined);
       if (typeof window !== "undefined") {
+        window.localStorage.removeItem("arii.session");
         window.localStorage.removeItem("arui.session");
         window.localStorage.removeItem("ecri.session");
         window.localStorage.removeItem("iira.session");
@@ -251,7 +258,7 @@ export function createHttpApi(baseUrl: string): ArUiApi {
           institutionName: id.includes("iira") ? "Metropolitan Apex University" : "Riverside Institute of Technology",
           status: "assessment",
           cycle: "2026",
-          methodologyVersion: id.includes("iira") ? "IIRA v3.0 Master" : "ARUI v2.4",
+          methodologyVersion: id.includes("iira") ? "IIRA v3.0 Master" : "ARII v4.0",
           profile: [
             { label: "Institution Type", value: "Comprehensive University" },
             { label: "Total Headcount", value: "24,500" },

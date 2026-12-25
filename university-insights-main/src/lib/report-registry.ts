@@ -1,4 +1,4 @@
-/** Stable report registry for ARUI/ECRI sample libraries. Keep engine-specific IDs and routes separate. */
+/** Stable report registry for ARII/ECRI/IIRA sample libraries. Keep engine-specific IDs and routes separate. */
 export const REPORTS = [
   { id: "executive", title: "Executive Intelligence Report", pages: 20 },
   { id: "diagnostic", title: "Detailed Metric Diagnostic", pages: 8 },
@@ -13,6 +13,7 @@ export const REPORTS = [
 
 export type ReportId = typeof REPORTS[number]["id"];
 
-export function sampleHref(engine: "arui" | "ecri" | "iira", id: ReportId, format: "pdf" | "html" = "pdf") {
-  return `/samples/${engine}/${engine}-${id}.${format}`;
+export function sampleHref(engine: "arii" | "arui" | "ecri" | "iira", id: ReportId, format: "pdf" | "html" = "pdf") {
+  const dir = engine === "arui" ? "arii" : engine;
+  return `/samples/${dir}/${dir}-${id}.${format}`;
 }

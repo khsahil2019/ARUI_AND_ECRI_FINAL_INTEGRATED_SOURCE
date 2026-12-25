@@ -4,18 +4,18 @@ import { Download, FileText, CheckCircle2 } from "lucide-react";
 import "@/styles/sample-reports.css";
 
 type Props = {
-  engine: "arui" | "ecri" | "iira";
+  engine: "arii" | "arui" | "ecri" | "iira";
 };
 
 export function SampleReportsPage({ engine }: Props) {
   const isEcri = engine === "ecri";
   const isIira = engine === "iira";
-  const engineTitle = isIira ? "IIRA" : isEcri ? "ECRI" : "ARUI";
+  const engineTitle = isIira ? "IIRA" : isEcri ? "ECRI" : "ARII";
   const metricsCount = isIira
     ? "55 IIRA Canonical Metrics · 25 Evidence Packs"
     : isEcri
       ? "132 ECRI Canonical Metrics"
-      : "143 ARUI Canonical Metrics";
+      : "143 ARII Canonical Metrics";
 
   return (
     <section className="sample-reports">

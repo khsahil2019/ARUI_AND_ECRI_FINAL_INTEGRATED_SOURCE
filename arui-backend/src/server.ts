@@ -120,7 +120,7 @@ app.get(['/api/v1', '/api'], (req, res) => {
     status: 'active',
     version: '1.0.0',
     frameworks: [
-      'ARUI (143 Metrics / 11 Domains)',
+      'ARII (143 Metrics / 11 Domains)',
       'ECRI (132 Metrics / 11 Dimensions)',
       'IIRA (55 Metrics / 11 Dimensions / 25 Packs)',
     ],
@@ -128,6 +128,7 @@ app.get(['/api/v1', '/api'], (req, res) => {
       health: '/health',
       domains: '/api/v1/methodology/domains',
       metrics: '/api/v1/methodology/metrics',
+      arii: '/api/v1/arii',
       iira: '/api/v1/iira',
       enquiries: '/api/v1/enquiries'
     }

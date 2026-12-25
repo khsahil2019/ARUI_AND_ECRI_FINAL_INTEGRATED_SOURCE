@@ -17,13 +17,13 @@ export const Route = createFileRoute("/assessor/$id/runs")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Score runs & execution log — ARUI Assessor" },
+      { title: "Score runs & execution log — ARII Assessor" },
       {
         name: "description",
         content:
           "Request preliminary score runs and inspect the execution log for an institutional assessment.",
       },
-      { property: "og:title", content: "Score runs — ARUI Assessor" },
+      { property: "og:title", content: "Score runs — ARII Assessor" },
       { property: "og:description", content: "Preliminary score runs and execution log." },
     ],
   }),

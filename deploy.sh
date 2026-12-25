@@ -53,9 +53,11 @@ ssh "${SERVER}" "bash -c '
   curl -sf http://127.0.0.1:4000/health
   echo \"\"
   curl -sf -o /dev/null -w \"frontend_root:%{http_code}\n\" http://127.0.0.1:5007/
-  curl -sf -o /dev/null -w \"frontend_arui:%{http_code}\n\" http://127.0.0.1:5007/arui
-  curl -sf -o /dev/null -w \"frontend_arii_alias:%{http_code}\n\" http://127.0.0.1:5007/arii/overview
-  curl -sf -o /dev/null -w \"frontend_arui_lifecycle:%{http_code}\n\" http://127.0.0.1:5007/arui/lifecycle
+  curl -sf -o /dev/null -w \"frontend_arii:%{http_code}\n\" http://127.0.0.1:5007/arii
+  curl -sf -o /dev/null -w \"frontend_arii_overview:%{http_code}\n\" http://127.0.0.1:5007/arii/overview
+  curl -sf -o /dev/null -w \"frontend_arii_lifecycle:%{http_code}\n\" http://127.0.0.1:5007/arii/lifecycle
+  curl -sf -o /dev/null -w \"frontend_arii_sample:%{http_code}\n\" http://127.0.0.1:5007/arii/sample
+  curl -sf -o /dev/null -w \"frontend_arui_redirect:%{http_code}\n\" http://127.0.0.1:5007/arui
   curl -sf -o /dev/null -w \"frontend_iira_sample:%{http_code}\n\" http://127.0.0.1:5007/iira/sample
 '"
 

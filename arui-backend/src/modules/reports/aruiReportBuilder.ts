@@ -488,7 +488,7 @@ export class AruiVectorReportBuilder {
   }
 
   // Draw Standard Sample Closing Page (Comprehensive Full-Page Assurance Dossier)
-  drawSampleClosingPage(version: string = 'ARUI v4.0') {
+  drawSampleClosingPage(version: string = 'ARII v4.0') {
     this.doc.addPage();
     const d = this.doc;
     let y = 46;
@@ -511,9 +511,9 @@ export class AruiVectorReportBuilder {
       .fontSize(7.5)
       .font('Helvetica')
       .text(
-        'This report demonstrates the structure, analytical depth and presentation of an ARUI institutional assessment.\n\n' +
+        'This report demonstrates the structure, analytical depth and presentation of an ARII institutional assessment.\n\n' +
         'The institution, scores, evidence and findings shown are synthetic and illustrative.\n\n' +
-        'A complete institutional report is generated from the institution\'s own assessment responses, evidence record, AI-assisted evidence analysis and verified score run. Because standard ARUI evaluation does not require an assessor, do not imply mandatory human assessor approval.',
+        'A complete institutional report is generated from the institution\'s own assessment responses, evidence record, AI-assisted evidence analysis and verified score run. Because standard ARII evaluation does not require an assessor, do not imply mandatory human assessor approval.',
         56,
         cy,
         { width: 480, lineGap: 2 }
@@ -523,7 +523,7 @@ export class AruiVectorReportBuilder {
     d.rect(56, cy, 480, 0.5).fill(ARUI_PALETTE.BORDER);
     cy += 7;
 
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(8).font('Helvetica-Bold').text(`${version} · AI-Resilient University Index`, 56, cy);
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(8).font('Helvetica-Bold').text(`${version} · Institutional AI Resilience Index (ARII)`, 56, cy);
     d.fillColor(ARUI_PALETTE.MUTED).fontSize(7).font('Helvetica-Oblique').text('Illustrative Demonstration Only · Synthetic Assessment Data Model', 310, cy, { width: 226, align: 'right' });
 
     y += 125;
@@ -559,7 +559,7 @@ export class AruiVectorReportBuilder {
     d.rect(40, y, 3, 52).fill(ARUI_PALETTE.AMBER);
     d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('INDEPENDENT METHODOLOGICAL ASSURANCE & NON-RANKING COMMITMENT', 52, y + 6);
     d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
-      'ARUI is an institutional diagnostic capability system, not a commercial ranking or marketing league table. Assessments are strictly confidential to institutional leadership. No institutional data is shared, compared across non-consenting peers, or commercialized. Assessment fees never influence score, rank, verification or recognition.',
+      'ARII is an institutional diagnostic capability system, not a commercial ranking or marketing league table. Assessments are strictly confidential to institutional leadership. No institutional data is shared, compared across non-consenting peers, or commercialized. Assessment fees never influence score, rank, verification or recognition.',
       52, y + 18, { width: 490, lineGap: 1.5 }
     );
     y += 60;
@@ -570,7 +570,7 @@ export class AruiVectorReportBuilder {
     d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('TECHNICAL AUDIT PROVENANCE & RECORD VERIFICATION', 52, y + 6);
 
     const auditRows = [
-      ['Metric Registry Version', 'ARUI Canonical 143-Metric Taxonomy v4.0'],
+      ['Metric Registry Version', 'ARII Canonical 143-Metric Taxonomy v4.0'],
       ['Scoring Engine Runtime', 'Deterministic Vector Engine · TypeScript Engine v2.1'],
       ['Corroboration Confidence', '89.0% (High · E3+ Audited Trails across all 11 Domains)'],
       ['Cryptographic Audit Hash', 'SHA256:f12a87c10b284e3bc59a1e80931cb9234e7239ba2e64ef0283a21dc4901f409'],
@@ -605,7 +605,7 @@ export class AruiVectorReportBuilder {
     d.roundedRect(seal2X, y + 18, sealW, 52, 2).fillAndStroke(ARUI_PALETTE.WHITE, ARUI_PALETTE.TEAL_BORDER);
     d.fillColor(ARUI_PALETTE.TEAL).fontSize(6.5).font('Helvetica-Bold').text('METHODOLOGY AUDIT & CRYPTOGRAPHIC SEAL', seal2X + 6, y + 22);
     d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(5.8).font('Helvetica').text(
-      'Executed strictly under deterministic ARUI v4.0 rules. Zero commercial sponsorship distortion. Artifacts independently corroborated under E3+ standards. Cryptographic chain verified.',
+      'Executed strictly under deterministic ARII v4.0 rules. Zero commercial sponsorship distortion. Artifacts independently corroborated under E3+ standards. Cryptographic chain verified.',
       seal2X + 6, y + 32, { width: sealW - 12, lineGap: 1.2 }
     );
   }

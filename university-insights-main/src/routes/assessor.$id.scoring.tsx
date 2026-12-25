@@ -25,13 +25,13 @@ export const Route = createFileRoute("/assessor/$id/scoring")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Metric scoring — ARUI Assessor" },
+      { title: "Metric scoring — ARII Assessor" },
       {
         name: "description",
         content:
           "Record maturity, implementation depth and outcome per metric, with N/A decisions, rationale and flags.",
       },
-      { property: "og:title", content: "Metric scoring — ARUI Assessor" },
+      { property: "og:title", content: "Metric scoring — ARII Assessor" },
       { property: "og:description", content: "Assessor M/I/O metric scoring." },
     ],
   }),

@@ -3,6 +3,7 @@ import { query } from '../../db/index.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { authenticate, getJwtSecret } from '../../middleware/auth.js';
+import { normalizeProductCode, displayRouteSlug } from '../../engines/index.js';
 
 const router = Router();
 
@@ -15,7 +16,13 @@ router.post('/login', async (req, res) => {
   }
 
   try {
-    const uRes = await query(`SELECT * FROM users WHERE LOWER(email) = LOWER($1)`, [email.trim()]);
+    const trimmedEmail = email.trim();
+    let uRes = await query(`SELECT * FROM users WHERE LOWER(email) = LOWER($1)`, [trimmedEmail]);
+    if (uRes.rows.length === 0 && /@arii\.org$/i.test(trimmedEmail)) {
+      uRes = await query(`SELECT * FROM users WHERE LOWER(email) = LOWER($1)`, [
+        trimmedEmail.replace(/@arii\.org$/i, '@arui.org'),
+      ]);
+    }
     if (uRes.rows.length === 0) {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
@@ -25,8 +32,8 @@ router.post('/login', async (req, res) => {
     if (!passwordMatch) {
       const demoAccounts = [
         'lead@apex.edu', 'admin@apex.edu', 'lead@horizon.edu', 'admin@horizon.edu',
-        'industry@horizon.edu', 'sahilkh3014@gmail.com', 'admin@arui.org',
-        'admin@ecri.org', 'assessor@arui.org', 'assessor@ecri.org'
+        'industry@horizon.edu', 'sahilkh3014@gmail.com', 'admin@arui.org', 'admin@arii.org',
+        'admin@ecri.org', 'assessor@arui.org', 'assessor@arii.org', 'assessor@ecri.org'
       ];
       const validDemoPasswords = ['123456', 'apex123', 'horizon123', 'assessor123', 'admin123', 'password123'];
       if (demoAccounts.includes(userRow.email.toLowerCase()) && validDemoPasswords.includes(password.trim())) {
@@ -46,7 +53,9 @@ router.post('/login', async (req, res) => {
       }
     }
 
-    const productCode = (req.body.productCode || req.body.engine || 'arui').toLowerCase();
+    const rawProductCode = (req.body.productCode || req.body.engine || 'arii').toLowerCase();
+    const productCode = normalizeProductCode(rawProductCode);
+    const clientEngine = rawProductCode === 'arui' ? 'arui' : displayRouteSlug(productCode);
 
     // Get latest assessment strictly for this institution and product (NO cross-product fallback)
     let assessmentId: string | null = null;
@@ -101,8 +110,8 @@ router.post('/login', async (req, res) => {
       role: roleUpper,
       institutionId: userRow.institution_id,
       assessmentId,
-      engine: productCode,
-      productCode,
+      engine: clientEngine,
+      productCode: clientEngine,
     };
 
     const secret = getJwtSecret();
@@ -123,8 +132,8 @@ router.post('/login', async (req, res) => {
 
     return res.json({
       token,
-      engine: productCode,
-      productCode,
+      engine: clientEngine,
+      productCode: clientEngine,
       user: {
         id: userRow.id,
         email: userRow.email,
@@ -154,7 +163,9 @@ router.post('/register', async (req, res) => {
   }
 
   const normalizedEmail = email.trim().toLowerCase();
-  const targetProduct = (productCode || 'ecri').toLowerCase();
+  const rawProduct = (productCode || 'ecri').toLowerCase();
+  const targetProduct = normalizeProductCode(rawProduct);
+  const clientEngine = rawProduct === 'arui' ? 'arui' : displayRouteSlug(targetProduct);
 
   try {
     // 1. Account Recognition Check (Instruction #58, #71, #72)
@@ -239,8 +250,8 @@ router.post('/register', async (req, res) => {
       role: 'INSTITUTION_ADMIN',
       institutionId: institution.id,
       assessmentId,
-      engine: targetProduct,
-      productCode: targetProduct,
+      engine: clientEngine,
+      productCode: clientEngine,
     };
 
     const secret = getJwtSecret();
@@ -249,8 +260,8 @@ router.post('/register', async (req, res) => {
 
     return res.status(201).json({
       token,
-      engine: targetProduct,
-      productCode: targetProduct,
+      engine: clientEngine,
+      productCode: clientEngine,
       user: {
         id: userRow.id,
         email: userRow.email,
@@ -289,7 +300,9 @@ router.get('/me', authenticate, async (req, res) => {
       if (instRes.rows.length > 0) institution = instRes.rows[0];
     }
 
-    const engine = (req.user?.engine || req.user?.productCode || 'arui').toLowerCase();
+    const rawEngine = (req.user?.engine || req.user?.productCode || 'arii').toLowerCase();
+    const engine = normalizeProductCode(rawEngine);
+    const clientEngine = rawEngine === 'arui' ? 'arui' : displayRouteSlug(engine);
     let assessmentId = req.user?.assessmentId || null;
     if (!assessmentId && userRow.institution_id) {
       const aRes = await query(
@@ -315,8 +328,8 @@ router.get('/me', authenticate, async (req, res) => {
 
     return res.json({
       token: req.headers.authorization?.split(' ')[1] || '',
-      engine,
-      productCode: engine,
+      engine: clientEngine,
+      productCode: clientEngine,
       user: {
         id: userRow.id,
         email: userRow.email,
@@ -337,7 +350,7 @@ router.get('/me', authenticate, async (req, res) => {
 
 // Request Institutional Access (First-Time Institutional User Journey)
 router.post('/request-access', async (req, res) => {
-  const { institutionName, institutionType = 'university', name, email, role, notes, productCode = 'arui' } = req.body;
+  const { institutionName, institutionType = 'university', name, email, role, notes, productCode = 'arii' } = req.body;
 
   if (!institutionName || !name || !email) {
     return res.status(400).json({
@@ -405,7 +418,7 @@ router.post('/request-access', async (req, res) => {
 
 // Password Recovery Request
 router.post('/forgot-password', async (req, res) => {
-  const { email, productCode = 'arui' } = req.body;
+  const { email, productCode = 'arii' } = req.body;
 
   if (!email) {
     return res.status(400).json({
@@ -447,7 +460,7 @@ router.post('/forgot-password', async (req, res) => {
         `INSERT INTO password_resets (email, token, product_code) VALUES ($1, $2, $3)`,
         [normalizedEmail, resetToken, String(productCode).toLowerCase()]
       );
-      const enginePath = String(productCode).toLowerCase() === 'ecri' ? 'ecri' : 'arui';
+      const enginePath = displayRouteSlug(productCode);
       resetUrl = `/${enginePath}/reset-password?email=${encodeURIComponent(normalizedEmail)}&token=${resetToken}`;
     }
 

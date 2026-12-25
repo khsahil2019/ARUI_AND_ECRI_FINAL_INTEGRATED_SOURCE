@@ -22,7 +22,7 @@ const fallbackQueue: AssessorQueueItem[] = [
   },
   {
     assessmentId: "asm-demo-2026-a",
-    institutionName: "Riverside Institute of Technology (ARUI)",
+    institutionName: "Riverside Institute of Technology (ARII)",
     status: "assessment",
     cycle: "2026 Baseline",
     submittedAt: "2026-03-03T14:10:00Z",
@@ -59,7 +59,7 @@ function QueuePage() {
     return <PagePending label="Loading assessor review queue…" />;
   }
 
-  const queue = (data && data.length > 0) ? data : fallbackQueue;
+  const queue = data && data.length > 0 ? data : fallbackQueue;
 
   return (
     <PageContainer>
@@ -84,8 +84,12 @@ function QueuePage() {
         <div className="mt-4 p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 flex items-start gap-3 text-xs text-amber-800 dark:text-amber-300">
           <AlertCircle className="size-4 shrink-0 mt-0.5" />
           <div>
-            <p className="font-semibold">Live server queue could not be loaded; displaying cached institutional assessments.</p>
-            <p className="mt-0.5 opacity-80">You can continue auditing or click refresh to reconnect.</p>
+            <p className="font-semibold">
+              Live server queue could not be loaded; displaying cached institutional assessments.
+            </p>
+            <p className="mt-0.5 opacity-80">
+              You can continue auditing or click refresh to reconnect.
+            </p>
           </div>
         </div>
       )}

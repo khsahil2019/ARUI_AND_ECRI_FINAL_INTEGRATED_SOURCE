@@ -14,13 +14,13 @@ export const Route = createFileRoute("/assessor/$id/context")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Context calibration — ARUI Assessor" },
+      { title: "Context calibration — ARII Assessor" },
       {
         name: "description",
         content:
           "Required maturity per domain derived from institutional context, current maturity and diagnostic transformation distance.",
       },
-      { property: "og:title", content: "Context calibration — ARUI Assessor" },
+      { property: "og:title", content: "Context calibration — ARII Assessor" },
       { property: "og:description", content: "Required maturity and transformation distance." },
     ],
   }),

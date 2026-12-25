@@ -3,9 +3,9 @@ import { EcriVectorReportBuilder, PALETTE, ReportMeta } from './ecriReportBuilde
 export function generateAssessmentPdfStream(payload: any, res: any) {
   const isEcri = payload.report?.productCode === 'ecri' || payload.report?.productName?.includes('Employability');
   const productCode = isEcri ? 'ecri' : 'arui';
-  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'Institutional AI Resilience Index (IAR Index)';
-  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary IAR Index Assessment Report';
-  const productAcronym = isEcri ? 'ECRI' : 'IAR';
+  const productTitle = isEcri ? 'Employability & Career Readiness Intelligence' : 'Institutional AI Resilience Index (ARII)';
+  const productSub = isEcri ? 'Preliminary ECRI Assessment Report' : 'Preliminary ARII Assessment Report';
+  const productAcronym = isEcri ? 'ECRI' : 'ARII';
   const institutionName = payload.institution?.name || (isEcri ? 'Metropolitan Apex University' : 'Institutional Assessment');
   const institutionMeta = payload.institution?.type
     ? `University · ${payload.institution.type} · ${payload.institution.city || 'Central City'}, ${payload.institution.state || 'Metro'} · Established ${payload.institution.year_established || 1974}`

@@ -205,16 +205,19 @@ export function InstitutionalPortfolioPage() {
               </div>
             </div>
 
-            {/* 2. ARUI Instrument Card */}
+            {/* 2. ARII Instrument Card */}
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="rounded bg-navy/10 px-3 py-1 text-xs font-bold text-navy">
                     11 Domains · 143 Metrics
                   </span>
-                  {session?.engineEntitlements?.["arui"] === "ACTIVE" ||
+                  {session?.engineEntitlements?.["arii"] === "ACTIVE" ||
+                  session?.engineEntitlements?.["arui"] === "ACTIVE" ||
                   portfolio?.entitlements.some(
-                    (e) => e.productCode === "arui" && e.status === "ACTIVE",
+                    (e) =>
+                      (e.productCode === "arii" || e.productCode === "arui") &&
+                      e.status === "ACTIVE",
                   ) ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="size-3.5" /> Entitlement Active
@@ -255,14 +258,14 @@ export function InstitutionalPortfolioPage() {
 
               <div className="pt-4 border-t border-border flex flex-wrap items-center justify-between gap-3">
                 <span className="text-xs text-muted-foreground font-medium">
-                  Authoritative Methodology: <strong>arui-v4.0</strong>
+                  Authoritative Methodology: <strong>arii-v4.0</strong>
                 </span>
 
                 <Link
-                  to="/arui/overview"
+                  to="/arii/overview"
                   className="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-navy/90 transition-all"
                 >
-                  <span>Enter ARUI Workspace</span>
+                  <span>Enter ARII Workspace</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>

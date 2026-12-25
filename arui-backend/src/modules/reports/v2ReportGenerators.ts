@@ -70,8 +70,8 @@ const COMMON_REPORT_STYLES = `
 
 export function generateV2DiagnosticHtml(payload: any): string {
   const isEcri = payload.report?.productCode === 'ecri';
-  const engine = isEcri ? 'ecri' : 'arui';
-  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARUI v4.0';
+  const engine = isEcri ? 'ecri' : 'arii';
+  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARII v4.0';
   const instName = payload.institution?.name || 'Metropolitan Apex University';
   const runId = payload.assessment?.id || `${engine.toUpperCase()}-DEMO-2026-09`;
   const dateStr = new Date().toISOString().split('T')[0];
@@ -199,8 +199,8 @@ export function generateV2DiagnosticHtml(payload: any): string {
 
 export function generateV2ExecutiveHtml(payload: any): string {
   const isEcri = payload.report?.productCode === 'ecri';
-  const engine = isEcri ? 'ecri' : 'arui';
-  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARUI v4.0';
+  const engine = isEcri ? 'ecri' : 'arii';
+  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARII v4.0';
   const instName = payload.institution?.name || 'Metropolitan Apex University';
   const runId = payload.assessment?.id || `${engine.toUpperCase()}-DEMO-2026-09`;
   const dateStr = new Date().toISOString().split('T')[0];
@@ -260,8 +260,8 @@ export function generateV2ExecutiveHtml(payload: any): string {
 
 export function generateV2BoardHtml(payload: any): string {
   const isEcri = payload.report?.productCode === 'ecri';
-  const engine = isEcri ? 'ecri' : 'arui';
-  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARUI v4.0';
+  const engine = isEcri ? 'ecri' : 'arii';
+  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARII v4.0';
   const instName = payload.institution?.name || 'Metropolitan Apex University';
   const runId = payload.assessment?.id || `${engine.toUpperCase()}-DEMO-2026-09`;
   const dateStr = new Date().toISOString().split('T')[0];
@@ -328,8 +328,8 @@ export function generateV2BoardHtml(payload: any): string {
 
 export function generateV2EvidenceDossierHtml(payload: any): string {
   const isEcri = payload.report?.productCode === 'ecri';
-  const engine = isEcri ? 'ecri' : 'arui';
-  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARUI v4.0';
+  const engine = isEcri ? 'ecri' : 'arii';
+  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARII v4.0';
   const instName = payload.institution?.name || 'Metropolitan Apex University';
   const runId = payload.assessment?.id || `${engine.toUpperCase()}-DEMO-2026-09`;
   const dateStr = new Date().toISOString().split('T')[0];
@@ -385,8 +385,8 @@ export function generateV2EvidenceDossierHtml(payload: any): string {
 
 export function generateV2TransformationReportHtml(payload: any): string {
   const isEcri = payload.report?.productCode === 'ecri';
-  const engine = isEcri ? 'ecri' : 'arui';
-  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARUI v4.0';
+  const engine = isEcri ? 'ecri' : 'arii';
+  const engineTitle = isEcri ? 'ECRI v6.0' : 'ARII v4.0';
   const instName = payload.institution?.name || 'Metropolitan Apex University';
   const runId = payload.assessment?.id || `${engine.toUpperCase()}-DEMO-2026-09`;
   const dateStr = new Date().toISOString().split('T')[0];

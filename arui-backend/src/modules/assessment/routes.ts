@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { query } from '../../db/index.js';
 import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js';
 import { requireEngineEntitlement, requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
+import { normalizeProductCode } from '../../engines/index.js';
 import { notifySubmissionForReview } from '../arii/lifecycle.service.js';
 import { evaluateAndSyncAdaptiveProbes } from '../arii/adaptiveProbes.service.js';
 
@@ -297,7 +298,7 @@ router.get('/assessments', authenticate, async (req, res) => {
 // Route: Get or Create active assessment for given product
 router.get('/assessments/active', authenticate, async (req, res) => {
   try {
-    const productCode = ((req.query.product as string) || 'arui').toLowerCase();
+    const productCode = normalizeProductCode((req.query.product as string) || 'arii');
     if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(req.user.role || '')) {
       const access = await (await import('../../modules/entitlements/service.js')).EntitlementService.checkEngineAccess(req.user.institutionId, productCode);
       if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PURCHASED', productCode, status: access.status, message: access.reason });
@@ -329,8 +330,8 @@ router.get('/assessments/active', authenticate, async (req, res) => {
       const versionId = mvRes.rows[0]?.id;
       if (!versionId) return res.status(409).json({ error: 'NO_ACTIVE_METHODOLOGY', productCode });
 
-      const title = productCode === 'ecri' 
-        ? 'Graduate Employability & Career Readiness Assessment' 
+      const title = productCode === 'ecri'
+        ? 'Graduate Employability & Career Readiness Assessment'
         : 'Institutional AI Resilience Assessment';
 
       const newAsm = await query(
@@ -351,7 +352,7 @@ router.get('/assessments/active', authenticate, async (req, res) => {
 // Route: Create New Assessment
 router.post('/assessments', authenticate, async (req, res) => {
   const { institutionId, title, scopeDomains, productCode } = req.body;
-  const targetProduct = String(productCode || 'arui').toLowerCase();
+  const targetProduct = normalizeProductCode(productCode || 'arii');
   let targetInstitutionId = institutionId || req.user?.institutionId;
   if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(req.user.role || '')) {
     const access = await (await import('../entitlements/service.js')).EntitlementService.checkEngineAccess(req.user.institutionId, targetProduct);
@@ -449,7 +450,7 @@ router.patch('/assessments/:id', authenticate, requireInstitutionAccess, require
         assessmentId: updated.id,
         cycleId: updated.baseline_cycle_id ?? null,
         actorId: req.user?.id ?? null,
-      }).catch(() => {});
+      }).catch(() => { });
     }
 
     return res.json(updated);

@@ -5,6 +5,14 @@ import { AruiVectorReportBuilder, ARUI_PALETTE, AruiReportMeta } from './aruiRep
 import { ARUI_DEMO_ASSESSMENT } from '../methodology/aruiDemoAssessment.js';
 import { buildAruiSampleManifest } from './aruiSampleManifest.js';
 import { generateAruiPublicProfileHtml } from './aruiPublicProfile.js';
+import {
+  generateV2BoardHtml,
+  generateV2DiagnosticHtml,
+  generateV2EvidenceDossierHtml,
+  generateV2ExecutiveHtml,
+  generateV2TransformationReportHtml,
+} from './v2ReportGenerators.js';
+import { generateAudienceReportHtml, generateTransformationRoadmapHtml } from './audienceReports.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -23,7 +31,7 @@ const canonicalMeta: AruiReportMeta = {
   institutionName: ARUI_DEMO_ASSESSMENT.institution.name,
   institutionMeta: `${ARUI_DEMO_ASSESSMENT.institution.subtitle} · ${ARUI_DEMO_ASSESSMENT.institution.type} · ${ARUI_DEMO_ASSESSMENT.institution.location}`,
   assessmentId: ARUI_DEMO_ASSESSMENT.assessmentId,
-  reportId: 'RPT-ARUI-2026-0001',
+  reportId: 'RPT-ARII-2026-0001',
   assessmentPeriod: ARUI_DEMO_ASSESSMENT.assessmentPeriod,
   methodologyVersion: ARUI_DEMO_ASSESSMENT.methodologyVersion,
   scoreRun: 'run-1 (illustrative baseline)',
@@ -50,13 +58,13 @@ function resolveStream(target: any, secondArg?: any): { outStream: NodeJS.Writab
 }
 
 // ============================================================================
-// 1. REBUILD 20-PAGE ARUI EXECUTIVE INSTITUTIONAL ASSESSMENT REPORT
+// 1. REBUILD 20-PAGE ARII EXECUTIVE INSTITUTIONAL ASSESSMENT REPORT
 // ============================================================================
 export async function generateAruiExecutiveReport(target: any, resStream?: any): Promise<void> {
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Executive Institutional Assessment Report',
-    reportId: 'RPT-ARUI-EXEC-001',
+    reportId: 'RPT-ARII-EXEC-001',
   };
   const builder = new AruiVectorReportBuilder(meta, 20);
   const d = builder.doc;
@@ -230,10 +238,10 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
     52, y + 18, { width: 490, lineGap: 1.6 }
   );
 
-  // PAGE 4: INSTITUTIONAL CONTEXT & OVERALL ARUI POSITION
+  // PAGE 4: INSTITUTIONAL CONTEXT & OVERALL ARII POSITION
   builder.doc.addPage();
   y = 46;
-  y = builder.drawSectionTracker('INSTITUTIONAL POSITION', 'Overall ARUI Position & Benchmark', 'Detailed profile of institutional AI capability balance, transformation distance and benchmark cohort.', y);
+  y = builder.drawSectionTracker('INSTITUTIONAL POSITION', 'Overall ARII Position & Benchmark', 'Detailed profile of institutional AI capability balance, transformation distance and benchmark cohort.', y);
 
   builder.drawScoreCard(y, ARUI_DEMO_ASSESSMENT.overallScore, 'Level 4 · Integrated & Adaptive', 'Positioned in the Top Decile (Tier 1 Benchmark Cohort) among 52 evaluated institutions.');
   y += 72;
@@ -475,7 +483,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('ANTI-GAMING TRIANGULATION & CRYPTOGRAPHIC ASSURANCE', 48, y + 6);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
-    'The ARUI audit engine applies automated multi-point triangulation across all uploaded documentation. Self-asserted capability claims that lack matching student activity telemetry, compute infrastructure audit logs, or faculty policy approvals are automatically quarantined and scored at Level 2 ceiling. In the 2026 Academic Baseline audit, zero fraudulent claims were identified across 38 audited primary artifacts.',
+    'The ARII audit engine applies automated multi-point triangulation across all uploaded documentation. Self-asserted capability claims that lack matching student activity telemetry, compute infrastructure audit logs, or faculty policy approvals are automatically quarantined and scored at Level 2 ceiling. In the 2026 Academic Baseline audit, zero fraudulent claims were identified across 38 audited primary artifacts.',
     48, y + 18, { width: 495, lineGap: 1.6 }
   );
 
@@ -508,7 +516,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   const capitalRows = [
     { hor: 'Horizon 1', time: '0–90 Days', lever: 'AI Assessment Redesign & Sessional Stipends', cap: '$280,000 Initial', gate: 'Monthly Steering' },
     { hor: 'Horizon 2', time: '3–12 Months', lever: 'Sovereign Compute Cloud & AI TTO Accelerator', cap: '$520,000 Phased', gate: 'Academic Council' },
-    { hor: 'Horizon 3', time: '12–24 Months', lever: 'Continuous ARUI Telemetry Engine & Reassessment', cap: '$650,000 Reserve', gate: 'Governing Board' },
+    { hor: 'Horizon 3', time: '12–24 Months', lever: 'Continuous ARII Telemetry Engine & Reassessment', cap: '$650,000 Reserve', gate: 'Governing Board' },
   ];
 
   capitalRows.forEach((cr) => {
@@ -534,10 +542,10 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   // PAGE 19: METHODOLOGY & LIMITATIONS
   builder.doc.addPage();
   y = 46;
-  y = builder.drawSectionTracker('METHODOLOGY & GOVERNANCE', 'Methodology, Calibration & Limitations', 'Technical notes on the ARUI v4.0 mathematical engine, scoring isolation, and institutional governance principles.', y);
+  y = builder.drawSectionTracker('METHODOLOGY & GOVERNANCE', 'Methodology, Calibration & Limitations', 'Technical notes on the ARII v4.0 mathematical engine, scoring isolation, and institutional governance principles.', y);
 
   const methodNotes = [
-    { title: 'Methodology Framework', text: 'ARUI evaluates institutional AI resilience across 11 canonical domains and 143 standardized metrics. Scoring combines Maturity Anchors (M0–M5), Implementation Depth (I0–I5), and Outcome Quality (O0–O5).' },
+    { title: 'Methodology Framework', text: 'ARII evaluates institutional AI resilience across 11 canonical domains and 143 standardized metrics. Scoring combines Maturity Anchors (M0–M5), Implementation Depth (I0–I5), and Outcome Quality (O0–O5).' },
     { title: 'Transformation Distance vs Capability', text: 'Required maturity is context-derived based on institutional mandate, digital exposure, and disciplinary consequence. Transformation distance is a gap analysis tool and never reduces raw capability scores.' },
     { title: 'Evidence Standard (E0–E4)', text: 'Maturity claims at Level 3 and above require multi-source artifact corroboration (E3/E4). Uncorroborated claims are capped to prevent gaming.' },
     { title: 'Living Benchmark & Snapshot Cycle', text: 'Institutions maintain living continuous assessment records. Formal score snapshots are locked during frozen annual assessment cycles.' },
@@ -573,7 +581,7 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
   d.rect(40, y, 3, 68).fill(ARUI_PALETTE.AMBER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('METHODOLOGICAL INDEPENDENCE & ETHICAL NON-COMMERCIAL PLEDGE', 48, y + 6);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
-    'ARUI operates under a strict firewall that separates diagnostic assessment from commercial consulting. Assessment fees never influence scores, benchmark positioning, or recognition. Standard assessments require no human assessor intervention, relying on deterministic algorithms and corroborated evidentiary proof. The evaluation is non-competitive and non-ranking, designed exclusively for institutional capability improvement.',
+    'ARII operates under a strict firewall that separates diagnostic assessment from commercial consulting. Assessment fees never influence scores, benchmark positioning, or recognition. Standard assessments require no human assessor intervention, relying on deterministic algorithms and corroborated evidentiary proof. The evaluation is non-competitive and non-ranking, designed exclusively for institutional capability improvement.',
     48, y + 18, { width: 495, lineGap: 1.6 }
   );
 
@@ -591,7 +599,7 @@ export async function generateAruiDetailed143MetricReport(target: any, resStream
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Detailed 143-Metric Diagnostic Report',
-    reportId: 'RPT-ARUI-DET-002',
+    reportId: 'RPT-ARII-DET-002',
   };
   const totalPages = 8;
   const builder = new AruiVectorReportBuilder(meta, totalPages);
@@ -801,7 +809,7 @@ export async function generateAruiDetailed143MetricReport(target: any, resStream
   ay += 24;
 
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(
-    'This detailed diagnostic report reflects the canonical taxonomy and indicator-level architecture of the AI-Resilient University Index (ARUI) framework. All 143 canonical metrics across all 11 domains have been evaluated against verified institutional artifacts, rubric anchors, and diagnostic baseline telemetry.\n\n' +
+    'This detailed diagnostic report reflects the canonical taxonomy and indicator-level architecture of the Institutional AI Resilience Index (ARII) framework. All 143 canonical metrics across all 11 domains have been evaluated against verified institutional artifacts, rubric anchors, and diagnostic baseline telemetry.\n\n' +
     'The scores, evidence statuses, and recommendations shown are illustrative demonstration data generated from the Metropolitan Apex University 2026 Academic Baseline Model. In standard production assessments, reports are generated automatically from frozen assessment runs with cryptographic data provenance.',
     56, ay, { width: 480, lineGap: 2 }
   );
@@ -810,7 +818,7 @@ export async function generateAruiDetailed143MetricReport(target: any, resStream
   // 3 Verification Badges
   const vW = (480 - 2 * 6) / 3;
   const vBadges = [
-    { title: 'METHODOLOGY ENGINE', sub: 'ARUI v4.0 Deterministic Engine\nZero Commercial Distortion' },
+    { title: 'METHODOLOGY ENGINE', sub: 'ARII v4.0 Deterministic Engine\nZero Commercial Distortion' },
     { title: 'EVIDENCE ASSURANCE', sub: 'E0–E4 Corroboration Framework\nZero Uncorroborated Claims' },
     { title: 'METRIC REGISTRY', sub: '143 of 143 Canonical Metrics\n11 Comprehensive Domains' },
   ];
@@ -827,7 +835,7 @@ export async function generateAruiDetailed143MetricReport(target: any, resStream
   d.rect(56, ay, 3, 48).fill(ARUI_PALETTE.AMBER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.2).font('Times-Bold').text('INDEPENDENT METHODOLOGICAL ASSURANCE & NON-RANKING COMMITMENT', 66, ay + 5);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.2).font('Helvetica').text(
-    'ARUI is an institutional diagnostic system, not a commercial ranking, rating league table, or public score index. Assessments are prepared strictly for institutional governance. No institutional data is shared across non-consenting peers. Assessment fees never influence score, rank, verification or recognition.',
+    'ARII is an institutional diagnostic system, not a commercial ranking, rating league table, or public score index. Assessments are prepared strictly for institutional governance. No institutional data is shared across non-consenting peers. Assessment fees never influence score, rank, verification or recognition.',
     66, ay + 16, { width: 460, lineGap: 1.4 }
   );
   ay += 56;
@@ -856,7 +864,7 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Boardroom Governance & Risk Scorecard',
-    reportId: 'RPT-ARUI-BRD-003',
+    reportId: 'RPT-ARII-BRD-003',
   };
   const builder = new AruiVectorReportBuilder(meta, 4);
   const d = builder.doc;
@@ -1000,7 +1008,7 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
   d.rect(40, y, 3.5, 85).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('BOARD OVERSIGHT & GOVERNANCE ENDORSEMENT MANDATE', 52, y + 8);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
-    'The Executive Board resolves to adopt the ARUI v4.0 Baseline Diagnostic findings as the institutional benchmark for the 2026–2028 Strategic Digital Plan. Executive progress reports against the critical transformation priorities shall be tabled biannually at Academic Council. Resource allocations of $870k for sovereign compute infrastructure and faculty AI technology transfer are formally ratified.',
+    'The Executive Board resolves to adopt the ARII v4.0 Baseline Diagnostic findings as the institutional benchmark for the 2026–2028 Strategic Digital Plan. Executive progress reports against the critical transformation priorities shall be tabled biannually at Academic Council. Resource allocations of $870k for sovereign compute infrastructure and faculty AI technology transfer are formally ratified.',
     52, y + 22, { width: 490, lineGap: 2.8 }
   );
 
@@ -1018,7 +1026,7 @@ export async function generateAruiEvidenceDossier(target: any, resStream?: any):
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Evidence Integrity & Verification Dossier',
-    reportId: 'RPT-ARUI-EVI-004',
+    reportId: 'RPT-ARII-EVI-004',
   };
   const builder = new AruiVectorReportBuilder(meta, 4);
   const d = builder.doc;
@@ -1052,7 +1060,7 @@ export async function generateAruiEvidenceDossier(target: any, resStream?: any):
   d.rect(40, y, 3.5, 74).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.2).font('Times-Bold').text('ANTI-GAMING SAFEGUARDS & TRIANGULATION METHODOLOGY', 50, y + 7);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.2).font('Helvetica').text(
-    'ARUI enforces multi-layered evidentiary cross-examination. Self-asserted claims (E0) receive zero score weight without independent corroborated documentation. AI evidence triangulation analyzes compute cluster logs, syllabus repositories, and model safety registers to ensure complete integrity. Claims above Level 2 require operational evidence (E2) and claims above Level 3 require verified outcome data (E3+).',
+    'ARII enforces multi-layered evidentiary cross-examination. Self-asserted claims (E0) receive zero score weight without independent corroborated documentation. AI evidence triangulation analyzes compute cluster logs, syllabus repositories, and model safety registers to ensure complete integrity. Claims above Level 2 require operational evidence (E2) and claims above Level 3 require verified outcome data (E3+).',
     50, y + 21, { width: 495, lineGap: 2.8 }
   );
   y += 82;
@@ -1196,7 +1204,7 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Strategic 3-Horizon Transformation Roadmap',
-    reportId: 'RPT-ARUI-RDM-005',
+    reportId: 'RPT-ARII-RDM-005',
   };
   const builder = new AruiVectorReportBuilder(meta, 4);
   const d = builder.doc;
@@ -1232,9 +1240,9 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
   y += 19;
 
   const raciRows = [
-    { code: 'ACT-ARUI-01 (Assessments)', r: 'Teaching Director', a: 'DVC (Academic)', c: 'Faculty Deans', i: 'Academic Council' },
-    { code: 'ACT-ARUI-02 (Compute)', r: 'Chief Info Officer', a: 'PVC (Research)', c: 'AI Council', i: 'Faculty Staff' },
-    { code: 'ACT-ARUI-03 (Literacy)', r: 'Dean of Studies', a: 'DVC (Academic)', c: 'Student Union', i: 'Student Body' },
+    { code: 'ACT-ARII-01 (Assessments)', r: 'Teaching Director', a: 'DVC (Academic)', c: 'Faculty Deans', i: 'Academic Council' },
+    { code: 'ACT-ARII-02 (Compute)', r: 'Chief Info Officer', a: 'PVC (Research)', c: 'AI Council', i: 'Faculty Staff' },
+    { code: 'ACT-ARII-03 (Literacy)', r: 'Dean of Studies', a: 'DVC (Academic)', c: 'Student Union', i: 'Student Body' },
   ];
 
   raciRows.forEach((rr) => {
@@ -1327,7 +1335,7 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Institutional Transformation Report',
-    reportId: 'RPT-ARUI-TRF-006',
+    reportId: 'RPT-ARII-TRF-006',
   };
   const builder = new AruiVectorReportBuilder(meta, 9);
   const d = builder.doc;
@@ -1357,7 +1365,7 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
     { title: 'SOVEREIGN COMPUTE CLOUD (D07)', text: 'Deploy campus-wide sovereign GPU compute clusters, providing student and faculty sandboxes isolated from commercial telemetry.' },
     { title: 'AI VENTURE ACCELERATOR (D04)', text: 'Establish dedicated tech transfer pipelines, patent disclosure support, and seed funding for academic AI innovations.' },
     { title: 'AUTHENTIC ASSESSMENT REDESIGN (D06)', text: 'Redesign continuous coursework to prioritize oral defenses, interactive sprints, and verified practical problem briefs.' },
-    { title: 'CONTINUOUS ARUI TELEMETRY (D11)', text: 'Deploy automated assessment telemetry across LMS, SIS, and HR systems to monitor institutional AI resilience quarterly.' },
+    { title: 'CONTINUOUS ARII TELEMETRY (D11)', text: 'Deploy automated assessment telemetry across LMS, SIS, and HR systems to monitor institutional AI resilience quarterly.' },
   ];
   pillars.forEach((p, i) => {
     const px = 40 + (i % 2) * (tpW + 8);
@@ -1427,7 +1435,7 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('STRATEGIC CAPITAL ALLOCATION & RESOURCING MATRIX', 48, y + 6);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
-    'Total AI Transformation Budget: $1.45M over 24 months. Horizon 1 commits $280k for assessment redesign and sessional workload relief. Horizon 2 commits $520k for sovereign compute infrastructure and AI technology transfer seed capital. Horizon 3 commits $650k for automated ARUI telemetry and longitudinal alumni upskilling. ROI is tracked through student recruitment, research grants, and employer retention.',
+    'Total AI Transformation Budget: $1.45M over 24 months. Horizon 1 commits $280k for assessment redesign and sessional workload relief. Horizon 2 commits $520k for sovereign compute infrastructure and AI technology transfer seed capital. Horizon 3 commits $650k for automated ARII telemetry and longitudinal alumni upskilling. ROI is tracked through student recruitment, research grants, and employer retention.',
     48, y + 18, { width: 495, lineGap: 1.6 }
   );
 
@@ -1569,7 +1577,7 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
   d.rect(40, y, 3.5, 105).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8.5).font('Times-Bold').text('CHANGE GOVERNANCE ARCHITECTURE & REVIEW CADENCE', 52, y + 8);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.4).font('Helvetica').text(
-    'Formal AI steering operates at three tiers: (1) Bi-weekly Implementation Working Group addressing operational hurdles; (2) Monthly Executive Transformation Board reviewing milestone delivery and capital disbursements; and (3) Biannual Academic Council Assurance Gate ratifying formal score advances. All progress is audited independently under ARUI continuous telemetry protocols.',
+    'Formal AI steering operates at three tiers: (1) Bi-weekly Implementation Working Group addressing operational hurdles; (2) Monthly Executive Transformation Board reviewing milestone delivery and capital disbursements; and (3) Biannual Academic Council Assurance Gate ratifying formal score advances. All progress is audited independently under ARII continuous telemetry protocols.',
     52, y + 24, { width: 490, lineGap: 2.8 }
   );
 
@@ -1587,7 +1595,7 @@ export async function generateAruiParentReport(target: any, resStream?: any): Pr
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Parent Interpretation Report',
-    reportId: 'RPT-ARUI-PAR-007',
+    reportId: 'RPT-ARII-PAR-007',
   };
   const builder = new AruiVectorReportBuilder(meta, 7);
   const d = builder.doc;
@@ -1606,7 +1614,7 @@ export async function generateAruiParentReport(target: any, resStream?: any): Pr
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('Core Takeaways for Families', 40, y);
   y += 10;
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(
-    'As parents and families supporting university students, understanding how an institution prepares students for an AI-transformed workforce is essential. This independent ARUI assessment evaluates Metropolitan Apex University on verified educational practices, student cognitive independence, and audited workforce readiness.',
+    'As parents and families supporting university students, understanding how an institution prepares students for an AI-transformed workforce is essential. This independent ARII assessment evaluates Metropolitan Apex University on verified educational practices, student cognitive independence, and audited workforce readiness.',
     40, y, { width: 515, lineGap: 1.6 }
   );
   y += 36;
@@ -1796,7 +1804,7 @@ export async function generateAruiStudentReport(target: any, resStream?: any): P
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Student Interpretation Report',
-    reportId: 'RPT-ARUI-STU-008',
+    reportId: 'RPT-ARII-STU-008',
   };
   const builder = new AruiVectorReportBuilder(meta, 7);
   const d = builder.doc;
@@ -1815,7 +1823,7 @@ export async function generateAruiStudentReport(target: any, resStream?: any): P
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(9).font('Times-Bold').text('How to Leverage Your University’s Strengths Today', 40, y);
   y += 10;
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7).font('Helvetica').text(
-    'This ARUI assessment gives you transparent insights into the digital strengths and opportunities across Metropolitan Apex University. You are studying in an environment with leading Student Cognitive Readiness (D03: 79.6) and Teaching Agility (D06: 78.2). Here is how you can directly convert these institutional advantages into a standout career profile.',
+    'This ARII assessment gives you transparent insights into the digital strengths and opportunities across Metropolitan Apex University. You are studying in an environment with leading Student Cognitive Readiness (D03: 79.6) and Teaching Agility (D06: 78.2). Here is how you can directly convert these institutional advantages into a standout career profile.',
     40, y, { width: 515, lineGap: 1.6 }
   );
   y += 36;
@@ -1984,7 +1992,7 @@ export async function generateAruiEmployerReport(target: any, resStream?: any): 
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Employer Interpretation Report',
-    reportId: 'RPT-ARUI-EMP-009',
+    reportId: 'RPT-ARII-EMP-009',
   };
   const builder = new AruiVectorReportBuilder(meta, 7);
   const d = builder.doc;
@@ -2073,7 +2081,7 @@ export async function generateAruiEmployerReport(target: any, resStream?: any): 
   d.rect(40, y, 3, 68).fill(ARUI_PALETTE.NAVY_COVER);
   d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Times-Bold').text('RECRUITER ADVISORY: EVALUATING CANDIDATES BEYOND GPA', 48, y + 6);
   d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(6.5).font('Helvetica').text(
-    'In partnership with ARUI, Metropolitan Apex University recommends evaluating candidate digital portfolios (D08) alongside traditional transcripts. Candidates with verified skill credentials demonstrate proven model auditing and prompt logic, correlating with 40% faster time-to-productivity in technical and data-driven roles.',
+    'In partnership with ARII, Metropolitan Apex University recommends evaluating candidate digital portfolios (D08) alongside traditional transcripts. Candidates with verified skill credentials demonstrate proven model auditing and prompt logic, correlating with 40% faster time-to-productivity in technical and data-driven roles.',
     48, y + 18, { width: 495, lineGap: 1.6 }
   );
 
@@ -2169,21 +2177,23 @@ export async function generateAruiEmployerReport(target: any, resStream?: any): 
 // MAIN GENERATOR EXECUTION
 // ============================================================================
 export async function generateAllAruiReports(): Promise<void> {
-  console.log('Generating all 9 canonical ARUI sample PDF reports for Metropolitan Apex University...');
+  console.log('Generating all 9 canonical ARII sample PDF & HTML reports for Metropolitan Apex University...');
 
   const reports = [
-    { name: 'ARUI_Sample_Executive_Intelligence_Report.pdf', legacy: 'arui-executive.pdf', fn: generateAruiExecutiveReport },
-    { name: 'ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf', legacy: 'arui-diagnostic.pdf', fn: generateAruiDetailed143MetricReport },
-    { name: 'ARUI_Sample_Board_Scorecard.pdf', legacy: 'arui-board.pdf', fn: generateAruiBoardScorecard },
-    { name: 'ARUI_Sample_Evidence_Integrity_Dossier.pdf', legacy: 'arui-evidence.pdf', fn: generateAruiEvidenceDossier },
-    { name: 'ARUI_Sample_Transformation_Report.pdf', legacy: 'arui-transformation.pdf', fn: generateAruiTransformationReport },
-    { name: 'ARUI_Sample_Transformation_Roadmap.pdf', legacy: 'arui-roadmap.pdf', fn: generateAruiTransformationRoadmap },
-    { name: 'ARUI_Sample_Parent_Report.pdf', legacy: 'arui-parent.pdf', fn: generateAruiParentReport },
-    { name: 'ARUI_Sample_Student_Report.pdf', legacy: 'arui-student.pdf', fn: generateAruiStudentReport },
-    { name: 'ARUI_Sample_Employer_Report.pdf', legacy: 'arui-employer.pdf', fn: generateAruiEmployerReport },
+    { name: 'ARII_Sample_Executive_Intelligence_Report.pdf', ariiShort: 'arii-executive.pdf', legacyName: 'ARUI_Sample_Executive_Intelligence_Report.pdf', legacyShort: 'arui-executive.pdf', fn: generateAruiExecutiveReport },
+    { name: 'ARII_Sample_Detailed_143_Metric_Diagnostic.pdf', ariiShort: 'arii-diagnostic.pdf', legacyName: 'ARUI_Sample_Detailed_143_Metric_Diagnostic.pdf', legacyShort: 'arui-diagnostic.pdf', fn: generateAruiDetailed143MetricReport },
+    { name: 'ARII_Sample_Board_Scorecard.pdf', ariiShort: 'arii-board.pdf', legacyName: 'ARUI_Sample_Board_Scorecard.pdf', legacyShort: 'arui-board.pdf', fn: generateAruiBoardScorecard },
+    { name: 'ARII_Sample_Evidence_Integrity_Dossier.pdf', ariiShort: 'arii-evidence.pdf', legacyName: 'ARUI_Sample_Evidence_Integrity_Dossier.pdf', legacyShort: 'arui-evidence.pdf', fn: generateAruiEvidenceDossier },
+    { name: 'ARII_Sample_Transformation_Report.pdf', ariiShort: 'arii-transformation.pdf', legacyName: 'ARUI_Sample_Transformation_Report.pdf', legacyShort: 'arui-transformation.pdf', fn: generateAruiTransformationReport },
+    { name: 'ARII_Sample_Transformation_Roadmap.pdf', ariiShort: 'arii-roadmap.pdf', legacyName: 'ARUI_Sample_Transformation_Roadmap.pdf', legacyShort: 'arui-roadmap.pdf', fn: generateAruiTransformationRoadmap },
+    { name: 'ARII_Sample_Parent_Report.pdf', ariiShort: 'arii-parent.pdf', legacyName: 'ARUI_Sample_Parent_Report.pdf', legacyShort: 'arui-parent.pdf', fn: generateAruiParentReport },
+    { name: 'ARII_Sample_Student_Report.pdf', ariiShort: 'arii-student.pdf', legacyName: 'ARUI_Sample_Student_Report.pdf', legacyShort: 'arui-student.pdf', fn: generateAruiStudentReport },
+    { name: 'ARII_Sample_Employer_Report.pdf', ariiShort: 'arii-employer.pdf', legacyName: 'ARUI_Sample_Employer_Report.pdf', legacyShort: 'arui-employer.pdf', fn: generateAruiEmployerReport },
   ];
 
+  const ariiSubdir = path.join(samplesDir, 'arii');
   const aruiSubdir = path.join(samplesDir, 'arui');
+  if (!fs.existsSync(ariiSubdir)) fs.mkdirSync(ariiSubdir, { recursive: true });
   if (!fs.existsSync(aruiSubdir)) fs.mkdirSync(aruiSubdir, { recursive: true });
 
   for (const r of reports) {
@@ -2193,30 +2203,36 @@ export async function generateAllAruiReports(): Promise<void> {
     await r.fn(samplePath);
     fs.copyFileSync(samplePath, uploadPath);
 
-    // Copy to samples/arui/arui-*.pdf
-    const aruiSubdirPath = path.join(aruiSubdir, r.legacy);
-    fs.copyFileSync(samplePath, aruiSubdirPath);
+    // Primary canonical ARII short/subdir paths
+    fs.copyFileSync(samplePath, path.join(ariiSubdir, r.ariiShort));
+    fs.copyFileSync(samplePath, path.join(samplesDir, r.ariiShort));
 
-    // Also copy to root samples/arui-*.pdf for fallback routing
-    const rootLegacyPath = path.join(samplesDir, r.legacy);
-    fs.copyFileSync(samplePath, rootLegacyPath);
+    // Legacy path compatibility copies (content is 100% ARII branded)
+    fs.copyFileSync(samplePath, path.join(samplesDir, r.legacyName));
+    fs.copyFileSync(samplePath, path.join(aruiSubdir, r.legacyShort));
+    fs.copyFileSync(samplePath, path.join(samplesDir, r.legacyShort));
 
-    console.log(`Generated: ${r.name} -> ${r.legacy} (${fs.statSync(samplePath).size} bytes)`);
+    console.log(`Generated: ${r.name} -> ${r.ariiShort} (${fs.statSync(samplePath).size} bytes)`);
   }
 
-  // Generate dynamic manifest
+  // Generate dynamic ARII manifest (and compatibility copy)
   const manifest = buildAruiSampleManifest(samplesDir);
-  const manifestPath = path.join(samplesDir, 'ARUI_report-manifest.json');
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(samplesDir, 'ARII_report-manifest.json'), JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(path.join(samplesDir, 'ARUI_report-manifest.json'), JSON.stringify(manifest, null, 2));
 
-  // Regenerate sample ARII Public Institutional Profile HTML cleanly
-  const sampleProfilePayload = {
+  // Shared canonical payload for ARII HTML reports & public profile
+  const sampleHtmlPayload = {
     institution: {
       name: ARUI_DEMO_ASSESSMENT.institution.name,
       type: ARUI_DEMO_ASSESSMENT.institution.type,
     },
-    assessment: { cycle: ARUI_DEMO_ASSESSMENT.assessmentPeriod },
+    assessment: {
+      id: ARUI_DEMO_ASSESSMENT.assessmentId,
+      cycle: ARUI_DEMO_ASSESSMENT.assessmentPeriod,
+      is_partial: false,
+    },
     report: {
+      productCode: 'arui',
       isPartial: false,
       isProvisional: false,
       methodologyVersion: 'ARII v4.0',
@@ -2225,36 +2241,78 @@ export async function generateAllAruiReports(): Promise<void> {
       domainScore: ARUI_DEMO_ASSESSMENT.overallScore,
       currentMaturity: 4,
     },
+    calculation: { overallScore: ARUI_DEMO_ASSESSMENT.overallScore },
+    executiveSummary: {
+      overallIndex: ARUI_DEMO_ASSESSMENT.overallScore,
+    },
     domains: ARUI_DEMO_ASSESSMENT.domainsList.map((d: any) => ({
       code: d.code,
       name: d.name,
       domainScore: d.score,
       assessed: true,
+      transformationDistance: Number(d.dist || 0),
     })),
+    metrics: ARUI_DEMO_ASSESSMENT.metrics,
+    strengths: ARUI_DEMO_ASSESSMENT.domainsList.flatMap((d: any) => d.strengths || []).slice(0, 6),
+    vulnerabilities: ARUI_DEMO_ASSESSMENT.domainsList.flatMap((d: any) => d.gaps || []).slice(0, 6),
+    priorities: {
+      immediateActions: ARUI_DEMO_ASSESSMENT.roadmap.map((a: any) => `${a.dimensionCode}: ${a.action}`),
+    },
     safeguardGates: {
       anyCriticalFailure: false,
       blocksUnqualifiedReadinessClaim: false,
       disclosures: [],
     },
   };
-  const profileHtml = generateAruiPublicProfileHtml(sampleProfilePayload);
-  fs.writeFileSync(path.join(samplesDir, 'ARUI_Institutional_Profile.html'), profileHtml);
-  const pkgIndex = path.join(samplesDir, 'ARUI_Website_Package/index.html');
-  if (fs.existsSync(path.dirname(pkgIndex))) {
-    fs.writeFileSync(pkgIndex, profileHtml);
+
+  // Generate all 9 canonical HTML reports under /samples/arii/arii-*.html
+  const htmlOutputs: Record<string, string> = {
+    'arii-executive.html': generateV2ExecutiveHtml(sampleHtmlPayload),
+    'arii-diagnostic.html': generateV2DiagnosticHtml(sampleHtmlPayload),
+    'arii-board.html': generateV2BoardHtml(sampleHtmlPayload),
+    'arii-evidence.html': generateV2EvidenceDossierHtml(sampleHtmlPayload),
+    'arii-transformation.html': generateV2TransformationReportHtml(sampleHtmlPayload),
+    'arii-roadmap.html': generateTransformationRoadmapHtml(sampleHtmlPayload),
+    'arii-parent.html': generateAudienceReportHtml(sampleHtmlPayload, 'parents'),
+    'arii-student.html': generateAudienceReportHtml(sampleHtmlPayload, 'students'),
+    'arii-employer.html': generateAudienceReportHtml(sampleHtmlPayload, 'employers'),
+  };
+  for (const [file, htmlContent] of Object.entries(htmlOutputs)) {
+    fs.writeFileSync(path.join(ariiSubdir, file), htmlContent);
+    fs.writeFileSync(path.join(samplesDir, file), htmlContent);
   }
-  console.log('Generated ARUI_report-manifest.json and ARUI_Institutional_Profile.html cleanly.');
+
+  // Regenerate sample ARII Public Institutional Profile HTML cleanly
+  const profileHtml = generateAruiPublicProfileHtml(sampleHtmlPayload);
+  fs.writeFileSync(path.join(samplesDir, 'ARII_Institutional_Profile.html'), profileHtml);
+  fs.writeFileSync(path.join(samplesDir, 'ARUI_Institutional_Profile.html'), profileHtml);
+  const ariiPkgDir = path.join(samplesDir, 'ARII_Website_Package');
+  fs.mkdirSync(path.join(ariiPkgDir, 'assets'), { recursive: true });
+  fs.writeFileSync(path.join(ariiPkgDir, 'index.html'), profileHtml);
+  fs.writeFileSync(path.join(ariiPkgDir, 'README.txt'), 'MIRA ARII public institutional profile package. Open index.html. Verified illustrative sample.');
+  const legacyPkgIndex = path.join(samplesDir, 'ARUI_Website_Package/index.html');
+  if (fs.existsSync(path.dirname(legacyPkgIndex))) {
+    fs.writeFileSync(legacyPkgIndex, profileHtml);
+  }
+
+  const coverageJsonPath = path.join(samplesDir, 'ARUI_Canonical_Metric_Coverage.json');
+  if (fs.existsSync(coverageJsonPath)) {
+    const covRaw = fs.readFileSync(coverageJsonPath, 'utf8').replace(/\bARUI\b/g, 'ARII');
+    fs.writeFileSync(path.join(samplesDir, 'ARII_Canonical_Metric_Coverage.json'), covRaw);
+  }
+
+  console.log('Generated ARII_report-manifest.json, ARII_Institutional_Profile.html, and all 9 /samples/arii/*.{pdf,html} cleanly.');
 }
 
 // Auto-run if executed directly
 if (process.argv[1] && process.argv[1].endsWith('generateAllAruiReports.ts')) {
   generateAllAruiReports()
     .then(() => {
-      console.log('All 9 ARUI sample PDF reports and manifest successfully generated.');
+      console.log('All 9 ARII sample PDF & HTML reports and manifest successfully generated.');
       process.exit(0);
     })
     .catch((err) => {
-      console.error('Failed to generate ARUI sample reports:', err);
+      console.error('Failed to generate ARII sample reports:', err);
       process.exit(1);
     });
 }

@@ -43,6 +43,8 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     token = req.query.token;
   } else if ((req as any).cookies?.token) {
     token = (req as any).cookies.token;
+  } else if ((req as any).cookies?.arii_token) {
+    token = (req as any).cookies.arii_token;
   } else if ((req as any).cookies?.arui_token) {
     token = (req as any).cookies.arui_token;
   }
@@ -65,8 +67,8 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
       role: normalizedRole,
       institutionId: decoded.institutionId || null,
       assessmentId: decoded.assessmentId || null,
-      engine: decoded.engine || decoded.productCode || 'arui',
-      productCode: decoded.productCode || decoded.engine || 'arui',
+      engine: decoded.engine || decoded.productCode || 'arii',
+      productCode: decoded.productCode || decoded.engine || 'arii',
     };
     next();
   } catch (err: any) {
@@ -87,6 +89,8 @@ export const authenticateReportAccess = async (req: Request, res: Response, next
     token = req.query.token;
   } else if ((req as any).cookies?.token) {
     token = (req as any).cookies.token;
+  } else if ((req as any).cookies?.arii_token) {
+    token = (req as any).cookies.arii_token;
   } else if ((req as any).cookies?.arui_token) {
     token = (req as any).cookies.arui_token;
   }

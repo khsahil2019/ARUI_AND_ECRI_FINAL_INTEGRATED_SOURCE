@@ -17,11 +17,20 @@ import type {
   Confidence,
   ChoiceOption,
   DomainCode,
+  IiraDimensionCode,
   MaturityLevel,
   Role,
 } from "@/lib/catalogue";
 
-export type { AssessmentStatus, Confidence, ChoiceOption, DomainCode, MaturityLevel, Role };
+export type {
+  AssessmentStatus,
+  Confidence,
+  ChoiceOption,
+  DomainCode,
+  IiraDimensionCode,
+  MaturityLevel,
+  Role,
+};
 
 /* ------------------------------------------------------------------ */
 /* Session / entry                                                     */
@@ -36,8 +45,8 @@ export interface SessionUser {
 
 export interface Session {
   token: string;
-  engine?: "arui" | "ecri" | string;
-  productCode?: "arui" | "ecri" | string;
+  engine?: "arii" | "arui" | "ecri" | string;
+  productCode?: "arii" | "arui" | "ecri" | string;
   user: SessionUser;
   institution: { id: string; name: string } | null;
   /** Institutional assessment the user is currently working in (null for assessors). */
@@ -519,7 +528,7 @@ export interface Finding {
 }
 
 export interface PreliminaryResults {
-  label: "Preliminary ARUI Assessment";
+  label: "Preliminary ARII Assessment" | "Preliminary ARUI Assessment";
   scopeNote: string;
   coverage: { assessed: number; total: number; codes: string };
   scoreRunId: string;
@@ -550,7 +559,7 @@ export interface AssessorQueueItem {
   status: AssessmentStatus;
   cycle: string;
   submittedAt: string | null;
-  domainsInScope: DomainCode[];
+  domainsInScope: (DomainCode | IiraDimensionCode)[];
   openFlags: number;
   assignedTo: string | null;
 }
@@ -759,7 +768,7 @@ export interface DistributionStatistics {
 export interface BenchmarkSummary {
   assessmentId: string;
   institutionId: string;
-  productCode: "ecri" | "arui";
+  productCode: "ecri" | "arii" | "arui";
   methodologyVersion: string;
   overallScore: number;
   maturityBand: number;

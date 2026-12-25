@@ -22,8 +22,9 @@ export const domainNames = {
 } as const;
 
 export type DomainCode = keyof typeof domainNames;
-export type EngineType = "arui" | "ecri" | "iira";
+export type EngineType = "arii" | "arui" | "ecri" | "iira";
 
+export const ariiDomainNames = domainNames;
 export const aruiDomainNames = domainNames;
 
 export const ecriDimensionNames = {
@@ -57,8 +58,19 @@ export const iiraDimensionNames = {
 export type IiraDimensionCode = keyof typeof iiraDimensionNames;
 
 export const engineConfigs = {
+  arii: {
+    code: "arii",
+    name: "ARII Framework",
+    shortTitle: "ARII",
+    title: "Institutional AI Resilience Index (ARII)",
+    subtitle: "Institutional AI Resilience Assessment",
+    domainsLabel: "11 Domains · 143 Metrics",
+    scopeCount: 11,
+    metricCount: 143,
+    badgeTone: "navy",
+  },
   arui: {
-    code: "arui",
+    code: "arii",
     name: "ARII Framework",
     shortTitle: "ARII",
     title: "Institutional AI Resilience Index (ARII)",
@@ -96,14 +108,14 @@ export function getEngineConfig(engine: string | null | undefined) {
   const norm = engine?.toLowerCase();
   if (norm === "ecri") return engineConfigs.ecri;
   if (norm === "iira") return engineConfigs.iira;
-  return engineConfigs.arui;
+  return engineConfigs.arii;
 }
 
 export function getFrameworkDomains(engine: string | null | undefined) {
   const norm = engine?.toLowerCase();
   if (norm === "ecri") return ecriDimensionNames;
   if (norm === "iira") return iiraDimensionNames;
-  return aruiDomainNames;
+  return ariiDomainNames;
 }
 
 export const domainCodes = Object.keys(domainNames) as DomainCode[];

@@ -1,6 +1,6 @@
-export * from "./arui/config";
+export * from "./arii/config";
 export * from "./ecri/config";
 export * from "./iira/config";
 
-export type SupportedEngine = "arui" | "ecri" | "iira";
+export type SupportedEngine = "arii" | "arui" | "ecri" | "iira";
 

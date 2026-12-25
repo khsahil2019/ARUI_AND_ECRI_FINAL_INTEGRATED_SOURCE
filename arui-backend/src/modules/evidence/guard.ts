@@ -4,7 +4,7 @@
  * and enforces strict method rules without modifying canonical scoring weights.
  */
 
-export type EngineId = "ARUI" | "ECRI";
+export type EngineId = "ARII" | "ARUI" | "ECRI";
 export type EvidenceLevel = "E0" | "E1" | "E2" | "E3" | "E4";
 export type ReviewStatus =
   | "accepted"

@@ -1507,8 +1507,8 @@ function EcriPublicExperiencePage() {
             <Link to="/ecri/login" className="hover:text-foreground">
               Assessment Workspace
             </Link>
-            <Link to="/arui" className="hover:text-foreground">
-              ARUI Framework
+            <Link to="/arii" className="hover:text-foreground">
+              ARII Framework
             </Link>
             <button onClick={() => setConsultModalOpen(true)} className="hover:text-foreground">
               Contact Advisory Team

@@ -632,7 +632,7 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
     // Enforce Rule 10 / Control V11: Validate score run metadata if updating an existing run
     if (runNumber > 1 && prevScoreRunId) {
       const validationErrors = validateScoreRunMetadata({
-        engine: isEcri ? 'ECRI' : 'ARUI',
+        engine: isEcri ? 'ECRI' : 'ARII',
         assessmentId: id,
         methodologyVersion: versionStr,
         evidenceCutoffAt,
@@ -687,8 +687,8 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
         cycleId: calculation.continuitySummary?.activeCycleId ?? null,
         calc: calculation,
         actorId: req.user?.id ?? null,
-      }).catch(() => {});
-      await evaluateAndSyncAdaptiveProbes({ assessmentId: id }).catch(() => {});
+      }).catch(() => { });
+      await evaluateAndSyncAdaptiveProbes({ assessmentId: id }).catch(() => { });
     }
 
     return res.status(201).json({
@@ -1007,10 +1007,10 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
         ];
 
         return res.json({
-          label: 'Canonical Demonstration · MIRA Framework',
+          label: 'Canonical Demonstration · ARII Framework',
           scopeNote: 'D01–D11 Comprehensive Baseline (Canonical Synthetic Institution: Metropolitan Apex University)',
           coverage: { assessed: 11, total: 11, codes: 'D01–D11' },
-          scoreRunId: 'sr-mira-demo-canonical',
+          scoreRunId: 'sr-arii-demo-canonical',
           generatedAt: new Date().toISOString(),
           overall: {
             score: 78.4,
@@ -1093,8 +1093,8 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
           : isWithheld
             ? `Complete the remaining ${11 - assessedCount} ${isEcri ? 'dimensions' : 'domains'} in the assessment runner and upload supporting operational evidence.`
             : null,
-        whereToComplete: isEcri ? '/ecri/assessment' : '/arui/assessment',
-        samplePreviewLink: isEcri ? '/ecri/sample' : '/arui/sample',
+        whereToComplete: isEcri ? '/ecri/assessment' : '/arii/assessment',
+        samplePreviewLink: isEcri ? '/ecri/sample' : '/arii/sample',
       },
       domains: domainsList,
       safeguardGates: calc.safeguardSummary || null,

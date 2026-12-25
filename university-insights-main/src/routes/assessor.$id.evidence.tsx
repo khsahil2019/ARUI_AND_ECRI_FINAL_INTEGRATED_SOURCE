@@ -14,13 +14,13 @@ export const Route = createFileRoute("/assessor/$id/evidence")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Evidence review — ARUI Assessor" },
+      { title: "Evidence review — ARII Assessor" },
       {
         name: "description",
         content:
           "Review submitted evidence, record evidence level (E0–E4), authenticity checks and metric linkage.",
       },
-      { property: "og:title", content: "Evidence review — ARUI Assessor" },
+      { property: "og:title", content: "Evidence review — ARII Assessor" },
       { property: "og:description", content: "Assessor evidence review." },
     ],
   }),

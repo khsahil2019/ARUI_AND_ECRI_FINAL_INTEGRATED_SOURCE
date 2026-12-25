@@ -95,8 +95,8 @@ function EcriLoginPage() {
         </div>
         <div className="flex items-center justify-between text-xs text-slate-400">
           <span>© 2026 ECRI Global Advisory</span>
-          <Link to="/arui/login" className="text-teal hover:underline font-semibold">
-            Switch to ARUI Engine Login →
+          <Link to="/arii/login" className="text-teal hover:underline font-semibold">
+            Switch to ARII Engine Login →
           </Link>
         </div>
       </aside>
@@ -109,8 +109,8 @@ function EcriLoginPage() {
               <span className="rounded bg-teal/10 px-2.5 py-1 text-xs font-bold text-teal uppercase tracking-wider">
                 ECRI Engine
               </span>
-              <Link to="/arui/login" className="text-xs text-muted-foreground hover:text-navy">
-                Switch to <strong>ARUI Engine</strong>
+              <Link to="/arii/login" className="text-xs text-muted-foreground hover:text-navy">
+                Switch to <strong>ARII Engine</strong>
               </Link>
             </div>
             <h2 className="mt-3 text-2xl font-bold text-foreground">Sign in to ECRI Workspace</h2>

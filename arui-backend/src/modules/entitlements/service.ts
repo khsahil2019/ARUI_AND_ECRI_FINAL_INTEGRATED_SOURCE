@@ -1,4 +1,5 @@
 import { query } from '../../db/index.js';
+import { normalizeProductCode, displayEngineCode } from '../../engines/index.js';
 import type {
   EngineEntitlement,
   EntitlementStatus,
@@ -85,7 +86,8 @@ export class EntitlementService {
     institutionId: string,
     productCode: string
   ): Promise<{ isAllowed: boolean; status: EntitlementStatus; reason?: string }> {
-    const code = productCode.toLowerCase();
+    const code = normalizeProductCode(productCode);
+    const label = displayEngineCode(code);
     const res = await query(
       `SELECT status, activated_at, expires_at 
        FROM engine_entitlements 
@@ -97,7 +99,7 @@ export class EntitlementService {
       return {
         isAllowed: false,
         status: 'NOT_PURCHASED',
-        reason: `${code.toUpperCase()} assessment access has not been purchased for this institution.`,
+        reason: `${label} assessment access has not been purchased for this institution.`,
       };
     }
 
@@ -110,7 +112,7 @@ export class EntitlementService {
         return {
           isAllowed: false,
           status: 'EXPIRED',
-          reason: `${code.toUpperCase()} engagement cycle has expired.`,
+          reason: `${label} engagement cycle has expired.`,
         };
       }
       return { isAllowed: true, status: 'ACTIVE' };
@@ -119,7 +121,7 @@ export class EntitlementService {
     return {
       isAllowed: false,
       status,
-      reason: `${code.toUpperCase()} assessment status is currently ${status}.`,
+      reason: `${label} assessment status is currently ${status}.`,
     };
   }
 
@@ -132,7 +134,8 @@ export class EntitlementService {
     paymentId?: string,
     cycle: string = '2026-2027'
   ): Promise<EngineEntitlement> {
-    const code = productCode.toLowerCase();
+    const code = normalizeProductCode(productCode);
+    const label = displayEngineCode(code);
 
     // Upsert entitlement to ACTIVE
     const entRes = await query(
@@ -180,7 +183,7 @@ export class EntitlementService {
          )
          VALUES ($1, $2, $3, $4, 'DRAFT', 'profile')
          RETURNING id, status`,
-        [code, institutionId, versionId, `${instName} — ${code.toUpperCase()} Assessment Engagement (${cycle})`]
+        [code, institutionId, versionId, `${instName} — ${label} Assessment Engagement (${cycle})`]
       );
       assessmentId = newAssess.rows[0].id;
       assessmentStatus = newAssess.rows[0].status;
@@ -201,7 +204,7 @@ export class EntitlementService {
       id: r.id,
       institutionId: r.institution_id,
       productCode: r.product_code,
-      productName: code.toUpperCase(),
+      productName: label,
       status: 'ACTIVE',
       cycle: r.cycle,
       paymentId: r.payment_id,
@@ -220,7 +223,9 @@ export class EntitlementService {
     userId: string | undefined,
     input: PurchaseEngagementInput
   ): Promise<{ transaction: PaymentTransaction; entitlement: EngineEntitlement }> {
-    const code = input.productCode.toLowerCase();
+    const rawCode = String(input.productCode || 'arii').trim().toLowerCase();
+    const code = normalizeProductCode(rawCode);
+    const label = displayEngineCode(code);
 
     // Get pricing amount
     const priceRes = await query(
@@ -234,8 +239,8 @@ export class EntitlementService {
     if (input.currency !== undefined && String(input.currency).toUpperCase() !== currency.toUpperCase()) throw new Error('CURRENCY_MISMATCH');
     const paymentMode = process.env.PAYMENT_MODE || 'manual';
 
-    const txRef = `tx_${code}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const invoiceNum = `INV-${code.toUpperCase()}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const txRef = `tx_${rawCode === 'arui' ? 'arui' : label.toLowerCase()}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const invoiceNum = `INV-${label}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
 
     const payRes = await query(
       `INSERT INTO payments (

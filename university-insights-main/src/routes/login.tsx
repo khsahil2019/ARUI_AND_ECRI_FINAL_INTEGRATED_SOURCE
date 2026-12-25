@@ -26,9 +26,9 @@ export const Route = createFileRoute("/login")({
         search: search.redirect ? { redirect: search.redirect } : {},
       });
     }
-    if (search.engine === "arui") {
+    if (search.engine === "arii" || search.engine === "arui") {
       throw redirect({
-        to: "/arui/login",
+        to: "/arii/login",
         search: search.redirect ? { redirect: search.redirect } : {},
       });
     }
@@ -208,7 +208,7 @@ function LoginPage() {
                 >
                   <div>
                     <p className="font-semibold text-navy">
-                      🎓 Metropolitan Apex University (ARUI Lead)
+                      🎓 Metropolitan Apex University (ARII Lead)
                     </p>
                     <p className="text-[11px] text-muted-foreground">
                       lead@apex.edu / apex123 · 11 Domains · 143 Metrics
@@ -278,11 +278,11 @@ function LoginPage() {
                 <button
                   type="button"
                   onClick={async () => {
-                    setEmail("assessor@arui.org");
+                    setEmail("assessor@arii.org");
                     setPassword("assessor123");
                     try {
                       const session = await login.mutateAsync({
-                        email: "assessor@arui.org",
+                        email: "assessor@arii.org",
                         password: "assessor123",
                       });
                       navigate({
@@ -295,9 +295,9 @@ function LoginPage() {
                   className="flex items-center justify-between rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground hover:border-navy hover:bg-card/80 transition-all cursor-pointer text-left"
                 >
                   <div>
-                    <p className="font-semibold text-foreground">🔍 ARUI Assessor</p>
+                    <p className="font-semibold text-foreground">🔍 ARII Assessor</p>
                     <p className="text-[11px] text-muted-foreground">
-                      assessor@arui.org / assessor123 · Queue
+                      assessor@arii.org / assessor123 · Queue
                     </p>
                   </div>
                   <ArrowRight className="size-3.5 text-muted-foreground shrink-0" />

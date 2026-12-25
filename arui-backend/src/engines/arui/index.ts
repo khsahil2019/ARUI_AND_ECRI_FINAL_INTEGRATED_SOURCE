@@ -8,7 +8,8 @@ export const ARUI_REGISTRY_PATH = path.join(__dirname, '../../methodology/regist
 
 export const ARUI_METADATA = {
   code: 'arui',
-  name: 'AI-Resilient University Index',
+  displayCode: 'ARII',
+  name: 'Institutional AI Resilience Index (ARII)',
   version: 'v4.0',
   domainsCount: 11,
   metricsCount: 143,

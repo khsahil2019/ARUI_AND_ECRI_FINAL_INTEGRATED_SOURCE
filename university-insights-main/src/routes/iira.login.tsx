@@ -103,8 +103,8 @@ function IiraLoginPage() {
               ECRI Login
             </Link>
             <span>·</span>
-            <Link to="/arui/login" className="hover:underline text-[#e7b58c]">
-              MIRA Login
+            <Link to="/arii/login" className="hover:underline text-[#e7b58c]">
+              ARII Login
             </Link>
           </div>
         </div>

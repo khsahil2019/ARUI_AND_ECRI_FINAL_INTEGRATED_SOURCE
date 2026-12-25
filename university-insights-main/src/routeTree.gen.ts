@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as WorkspaceRouteImport } from './routes/_workspace'
 import { Route as AdminRouteImport } from './routes/admin'
-import { Route as AruiRouteImport } from './routes/arui'
+import { Route as AriiRouteImport } from './routes/arii'
 import { Route as AssessorRouteImport } from './routes/assessor'
 import { Route as EcriRouteImport } from './routes/ecri'
 import { Route as IiraRouteImport } from './routes/iira'
@@ -26,23 +26,23 @@ import { Route as WorkspaceOverviewRouteImport } from './routes/_workspace.overv
 import { Route as WorkspaceProfileRouteImport } from './routes/_workspace.profile'
 import { Route as WorkspacePulseRouteImport } from './routes/_workspace.pulse'
 import { Route as AriiIndexRouteImport } from './routes/arii.index'
-import { Route as AriiSplatRouteImport } from './routes/arii.$'
+import { Route as AriiAudienceReportsRouteImport } from './routes/arii.audience-reports'
+import { Route as AriiEvidenceRouteImport } from './routes/arii.evidence'
+import { Route as AriiForgotPasswordRouteImport } from './routes/arii.forgot-password'
+import { Route as AriiIntelligenceRouteImport } from './routes/arii.intelligence'
+import { Route as AriiLifecycleRouteImport } from './routes/arii.lifecycle'
+import { Route as AriiLoginRouteImport } from './routes/arii.login'
+import { Route as AriiOrientationRouteImport } from './routes/arii.orientation'
+import { Route as AriiOverviewRouteImport } from './routes/arii.overview'
+import { Route as AriiProfileRouteImport } from './routes/arii.profile'
+import { Route as AriiPulseRouteImport } from './routes/arii.pulse'
+import { Route as AriiRegisterRouteImport } from './routes/arii.register'
+import { Route as AriiRequestAccessRouteImport } from './routes/arii.request-access'
+import { Route as AriiResetPasswordRouteImport } from './routes/arii.reset-password'
+import { Route as AriiSampleRouteImport } from './routes/arii.sample'
+import { Route as AriiTransformationRouteImport } from './routes/arii.transformation'
 import { Route as AruiIndexRouteImport } from './routes/arui.index'
-import { Route as AruiAudienceReportsRouteImport } from './routes/arui.audience-reports'
-import { Route as AruiEvidenceRouteImport } from './routes/arui.evidence'
-import { Route as AruiForgotPasswordRouteImport } from './routes/arui.forgot-password'
-import { Route as AruiIntelligenceRouteImport } from './routes/arui.intelligence'
-import { Route as AruiLifecycleRouteImport } from './routes/arui.lifecycle'
-import { Route as AruiLoginRouteImport } from './routes/arui.login'
-import { Route as AruiOrientationRouteImport } from './routes/arui.orientation'
-import { Route as AruiOverviewRouteImport } from './routes/arui.overview'
-import { Route as AruiProfileRouteImport } from './routes/arui.profile'
-import { Route as AruiPulseRouteImport } from './routes/arui.pulse'
-import { Route as AruiRegisterRouteImport } from './routes/arui.register'
-import { Route as AruiRequestAccessRouteImport } from './routes/arui.request-access'
-import { Route as AruiResetPasswordRouteImport } from './routes/arui.reset-password'
-import { Route as AruiSampleRouteImport } from './routes/arui.sample'
-import { Route as AruiTransformationRouteImport } from './routes/arui.transformation'
+import { Route as AruiSplatRouteImport } from './routes/arui.$'
 import { Route as AssessorIndexRouteImport } from './routes/assessor.index'
 import { Route as AssessorIdRouteImport } from './routes/assessor.$id'
 import { Route as EcriIndexRouteImport } from './routes/ecri.index'
@@ -68,20 +68,20 @@ import { Route as IiraSampleRouteImport } from './routes/iira.sample'
 import { Route as IiraTransformationRouteImport } from './routes/iira.transformation'
 import { Route as WorkspaceAssessmentIndexRouteImport } from './routes/_workspace.assessment.index'
 import { Route as WorkspaceAssessmentDomainRouteImport } from './routes/_workspace.assessment.$domain'
-import { Route as AruiAssessmentIndexRouteImport } from './routes/arui.assessment.index'
-import { Route as AruiAssessmentDomainRouteImport } from './routes/arui.assessment.$domain'
-import { Route as AruiSampleIndexRouteImport } from './routes/arui.sample.index'
-import { Route as AruiSampleAssessorRouteImport } from './routes/arui.sample.assessor'
-import { Route as AruiSampleContinuousRouteImport } from './routes/arui.sample.continuous'
-import { Route as AruiSampleDomainsRouteImport } from './routes/arui.sample.domains'
-import { Route as AruiSampleFlowRouteImport } from './routes/arui.sample.flow'
-import { Route as AruiSampleInstitutionRouteImport } from './routes/arui.sample.institution'
-import { Route as AruiSampleMethodologyRouteImport } from './routes/arui.sample.methodology'
-import { Route as AruiSampleProfileRouteImport } from './routes/arui.sample.profile'
-import { Route as AruiSampleReceiveRouteImport } from './routes/arui.sample.receive'
-import { Route as AruiSampleReportsRouteImport } from './routes/arui.sample.reports'
-import { Route as AruiSampleWhatRouteImport } from './routes/arui.sample.what'
-import { Route as AruiSampleWhyRouteImport } from './routes/arui.sample.why'
+import { Route as AriiAssessmentIndexRouteImport } from './routes/arii.assessment.index'
+import { Route as AriiAssessmentDomainRouteImport } from './routes/arii.assessment.$domain'
+import { Route as AriiSampleIndexRouteImport } from './routes/arii.sample.index'
+import { Route as AriiSampleAssessorRouteImport } from './routes/arii.sample.assessor'
+import { Route as AriiSampleContinuousRouteImport } from './routes/arii.sample.continuous'
+import { Route as AriiSampleDomainsRouteImport } from './routes/arii.sample.domains'
+import { Route as AriiSampleFlowRouteImport } from './routes/arii.sample.flow'
+import { Route as AriiSampleInstitutionRouteImport } from './routes/arii.sample.institution'
+import { Route as AriiSampleMethodologyRouteImport } from './routes/arii.sample.methodology'
+import { Route as AriiSampleProfileRouteImport } from './routes/arii.sample.profile'
+import { Route as AriiSampleReceiveRouteImport } from './routes/arii.sample.receive'
+import { Route as AriiSampleReportsRouteImport } from './routes/arii.sample.reports'
+import { Route as AriiSampleWhatRouteImport } from './routes/arii.sample.what'
+import { Route as AriiSampleWhyRouteImport } from './routes/arii.sample.why'
 import { Route as AssessorIdIndexRouteImport } from './routes/assessor.$id.index'
 import { Route as AssessorIdContextRouteImport } from './routes/assessor.$id.context'
 import { Route as AssessorIdEvidenceRouteImport } from './routes/assessor.$id.evidence'
@@ -125,9 +125,9 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AruiRoute = AruiRouteImport.update({
-  id: '/arui',
-  path: '/arui',
+const AriiRoute = AriiRouteImport.update({
+  id: '/arii',
+  path: '/arii',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AssessorRoute = AssessorRouteImport.update({
@@ -191,94 +191,94 @@ const WorkspacePulseRoute = WorkspacePulseRouteImport.update({
   getParentRoute: () => WorkspaceRoute,
 } as any)
 const AriiIndexRoute = AriiIndexRouteImport.update({
-  id: '/arii/',
-  path: '/arii/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AriiSplatRoute = AriiSplatRouteImport.update({
-  id: '/arii/$',
-  path: '/arii/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AruiIndexRoute = AruiIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiAudienceReportsRoute = AruiAudienceReportsRouteImport.update({
+const AriiAudienceReportsRoute = AriiAudienceReportsRouteImport.update({
   id: '/audience-reports',
   path: '/audience-reports',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiEvidenceRoute = AruiEvidenceRouteImport.update({
+const AriiEvidenceRoute = AriiEvidenceRouteImport.update({
   id: '/evidence',
   path: '/evidence',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiForgotPasswordRoute = AruiForgotPasswordRouteImport.update({
+const AriiForgotPasswordRoute = AriiForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiIntelligenceRoute = AruiIntelligenceRouteImport.update({
+const AriiIntelligenceRoute = AriiIntelligenceRouteImport.update({
   id: '/intelligence',
   path: '/intelligence',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiLifecycleRoute = AruiLifecycleRouteImport.update({
+const AriiLifecycleRoute = AriiLifecycleRouteImport.update({
   id: '/lifecycle',
   path: '/lifecycle',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiLoginRoute = AruiLoginRouteImport.update({
+const AriiLoginRoute = AriiLoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiOrientationRoute = AruiOrientationRouteImport.update({
+const AriiOrientationRoute = AriiOrientationRouteImport.update({
   id: '/orientation',
   path: '/orientation',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiOverviewRoute = AruiOverviewRouteImport.update({
+const AriiOverviewRoute = AriiOverviewRouteImport.update({
   id: '/overview',
   path: '/overview',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiProfileRoute = AruiProfileRouteImport.update({
+const AriiProfileRoute = AriiProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiPulseRoute = AruiPulseRouteImport.update({
+const AriiPulseRoute = AriiPulseRouteImport.update({
   id: '/pulse',
   path: '/pulse',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiRegisterRoute = AruiRegisterRouteImport.update({
+const AriiRegisterRoute = AriiRegisterRouteImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiRequestAccessRoute = AruiRequestAccessRouteImport.update({
+const AriiRequestAccessRoute = AriiRequestAccessRouteImport.update({
   id: '/request-access',
   path: '/request-access',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiResetPasswordRoute = AruiResetPasswordRouteImport.update({
+const AriiResetPasswordRoute = AriiResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiSampleRoute = AruiSampleRouteImport.update({
+const AriiSampleRoute = AriiSampleRouteImport.update({
   id: '/sample',
   path: '/sample',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiTransformationRoute = AruiTransformationRouteImport.update({
+const AriiTransformationRoute = AriiTransformationRouteImport.update({
   id: '/transformation',
   path: '/transformation',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
+} as any)
+const AruiIndexRoute = AruiIndexRouteImport.update({
+  id: '/arui/',
+  path: '/arui/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AruiSplatRoute = AruiSplatRouteImport.update({
+  id: '/arui/$',
+  path: '/arui/$',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AssessorIndexRoute = AssessorIndexRouteImport.update({
   id: '/',
@@ -407,75 +407,75 @@ const WorkspaceAssessmentDomainRoute =
     path: '/assessment/$domain',
     getParentRoute: () => WorkspaceRoute,
   } as any)
-const AruiAssessmentIndexRoute = AruiAssessmentIndexRouteImport.update({
+const AriiAssessmentIndexRoute = AriiAssessmentIndexRouteImport.update({
   id: '/assessment/',
   path: '/assessment/',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiAssessmentDomainRoute = AruiAssessmentDomainRouteImport.update({
+const AriiAssessmentDomainRoute = AriiAssessmentDomainRouteImport.update({
   id: '/assessment/$domain',
   path: '/assessment/$domain',
-  getParentRoute: () => AruiRoute,
+  getParentRoute: () => AriiRoute,
 } as any)
-const AruiSampleIndexRoute = AruiSampleIndexRouteImport.update({
+const AriiSampleIndexRoute = AriiSampleIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleAssessorRoute = AruiSampleAssessorRouteImport.update({
+const AriiSampleAssessorRoute = AriiSampleAssessorRouteImport.update({
   id: '/assessor',
   path: '/assessor',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleContinuousRoute = AruiSampleContinuousRouteImport.update({
+const AriiSampleContinuousRoute = AriiSampleContinuousRouteImport.update({
   id: '/continuous',
   path: '/continuous',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleDomainsRoute = AruiSampleDomainsRouteImport.update({
+const AriiSampleDomainsRoute = AriiSampleDomainsRouteImport.update({
   id: '/domains',
   path: '/domains',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleFlowRoute = AruiSampleFlowRouteImport.update({
+const AriiSampleFlowRoute = AriiSampleFlowRouteImport.update({
   id: '/flow',
   path: '/flow',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleInstitutionRoute = AruiSampleInstitutionRouteImport.update({
+const AriiSampleInstitutionRoute = AriiSampleInstitutionRouteImport.update({
   id: '/institution',
   path: '/institution',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleMethodologyRoute = AruiSampleMethodologyRouteImport.update({
+const AriiSampleMethodologyRoute = AriiSampleMethodologyRouteImport.update({
   id: '/methodology',
   path: '/methodology',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleProfileRoute = AruiSampleProfileRouteImport.update({
+const AriiSampleProfileRoute = AriiSampleProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleReceiveRoute = AruiSampleReceiveRouteImport.update({
+const AriiSampleReceiveRoute = AriiSampleReceiveRouteImport.update({
   id: '/receive',
   path: '/receive',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleReportsRoute = AruiSampleReportsRouteImport.update({
+const AriiSampleReportsRoute = AriiSampleReportsRouteImport.update({
   id: '/reports',
   path: '/reports',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleWhatRoute = AruiSampleWhatRouteImport.update({
+const AriiSampleWhatRoute = AriiSampleWhatRouteImport.update({
   id: '/what',
   path: '/what',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
-const AruiSampleWhyRoute = AruiSampleWhyRouteImport.update({
+const AriiSampleWhyRoute = AriiSampleWhyRouteImport.update({
   id: '/why',
   path: '/why',
-  getParentRoute: () => AruiSampleRoute,
+  getParentRoute: () => AriiSampleRoute,
 } as any)
 const AssessorIdIndexRoute = AssessorIdIndexRouteImport.update({
   id: '/',
@@ -621,7 +621,7 @@ const IiraSampleWhyRoute = IiraSampleWhyRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
-  '/arui': typeof AruiRouteWithChildren
+  '/arii': typeof AriiRouteWithChildren
   '/assessor': typeof AssessorRouteWithChildren
   '/ecri': typeof EcriRouteWithChildren
   '/iira': typeof IiraRouteWithChildren
@@ -634,22 +634,22 @@ export interface FileRoutesByFullPath {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
-  '/arii/$': typeof AriiSplatRoute
-  '/arui/audience-reports': typeof AruiAudienceReportsRoute
-  '/arui/evidence': typeof AruiEvidenceRoute
-  '/arui/forgot-password': typeof AruiForgotPasswordRoute
-  '/arui/intelligence': typeof AruiIntelligenceRoute
-  '/arui/lifecycle': typeof AruiLifecycleRoute
-  '/arui/login': typeof AruiLoginRoute
-  '/arui/orientation': typeof AruiOrientationRoute
-  '/arui/overview': typeof AruiOverviewRoute
-  '/arui/profile': typeof AruiProfileRoute
-  '/arui/pulse': typeof AruiPulseRoute
-  '/arui/register': typeof AruiRegisterRoute
-  '/arui/request-access': typeof AruiRequestAccessRoute
-  '/arui/reset-password': typeof AruiResetPasswordRoute
-  '/arui/sample': typeof AruiSampleRouteWithChildren
-  '/arui/transformation': typeof AruiTransformationRoute
+  '/arii/audience-reports': typeof AriiAudienceReportsRoute
+  '/arii/evidence': typeof AriiEvidenceRoute
+  '/arii/forgot-password': typeof AriiForgotPasswordRoute
+  '/arii/intelligence': typeof AriiIntelligenceRoute
+  '/arii/lifecycle': typeof AriiLifecycleRoute
+  '/arii/login': typeof AriiLoginRoute
+  '/arii/orientation': typeof AriiOrientationRoute
+  '/arii/overview': typeof AriiOverviewRoute
+  '/arii/profile': typeof AriiProfileRoute
+  '/arii/pulse': typeof AriiPulseRoute
+  '/arii/register': typeof AriiRegisterRoute
+  '/arii/request-access': typeof AriiRequestAccessRoute
+  '/arii/reset-password': typeof AriiResetPasswordRoute
+  '/arii/sample': typeof AriiSampleRouteWithChildren
+  '/arii/transformation': typeof AriiTransformationRoute
+  '/arui/$': typeof AruiSplatRoute
   '/assessor/$id': typeof AssessorIdRouteWithChildren
   '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
@@ -676,18 +676,18 @@ export interface FileRoutesByFullPath {
   '/ecri/': typeof EcriIndexRoute
   '/iira/': typeof IiraIndexRoute
   '/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
-  '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
-  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
-  '/arui/sample/continuous': typeof AruiSampleContinuousRoute
-  '/arui/sample/domains': typeof AruiSampleDomainsRoute
-  '/arui/sample/flow': typeof AruiSampleFlowRoute
-  '/arui/sample/institution': typeof AruiSampleInstitutionRoute
-  '/arui/sample/methodology': typeof AruiSampleMethodologyRoute
-  '/arui/sample/profile': typeof AruiSampleProfileRoute
-  '/arui/sample/receive': typeof AruiSampleReceiveRoute
-  '/arui/sample/reports': typeof AruiSampleReportsRoute
-  '/arui/sample/what': typeof AruiSampleWhatRoute
-  '/arui/sample/why': typeof AruiSampleWhyRoute
+  '/arii/assessment/$domain': typeof AriiAssessmentDomainRoute
+  '/arii/sample/assessor': typeof AriiSampleAssessorRoute
+  '/arii/sample/continuous': typeof AriiSampleContinuousRoute
+  '/arii/sample/domains': typeof AriiSampleDomainsRoute
+  '/arii/sample/flow': typeof AriiSampleFlowRoute
+  '/arii/sample/institution': typeof AriiSampleInstitutionRoute
+  '/arii/sample/methodology': typeof AriiSampleMethodologyRoute
+  '/arii/sample/profile': typeof AriiSampleProfileRoute
+  '/arii/sample/receive': typeof AriiSampleReceiveRoute
+  '/arii/sample/reports': typeof AriiSampleReportsRoute
+  '/arii/sample/what': typeof AriiSampleWhatRoute
+  '/arii/sample/why': typeof AriiSampleWhyRoute
   '/assessor/$id/context': typeof AssessorIdContextRoute
   '/assessor/$id/evidence': typeof AssessorIdEvidenceRoute
   '/assessor/$id/responses': typeof AssessorIdResponsesRoute
@@ -712,8 +712,8 @@ export interface FileRoutesByFullPath {
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
   '/assessment/': typeof WorkspaceAssessmentIndexRoute
-  '/arui/assessment/': typeof AruiAssessmentIndexRoute
-  '/arui/sample/': typeof AruiSampleIndexRoute
+  '/arii/assessment/': typeof AriiAssessmentIndexRoute
+  '/arii/sample/': typeof AriiSampleIndexRoute
   '/assessor/$id/': typeof AssessorIdIndexRoute
   '/ecri/assessment/': typeof EcriAssessmentIndexRoute
   '/ecri/sample/': typeof EcriSampleIndexRoute
@@ -732,21 +732,21 @@ export interface FileRoutesByTo {
   '/overview': typeof WorkspaceOverviewRoute
   '/profile': typeof WorkspaceProfileRoute
   '/pulse': typeof WorkspacePulseRoute
-  '/arii/$': typeof AriiSplatRoute
-  '/arui/audience-reports': typeof AruiAudienceReportsRoute
-  '/arui/evidence': typeof AruiEvidenceRoute
-  '/arui/forgot-password': typeof AruiForgotPasswordRoute
-  '/arui/intelligence': typeof AruiIntelligenceRoute
-  '/arui/lifecycle': typeof AruiLifecycleRoute
-  '/arui/login': typeof AruiLoginRoute
-  '/arui/orientation': typeof AruiOrientationRoute
-  '/arui/overview': typeof AruiOverviewRoute
-  '/arui/profile': typeof AruiProfileRoute
-  '/arui/pulse': typeof AruiPulseRoute
-  '/arui/register': typeof AruiRegisterRoute
-  '/arui/request-access': typeof AruiRequestAccessRoute
-  '/arui/reset-password': typeof AruiResetPasswordRoute
-  '/arui/transformation': typeof AruiTransformationRoute
+  '/arii/audience-reports': typeof AriiAudienceReportsRoute
+  '/arii/evidence': typeof AriiEvidenceRoute
+  '/arii/forgot-password': typeof AriiForgotPasswordRoute
+  '/arii/intelligence': typeof AriiIntelligenceRoute
+  '/arii/lifecycle': typeof AriiLifecycleRoute
+  '/arii/login': typeof AriiLoginRoute
+  '/arii/orientation': typeof AriiOrientationRoute
+  '/arii/overview': typeof AriiOverviewRoute
+  '/arii/profile': typeof AriiProfileRoute
+  '/arii/pulse': typeof AriiPulseRoute
+  '/arii/register': typeof AriiRegisterRoute
+  '/arii/request-access': typeof AriiRequestAccessRoute
+  '/arii/reset-password': typeof AriiResetPasswordRoute
+  '/arii/transformation': typeof AriiTransformationRoute
+  '/arui/$': typeof AruiSplatRoute
   '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
   '/ecri/evidence': typeof EcriEvidenceRoute
@@ -770,18 +770,18 @@ export interface FileRoutesByTo {
   '/ecri': typeof EcriIndexRoute
   '/iira': typeof IiraIndexRoute
   '/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
-  '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
-  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
-  '/arui/sample/continuous': typeof AruiSampleContinuousRoute
-  '/arui/sample/domains': typeof AruiSampleDomainsRoute
-  '/arui/sample/flow': typeof AruiSampleFlowRoute
-  '/arui/sample/institution': typeof AruiSampleInstitutionRoute
-  '/arui/sample/methodology': typeof AruiSampleMethodologyRoute
-  '/arui/sample/profile': typeof AruiSampleProfileRoute
-  '/arui/sample/receive': typeof AruiSampleReceiveRoute
-  '/arui/sample/reports': typeof AruiSampleReportsRoute
-  '/arui/sample/what': typeof AruiSampleWhatRoute
-  '/arui/sample/why': typeof AruiSampleWhyRoute
+  '/arii/assessment/$domain': typeof AriiAssessmentDomainRoute
+  '/arii/sample/assessor': typeof AriiSampleAssessorRoute
+  '/arii/sample/continuous': typeof AriiSampleContinuousRoute
+  '/arii/sample/domains': typeof AriiSampleDomainsRoute
+  '/arii/sample/flow': typeof AriiSampleFlowRoute
+  '/arii/sample/institution': typeof AriiSampleInstitutionRoute
+  '/arii/sample/methodology': typeof AriiSampleMethodologyRoute
+  '/arii/sample/profile': typeof AriiSampleProfileRoute
+  '/arii/sample/receive': typeof AriiSampleReceiveRoute
+  '/arii/sample/reports': typeof AriiSampleReportsRoute
+  '/arii/sample/what': typeof AriiSampleWhatRoute
+  '/arii/sample/why': typeof AriiSampleWhyRoute
   '/assessor/$id/context': typeof AssessorIdContextRoute
   '/assessor/$id/evidence': typeof AssessorIdEvidenceRoute
   '/assessor/$id/responses': typeof AssessorIdResponsesRoute
@@ -806,8 +806,8 @@ export interface FileRoutesByTo {
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
   '/assessment': typeof WorkspaceAssessmentIndexRoute
-  '/arui/assessment': typeof AruiAssessmentIndexRoute
-  '/arui/sample': typeof AruiSampleIndexRoute
+  '/arii/assessment': typeof AriiAssessmentIndexRoute
+  '/arii/sample': typeof AriiSampleIndexRoute
   '/assessor/$id': typeof AssessorIdIndexRoute
   '/ecri/assessment': typeof EcriAssessmentIndexRoute
   '/ecri/sample': typeof EcriSampleIndexRoute
@@ -819,7 +819,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_workspace': typeof WorkspaceRouteWithChildren
   '/admin': typeof AdminRoute
-  '/arui': typeof AruiRouteWithChildren
+  '/arii': typeof AriiRouteWithChildren
   '/assessor': typeof AssessorRouteWithChildren
   '/ecri': typeof EcriRouteWithChildren
   '/iira': typeof IiraRouteWithChildren
@@ -832,22 +832,22 @@ export interface FileRoutesById {
   '/_workspace/overview': typeof WorkspaceOverviewRoute
   '/_workspace/profile': typeof WorkspaceProfileRoute
   '/_workspace/pulse': typeof WorkspacePulseRoute
-  '/arii/$': typeof AriiSplatRoute
-  '/arui/audience-reports': typeof AruiAudienceReportsRoute
-  '/arui/evidence': typeof AruiEvidenceRoute
-  '/arui/forgot-password': typeof AruiForgotPasswordRoute
-  '/arui/intelligence': typeof AruiIntelligenceRoute
-  '/arui/lifecycle': typeof AruiLifecycleRoute
-  '/arui/login': typeof AruiLoginRoute
-  '/arui/orientation': typeof AruiOrientationRoute
-  '/arui/overview': typeof AruiOverviewRoute
-  '/arui/profile': typeof AruiProfileRoute
-  '/arui/pulse': typeof AruiPulseRoute
-  '/arui/register': typeof AruiRegisterRoute
-  '/arui/request-access': typeof AruiRequestAccessRoute
-  '/arui/reset-password': typeof AruiResetPasswordRoute
-  '/arui/sample': typeof AruiSampleRouteWithChildren
-  '/arui/transformation': typeof AruiTransformationRoute
+  '/arii/audience-reports': typeof AriiAudienceReportsRoute
+  '/arii/evidence': typeof AriiEvidenceRoute
+  '/arii/forgot-password': typeof AriiForgotPasswordRoute
+  '/arii/intelligence': typeof AriiIntelligenceRoute
+  '/arii/lifecycle': typeof AriiLifecycleRoute
+  '/arii/login': typeof AriiLoginRoute
+  '/arii/orientation': typeof AriiOrientationRoute
+  '/arii/overview': typeof AriiOverviewRoute
+  '/arii/profile': typeof AriiProfileRoute
+  '/arii/pulse': typeof AriiPulseRoute
+  '/arii/register': typeof AriiRegisterRoute
+  '/arii/request-access': typeof AriiRequestAccessRoute
+  '/arii/reset-password': typeof AriiResetPasswordRoute
+  '/arii/sample': typeof AriiSampleRouteWithChildren
+  '/arii/transformation': typeof AriiTransformationRoute
+  '/arui/$': typeof AruiSplatRoute
   '/assessor/$id': typeof AssessorIdRouteWithChildren
   '/ecri/audience-reports': typeof EcriAudienceReportsRoute
   '/ecri/engagement': typeof EcriEngagementRoute
@@ -874,18 +874,18 @@ export interface FileRoutesById {
   '/ecri/': typeof EcriIndexRoute
   '/iira/': typeof IiraIndexRoute
   '/_workspace/assessment/$domain': typeof WorkspaceAssessmentDomainRoute
-  '/arui/assessment/$domain': typeof AruiAssessmentDomainRoute
-  '/arui/sample/assessor': typeof AruiSampleAssessorRoute
-  '/arui/sample/continuous': typeof AruiSampleContinuousRoute
-  '/arui/sample/domains': typeof AruiSampleDomainsRoute
-  '/arui/sample/flow': typeof AruiSampleFlowRoute
-  '/arui/sample/institution': typeof AruiSampleInstitutionRoute
-  '/arui/sample/methodology': typeof AruiSampleMethodologyRoute
-  '/arui/sample/profile': typeof AruiSampleProfileRoute
-  '/arui/sample/receive': typeof AruiSampleReceiveRoute
-  '/arui/sample/reports': typeof AruiSampleReportsRoute
-  '/arui/sample/what': typeof AruiSampleWhatRoute
-  '/arui/sample/why': typeof AruiSampleWhyRoute
+  '/arii/assessment/$domain': typeof AriiAssessmentDomainRoute
+  '/arii/sample/assessor': typeof AriiSampleAssessorRoute
+  '/arii/sample/continuous': typeof AriiSampleContinuousRoute
+  '/arii/sample/domains': typeof AriiSampleDomainsRoute
+  '/arii/sample/flow': typeof AriiSampleFlowRoute
+  '/arii/sample/institution': typeof AriiSampleInstitutionRoute
+  '/arii/sample/methodology': typeof AriiSampleMethodologyRoute
+  '/arii/sample/profile': typeof AriiSampleProfileRoute
+  '/arii/sample/receive': typeof AriiSampleReceiveRoute
+  '/arii/sample/reports': typeof AriiSampleReportsRoute
+  '/arii/sample/what': typeof AriiSampleWhatRoute
+  '/arii/sample/why': typeof AriiSampleWhyRoute
   '/assessor/$id/context': typeof AssessorIdContextRoute
   '/assessor/$id/evidence': typeof AssessorIdEvidenceRoute
   '/assessor/$id/responses': typeof AssessorIdResponsesRoute
@@ -910,8 +910,8 @@ export interface FileRoutesById {
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
   '/_workspace/assessment/': typeof WorkspaceAssessmentIndexRoute
-  '/arui/assessment/': typeof AruiAssessmentIndexRoute
-  '/arui/sample/': typeof AruiSampleIndexRoute
+  '/arii/assessment/': typeof AriiAssessmentIndexRoute
+  '/arii/sample/': typeof AriiSampleIndexRoute
   '/assessor/$id/': typeof AssessorIdIndexRoute
   '/ecri/assessment/': typeof EcriAssessmentIndexRoute
   '/ecri/sample/': typeof EcriSampleIndexRoute
@@ -923,7 +923,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
-    | '/arui'
+    | '/arii'
     | '/assessor'
     | '/ecri'
     | '/iira'
@@ -936,22 +936,22 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
-    | '/arii/$'
-    | '/arui/audience-reports'
-    | '/arui/evidence'
-    | '/arui/forgot-password'
-    | '/arui/intelligence'
-    | '/arui/lifecycle'
-    | '/arui/login'
-    | '/arui/orientation'
-    | '/arui/overview'
-    | '/arui/profile'
-    | '/arui/pulse'
-    | '/arui/register'
-    | '/arui/request-access'
-    | '/arui/reset-password'
-    | '/arui/sample'
-    | '/arui/transformation'
+    | '/arii/audience-reports'
+    | '/arii/evidence'
+    | '/arii/forgot-password'
+    | '/arii/intelligence'
+    | '/arii/lifecycle'
+    | '/arii/login'
+    | '/arii/orientation'
+    | '/arii/overview'
+    | '/arii/profile'
+    | '/arii/pulse'
+    | '/arii/register'
+    | '/arii/request-access'
+    | '/arii/reset-password'
+    | '/arii/sample'
+    | '/arii/transformation'
+    | '/arui/$'
     | '/assessor/$id'
     | '/ecri/audience-reports'
     | '/ecri/engagement'
@@ -978,18 +978,18 @@ export interface FileRouteTypes {
     | '/ecri/'
     | '/iira/'
     | '/assessment/$domain'
-    | '/arui/assessment/$domain'
-    | '/arui/sample/assessor'
-    | '/arui/sample/continuous'
-    | '/arui/sample/domains'
-    | '/arui/sample/flow'
-    | '/arui/sample/institution'
-    | '/arui/sample/methodology'
-    | '/arui/sample/profile'
-    | '/arui/sample/receive'
-    | '/arui/sample/reports'
-    | '/arui/sample/what'
-    | '/arui/sample/why'
+    | '/arii/assessment/$domain'
+    | '/arii/sample/assessor'
+    | '/arii/sample/continuous'
+    | '/arii/sample/domains'
+    | '/arii/sample/flow'
+    | '/arii/sample/institution'
+    | '/arii/sample/methodology'
+    | '/arii/sample/profile'
+    | '/arii/sample/receive'
+    | '/arii/sample/reports'
+    | '/arii/sample/what'
+    | '/arii/sample/why'
     | '/assessor/$id/context'
     | '/assessor/$id/evidence'
     | '/assessor/$id/responses'
@@ -1014,8 +1014,8 @@ export interface FileRouteTypes {
     | '/iira/sample/what'
     | '/iira/sample/why'
     | '/assessment/'
-    | '/arui/assessment/'
-    | '/arui/sample/'
+    | '/arii/assessment/'
+    | '/arii/sample/'
     | '/assessor/$id/'
     | '/ecri/assessment/'
     | '/ecri/sample/'
@@ -1034,21 +1034,21 @@ export interface FileRouteTypes {
     | '/overview'
     | '/profile'
     | '/pulse'
-    | '/arii/$'
-    | '/arui/audience-reports'
-    | '/arui/evidence'
-    | '/arui/forgot-password'
-    | '/arui/intelligence'
-    | '/arui/lifecycle'
-    | '/arui/login'
-    | '/arui/orientation'
-    | '/arui/overview'
-    | '/arui/profile'
-    | '/arui/pulse'
-    | '/arui/register'
-    | '/arui/request-access'
-    | '/arui/reset-password'
-    | '/arui/transformation'
+    | '/arii/audience-reports'
+    | '/arii/evidence'
+    | '/arii/forgot-password'
+    | '/arii/intelligence'
+    | '/arii/lifecycle'
+    | '/arii/login'
+    | '/arii/orientation'
+    | '/arii/overview'
+    | '/arii/profile'
+    | '/arii/pulse'
+    | '/arii/register'
+    | '/arii/request-access'
+    | '/arii/reset-password'
+    | '/arii/transformation'
+    | '/arui/$'
     | '/ecri/audience-reports'
     | '/ecri/engagement'
     | '/ecri/evidence'
@@ -1072,18 +1072,18 @@ export interface FileRouteTypes {
     | '/ecri'
     | '/iira'
     | '/assessment/$domain'
-    | '/arui/assessment/$domain'
-    | '/arui/sample/assessor'
-    | '/arui/sample/continuous'
-    | '/arui/sample/domains'
-    | '/arui/sample/flow'
-    | '/arui/sample/institution'
-    | '/arui/sample/methodology'
-    | '/arui/sample/profile'
-    | '/arui/sample/receive'
-    | '/arui/sample/reports'
-    | '/arui/sample/what'
-    | '/arui/sample/why'
+    | '/arii/assessment/$domain'
+    | '/arii/sample/assessor'
+    | '/arii/sample/continuous'
+    | '/arii/sample/domains'
+    | '/arii/sample/flow'
+    | '/arii/sample/institution'
+    | '/arii/sample/methodology'
+    | '/arii/sample/profile'
+    | '/arii/sample/receive'
+    | '/arii/sample/reports'
+    | '/arii/sample/what'
+    | '/arii/sample/why'
     | '/assessor/$id/context'
     | '/assessor/$id/evidence'
     | '/assessor/$id/responses'
@@ -1108,8 +1108,8 @@ export interface FileRouteTypes {
     | '/iira/sample/what'
     | '/iira/sample/why'
     | '/assessment'
-    | '/arui/assessment'
-    | '/arui/sample'
+    | '/arii/assessment'
+    | '/arii/sample'
     | '/assessor/$id'
     | '/ecri/assessment'
     | '/ecri/sample'
@@ -1120,7 +1120,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_workspace'
     | '/admin'
-    | '/arui'
+    | '/arii'
     | '/assessor'
     | '/ecri'
     | '/iira'
@@ -1133,22 +1133,22 @@ export interface FileRouteTypes {
     | '/_workspace/overview'
     | '/_workspace/profile'
     | '/_workspace/pulse'
-    | '/arii/$'
-    | '/arui/audience-reports'
-    | '/arui/evidence'
-    | '/arui/forgot-password'
-    | '/arui/intelligence'
-    | '/arui/lifecycle'
-    | '/arui/login'
-    | '/arui/orientation'
-    | '/arui/overview'
-    | '/arui/profile'
-    | '/arui/pulse'
-    | '/arui/register'
-    | '/arui/request-access'
-    | '/arui/reset-password'
-    | '/arui/sample'
-    | '/arui/transformation'
+    | '/arii/audience-reports'
+    | '/arii/evidence'
+    | '/arii/forgot-password'
+    | '/arii/intelligence'
+    | '/arii/lifecycle'
+    | '/arii/login'
+    | '/arii/orientation'
+    | '/arii/overview'
+    | '/arii/profile'
+    | '/arii/pulse'
+    | '/arii/register'
+    | '/arii/request-access'
+    | '/arii/reset-password'
+    | '/arii/sample'
+    | '/arii/transformation'
+    | '/arui/$'
     | '/assessor/$id'
     | '/ecri/audience-reports'
     | '/ecri/engagement'
@@ -1175,18 +1175,18 @@ export interface FileRouteTypes {
     | '/ecri/'
     | '/iira/'
     | '/_workspace/assessment/$domain'
-    | '/arui/assessment/$domain'
-    | '/arui/sample/assessor'
-    | '/arui/sample/continuous'
-    | '/arui/sample/domains'
-    | '/arui/sample/flow'
-    | '/arui/sample/institution'
-    | '/arui/sample/methodology'
-    | '/arui/sample/profile'
-    | '/arui/sample/receive'
-    | '/arui/sample/reports'
-    | '/arui/sample/what'
-    | '/arui/sample/why'
+    | '/arii/assessment/$domain'
+    | '/arii/sample/assessor'
+    | '/arii/sample/continuous'
+    | '/arii/sample/domains'
+    | '/arii/sample/flow'
+    | '/arii/sample/institution'
+    | '/arii/sample/methodology'
+    | '/arii/sample/profile'
+    | '/arii/sample/receive'
+    | '/arii/sample/reports'
+    | '/arii/sample/what'
+    | '/arii/sample/why'
     | '/assessor/$id/context'
     | '/assessor/$id/evidence'
     | '/assessor/$id/responses'
@@ -1211,8 +1211,8 @@ export interface FileRouteTypes {
     | '/iira/sample/what'
     | '/iira/sample/why'
     | '/_workspace/assessment/'
-    | '/arui/assessment/'
-    | '/arui/sample/'
+    | '/arii/assessment/'
+    | '/arii/sample/'
     | '/assessor/$id/'
     | '/ecri/assessment/'
     | '/ecri/sample/'
@@ -1224,15 +1224,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WorkspaceRoute: typeof WorkspaceRouteWithChildren
   AdminRoute: typeof AdminRoute
-  AruiRoute: typeof AruiRouteWithChildren
+  AriiRoute: typeof AriiRouteWithChildren
   AssessorRoute: typeof AssessorRouteWithChildren
   EcriRoute: typeof EcriRouteWithChildren
   IiraRoute: typeof IiraRouteWithChildren
   LoginRoute: typeof LoginRoute
   PortfolioRoute: typeof PortfolioRoute
   SyntheticValidationRoute: typeof SyntheticValidationRoute
-  AriiSplatRoute: typeof AriiSplatRoute
-  AriiIndexRoute: typeof AriiIndexRoute
+  AruiSplatRoute: typeof AruiSplatRoute
+  AruiIndexRoute: typeof AruiIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1258,11 +1258,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/arui': {
-      id: '/arui'
-      path: '/arui'
-      fullPath: '/arui'
-      preLoaderRoute: typeof AruiRouteImport
+    '/arii': {
+      id: '/arii'
+      path: '/arii'
+      fullPath: '/arii'
+      preLoaderRoute: typeof AriiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/assessor': {
@@ -1351,129 +1351,129 @@ declare module '@tanstack/react-router' {
     }
     '/arii/': {
       id: '/arii/'
-      path: '/arii'
+      path: '/'
       fullPath: '/arii/'
       preLoaderRoute: typeof AriiIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AriiRoute
     }
-    '/arii/$': {
-      id: '/arii/$'
-      path: '/arii/$'
-      fullPath: '/arii/$'
-      preLoaderRoute: typeof AriiSplatRouteImport
-      parentRoute: typeof rootRouteImport
+    '/arii/audience-reports': {
+      id: '/arii/audience-reports'
+      path: '/audience-reports'
+      fullPath: '/arii/audience-reports'
+      preLoaderRoute: typeof AriiAudienceReportsRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/evidence': {
+      id: '/arii/evidence'
+      path: '/evidence'
+      fullPath: '/arii/evidence'
+      preLoaderRoute: typeof AriiEvidenceRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/forgot-password': {
+      id: '/arii/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/arii/forgot-password'
+      preLoaderRoute: typeof AriiForgotPasswordRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/intelligence': {
+      id: '/arii/intelligence'
+      path: '/intelligence'
+      fullPath: '/arii/intelligence'
+      preLoaderRoute: typeof AriiIntelligenceRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/lifecycle': {
+      id: '/arii/lifecycle'
+      path: '/lifecycle'
+      fullPath: '/arii/lifecycle'
+      preLoaderRoute: typeof AriiLifecycleRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/login': {
+      id: '/arii/login'
+      path: '/login'
+      fullPath: '/arii/login'
+      preLoaderRoute: typeof AriiLoginRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/orientation': {
+      id: '/arii/orientation'
+      path: '/orientation'
+      fullPath: '/arii/orientation'
+      preLoaderRoute: typeof AriiOrientationRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/overview': {
+      id: '/arii/overview'
+      path: '/overview'
+      fullPath: '/arii/overview'
+      preLoaderRoute: typeof AriiOverviewRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/profile': {
+      id: '/arii/profile'
+      path: '/profile'
+      fullPath: '/arii/profile'
+      preLoaderRoute: typeof AriiProfileRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/pulse': {
+      id: '/arii/pulse'
+      path: '/pulse'
+      fullPath: '/arii/pulse'
+      preLoaderRoute: typeof AriiPulseRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/register': {
+      id: '/arii/register'
+      path: '/register'
+      fullPath: '/arii/register'
+      preLoaderRoute: typeof AriiRegisterRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/request-access': {
+      id: '/arii/request-access'
+      path: '/request-access'
+      fullPath: '/arii/request-access'
+      preLoaderRoute: typeof AriiRequestAccessRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/reset-password': {
+      id: '/arii/reset-password'
+      path: '/reset-password'
+      fullPath: '/arii/reset-password'
+      preLoaderRoute: typeof AriiResetPasswordRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/sample': {
+      id: '/arii/sample'
+      path: '/sample'
+      fullPath: '/arii/sample'
+      preLoaderRoute: typeof AriiSampleRouteImport
+      parentRoute: typeof AriiRoute
+    }
+    '/arii/transformation': {
+      id: '/arii/transformation'
+      path: '/transformation'
+      fullPath: '/arii/transformation'
+      preLoaderRoute: typeof AriiTransformationRouteImport
+      parentRoute: typeof AriiRoute
     }
     '/arui/': {
       id: '/arui/'
-      path: '/'
+      path: '/arui'
       fullPath: '/arui/'
       preLoaderRoute: typeof AruiIndexRouteImport
-      parentRoute: typeof AruiRoute
+      parentRoute: typeof rootRouteImport
     }
-    '/arui/audience-reports': {
-      id: '/arui/audience-reports'
-      path: '/audience-reports'
-      fullPath: '/arui/audience-reports'
-      preLoaderRoute: typeof AruiAudienceReportsRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/evidence': {
-      id: '/arui/evidence'
-      path: '/evidence'
-      fullPath: '/arui/evidence'
-      preLoaderRoute: typeof AruiEvidenceRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/forgot-password': {
-      id: '/arui/forgot-password'
-      path: '/forgot-password'
-      fullPath: '/arui/forgot-password'
-      preLoaderRoute: typeof AruiForgotPasswordRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/intelligence': {
-      id: '/arui/intelligence'
-      path: '/intelligence'
-      fullPath: '/arui/intelligence'
-      preLoaderRoute: typeof AruiIntelligenceRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/lifecycle': {
-      id: '/arui/lifecycle'
-      path: '/lifecycle'
-      fullPath: '/arui/lifecycle'
-      preLoaderRoute: typeof AruiLifecycleRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/login': {
-      id: '/arui/login'
-      path: '/login'
-      fullPath: '/arui/login'
-      preLoaderRoute: typeof AruiLoginRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/orientation': {
-      id: '/arui/orientation'
-      path: '/orientation'
-      fullPath: '/arui/orientation'
-      preLoaderRoute: typeof AruiOrientationRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/overview': {
-      id: '/arui/overview'
-      path: '/overview'
-      fullPath: '/arui/overview'
-      preLoaderRoute: typeof AruiOverviewRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/profile': {
-      id: '/arui/profile'
-      path: '/profile'
-      fullPath: '/arui/profile'
-      preLoaderRoute: typeof AruiProfileRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/pulse': {
-      id: '/arui/pulse'
-      path: '/pulse'
-      fullPath: '/arui/pulse'
-      preLoaderRoute: typeof AruiPulseRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/register': {
-      id: '/arui/register'
-      path: '/register'
-      fullPath: '/arui/register'
-      preLoaderRoute: typeof AruiRegisterRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/request-access': {
-      id: '/arui/request-access'
-      path: '/request-access'
-      fullPath: '/arui/request-access'
-      preLoaderRoute: typeof AruiRequestAccessRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/reset-password': {
-      id: '/arui/reset-password'
-      path: '/reset-password'
-      fullPath: '/arui/reset-password'
-      preLoaderRoute: typeof AruiResetPasswordRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/sample': {
-      id: '/arui/sample'
-      path: '/sample'
-      fullPath: '/arui/sample'
-      preLoaderRoute: typeof AruiSampleRouteImport
-      parentRoute: typeof AruiRoute
-    }
-    '/arui/transformation': {
-      id: '/arui/transformation'
-      path: '/transformation'
-      fullPath: '/arui/transformation'
-      preLoaderRoute: typeof AruiTransformationRouteImport
-      parentRoute: typeof AruiRoute
+    '/arui/$': {
+      id: '/arui/$'
+      path: '/arui/$'
+      fullPath: '/arui/$'
+      preLoaderRoute: typeof AruiSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/assessor/': {
       id: '/assessor/'
@@ -1650,103 +1650,103 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkspaceAssessmentDomainRouteImport
       parentRoute: typeof WorkspaceRoute
     }
-    '/arui/assessment/': {
-      id: '/arui/assessment/'
+    '/arii/assessment/': {
+      id: '/arii/assessment/'
       path: '/assessment'
-      fullPath: '/arui/assessment/'
-      preLoaderRoute: typeof AruiAssessmentIndexRouteImport
-      parentRoute: typeof AruiRoute
+      fullPath: '/arii/assessment/'
+      preLoaderRoute: typeof AriiAssessmentIndexRouteImport
+      parentRoute: typeof AriiRoute
     }
-    '/arui/assessment/$domain': {
-      id: '/arui/assessment/$domain'
+    '/arii/assessment/$domain': {
+      id: '/arii/assessment/$domain'
       path: '/assessment/$domain'
-      fullPath: '/arui/assessment/$domain'
-      preLoaderRoute: typeof AruiAssessmentDomainRouteImport
-      parentRoute: typeof AruiRoute
+      fullPath: '/arii/assessment/$domain'
+      preLoaderRoute: typeof AriiAssessmentDomainRouteImport
+      parentRoute: typeof AriiRoute
     }
-    '/arui/sample/': {
-      id: '/arui/sample/'
+    '/arii/sample/': {
+      id: '/arii/sample/'
       path: '/'
-      fullPath: '/arui/sample/'
-      preLoaderRoute: typeof AruiSampleIndexRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/'
+      preLoaderRoute: typeof AriiSampleIndexRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/assessor': {
-      id: '/arui/sample/assessor'
+    '/arii/sample/assessor': {
+      id: '/arii/sample/assessor'
       path: '/assessor'
-      fullPath: '/arui/sample/assessor'
-      preLoaderRoute: typeof AruiSampleAssessorRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/assessor'
+      preLoaderRoute: typeof AriiSampleAssessorRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/continuous': {
-      id: '/arui/sample/continuous'
+    '/arii/sample/continuous': {
+      id: '/arii/sample/continuous'
       path: '/continuous'
-      fullPath: '/arui/sample/continuous'
-      preLoaderRoute: typeof AruiSampleContinuousRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/continuous'
+      preLoaderRoute: typeof AriiSampleContinuousRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/domains': {
-      id: '/arui/sample/domains'
+    '/arii/sample/domains': {
+      id: '/arii/sample/domains'
       path: '/domains'
-      fullPath: '/arui/sample/domains'
-      preLoaderRoute: typeof AruiSampleDomainsRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/domains'
+      preLoaderRoute: typeof AriiSampleDomainsRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/flow': {
-      id: '/arui/sample/flow'
+    '/arii/sample/flow': {
+      id: '/arii/sample/flow'
       path: '/flow'
-      fullPath: '/arui/sample/flow'
-      preLoaderRoute: typeof AruiSampleFlowRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/flow'
+      preLoaderRoute: typeof AriiSampleFlowRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/institution': {
-      id: '/arui/sample/institution'
+    '/arii/sample/institution': {
+      id: '/arii/sample/institution'
       path: '/institution'
-      fullPath: '/arui/sample/institution'
-      preLoaderRoute: typeof AruiSampleInstitutionRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/institution'
+      preLoaderRoute: typeof AriiSampleInstitutionRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/methodology': {
-      id: '/arui/sample/methodology'
+    '/arii/sample/methodology': {
+      id: '/arii/sample/methodology'
       path: '/methodology'
-      fullPath: '/arui/sample/methodology'
-      preLoaderRoute: typeof AruiSampleMethodologyRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/methodology'
+      preLoaderRoute: typeof AriiSampleMethodologyRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/profile': {
-      id: '/arui/sample/profile'
+    '/arii/sample/profile': {
+      id: '/arii/sample/profile'
       path: '/profile'
-      fullPath: '/arui/sample/profile'
-      preLoaderRoute: typeof AruiSampleProfileRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/profile'
+      preLoaderRoute: typeof AriiSampleProfileRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/receive': {
-      id: '/arui/sample/receive'
+    '/arii/sample/receive': {
+      id: '/arii/sample/receive'
       path: '/receive'
-      fullPath: '/arui/sample/receive'
-      preLoaderRoute: typeof AruiSampleReceiveRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/receive'
+      preLoaderRoute: typeof AriiSampleReceiveRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/reports': {
-      id: '/arui/sample/reports'
+    '/arii/sample/reports': {
+      id: '/arii/sample/reports'
       path: '/reports'
-      fullPath: '/arui/sample/reports'
-      preLoaderRoute: typeof AruiSampleReportsRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/reports'
+      preLoaderRoute: typeof AriiSampleReportsRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/what': {
-      id: '/arui/sample/what'
+    '/arii/sample/what': {
+      id: '/arii/sample/what'
       path: '/what'
-      fullPath: '/arui/sample/what'
-      preLoaderRoute: typeof AruiSampleWhatRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/what'
+      preLoaderRoute: typeof AriiSampleWhatRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
-    '/arui/sample/why': {
-      id: '/arui/sample/why'
+    '/arii/sample/why': {
+      id: '/arii/sample/why'
       path: '/why'
-      fullPath: '/arui/sample/why'
-      preLoaderRoute: typeof AruiSampleWhyRouteImport
-      parentRoute: typeof AruiSampleRoute
+      fullPath: '/arii/sample/why'
+      preLoaderRoute: typeof AriiSampleWhyRouteImport
+      parentRoute: typeof AriiSampleRoute
     }
     '/assessor/$id/': {
       id: '/assessor/$id/'
@@ -1973,83 +1973,83 @@ const WorkspaceRouteWithChildren = WorkspaceRoute._addFileChildren(
   WorkspaceRouteChildren,
 )
 
-interface AruiSampleRouteChildren {
-  AruiSampleAssessorRoute: typeof AruiSampleAssessorRoute
-  AruiSampleContinuousRoute: typeof AruiSampleContinuousRoute
-  AruiSampleDomainsRoute: typeof AruiSampleDomainsRoute
-  AruiSampleFlowRoute: typeof AruiSampleFlowRoute
-  AruiSampleInstitutionRoute: typeof AruiSampleInstitutionRoute
-  AruiSampleMethodologyRoute: typeof AruiSampleMethodologyRoute
-  AruiSampleProfileRoute: typeof AruiSampleProfileRoute
-  AruiSampleReceiveRoute: typeof AruiSampleReceiveRoute
-  AruiSampleReportsRoute: typeof AruiSampleReportsRoute
-  AruiSampleWhatRoute: typeof AruiSampleWhatRoute
-  AruiSampleWhyRoute: typeof AruiSampleWhyRoute
-  AruiSampleIndexRoute: typeof AruiSampleIndexRoute
+interface AriiSampleRouteChildren {
+  AriiSampleAssessorRoute: typeof AriiSampleAssessorRoute
+  AriiSampleContinuousRoute: typeof AriiSampleContinuousRoute
+  AriiSampleDomainsRoute: typeof AriiSampleDomainsRoute
+  AriiSampleFlowRoute: typeof AriiSampleFlowRoute
+  AriiSampleInstitutionRoute: typeof AriiSampleInstitutionRoute
+  AriiSampleMethodologyRoute: typeof AriiSampleMethodologyRoute
+  AriiSampleProfileRoute: typeof AriiSampleProfileRoute
+  AriiSampleReceiveRoute: typeof AriiSampleReceiveRoute
+  AriiSampleReportsRoute: typeof AriiSampleReportsRoute
+  AriiSampleWhatRoute: typeof AriiSampleWhatRoute
+  AriiSampleWhyRoute: typeof AriiSampleWhyRoute
+  AriiSampleIndexRoute: typeof AriiSampleIndexRoute
 }
 
-const AruiSampleRouteChildren: AruiSampleRouteChildren = {
-  AruiSampleAssessorRoute: AruiSampleAssessorRoute,
-  AruiSampleContinuousRoute: AruiSampleContinuousRoute,
-  AruiSampleDomainsRoute: AruiSampleDomainsRoute,
-  AruiSampleFlowRoute: AruiSampleFlowRoute,
-  AruiSampleInstitutionRoute: AruiSampleInstitutionRoute,
-  AruiSampleMethodologyRoute: AruiSampleMethodologyRoute,
-  AruiSampleProfileRoute: AruiSampleProfileRoute,
-  AruiSampleReceiveRoute: AruiSampleReceiveRoute,
-  AruiSampleReportsRoute: AruiSampleReportsRoute,
-  AruiSampleWhatRoute: AruiSampleWhatRoute,
-  AruiSampleWhyRoute: AruiSampleWhyRoute,
-  AruiSampleIndexRoute: AruiSampleIndexRoute,
+const AriiSampleRouteChildren: AriiSampleRouteChildren = {
+  AriiSampleAssessorRoute: AriiSampleAssessorRoute,
+  AriiSampleContinuousRoute: AriiSampleContinuousRoute,
+  AriiSampleDomainsRoute: AriiSampleDomainsRoute,
+  AriiSampleFlowRoute: AriiSampleFlowRoute,
+  AriiSampleInstitutionRoute: AriiSampleInstitutionRoute,
+  AriiSampleMethodologyRoute: AriiSampleMethodologyRoute,
+  AriiSampleProfileRoute: AriiSampleProfileRoute,
+  AriiSampleReceiveRoute: AriiSampleReceiveRoute,
+  AriiSampleReportsRoute: AriiSampleReportsRoute,
+  AriiSampleWhatRoute: AriiSampleWhatRoute,
+  AriiSampleWhyRoute: AriiSampleWhyRoute,
+  AriiSampleIndexRoute: AriiSampleIndexRoute,
 }
 
-const AruiSampleRouteWithChildren = AruiSampleRoute._addFileChildren(
-  AruiSampleRouteChildren,
+const AriiSampleRouteWithChildren = AriiSampleRoute._addFileChildren(
+  AriiSampleRouteChildren,
 )
 
-interface AruiRouteChildren {
-  AruiAudienceReportsRoute: typeof AruiAudienceReportsRoute
-  AruiEvidenceRoute: typeof AruiEvidenceRoute
-  AruiForgotPasswordRoute: typeof AruiForgotPasswordRoute
-  AruiIntelligenceRoute: typeof AruiIntelligenceRoute
-  AruiLifecycleRoute: typeof AruiLifecycleRoute
-  AruiLoginRoute: typeof AruiLoginRoute
-  AruiOrientationRoute: typeof AruiOrientationRoute
-  AruiOverviewRoute: typeof AruiOverviewRoute
-  AruiProfileRoute: typeof AruiProfileRoute
-  AruiPulseRoute: typeof AruiPulseRoute
-  AruiRegisterRoute: typeof AruiRegisterRoute
-  AruiRequestAccessRoute: typeof AruiRequestAccessRoute
-  AruiResetPasswordRoute: typeof AruiResetPasswordRoute
-  AruiSampleRoute: typeof AruiSampleRouteWithChildren
-  AruiTransformationRoute: typeof AruiTransformationRoute
-  AruiIndexRoute: typeof AruiIndexRoute
-  AruiAssessmentDomainRoute: typeof AruiAssessmentDomainRoute
-  AruiAssessmentIndexRoute: typeof AruiAssessmentIndexRoute
+interface AriiRouteChildren {
+  AriiAudienceReportsRoute: typeof AriiAudienceReportsRoute
+  AriiEvidenceRoute: typeof AriiEvidenceRoute
+  AriiForgotPasswordRoute: typeof AriiForgotPasswordRoute
+  AriiIntelligenceRoute: typeof AriiIntelligenceRoute
+  AriiLifecycleRoute: typeof AriiLifecycleRoute
+  AriiLoginRoute: typeof AriiLoginRoute
+  AriiOrientationRoute: typeof AriiOrientationRoute
+  AriiOverviewRoute: typeof AriiOverviewRoute
+  AriiProfileRoute: typeof AriiProfileRoute
+  AriiPulseRoute: typeof AriiPulseRoute
+  AriiRegisterRoute: typeof AriiRegisterRoute
+  AriiRequestAccessRoute: typeof AriiRequestAccessRoute
+  AriiResetPasswordRoute: typeof AriiResetPasswordRoute
+  AriiSampleRoute: typeof AriiSampleRouteWithChildren
+  AriiTransformationRoute: typeof AriiTransformationRoute
+  AriiIndexRoute: typeof AriiIndexRoute
+  AriiAssessmentDomainRoute: typeof AriiAssessmentDomainRoute
+  AriiAssessmentIndexRoute: typeof AriiAssessmentIndexRoute
 }
 
-const AruiRouteChildren: AruiRouteChildren = {
-  AruiAudienceReportsRoute: AruiAudienceReportsRoute,
-  AruiEvidenceRoute: AruiEvidenceRoute,
-  AruiForgotPasswordRoute: AruiForgotPasswordRoute,
-  AruiIntelligenceRoute: AruiIntelligenceRoute,
-  AruiLifecycleRoute: AruiLifecycleRoute,
-  AruiLoginRoute: AruiLoginRoute,
-  AruiOrientationRoute: AruiOrientationRoute,
-  AruiOverviewRoute: AruiOverviewRoute,
-  AruiProfileRoute: AruiProfileRoute,
-  AruiPulseRoute: AruiPulseRoute,
-  AruiRegisterRoute: AruiRegisterRoute,
-  AruiRequestAccessRoute: AruiRequestAccessRoute,
-  AruiResetPasswordRoute: AruiResetPasswordRoute,
-  AruiSampleRoute: AruiSampleRouteWithChildren,
-  AruiTransformationRoute: AruiTransformationRoute,
-  AruiIndexRoute: AruiIndexRoute,
-  AruiAssessmentDomainRoute: AruiAssessmentDomainRoute,
-  AruiAssessmentIndexRoute: AruiAssessmentIndexRoute,
+const AriiRouteChildren: AriiRouteChildren = {
+  AriiAudienceReportsRoute: AriiAudienceReportsRoute,
+  AriiEvidenceRoute: AriiEvidenceRoute,
+  AriiForgotPasswordRoute: AriiForgotPasswordRoute,
+  AriiIntelligenceRoute: AriiIntelligenceRoute,
+  AriiLifecycleRoute: AriiLifecycleRoute,
+  AriiLoginRoute: AriiLoginRoute,
+  AriiOrientationRoute: AriiOrientationRoute,
+  AriiOverviewRoute: AriiOverviewRoute,
+  AriiProfileRoute: AriiProfileRoute,
+  AriiPulseRoute: AriiPulseRoute,
+  AriiRegisterRoute: AriiRegisterRoute,
+  AriiRequestAccessRoute: AriiRequestAccessRoute,
+  AriiResetPasswordRoute: AriiResetPasswordRoute,
+  AriiSampleRoute: AriiSampleRouteWithChildren,
+  AriiTransformationRoute: AriiTransformationRoute,
+  AriiIndexRoute: AriiIndexRoute,
+  AriiAssessmentDomainRoute: AriiAssessmentDomainRoute,
+  AriiAssessmentIndexRoute: AriiAssessmentIndexRoute,
 }
 
-const AruiRouteWithChildren = AruiRoute._addFileChildren(AruiRouteChildren)
+const AriiRouteWithChildren = AriiRoute._addFileChildren(AriiRouteChildren)
 
 interface AssessorIdRouteChildren {
   AssessorIdContextRoute: typeof AssessorIdContextRoute
@@ -2213,15 +2213,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WorkspaceRoute: WorkspaceRouteWithChildren,
   AdminRoute: AdminRoute,
-  AruiRoute: AruiRouteWithChildren,
+  AriiRoute: AriiRouteWithChildren,
   AssessorRoute: AssessorRouteWithChildren,
   EcriRoute: EcriRouteWithChildren,
   IiraRoute: IiraRouteWithChildren,
   LoginRoute: LoginRoute,
   PortfolioRoute: PortfolioRoute,
   SyntheticValidationRoute: SyntheticValidationRoute,
-  AriiSplatRoute: AriiSplatRoute,
-  AriiIndexRoute: AriiIndexRoute,
+  AruiSplatRoute: AruiSplatRoute,
+  AruiIndexRoute: AruiIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -97,7 +97,7 @@ interface TableDataResponse {
   rows: Record<string, unknown>[];
 }
 
-const ADMIN_TOKEN_KEY = "arui.admin_token";
+const ADMIN_TOKEN_KEY = "arii.admin_token";
 
 function AdminPage() {
   const navigate = useNavigate();
@@ -106,7 +106,7 @@ function AdminPage() {
   // Admin Gate State
   const [adminToken, setAdminToken] = useState<string | null>(() => {
     if (typeof window !== "undefined") {
-      return window.localStorage.getItem(ADMIN_TOKEN_KEY);
+      return window.localStorage.getItem(ADMIN_TOKEN_KEY) || window.localStorage.getItem("arui.admin_token");
     }
     return null;
   });
@@ -425,7 +425,7 @@ function AdminPage() {
                   autoComplete="email"
                   value={adminEmail}
                   onChange={(e) => setAdminEmail(e.target.value)}
-                  placeholder="admin@arui.org"
+                  placeholder="admin@arii.org"
                   className="w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
                 />
               </div>
@@ -576,7 +576,7 @@ function AdminPage() {
 
         <PageHeader
           eyebrow="System Administration & Data Registry"
-          title="ARUI Management & Database Explorer"
+          title="ARII Management & Database Explorer"
           lede="Inspect user credentials, live response counts on the 143 metrics, institutional baselines, and directly query all 26 authoritative PostgreSQL tables."
           meta={
             <StatusBadge tone="teal" dot>
@@ -992,7 +992,7 @@ function AdminPage() {
           </div>
         )}
 
-        {/* TAB 3: METHODOLOGY REGISTRY (ECRI 132-METRIC & ARUI 143-METRIC) */}
+        {/* TAB 3: METHODOLOGY REGISTRY (ECRI 132-METRIC & ARII 143-METRIC) */}
         {activeTab === "methodology" && (
           <div className="mt-8">
             <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -1000,7 +1000,7 @@ function AdminPage() {
                 <h2 className="font-serif text-2xl text-foreground">
                   {methodologyEngine === "ecri"
                     ? "ECRI Authoritative 132-Metric Registry"
-                    : "ARUI Authoritative 143-Metric Registry"}
+                    : "ARII Authoritative 143-Metric Registry"}
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
                   {methodologyEngine === "ecri"
@@ -1033,7 +1033,7 @@ function AdminPage() {
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  ARUI (143 Metrics)
+                  ARII (143 Metrics)
                 </button>
               </div>
             </div>
@@ -1156,7 +1156,7 @@ function AdminPage() {
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-semibold text-navy">{domain.code}</span>
                     <StatusBadge tone="outline">
-                      {methodologyEngine === "ecri" ? "ECRI v6.0" : "ARUI Canonical"}
+                      {methodologyEngine === "ecri" ? "ECRI v6.0" : "ARII Canonical"}
                     </StatusBadge>
                   </div>
                   <h3 className="mt-3 font-serif text-base font-medium text-foreground">

@@ -257,6 +257,18 @@ CREATE INDEX IF NOT EXISTS idx_arii_p09_roadmaps_assessment
   ON arii_p09_roadmaps(assessment_id, version_number DESC, horizon);
 
 -- ============================================================================
+-- Product Branding Alignment (keep internal code='arui' compatible)
+-- ============================================================================
+UPDATE products
+SET name = 'Institutional AI Resilience Index (ARII)',
+    tagline = 'Governance, academic, human capability, digital infrastructure & adaptability resilience'
+WHERE code = 'arui';
+
+UPDATE methodology_versions
+SET name = 'ARII Master v4.0 - Exhaustive 11 Domains & 143 Metrics'
+WHERE product_code = 'arui' AND version = 'v4.0';
+
+-- ============================================================================
 -- DOWN MIGRATION (MANUAL ROLLBACK REFERENCE ONLY)
 -- DROP TABLE IF EXISTS arii_p09_roadmaps;
 -- DROP TABLE IF EXISTS arii_p09_diagnoses;

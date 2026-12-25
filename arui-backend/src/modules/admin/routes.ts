@@ -133,7 +133,7 @@ router.get('/admin/users', adminAuth, async (req, res) => {
       name: row.name,
       role: row.role,
       institutionId: row.institution_id,
-      institutionName: row.institution_name || (row.role === 'ASSESSOR' ? 'ARUI Assessor Council' : 'System Administration'),
+      institutionName: row.institution_name || (row.role === 'ASSESSOR' ? 'ARII Assessor Council' : 'System Administration'),
       institutionState: row.institution_state || '—',
       assessmentId: row.assessment_id,
       assessmentStatus: row.assessment_status || 'DRAFT',

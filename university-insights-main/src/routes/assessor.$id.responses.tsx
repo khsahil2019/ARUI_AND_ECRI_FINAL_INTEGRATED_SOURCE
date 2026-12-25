@@ -18,13 +18,13 @@ export const Route = createFileRoute("/assessor/$id/responses")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Response review — ARUI Assessor" },
+      { title: "Response review — ARII Assessor" },
       {
         name: "description",
         content:
           "Read institutional responses by domain and theme, with the metrics each response informs.",
       },
-      { property: "og:title", content: "Response review — ARUI Assessor" },
+      { property: "og:title", content: "Response review — ARII Assessor" },
       { property: "og:description", content: "Assessor response review." },
     ],
   }),

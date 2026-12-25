@@ -25,7 +25,7 @@ router.get('/', async (req, res) => {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARUI Backend API Explorer & Interactive Dashboard</title>
+  <title>ARII Backend API Explorer & Interactive Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -261,12 +261,12 @@ router.get('/', async (req, res) => {
     <div class="header-content">
       <div>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <h1 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">ARUI Backend API Engine</h1>
+          <h1 style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">ARII Backend API Engine</h1>
           <span class="badge badge-green"><span class="pulse-dot"></span> Live & Healthy</span>
           <span class="badge badge-blue">Port 4000</span>
         </div>
         <p style="font-size: 14px; color: var(--text-muted); margin-top: 4px;">
-          Production REST API service for AI Resilient University Index (v4.0 Methodology Engine)
+          Production REST API service for Institutional AI Resilience Index (ARII v4.0 Methodology Engine)
         </p>
       </div>
       <div class="quick-links">

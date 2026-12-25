@@ -3,7 +3,7 @@ import { Sparkles, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface DemoBannerProps {
-  engine?: "arui" | "ecri" | "iira";
+  engine?: "arii" | "arui" | "ecri" | "iira";
   className?: string;
   showStartLink?: boolean;
 }
@@ -11,8 +11,8 @@ interface DemoBannerProps {
 export function DemoBanner({ engine = "ecri", className, showStartLink = true }: DemoBannerProps) {
   const isEcri = engine === "ecri";
   const isIira = engine === "iira";
-  const startPath = isEcri ? "/ecri/login" : isIira ? "/iira/login" : "/arui/login";
-  const frameworkName = isEcri ? "ECRI v6.0" : isIira ? "IIRA v3.0" : "MIRA v4.0";
+  const startPath = isEcri ? "/ecri/login" : isIira ? "/iira/login" : "/arii/login";
+  const frameworkName = isEcri ? "ECRI v6.0" : isIira ? "IIRA v3.0" : "ARII v4.0";
 
 
   return (

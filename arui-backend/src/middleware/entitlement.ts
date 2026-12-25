@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from 'express';
 import { EntitlementService } from '../modules/entitlements/service.js';
 import { query } from '../db/index.js';
+import { normalizeProductCode, sameEngine, displayEngineCode, displayRouteSlug } from '../engines/index.js';
 
 /**
  * Server-Side Independent Verification of Engine Entitlement (Instructions #73, #74, #75)
@@ -22,17 +23,19 @@ export function requireEngineEntitlement(specifiedProductCode?: string) {
       });
     }
 
-    const productCode = (specifiedProductCode || (req.params.productCode as string) || (req.body?.productCode as string) || 'arui').toLowerCase();
+    const rawProductCode = (specifiedProductCode || (req.params.productCode as string) || (req.body?.productCode as string) || 'arii').toLowerCase();
+    const productCode = normalizeProductCode(rawProductCode);
 
     try {
       const check = await EntitlementService.checkEngineAccess(institutionId, productCode);
       if (!check.isAllowed) {
+        const slug = displayRouteSlug(productCode);
         return res.status(403).json({
           error: 'ENGINE_NOT_PURCHASED',
           productCode,
           status: check.status,
-          message: check.reason || `${productCode.toUpperCase()} assessment access has not been activated for this institution.`,
-          engagementUrl: `/assessment/${productCode}/engagement`,
+          message: check.reason || `${displayEngineCode(productCode)} assessment access has not been activated for this institution.`,
+          engagementUrl: `/${slug}/engagement`,
         });
       }
       next();
@@ -73,19 +76,19 @@ export function requireAssessmentEngineAccess() {
 
       // Enforce strict engine isolation: prevent cross-engine token or header access
       const userEngine = String(req.user?.engine || req.user?.productCode || '').toLowerCase();
-      if (userEngine && userEngine !== productCode) {
+      if (userEngine && !sameEngine(userEngine, productCode)) {
         return res.status(403).json({
           error: 'CROSS_ENGINE_ACCESS_DENIED',
-          message: `Assessment ${assessmentId} belongs to engine ${productCode.toUpperCase()}, but active session is for engine ${userEngine.toUpperCase()}.`,
+          message: `Assessment ${assessmentId} belongs to engine ${displayEngineCode(productCode)}, but active session is for engine ${displayEngineCode(userEngine)}.`,
           assessmentEngine: productCode,
           sessionEngine: userEngine,
         });
       }
       const headerEngine = String(req.headers['x-engine'] || '').toLowerCase();
-      if (headerEngine && headerEngine !== productCode) {
+      if (headerEngine && !sameEngine(headerEngine, productCode)) {
         return res.status(403).json({
           error: 'CROSS_ENGINE_ACCESS_DENIED',
-          message: `Assessment ${assessmentId} belongs to engine ${productCode.toUpperCase()}, but request x-engine header is ${headerEngine.toUpperCase()}.`,
+          message: `Assessment ${assessmentId} belongs to engine ${displayEngineCode(productCode)}, but request x-engine header is ${displayEngineCode(headerEngine)}.`,
           assessmentEngine: productCode,
           requestedEngine: headerEngine,
         });

@@ -28,13 +28,13 @@ export const Route = createFileRoute("/_workspace/intelligence")({
   pendingComponent: () => <PagePending />,
   head: () => ({
     meta: [
-      { title: "Preliminary ARUI Assessment — AI Resilient University" },
+      { title: "Preliminary ARII Assessment — Institutional AI Resilience Index" },
       {
         name: "description",
         content:
           "Indicative institutional position based on the current assessment scope: domain positions, required maturity, transformation distance, confidence, strengths, vulnerabilities and contradiction signals.",
       },
-      { property: "og:title", content: "Preliminary ARUI Assessment — AI Resilient University" },
+      { property: "og:title", content: "Preliminary ARII Assessment — Institutional AI Resilience Index" },
       {
         property: "og:description",
         content: "Indicative institutional position based on the current assessment scope.",
@@ -56,7 +56,7 @@ function ResultsPage() {
           <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-blue-soft text-blue">
             <Hourglass className="size-5" />
           </span>
-          <p className="eyebrow mt-8">Preliminary ARUI Assessment</p>
+          <p className="eyebrow mt-8">Preliminary ARII Assessment</p>
           <h1 className="mt-3 text-3xl md:text-4xl">Results are not yet available.</h1>
           <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
             A preliminary position is prepared once the assessed domains are complete, evidence has
@@ -141,7 +141,7 @@ function ResultsPage() {
             />
           ) : (
             <div className="mt-4 rounded border border-white/20 bg-white/10 px-3 py-2 text-xs text-primary-foreground/80">
-              Overall institution-wide ARUI score is withheld until all 11 domains are evaluated.
+              Overall institution-wide ARII score is withheld until all 11 domains are evaluated.
               Individual domain baselines are displayed below.
             </div>
           )}

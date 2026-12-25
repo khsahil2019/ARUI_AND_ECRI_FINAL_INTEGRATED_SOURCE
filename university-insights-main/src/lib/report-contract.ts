@@ -1,5 +1,5 @@
 /** Production report boundary. No report may invent scores or substitute generic metrics. */
-export type Engine = "arui" | "ecri";
+export type Engine = "arii" | "arui" | "ecri";
 export interface FrozenRun { runId:string; engine:Engine; methodologyVersion:string; institutionId:string; completedAt:string; isPartial:boolean; overallScore:number|null; metrics:MetricResult[]; evidence:EvidenceRecord[]; actions:ActionRecord[]; }
 export interface MetricResult { metricId:string; canonicalName:string; canonicalDefinition:string; domainId:string; maturity:number|null; implementation:number|null; outcome:number|null; score:number|null; requiredMaturity:number|null; transformationDistance:number|null; evidenceConfidence:number|null; evidenceIds:string[]; status:"assessed"|"not_assessed"|"not_applicable"; naRationale?:string; }
 export interface EvidenceRecord { id:string; filename:string; uploadedAt:string; sha256:string; sourceDate?:string; period?:string; metricIds:string[]; status:"unreviewed"|"supported"|"partial"|"contradictory"|"rejected"; limitations:string[]; }

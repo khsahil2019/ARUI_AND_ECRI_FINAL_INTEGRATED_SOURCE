@@ -261,7 +261,7 @@ const domainMetaConfig: Record<string, {
     strengths: [
       'Demonstrated institutional agility during rapid policy deployment and technology adoption.',
       'Formalized institutional learning loops updating pedagogical and administrative standards.',
-      'Resilient institutional governance capable of executing continuous ARUI reassessments.',
+      'Resilient institutional governance capable of executing continuous ARII reassessments.',
     ],
     gaps: [
       'Financial risk modeling for changing student enrollment patterns across disrupted degree majors.',
@@ -270,7 +270,7 @@ const domainMetaConfig: Record<string, {
     assessorObservation: 'The university shows exemplary adaptive capacity and continuous improvement posture, ensuring sustainable resilience in an accelerating AI ecosystem.',
     institutionalData: [
       { ref: 'D11-REV', item: 'Institutional Agility & Continuous Learning Review Dossier', value: 'Annual Cycle', state: 'VERIFIED' },
-      { ref: 'D11-AUD', item: 'Comprehensive ARUI Score Run & Baseline Reassessment Log', value: 'Run 1 Locked', state: 'VERIFIED' },
+      { ref: 'D11-AUD', item: 'Comprehensive ARII Score Run & Baseline Reassessment Log', value: 'Run 1 Locked', state: 'VERIFIED' },
       { ref: 'D11-MET', item: '14 Canonical Metrics Scored & Corroborated', value: '14 of 14 (100%)', state: 'CORROBORATED' },
     ],
   },
@@ -305,7 +305,7 @@ const allMetrics = rawMetrics.map((m: any, i: number) => {
     gap: metricScore < 75 ? 'Expand cross-faculty integration and automate continuous telemetry.' : 'Maintain annual evidence refresh and benchmark against peers.',
     flag: null,
     applicability: 'CORE',
-    assessorObservation: `Demonstrates verified capability aligned with ARUI v4.0 canonical requirements.`,
+    assessorObservation: `Demonstrates verified capability aligned with ARII v4.0 canonical requirements.`,
     recommendedAction: `Continue structured documentation and integrate automated audit trails.`,
   };
 });
@@ -341,14 +341,14 @@ export const ARUI_DEMO_ASSESSMENT = {
   methodologyVersion: 'ARII v4.0',
   isSample: true,
   isSynthetic: true,
-  assessmentId: 'ARUI-DEMO-2026-001',
+  assessmentId: 'ARII-DEMO-2026-001',
   assessmentStatus: 'Illustrative Baseline',
   assessmentPeriod: '2026 Annual Cycle',
   overallScore: 75.8,
   overallMaturityLevel: 4,
   overallMaturityLabel: 'Level 4 · Integrated & Scaling',
   institution: {
-    id: 'arui-demo-mai',
+    id: 'arii-demo-mai',
     name: 'Metropolitan Apex University',
     subtitle: 'Comprehensive Higher Education Institution',
     type: 'Comprehensive Multi-Faculty University',
@@ -362,7 +362,7 @@ export const ARUI_DEMO_ASSESSMENT = {
     disciplinaryConsequence: 'High (Medicine, Engineering, Law, Business & Humanities)',
     aiDigitalExposure: 'Very High (Comprehensive Campus AI Deployment)',
     assessmentCycle: '2026 Annual Baseline',
-    methodologyVersion: 'ARUI v4.0',
+    methodologyVersion: 'ARII v4.0',
     sampleBadge: 'Synthetic Demonstration Dataset',
     assessmentMode: 'Institutional Self-Assessment with AI-Assisted Evidence Intelligence',
   },
@@ -384,7 +384,7 @@ export const ARUI_DEMO_ASSESSMENT = {
   },
   evidenceDossier: [
     {
-      id: 'EV-ARUI-01',
+      id: 'EV-ARII-01',
       title: 'Institutional Responsible AI & Algorithmic Ethics Policy',
       level: 'E4',
       sourceType: 'Senate Resolution & Approved Policy Document',
@@ -393,7 +393,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       description: 'Fully ratified university-wide policy governing data privacy, student model interaction, and ethical disclosure.',
     },
     {
-      id: 'EV-ARUI-02',
+      id: 'EV-ARII-02',
       title: 'Core AI Literacy Syllabus & Universal Curriculum Blueprint',
       level: 'E3',
       sourceType: 'Curriculum Council Module Specification',
@@ -402,7 +402,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       description: 'Compulsory 3-credit module teaching critical prompting, cognitive agency, and hallucination defense across all 14 schools.',
     },
     {
-      id: 'EV-ARUI-03',
+      id: 'EV-ARII-03',
       title: 'Authentic Assessment & Oral Defense Protocol Register',
       level: 'E4',
       sourceType: 'Academic Quality Directorate Exam Manual',
@@ -411,7 +411,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       description: 'Audit records validating that 100% of gateway disciplinary courses utilize viva voce defenses and process-tracking rubrics.',
     },
     {
-      id: 'EV-ARUI-04',
+      id: 'EV-ARII-04',
       title: 'Faculty AI Pedagogical Certification Register (1,247 Instructors)',
       level: 'E3',
       sourceType: 'Centre for Teaching & Learning LMS Export',
@@ -420,7 +420,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       description: 'Verified attendance and assessment records for 86% of full-time academic staff completing pedagogical AI retraining.',
     },
     {
-      id: 'EV-ARUI-05',
+      id: 'EV-ARII-05',
       title: 'Institutional GPU Cluster Architecture & Private Gateway Specs',
       level: 'E3',
       sourceType: 'Chief Information Officer Enterprise Infrastructure Log',
@@ -429,7 +429,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       description: 'Secure on-premise compute cluster configs and private API gateway routing protecting institutional research IP.',
     },
     {
-      id: 'EV-ARUI-06',
+      id: 'EV-ARII-06',
       title: 'Corporate Advisory Council Minutes & Graduate Placement Audit',
       level: 'E4',
       sourceType: 'Career Advisory Directorate & Registrar Placement Audit',
@@ -440,7 +440,7 @@ export const ARUI_DEMO_ASSESSMENT = {
   ],
   roadmap: [
     {
-      id: 'ACT-ARUI-01',
+      id: 'ACT-ARII-01',
       priority: 'CRITICAL',
       horizon: 'NOW_90_DAYS',
       horizonLabel: 'NOW (0–90 DAYS)',
@@ -457,7 +457,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       reviewDate: '30 Days Post-Board Approval',
     },
     {
-      id: 'ACT-ARUI-02',
+      id: 'ACT-ARII-02',
       priority: 'CRITICAL',
       horizon: 'NOW_90_DAYS',
       horizonLabel: 'NOW (0–90 DAYS)',
@@ -474,7 +474,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       reviewDate: '60 Days Post-Board Approval',
     },
     {
-      id: 'ACT-ARUI-03',
+      id: 'ACT-ARII-03',
       priority: 'HIGH',
       horizon: 'NOW_90_DAYS',
       horizonLabel: 'NOW (0–90 DAYS)',
@@ -491,7 +491,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       reviewDate: '90 Days Post-Board Approval',
     },
     {
-      id: 'ACT-ARUI-04',
+      id: 'ACT-ARII-04',
       priority: 'HIGH',
       horizon: 'MONTHS_3_12',
       horizonLabel: 'NEXT (3–12 MONTHS)',
@@ -508,7 +508,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       reviewDate: 'Month 6 Progress Milestone',
     },
     {
-      id: 'ACT-ARUI-05',
+      id: 'ACT-ARII-05',
       priority: 'MEDIUM',
       horizon: 'MONTHS_3_12',
       horizonLabel: 'NEXT (3–12 MONTHS)',
@@ -525,7 +525,7 @@ export const ARUI_DEMO_ASSESSMENT = {
       reviewDate: 'Month 9 Review Cycle',
     },
     {
-      id: 'ACT-ARUI-06',
+      id: 'ACT-ARII-06',
       priority: 'HIGH',
       horizon: 'MONTHS_12_24',
       horizonLabel: 'FUTURE (12–24 MONTHS)',
@@ -534,10 +534,10 @@ export const ARUI_DEMO_ASSESSMENT = {
       currentMaturity: 4,
       requiredMaturity: 3,
       gap: 'Transitioning from periodic point-in-time reviews to continuous institutional intelligence.',
-      action: 'Deploy automated ARUI continuous assessment engine and conduct annual frozen reassessment cycle.',
+      action: 'Deploy automated ARII continuous assessment engine and conduct annual frozen reassessment cycle.',
       owner: 'Vice-Chancellor, Institutional Research & Quality Assurance Council',
       dependency: 'API integration across LMS, HRMS, and Registrar databases',
-      evidenceRequired: 'Annual ARUI Reassessment Report (Run 2), calculated transformation delta',
+      evidenceRequired: 'Annual ARII Reassessment Report (Run 2), calculated transformation delta',
       successMeasure: 'Verified institutional transformation delta of at least +5.0 points',
       reviewDate: 'Annual Benchmark Review',
     },

@@ -25,7 +25,7 @@ import type { AssessmentStatusView, Session } from "@/api/types";
 
 export type NavStatus = "complete" | "current" | "pending" | "disabled";
 
-export type EngineType = "arui" | "ecri" | "iira";
+export type EngineType = "arii" | "arui" | "ecri" | "iira";
 
 export interface EngineConfig {
   code: EngineType;
@@ -54,7 +54,7 @@ export function getEngineConfig(engine?: EngineType | string): EngineConfig {
     };
   }
   return {
-    code: "arui",
+    code: "arii",
     title: "ARII — Institutional AI Resilience Index",
     shortTitle: "ARII",
     domainsLabel: "11 Domains · 143 Metrics",
@@ -80,23 +80,25 @@ const roleLabels: Record<string, string> = {
   superadmin: "Platform Administrator",
 };
 
-export const aruiNav: NavItem[] = [
-  { to: "/arui/overview", label: "Overview", icon: LayoutDashboard, exact: true },
-  { to: "/arui/profile", label: "Context Profile", icon: SlidersHorizontal, stage: "profile" },
-  { to: "/arui/orientation", label: "Orientation", icon: Compass },
-  { to: "/arui/pulse", label: "Institutional Pulse", icon: Radio, stage: "pulse" },
+export const ariiNav: NavItem[] = [
+  { to: "/arii/overview", label: "Overview", icon: LayoutDashboard, exact: true },
+  { to: "/arii/profile", label: "Context Profile", icon: SlidersHorizontal, stage: "profile" },
+  { to: "/arii/orientation", label: "Orientation", icon: Compass },
+  { to: "/arii/pulse", label: "Institutional Pulse", icon: Radio, stage: "pulse" },
   {
-    to: "/arui/assessment",
+    to: "/arii/assessment",
     label: "11 Domains Assessment",
     icon: ClipboardList,
     stage: "assessment",
   },
-  { to: "/arui/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
-  { to: "/arui/lifecycle", label: "Lifecycle & Adaptive Probes", icon: RefreshCw },
-  { to: "/arui/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
-  { to: "/arui/transformation", label: "Transformation & Continuity", icon: Route, stage: "results" },
-  { to: "/arui/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
+  { to: "/arii/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
+  { to: "/arii/lifecycle", label: "Lifecycle & Adaptive Probes", icon: RefreshCw },
+  { to: "/arii/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
+  { to: "/arii/transformation", label: "Transformation & Continuity", icon: Route, stage: "results" },
+  { to: "/arii/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
 ];
+
+export const aruiNav = ariiNav;
 
 export const ecriNav: NavItem[] = [
   { to: "/ecri/overview", label: "Scoreboard Overview", icon: LayoutDashboard, exact: true },
@@ -138,7 +140,7 @@ export const workspaceNav: NavItem[] = [
 export function Wordmark({
   className,
   inverse,
-  engine = "arui",
+  engine = "arii",
   to,
 }: {
   className?: string;
@@ -216,12 +218,23 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const routerState = useRouterState();
   const pathname = routerState.location.pathname;
-  const rawEngine = explicitEngine || (pathname.startsWith("/ecri") ? "ecri" : pathname.startsWith("/iira") ? "iira" : "arui");
-  const engine: EngineType = rawEngine?.toLowerCase() === "ecri" ? "ecri" : rawEngine?.toLowerCase() === "iira" ? "iira" : "arui";
+  const rawEngine = explicitEngine || (pathname.startsWith("/ecri") ? "ecri" : pathname.startsWith("/iira") ? "iira" : "arii");
+  const engine: EngineType =
+    rawEngine?.toLowerCase() === "ecri"
+      ? "ecri"
+      : rawEngine?.toLowerCase() === "iira"
+        ? "iira"
+        : "arii";
   const engineConfig = getEngineConfig(engine);
 
   const defaultNav =
-    engine === "ecri" ? ecriNav : engine === "iira" ? iiraNav : pathname.startsWith("/arui") ? aruiNav : nav || workspaceNav;
+    engine === "ecri"
+      ? ecriNav
+      : engine === "iira"
+        ? iiraNav
+        : pathname.startsWith("/arii") || pathname.startsWith("/arui")
+          ? ariiNav
+          : nav || workspaceNav;
   const activeNav = nav || defaultNav;
 
   const navigate = useNavigate();
@@ -264,8 +277,9 @@ export function WorkspaceShell({
   const signOut = async () => {
     try {
       await logout.mutateAsync();
-    } catch {}
+    } catch { }
     if (typeof window !== "undefined") {
+      window.localStorage.removeItem("arii.session");
       window.localStorage.removeItem("arui.session");
       window.localStorage.removeItem("ecri.session");
       window.localStorage.removeItem("iira.session");
@@ -276,14 +290,14 @@ export function WorkspaceShell({
     }
     await qc.cancelQueries();
     qc.clear();
-    const dest = engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arui/login";
+    const dest = engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arii/login";
     window.location.href = dest;
   };
 
   const [notifOpen, setNotifOpen] = useState(false);
   const notificationsQuery = useQuery({
     ...queries.ariiNotifications(),
-    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
+    enabled: (engine === "arii" || engine === "arui") && Boolean(session?.institution?.id || session?.assessmentId),
   });
   const markRead = useMarkNotificationRead();
   const notifications = notificationsQuery.data?.notifications ?? [];
@@ -303,15 +317,15 @@ export function WorkspaceShell({
               const active = item.exact ? pathname === resolve(item) : isActive(resolve(item));
               const Icon = item.icon;
               const [notifOpen, setNotifOpen] = useState(false);
-  const notificationsQuery = useQuery({
-    ...queries.ariiNotifications(),
-    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
-  });
-  const markRead = useMarkNotificationRead();
-  const notifications = notificationsQuery.data?.notifications ?? [];
-  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
+              const notificationsQuery = useQuery({
+                ...queries.ariiNotifications(),
+                enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
+              });
+              const markRead = useMarkNotificationRead();
+              const notifications = notificationsQuery.data?.notifications ?? [];
+              const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
 
-  return (
+              return (
                 <li key={item.to}>
                   <Link
                     to={item.to}
@@ -367,7 +381,7 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
-              {engine === "arui" && (
+              {(engine === "arii" || engine === "arui") && (
                 <div className="relative">
                   <button
                     type="button"
@@ -389,7 +403,7 @@ export function WorkspaceShell({
                           ARII Lifecycle Notifications
                         </span>
                         <Link
-                          to={"/arui/lifecycle" as any}
+                          to={"/arii/lifecycle" as any}
                           onClick={() => setNotifOpen(false)}
                           className="text-[11px] font-medium text-teal hover:underline"
                         >
@@ -452,16 +466,7 @@ export function WorkspaceShell({
             <ul className="flex min-w-max gap-1 px-3">
               {items.map((item) => {
                 const active = item.exact ? pathname === resolve(item) : isActive(resolve(item));
-                const [notifOpen, setNotifOpen] = useState(false);
-  const notificationsQuery = useQuery({
-    ...queries.ariiNotifications(),
-    enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
-  });
-  const markRead = useMarkNotificationRead();
-  const notifications = notificationsQuery.data?.notifications ?? [];
-  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
-
-  return (
+                return (
                   <li key={item.to}>
                     <Link
                       to={item.to}

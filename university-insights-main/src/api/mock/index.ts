@@ -53,8 +53,8 @@ import {
 type SliceDomain = "D01" | "D02" | "D03";
 const ASSESSMENT_ID = "asm-demo-2026";
 const INSTITUTION = { id: "inst-demo", name: "Demonstration University" };
-const METHODOLOGY_VERSION = "ARUI P0-8 (pre-pilot) · mock";
-const STORAGE_KEY = "arui.mock.v2";
+const METHODOLOGY_VERSION = "ARII P0-8 (pre-pilot) · mock";
+const STORAGE_KEY = "arii.mock.v2";
 
 interface MockState {
   session: Session | null;
@@ -589,7 +589,7 @@ function nextResponse(s: MockState, code: SliceDomain, prompt: Prompt | null): N
 /* ------------------------------------------------------------------ */
 
 const preliminaryFixture: PreliminaryResults = {
-  label: "Preliminary ARUI Assessment",
+  label: "Preliminary ARII Assessment",
   scopeNote: "Indicative position based on the current assessment scope",
   coverage: { assessed: 3, total: 11, codes: "D01–D03" },
   scoreRunId: "run-1",
@@ -759,6 +759,7 @@ export function createMockApi(): ArUiApi {
         institution: role === "assessor" ? null : INSTITUTION,
         assessmentId: role === "assessor" ? null : ASSESSMENT_ID,
         engineEntitlements: {
+          arii: "ACTIVE",
           arui: "ACTIVE",
           ecri: "ACTIVE",
         },
@@ -799,14 +800,15 @@ export function createMockApi(): ArUiApi {
           institutionName: input.institutionName,
           institutionType: input.institutionType || "university",
           email: input.email,
-          productCode: input.productCode || "arui",
+          productCode: input.productCode || "arii",
         },
       };
     },
     async forgotPassword(input: import("../types").ForgotPasswordInput) {
       await wait(300);
       const token = "mock-reset-" + Date.now();
-      const enginePath = (input?.productCode || "arui").toLowerCase() === "ecri" ? "ecri" : "arui";
+      const rawEngine = (input?.productCode || "arii").toLowerCase();
+      const enginePath = rawEngine === "ecri" ? "ecri" : rawEngine === "iira" ? "iira" : "arii";
       return {
         success: true,
         message:
@@ -842,8 +844,8 @@ export function createMockApi(): ArUiApi {
           {
             id: "ent-1",
             institutionId: "inst-mock-001",
-            productCode: "arui",
-            productName: "AI-Resilient University Index (ARUI)",
+            productCode: "arii",
+            productName: "Institutional AI Resilience Index (ARII)",
             status: "ACTIVE",
             cycle: "2026-2027",
             pricingAmount: 4999,
@@ -946,7 +948,7 @@ export function createMockApi(): ArUiApi {
           label: "Preliminary results",
           caption:
             status === "preliminary"
-              ? "Preliminary ARUI Assessment available"
+              ? "Preliminary ARII Assessment available"
               : "Available after the preliminary score run",
           state: status === "preliminary" ? "current" : stateOf("results"),
         },

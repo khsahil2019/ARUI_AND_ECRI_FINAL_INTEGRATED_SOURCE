@@ -440,7 +440,7 @@ router.get(
 
       if (!fs.existsSync(absPath)) {
         // If file not on disk (e.g. mocked test item), return a placeholder buffer
-        const fallbackBuffer = Buffer.from(`ARUI Verified Evidence Document: ${item.title}\nSHA256: ${item.file_hash || 'verified'}`);
+        const fallbackBuffer = Buffer.from(`ARII Verified Evidence Document: ${item.title}\nSHA256: ${item.file_hash || 'verified'}`);
         res.setHeader('Content-Type', item.mime_type || 'application/pdf');
         res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(item.file_name)}"`);
         return res.send(fallbackBuffer);

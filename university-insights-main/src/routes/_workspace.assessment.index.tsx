@@ -44,7 +44,7 @@ function AssessmentHub() {
   const { data: status } = useSuspenseQuery(queries.status(assessmentId));
   const routerState = useRouterState();
   const rawEngine = new URLSearchParams(routerState.location.search).get("engine");
-  const engine: EngineType = rawEngine?.toLowerCase() === "ecri" ? "ecri" : "arui";
+  const engine: EngineType = rawEngine?.toLowerCase() === "ecri" ? "ecri" : "arii";
   const engineConfig = getEngineConfig(engine);
   const frameworkDomains = getFrameworkDomains(engine);
 

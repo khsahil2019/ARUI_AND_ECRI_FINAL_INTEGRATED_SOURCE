@@ -16,7 +16,7 @@ export interface EvidencePack {
 }
 
 export interface EvidenceCollectionPanelProps {
-  engine: "ARUI" | "IAR" | "ECRI";
+  engine: "ARII" | "ARUI" | "IAR" | "ECRI";
   selectedIds?: string[];
   onSelectionChange?: (ids: string[]) => void;
   onProvidePack?: (pack: EvidencePack) => void;

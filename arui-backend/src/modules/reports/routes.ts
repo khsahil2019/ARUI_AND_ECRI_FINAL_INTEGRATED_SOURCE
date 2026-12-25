@@ -91,7 +91,7 @@ router.get(
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader(
         'Content-Disposition',
-        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Assessment_Report_${sanitizedName}.pdf"`
+        `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARII'}_Assessment_Report_${sanitizedName}.pdf"`
       );
 
       generateAssessmentPdfStream(payload, res);
@@ -109,7 +109,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Executive_Intelligence_Report.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="ARII_Executive_Intelligence_Report.pdf"');
       generateAruiExecutiveReport(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Executive report' });
@@ -124,7 +124,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Detailed_Metric_Diagnostic.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="ARII_Detailed_Metric_Diagnostic.pdf"');
       generateAruiDetailedDiagnosticReport(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Diagnostic report' });
@@ -139,7 +139,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Board_Scorecard.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="ARII_Board_Scorecard.pdf"');
       generateAruiBoardScorecard(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Board Scorecard' });
@@ -154,7 +154,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'inline; filename="IAR_Index_Evidence_Integrity_Dossier.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="ARII_Evidence_Integrity_Dossier.pdf"');
       generateAruiEvidenceDossier(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Evidence Dossier' });
@@ -170,7 +170,7 @@ router.get(
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       const isEcri = payload.report?.productCode === 'ecri';
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `inline; filename="${isEcri ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.pdf"`);
+      res.setHeader('Content-Disposition', `inline; filename="${isEcri ? 'ECRI' : 'ARII'}_Transformation_Roadmap.pdf"`);
       return isEcri ? generateEcriTransformationRoadmap(payload, res) : generateAruiTransformationRoadmap(payload, res);
     } catch (err: any) {
       return res.status(500).json({ error: err.message || 'Failed to generate Transformation Roadmap' });
@@ -199,7 +199,7 @@ router.get('/assessments/:id/transformation/roadmap.html', authenticateReportAcc
   try {
     const payload = await buildAssessmentReportPayload(req.params.id as string);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR_Index'}_Transformation_Roadmap.html"`);
+    res.setHeader('Content-Disposition', `inline; filename="${payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARII'}_Transformation_Roadmap.html"`);
     return res.send(generateTransformationRoadmapHtml(payload));
   } catch (err: any) { return res.status(500).json({ error: err.message || 'Could not generate transformation roadmap' }); }
 });
@@ -216,7 +216,7 @@ router.get(
     try {
       const payload = await buildAssessmentReportPayload(id);
       const isEcri = payload.report?.productCode === 'ecri';
-      const brand = isEcri ? 'ECRI' : 'IAR';
+      const brand = isEcri ? 'ECRI' : 'ARII';
 
       if (format === 'html') {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -309,7 +309,7 @@ for (const audience of audienceKeys) {
   router.get(`/assessments/:id/audience/${audience}.html`, authenticateReportAccess, async (req, res) => {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
-      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'IAR';
+      const brand = payload.report?.productCode === 'ecri' ? 'ECRI' : 'ARII';
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.html"`);
       return res.send(generateAudienceReportHtml(payload, audience));
@@ -321,7 +321,7 @@ for (const audience of audienceKeys) {
     try {
       const payload = await buildAssessmentReportPayload(req.params.id as string);
       const isEcri = payload.report?.productCode === 'ecri';
-      const brand = isEcri ? 'ECRI' : 'IAR';
+      const brand = isEcri ? 'ECRI' : 'ARII';
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `inline; filename="${brand}_${audience}_perspective.pdf"`);
       if (audience === 'parents') return isEcri ? generateEcriParentReport(payload, res) : generateAruiParentReport(payload, res);

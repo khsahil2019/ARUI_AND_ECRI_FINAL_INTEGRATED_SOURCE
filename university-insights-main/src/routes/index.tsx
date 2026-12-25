@@ -18,11 +18,11 @@ import {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Higher Education Advisory — Dual Assessment Frameworks (ARUI & ECRI)" },
+      { title: "Higher Education Advisory — Institutional Assessment Frameworks (ARII, ECRI & IIRA)" },
       {
         name: "description",
         content:
-          "Institutional evaluation and transformation intelligence across AI Resilience (ARUI), Graduate Employability (ECRI), and Industry Integration (IIRA).",
+          "Institutional evaluation and transformation intelligence across AI Resilience (ARII), Graduate Employability (ECRI), and Industry Integration (IIRA).",
       },
     ],
   }),
@@ -85,7 +85,7 @@ function WelcomePage() {
               <span>Triple Engines Active</span>
             </div>
             <Link
-              to="/arui/sample"
+              to="/arii/sample"
               className="cm-btn-orange px-4 py-2.5 text-[11px] uppercase tracking-[0.04em]"
             >
               <span>Explore Samples</span>
@@ -98,7 +98,7 @@ function WelcomePage() {
       {/* Navy Ticker Ribbon — CampusMind signature strip */}
       <div className="cm-ticker" aria-label="Assessment framework pillars">
         <div className="cm-ticker-track mx-auto w-full max-w-[1200px] overflow-x-auto px-6 md:px-7">
-          <span>AI Resilience (ARUI)</span>
+          <span>AI Resilience (ARII)</span>
           <i className="cm-ticker-dot" />
           <span>Employability (ECRI)</span>
           <i className="cm-ticker-dot" />
@@ -140,7 +140,7 @@ function WelcomePage() {
                 <span>Explore Assessment Engines</span>
                 <ArrowRight className="size-4" />
               </a>
-              <Link to="/arui/sample" className="cm-btn-ghost-light px-5 py-3 text-sm">
+              <Link to="/arii/sample" className="cm-btn-ghost-light px-5 py-3 text-sm">
                 <span>View Sample Assessment</span>
               </Link>
             </div>
@@ -148,7 +148,7 @@ function WelcomePage() {
               <span className="h-[2px] w-8 bg-orange" />
               <span>
                 <strong className="text-white">33 Canonical Dimensions</strong> ·{" "}
-                <strong className="text-white">330 Verified Metrics</strong> · ARUI · ECRI · IIRA
+                <strong className="text-white">330 Verified Metrics</strong> · ARII · ECRI · IIRA
               </span>
             </div>
           </div>
@@ -167,9 +167,9 @@ function WelcomePage() {
               {[
                 {
                   idx: "01",
-                  code: "MIRA / ARUI",
+                  code: "ARII",
                   desc: "11 Domains · 143 Metrics · AI Resilience",
-                  to: "/arui/sample",
+                  to: "/arii/sample",
                 },
                 {
                   idx: "02",
@@ -229,7 +229,7 @@ function WelcomePage() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-3">
-            {/* Card 1: MIRA / ARUI */}
+            {/* Card 1: ARII */}
             <article className="group flex flex-col justify-between border border-line bg-navy p-8 text-white transition-all duration-200 hover:-translate-y-1 hover:shadow-raised">
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/15 pb-4">
@@ -284,17 +284,17 @@ function WelcomePage() {
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-6">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Link to="/arui/login" className="cm-btn-orange px-4 py-2.5 text-xs">
-                    <span>Start a New MIRA Assessment</span>
+                  <Link to="/arii/login" className="cm-btn-orange px-4 py-2.5 text-xs">
+                    <span>Start a New ARII Assessment</span>
                     <ArrowRight className="size-3.5" />
                   </Link>
-                  <Link to="/arui/sample" className="cm-btn-ghost-light px-3.5 py-2.5 text-xs">
+                  <Link to="/arii/sample" className="cm-btn-ghost-light px-3.5 py-2.5 text-xs">
                     <Sparkles className="size-3.5 text-orange" />
-                    <span>Explore MIRA Sample</span>
+                    <span>Explore ARII Sample</span>
                   </Link>
                 </div>
                 <Link
-                  to="/arui"
+                  to="/arii"
                   className="inline-flex items-center gap-1 px-1 py-1 text-xs font-bold text-[#e7b58c] hover:text-white hover:underline"
                 >
                   <BookOpen className="size-3" />
@@ -551,8 +551,8 @@ function WelcomePage() {
               <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
                 Frameworks
               </span>
-              <Link to="/arui" className="text-[#c0cbd2] hover:text-orange">
-                MIRA / ARUI Specs
+              <Link to="/arii" className="text-[#c0cbd2] hover:text-orange">
+                ARII Specs
               </Link>
               <Link to="/ecri" className="text-[#c0cbd2] hover:text-orange">
                 ECRI Specs
@@ -566,8 +566,8 @@ function WelcomePage() {
               <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
                 Sample Suites
               </span>
-              <Link to="/arui/sample" className="text-[#c0cbd2] hover:text-orange">
-                ARUI Sample Hub
+              <Link to="/arii/sample" className="text-[#c0cbd2] hover:text-orange">
+                ARII Sample Hub
               </Link>
               <Link to="/ecri/sample" className="text-[#c0cbd2] hover:text-orange">
                 ECRI Sample Hub
@@ -581,8 +581,8 @@ function WelcomePage() {
               <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#e9b58c]">
                 Workspaces
               </span>
-              <Link to="/arui/login" className="text-[#c0cbd2] hover:text-orange">
-                MIRA Sign In
+              <Link to="/arii/login" className="text-[#c0cbd2] hover:text-orange">
+                ARII Sign In
               </Link>
               <Link to="/ecri/login" className="text-[#c0cbd2] hover:text-orange">
                 ECRI Sign In
@@ -595,7 +595,7 @@ function WelcomePage() {
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/14 pt-5 text-[11px] text-[#7f909d]">
             <span>© 2026 Higher Education Advisory · miraedu.org</span>
-            <span>Triple Assessment Frameworks · ARUI · ECRI · IIRA</span>
+            <span>Triple Assessment Frameworks · ARII · ECRI · IIRA</span>
           </div>
         </div>
       </footer>
