@@ -153,7 +153,8 @@ export interface AssessmentStatusView {
 /* Institution profile                                                 */
 /* ------------------------------------------------------------------ */
 
-export type ProfileFieldType = "text" | "single" | "multi" | "scale5" | "band";
+export type ProfileFieldType =
+  "text" | "single" | "multi" | "scale5" | "band" | "dropdown" | "number";
 
 export interface ProfileFieldDefinition {
   id: string;
@@ -161,6 +162,11 @@ export interface ProfileFieldDefinition {
   type: ProfileFieldType;
   required: boolean;
   hint?: string;
+  help?: string;
+  placeholder?: string;
+  dependsOn?: string;
+  min?: number;
+  max?: number;
   options?: ChoiceOption[];
   /** For scale5: captions at each end of the scale. */
   scaleEnds?: { low: string; high: string };
@@ -168,7 +174,8 @@ export interface ProfileFieldDefinition {
 
 export interface ProfileStepDefinition {
   id: string;
-  label: string;
+  label?: string;
+  title?: string;
   description: string;
   fields: ProfileFieldDefinition[];
 }
@@ -182,8 +189,9 @@ export type ProfileValues = Record<string, ProfileValue>;
 
 export interface InstitutionProfile {
   values: ProfileValues;
-  complete: boolean;
-  updatedAt: string | null;
+  complete?: boolean;
+  completenessScore?: number;
+  updatedAt?: string | null;
 }
 
 /* ------------------------------------------------------------------ */

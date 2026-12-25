@@ -18,7 +18,11 @@ export function getActiveEngine(explicitEngine?: string): "arii" | "ecri" | "iir
   if (typeof window !== "undefined") {
     if (window.location.pathname.startsWith("/ecri")) return "ecri";
     if (window.location.pathname.startsWith("/iira")) return "iira";
-    if (window.location.pathname.startsWith("/arii") || window.location.pathname.startsWith("/arui")) return "arii";
+    if (
+      window.location.pathname.startsWith("/arii") ||
+      window.location.pathname.startsWith("/arui")
+    )
+      return "arii";
   }
   return undefined;
 }
@@ -35,7 +39,9 @@ function readSession(engine?: string): Session | null {
   // Strict isolation: if an engine is specified or matched by path, only return that engine's session
   if (active) {
     const key = `${active}.session`;
-    const raw = window.localStorage.getItem(key) || (active === "arii" ? window.localStorage.getItem("arui.session") : null);
+    const raw =
+      window.localStorage.getItem(key) ||
+      (active === "arii" ? window.localStorage.getItem("arui.session") : null);
     if (raw) {
       try {
         const s = JSON.parse(raw) as Session;
@@ -71,7 +77,13 @@ export function createHttpApi(baseUrl: string): ArUiApi {
     body?: unknown,
   ): Promise<T> {
     const activeEngine = getActiveEngine(
-      path.includes("/ecri") ? "ecri" : path.includes("/iira") ? "iira" : path.includes("/arii") || path.includes("/arui") ? "arii" : undefined,
+      path.includes("/ecri")
+        ? "ecri"
+        : path.includes("/iira")
+          ? "iira"
+          : path.includes("/arii") || path.includes("/arui")
+            ? "arii"
+            : undefined,
     );
     const session = readSession(activeEngine);
     const init: RequestInit = {
@@ -83,7 +95,8 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       },
     };
     if (body !== undefined) init.body = JSON.stringify(body);
-    const apiPath = !root.endsWith("/api/v1") && !path.startsWith("/api/") ? `/api/v1${path}` : path;
+    const apiPath =
+      !root.endsWith("/api/v1") && !path.startsWith("/api/") ? `/api/v1${path}` : path;
     const res = await fetch(`${root}${apiPath}`, init);
     if (res.status === 204) return undefined as T;
     if (!res.ok) {
@@ -170,6 +183,10 @@ export function createHttpApi(baseUrl: string): ArUiApi {
         ? Promise.reject(new Error("Missing assessment ID"))
         : call("GET", `${a(id)}/status`),
     getProfileForm: () => call("GET", `/methodology/profile-form`),
+    getStateDistricts: (state) =>
+      !state
+        ? Promise.resolve({ state: "", districts: [] })
+        : call("GET", `/methodology/reference/states/${encodeURIComponent(state)}/districts`),
     getProfile: (id) =>
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
@@ -230,7 +247,19 @@ export function createHttpApi(baseUrl: string): ArUiApi {
             status: "assessment",
             cycle: "2026 Reassessment",
             submittedAt: "2026-09-30T10:00:00Z",
-            domainsInScope: ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11"],
+            domainsInScope: [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+            ],
             openFlags: 0,
             assignedTo: "Lead Assessor",
           },
@@ -240,7 +269,19 @@ export function createHttpApi(baseUrl: string): ArUiApi {
             status: "assessment",
             cycle: "2026 Baseline",
             submittedAt: "2026-03-03T14:10:00Z",
-            domainsInScope: ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11"],
+            domainsInScope: [
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "D05",
+              "D06",
+              "D07",
+              "D08",
+              "D09",
+              "D10",
+              "D11",
+            ],
             openFlags: 0,
             assignedTo: "Assessor A",
           },
@@ -255,7 +296,9 @@ export function createHttpApi(baseUrl: string): ArUiApi {
         console.warn("Assessor assessment fetch failed, serving fallback assessment:", err);
         return {
           assessmentId: id,
-          institutionName: id.includes("iira") ? "Metropolitan Apex University" : "Riverside Institute of Technology",
+          institutionName: id.includes("iira")
+            ? "Metropolitan Apex University"
+            : "Riverside Institute of Technology",
           status: "assessment",
           cycle: "2026",
           methodologyVersion: id.includes("iira") ? "IIRA v3.0 Master" : "ARII v4.0",
@@ -317,7 +360,10 @@ export function createHttpApi(baseUrl: string): ArUiApi {
 
     /* ARII Lifecycle, Notifications, Adaptive Probes, Safeguards, P0-9 & P0-10 Continuity */
     getAriiCycles: (assessmentId) =>
-      call("GET", `/arii/cycles${assessmentId ? `?assessmentId=${encodeURIComponent(assessmentId)}` : ""}`),
+      call(
+        "GET",
+        `/arii/cycles${assessmentId ? `?assessmentId=${encodeURIComponent(assessmentId)}` : ""}`,
+      ),
     getAriiNotifications: () => call("GET", "/arii/notifications"),
     markNotificationRead: (notificationId) =>
       call("POST", `/arii/notifications/${encodeURIComponent(notificationId)}/read`),

@@ -101,6 +101,8 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Year established',
           required: true,
           placeholder: 'e.g. 1985',
+          min: 1000,
+          max: new Date().getFullYear(),
         },
       ],
     },
@@ -115,6 +117,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Students (Headcount)',
           required: true,
           placeholder: 'e.g. 18500',
+          min: 1,
         },
         {
           id: 'IP09',
@@ -122,6 +125,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Faculty (Headcount)',
           required: true,
           placeholder: 'e.g. 750',
+          min: 1,
         },
         {
           id: 'IP10',
@@ -129,6 +133,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Active degree programmes',
           required: true,
           placeholder: 'e.g. 48',
+          min: 1,
         },
         {
           id: 'IP11',
@@ -136,6 +141,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Undergraduate programmes',
           required: true,
           placeholder: 'e.g. 24',
+          min: 0,
         },
         {
           id: 'IP12',
@@ -143,6 +149,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Postgraduate programmes',
           required: true,
           placeholder: 'e.g. 18',
+          min: 0,
         },
         {
           id: 'IP13',
@@ -150,6 +157,7 @@ export const PROFILE_FORM_DEFINITION = {
           label: 'Doctoral programmes',
           required: false,
           placeholder: 'e.g. 6',
+          min: 0,
         },
         {
           id: 'IP14',
@@ -330,36 +338,89 @@ router.get('/methodology/reference/states', (req, res) => {
 
 // Route: Reference Districts for State
 router.get('/methodology/reference/states/:state/districts', (req, res) => {
-  const { state } = req.params;
-  const districts = STATES_DISTRICTS[state] || [];
+  const requested = String(req.params.state || '').trim();
+  const matchedKey = Object.keys(STATES_DISTRICTS).find(
+    (s) => s.toLowerCase() === requested.toLowerCase()
+  );
+  const state = matchedKey || requested;
+  const districts = matchedKey ? STATES_DISTRICTS[matchedKey] : [];
   return res.json({ state, districts });
 });
+
+const NUMERIC_FIELD_BOUNDS: Record<string, { label: string; min: number; max?: number }> = {
+  IP07: { label: 'Year established', min: 1000, max: new Date().getFullYear() },
+  IP08: { label: 'Students (Headcount)', min: 1 },
+  IP09: { label: 'Faculty (Headcount)', min: 1 },
+  IP10: { label: 'Active degree programmes', min: 1 },
+  IP11: { label: 'Undergraduate programmes', min: 0 },
+  IP12: { label: 'Postgraduate programmes', min: 0 },
+  IP13: { label: 'Doctoral programmes', min: 0 },
+};
+
+const LEGACY_PROFILE_ALIASES: Record<string, string[]> = {
+  IP01: ['IP01_INST_NAME', 'name'],
+  IP04: ['IP04_STATE'],
+  IP05: ['IP05_DISTRICT'],
+  IP08: ['IP08_STUDENT_ENROLLMENT'],
+  IP09: ['IP09_FACULTY_COUNT'],
+  IP10: ['IP10_ACTIVE_PROGRAMMES'],
+  IP11: ['IP11_UG_PROGRAMMES'],
+  IP12: ['IP12_PG_PROGRAMMES'],
+  IP14: ['IP14_MAJOR_DISCIPLINES'],
+  IP15: ['IP15_RESEARCH_INTENSITY'],
+  IP16: ['IP16_RESOURCE_ENVELOPE'],
+  IP23: ['IP03_MANDATE'],
+};
+
+function isProfileValueFilled(val: any): boolean {
+  if (val === undefined || val === null) return false;
+  if (Array.isArray(val)) return val.length > 0;
+  if (typeof val === 'number') return Number.isFinite(val);
+  return String(val).trim().length > 0;
+}
+
+function getCanonicalOrAliasValue(values: Record<string, any>, code: string): any {
+  if (values[code] !== undefined) return values[code];
+  const aliases = LEGACY_PROFILE_ALIASES[code] || [];
+  for (const alias of aliases) {
+    if (values[alias] !== undefined) return values[alias];
+  }
+  return undefined;
+}
 
 // Route: Get Profile Values for Assessment/Institution
 router.get(['/assessments/:id/profile', '/institutions/:id/profile'], authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
   const { id } = req.params;
   try {
     const pRes = await query(
-      `SELECT * FROM institution_profiles WHERE assessment_id = $1 OR institution_id = $1 ORDER BY updated_at DESC LIMIT 1`,
+      `SELECT * FROM institution_profiles
+       WHERE assessment_id = $1 OR institution_id = $1
+       ORDER BY CASE WHEN assessment_id = $1 THEN 0 ELSE 1 END, updated_at DESC
+       LIMIT 1`,
       [id]
     );
     if (pRes.rows.length === 0) {
       return res.json({
         values: {},
         completenessScore: 0,
+        complete: false,
         isLocked: false,
         status: 'draft',
+        updatedAt: null,
       });
     }
     const row = pRes.rows[0];
+    const score = Number(row.completeness_score) || 0;
     return res.json({
       id: row.id,
       institutionId: row.institution_id,
       assessmentId: row.assessment_id,
       values: row.values_json || {},
-      completenessScore: Number(row.completeness_score) || 0,
+      completenessScore: score,
+      complete: score >= 100,
       isLocked: row.is_locked || false,
       status: row.status,
+      updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : null,
     });
   } catch (err) {
     console.error('Error fetching profile:', err);
@@ -372,7 +433,7 @@ router.put(['/assessments/:id/profile', '/institutions/:id/profile'], authentica
   const { id } = req.params;
   const { values } = req.body;
 
-  if (!values || typeof values !== 'object') {
+  if (!values || typeof values !== 'object' || Array.isArray(values)) {
     return res.status(400).json({ error: 'Values object required' });
   }
 
@@ -393,17 +454,67 @@ router.put(['/assessments/:id/profile', '/institutions/:id/profile'], authentica
       }
     }
 
-    // Calculate completeness based on key fields
+    // Load previously persisted values for this assessment so multi-step updates never erase earlier steps
+    const existingRes = await query(
+      `SELECT values_json FROM institution_profiles WHERE assessment_id = $1 LIMIT 1`,
+      [assessmentId]
+    );
+    const existingValues =
+      existingRes.rows[0]?.values_json && typeof existingRes.rows[0].values_json === 'object'
+        ? existingRes.rows[0].values_json
+        : {};
+
+    const normalizedIncoming: Record<string, any> = { ...values };
+
+    for (const [code, bounds] of Object.entries(NUMERIC_FIELD_BOUNDS)) {
+      if (!(code in normalizedIncoming)) continue;
+      const rawVal = normalizedIncoming[code];
+      if (rawVal === null || rawVal === undefined || rawVal === '') {
+        normalizedIncoming[code] = null;
+        continue;
+      }
+      const num = typeof rawVal === 'number' ? rawVal : Number(String(rawVal).trim());
+      const maxVal = code === 'IP07' ? new Date().getFullYear() : bounds.max;
+      if (!Number.isFinite(num) || !Number.isInteger(num)) {
+        return res.status(400).json({ error: `${bounds.label} (${code}) must be a valid whole number.` });
+      }
+      if (num < bounds.min || (maxVal !== undefined && num > maxVal)) {
+        const rangeMsg =
+          maxVal !== undefined ? `between ${bounds.min} and ${maxVal}` : `${bounds.min} or greater`;
+        return res.status(400).json({ error: `${bounds.label} (${code}) must be ${rangeMsg}.` });
+      }
+      normalizedIncoming[code] = num;
+    }
+
+    const mergedValues: Record<string, any> = { ...existingValues, ...normalizedIncoming };
+
+    // Keep State (IP04) and District (IP05) consistent
+    const effectiveState = typeof mergedValues.IP04 === 'string' ? mergedValues.IP04.trim() : '';
+    const stateKey = Object.keys(STATES_DISTRICTS).find(
+      (s) => s.toLowerCase() === effectiveState.toLowerCase()
+    );
+    if (effectiveState && stateKey) {
+      mergedValues.IP04 = stateKey;
+      const validDistricts = STATES_DISTRICTS[stateKey];
+      const effectiveDistrict = typeof mergedValues.IP05 === 'string' ? mergedValues.IP05.trim() : '';
+      if (effectiveDistrict && !validDistricts.includes(effectiveDistrict)) {
+        if ('IP05' in normalizedIncoming && normalizedIncoming.IP05 !== null) {
+          return res.status(400).json({
+            error: `District "${effectiveDistrict}" is not valid for state "${stateKey}".`,
+          });
+        }
+        mergedValues.IP05 = null;
+      }
+    }
+
+    // Calculate completeness based on canonical 25-field registry (IP01–IP25)
     let filledCount = 0;
-    // ECRI/ARUI share the canonical 25-field institutional profile registry.
-    // Completeness must be based on those canonical IP01–IP25 fields, never on
-    // ARUI-only AI exposure / disciplinary-consequence aliases.
     const registryPath = new URL('../../methodology/registry/institution_profile_fields.json', import.meta.url);
     const registry = JSON.parse(await (await import('fs/promises')).readFile(registryPath, 'utf8'));
     const requiredCodes = registry.filter((f: any) => f.requirement === 'Required').map((f: any) => f.code);
     for (const code of requiredCodes) {
-      const value = values[code] ?? values[`${code}_${String(code).replace(/^IP\d+_?/, '').toUpperCase()}`];
-      if (value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && value.length === 0)) filledCount++;
+      const value = getCanonicalOrAliasValue(mergedValues, code);
+      if (isProfileValueFilled(value)) filledCount++;
     }
     const completenessScore = requiredCodes.length ? Math.round((filledCount / requiredCodes.length) * 100) : 0;
 
@@ -416,14 +527,17 @@ router.put(['/assessments/:id/profile', '/institutions/:id/profile'], authentica
          status = 'completed',
          updated_at = NOW()
        RETURNING *`,
-      [institutionId, assessmentId, JSON.stringify(values), completenessScore]
+      [institutionId, assessmentId, JSON.stringify(mergedValues), completenessScore]
     );
 
     // Update institution details if provided
-    if (values.IP01_INST_NAME || values.name) {
+    const instName = mergedValues.IP01 || mergedValues.IP01_INST_NAME || mergedValues.name || null;
+    const instState = mergedValues.IP04 || mergedValues.IP04_STATE || null;
+    const instDistrict = mergedValues.IP05 || mergedValues.IP05_DISTRICT || null;
+    if (instName || instState || instDistrict) {
       await query(
         `UPDATE institutions SET name = COALESCE($1, name), state = COALESCE($2, state), district = COALESCE($3, district), updated_at = NOW() WHERE id = $4`,
-        [values.IP01_INST_NAME || values.name, values.IP04_STATE, values.IP05_DISTRICT, institutionId]
+        [instName, instState, instDistrict, institutionId]
       );
     }
 
@@ -434,14 +548,17 @@ router.put(['/assessments/:id/profile', '/institutions/:id/profile'], authentica
     );
 
     const savedRow = upsertRes.rows[0];
+    const finalScore = Number(savedRow.completeness_score);
     return res.json({
       id: savedRow.id,
       institutionId: savedRow.institution_id,
       assessmentId: savedRow.assessment_id,
       values: savedRow.values_json,
-      completenessScore: Number(savedRow.completeness_score),
+      completenessScore: finalScore,
+      complete: finalScore >= 100,
       isLocked: savedRow.is_locked,
       status: savedRow.status,
+      updatedAt: savedRow.updated_at ? new Date(savedRow.updated_at).toISOString() : null,
     });
   } catch (err) {
     console.error('Error saving profile:', err);

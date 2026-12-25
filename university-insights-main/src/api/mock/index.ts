@@ -980,6 +980,23 @@ export function createMockApi(): ArUiApi {
       await wait(60);
       return clone(profileForm);
     },
+    async getStateDistricts(state: string) {
+      await wait(40);
+      const mockDistricts: Record<string, string[]> = {
+        Karnataka: [
+          "Bengaluru Urban",
+          "Bengaluru Rural",
+          "Mysuru",
+          "Mangaluru",
+          "Hubballi-Dharwad",
+          "Belagavi",
+        ],
+        Maharashtra: ["Mumbai", "Pune", "Nagpur", "Thane", "Nashik", "Aurangabad"],
+        Delhi: ["New Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi"],
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Vellore"],
+      };
+      return { state, districts: mockDistricts[state] ?? [] };
+    },
     async getProfile() {
       await wait();
       const s = load();
@@ -1457,19 +1474,66 @@ export function createMockApi(): ArUiApi {
     getAriiNotifications: async () => ({ notifications: [], unreadCount: 0 }),
     markNotificationRead: async () => ({ success: true }),
     submitAssessmentForReview: async () => ({ submitted: true, awaitingAssessorApproval: true }),
-    getAdaptiveProbes: async () => ({ probes: [], baselineQuestionCount: 63, adaptiveProbeCount: 0 }),
-    evaluateAdaptiveProbes: async () => ({ probes: [], baselineQuestionCount: 63, adaptiveProbeCount: 0 }),
-    respondToAdaptiveProbe: async () => { throw new Error("Not supported in offline mock"); },
-    verifyAdaptiveProbe: async () => { throw new Error("Not supported in offline mock"); },
-    getSafeguardGates: async () => ({ gates: [], anyCriticalFailure: false, blocksUnqualifiedReadinessClaim: false, suspendedMetricCodes: [], disclosures: [], statusCounts: {} }),
-    saveSafeguardGate: async () => { throw new Error("Not supported in offline mock"); },
-    getP09Snapshot: async () => ({ diagnoses: [], roadmapByHorizon: { "90_DAY": [], "12_MONTH": [], "3_YEAR": [] } }),
-    generateP09Snapshot: async () => ({ diagnoses: [], roadmapByHorizon: { "90_DAY": [], "12_MONTH": [], "3_YEAR": [] } }),
-    updateP09RoadmapItem: async () => { throw new Error("Not supported in offline mock"); },
-    getContinuityReport: async () => ({ generatedAt: new Date().toISOString(), institutionId: INSTITUTION.id, assessmentId: ASSESSMENT_ID, cycles: [], latestCycle: null, stateCounts: {}, comparableMetricCount: 0, excludedFromDenominatorCount: 0, yearOverYearAverageDelta: null, plateauAlerts: [], latestMetricStates: [] }),
-    recordMetricContinuityState: async () => { throw new Error("Not supported in offline mock"); },
-    approveAssessmentBaseline: async () => { throw new Error("Not supported in offline mock"); },
-    returnAssessmentForClarification: async () => { throw new Error("Not supported in offline mock"); },
+    getAdaptiveProbes: async () => ({
+      probes: [],
+      baselineQuestionCount: 63,
+      adaptiveProbeCount: 0,
+    }),
+    evaluateAdaptiveProbes: async () => ({
+      probes: [],
+      baselineQuestionCount: 63,
+      adaptiveProbeCount: 0,
+    }),
+    respondToAdaptiveProbe: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    verifyAdaptiveProbe: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    getSafeguardGates: async () => ({
+      gates: [],
+      anyCriticalFailure: false,
+      blocksUnqualifiedReadinessClaim: false,
+      suspendedMetricCodes: [],
+      disclosures: [],
+      statusCounts: {},
+    }),
+    saveSafeguardGate: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    getP09Snapshot: async () => ({
+      diagnoses: [],
+      roadmapByHorizon: { "90_DAY": [], "12_MONTH": [], "3_YEAR": [] },
+    }),
+    generateP09Snapshot: async () => ({
+      diagnoses: [],
+      roadmapByHorizon: { "90_DAY": [], "12_MONTH": [], "3_YEAR": [] },
+    }),
+    updateP09RoadmapItem: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    getContinuityReport: async () => ({
+      generatedAt: new Date().toISOString(),
+      institutionId: INSTITUTION.id,
+      assessmentId: ASSESSMENT_ID,
+      cycles: [],
+      latestCycle: null,
+      stateCounts: {},
+      comparableMetricCount: 0,
+      excludedFromDenominatorCount: 0,
+      yearOverYearAverageDelta: null,
+      plateauAlerts: [],
+      latestMetricStates: [],
+    }),
+    recordMetricContinuityState: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    approveAssessmentBaseline: async () => {
+      throw new Error("Not supported in offline mock");
+    },
+    returnAssessmentForClarification: async () => {
+      throw new Error("Not supported in offline mock");
+    },
   };
 }
 

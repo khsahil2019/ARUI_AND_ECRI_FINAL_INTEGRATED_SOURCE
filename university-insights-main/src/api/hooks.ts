@@ -39,6 +39,13 @@ export const queries = {
       queryFn: () => getApi().getProfileForm(),
       staleTime: Infinity,
     }),
+  stateDistricts: (state: string) =>
+    queryOptions({
+      queryKey: ["methodology", "reference", "states", state, "districts"],
+      queryFn: () => getApi().getStateDistricts(state),
+      enabled: Boolean(state),
+      staleTime: Infinity,
+    }),
   profile: (id: string) =>
     queryOptions({
       queryKey: ["assessment", id, "profile"],
@@ -214,9 +221,9 @@ export function useCreateEvidence(assessmentId: string) {
 export function useSaveEvidenceSelections(assessmentId: string) {
   const invalidate = useInvalidate();
   return useMutation({
-    mutationFn: (selectedIds: string[]) => getApi().saveEvidenceSelections(assessmentId, selectedIds),
-    onSuccess: () =>
-      invalidate(["assessment", assessmentId, "evidence"]),
+    mutationFn: (selectedIds: string[]) =>
+      getApi().saveEvidenceSelections(assessmentId, selectedIds),
+    onSuccess: () => invalidate(["assessment", assessmentId, "evidence"]),
   });
 }
 
@@ -305,8 +312,11 @@ export function useSubmitAssessment(assessmentId: string) {
 export function useRespondAdaptiveProbe(assessmentId: string) {
   const invalidate = useInvalidate();
   return useMutation({
-    mutationFn: (v: { probeId: string; responseJson: Record<string, unknown>; evidenceRefs?: string[] }) =>
-      getApi().respondToAdaptiveProbe(assessmentId, v.probeId, v.responseJson, v.evidenceRefs),
+    mutationFn: (v: {
+      probeId: string;
+      responseJson: Record<string, unknown>;
+      evidenceRefs?: string[];
+    }) => getApi().respondToAdaptiveProbe(assessmentId, v.probeId, v.responseJson, v.evidenceRefs),
     onSuccess: () => invalidate(["arii", assessmentId, "adaptive-probes"]),
   });
 }
@@ -322,7 +332,8 @@ export function useSaveSafeguardGate(assessmentId: string) {
       naRationale?: string | null;
       naApproved?: boolean;
     }) => getApi().saveSafeguardGate(assessmentId, v.gateId, v),
-    onSuccess: () => invalidate(["arii", assessmentId, "safeguard-gates"], ["assessor", assessmentId]),
+    onSuccess: () =>
+      invalidate(["arii", assessmentId, "safeguard-gates"], ["assessor", assessmentId]),
   });
 }
 
