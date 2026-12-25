@@ -87,31 +87,51 @@ function AruiForgotPasswordPage() {
                 <strong className="text-foreground">{email}</strong>.
               </p>
 
-              {/* Immediate Reset Action Card */}
-              <div className="mt-6 rounded-lg border border-teal/30 bg-teal/5 p-4 text-left">
-                <div className="flex items-start gap-2.5">
-                  <Sparkles className="size-4 text-teal shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-bold text-foreground">
-                      Instant Password Reset Available
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      You can proceed immediately to set a new password without waiting for an email
-                      dispatch.
-                    </p>
+              {/* Reset Action / Inbox Guidance Card */}
+              {resetToken ? (
+                <div className="mt-6 rounded-lg border border-teal/30 bg-teal/5 p-4 text-left">
+                  <div className="flex items-start gap-2.5">
+                    <Sparkles className="size-4 text-teal shrink-0 mt-0.5" />
+                    <div>
+                      <p className="text-xs font-bold text-foreground">
+                        Instant Password Reset Available
+                      </p>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Development recovery link prepared. Proceed to set a new password
+                        immediately.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <Button
+                      asChild
+                      className="w-full bg-navy text-white hover:bg-navy-deep font-semibold"
+                    >
+                      <Link to={resetTargetUrl as any}>
+                        Set New Password Now <ArrowRight className="size-4 ml-1" />
+                      </Link>
+                    </Button>
                   </div>
                 </div>
-                <div className="mt-4">
-                  <Button
-                    asChild
-                    className="w-full bg-navy text-white hover:bg-navy-deep font-semibold"
-                  >
-                    <Link to={resetTargetUrl as any}>
-                      Set New Password Now <ArrowRight className="size-4 ml-1" />
-                    </Link>
-                  </Button>
+              ) : (
+                <div className="mt-6 rounded-lg border border-teal/30 bg-teal/5 p-4 text-left">
+                  <p className="text-xs font-bold text-foreground">
+                    Check Your Institutional Inbox
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+                    If an authorized account exists for{" "}
+                    <strong className="text-foreground">{email}</strong>, a single-use password
+                    recovery link has been sent to your email.
+                  </p>
+                  <div className="mt-4">
+                    <Button asChild variant="outline" className="w-full font-semibold">
+                      <Link to={resetTargetUrl as any}>
+                        Enter Reset Token Manually <ArrowRight className="size-4 ml-1" />
+                      </Link>
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="mt-6 pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                 <Link to="/arii/login" className="hover:text-foreground hover:underline">

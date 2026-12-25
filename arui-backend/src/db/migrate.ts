@@ -735,6 +735,18 @@ CREATE TABLE IF NOT EXISTS brand_configs (
 
     ALTER TABLE benchmark_dataset_snapshots DROP CONSTRAINT IF EXISTS benchmark_dataset_snapshots_assessment_id_fkey;
     ALTER TABLE benchmark_dataset_snapshots ALTER COLUMN assessment_id DROP NOT NULL;
+
+    CREATE TABLE IF NOT EXISTS password_resets (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      email TEXT NOT NULL,
+      token TEXT NOT NULL,
+      product_code TEXT DEFAULT 'arii',
+      used BOOLEAN DEFAULT FALSE,
+      expires_at TIMESTAMP WITH TIME ZONE DEFAULT (NOW() + INTERVAL '24 hours'),
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS idx_password_resets_email_token
+      ON password_resets (LOWER(email), token);
   `;
 
   await query(sql);

@@ -832,7 +832,7 @@ export interface ForgotPasswordResponse {
 
 export interface ResetPasswordInput {
   email: string;
-  token?: string | undefined;
+  token: string;
   newPassword: string;
 }
 

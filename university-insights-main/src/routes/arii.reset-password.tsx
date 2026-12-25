@@ -38,7 +38,7 @@ function AruiResetPasswordPage() {
   const resetPassword = useResetPassword();
 
   const [email, setEmail] = useState(search.email || "");
-  const [token] = useState(search.token || "");
+  const [token, setToken] = useState(search.token || "");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -49,7 +49,14 @@ function AruiResetPasswordPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    if (newPassword.length < 6) {
+    if (!token.trim()) {
+      setErrorMessage(
+        "A valid password reset token is required. Request one from Forgot Password.",
+      );
+      return;
+    }
+
+    if (newPassword.trim().length < 6) {
       setErrorMessage("New password must be at least 6 characters long.");
       return;
     }
@@ -62,11 +69,9 @@ function AruiResetPasswordPage() {
     try {
       const resetPayload: import("@/api/types").ResetPasswordInput = {
         email: email.trim().toLowerCase(),
+        token: token.trim(),
         newPassword: newPassword.trim(),
       };
-      if (token) {
-        resetPayload.token = token;
-      }
       await resetPassword.mutateAsync(resetPayload);
       setIsSuccess(true);
     } catch (err: any) {
@@ -151,6 +156,20 @@ function AruiResetPasswordPage() {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="lead@institution.edu"
                     className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                    Reset Token *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
+                    placeholder="Paste your password reset token"
+                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 font-mono text-xs text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
                   />
                 </div>
 

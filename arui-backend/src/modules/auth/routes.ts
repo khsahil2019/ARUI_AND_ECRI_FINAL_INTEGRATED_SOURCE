@@ -1,11 +1,61 @@
+import crypto from 'crypto';
 import { Router } from 'express';
-import { query } from '../../db/index.js';
+import { pool, query } from '../../db/index.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { authenticate, getJwtSecret } from '../../middleware/auth.js';
 import { normalizeProductCode, displayRouteSlug } from '../../engines/index.js';
 
 const router = Router();
+
+async function ensurePasswordResetsTable() {
+  await query(`
+    CREATE TABLE IF NOT EXISTS password_resets (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      email TEXT NOT NULL,
+      token TEXT NOT NULL,
+      product_code TEXT DEFAULT 'arii',
+      used BOOLEAN DEFAULT FALSE,
+      expires_at TIMESTAMP WITH TIME ZONE DEFAULT (NOW() + INTERVAL '24 hours'),
+      created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    )
+  `);
+  await query(`
+    CREATE INDEX IF NOT EXISTS idx_password_resets_email_token
+    ON password_resets (LOWER(email), token)
+  `);
+}
+
+async function dispatchPasswordResetEmail(email: string, resetPath: string) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const from = process.env.EMAIL_FROM?.trim();
+  if (!apiKey || !from) return;
+
+  const baseUrl = (process.env.APP_BASE_URL || 'https://miraedu.org').replace(/\/$/, '');
+  const fullResetUrl = `${baseUrl}${resetPath}`;
+  const replyTo = process.env.EMAIL_REPLY_TO?.trim();
+
+  const payload: Record<string, any> = {
+    from,
+    to: email,
+    subject: 'ARII Password Recovery Instructions',
+    html: `<p>A password reset was requested for your ARII institutional account.</p><p><a href="${fullResetUrl}">Click here to set a new password</a> (valid for 24 hours, single-use).</p><p>If you did not request this, you can safely ignore this message.</p>`,
+    text: `A password reset was requested for your ARII institutional account. Use this single-use link within 24 hours to set a new password: ${fullResetUrl}`,
+  };
+  if (replyTo) payload.reply_to = replyTo;
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    console.error(`Password reset email delivery returned HTTP ${res.status}`);
+  }
+}
 
 // Production User Login
 router.post('/login', async (req, res) => {
@@ -437,112 +487,170 @@ router.post('/forgot-password', async (req, res) => {
   }
 
   try {
-    await query(`
-      CREATE TABLE IF NOT EXISTS password_resets (
-        id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-        email TEXT NOT NULL,
-        token TEXT NOT NULL,
-        product_code TEXT DEFAULT 'arui',
-        used BOOLEAN DEFAULT FALSE,
-        expires_at TIMESTAMP WITH TIME ZONE DEFAULT (NOW() + INTERVAL '24 hours'),
-        created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
-      )
-    `);
+    await ensurePasswordResetsTable();
 
-    // Check if user exists (without revealing status to user)
+    // Check if user exists (without revealing account existence in responses)
     const userRes = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
     let resetToken: string | null = null;
     let resetUrl: string | null = null;
 
     if (userRes.rows.length > 0) {
-      resetToken = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      resetToken = crypto.randomBytes(32).toString('hex');
       await query(
         `INSERT INTO password_resets (email, token, product_code) VALUES ($1, $2, $3)`,
         [normalizedEmail, resetToken, String(productCode).toLowerCase()]
       );
       const enginePath = displayRouteSlug(productCode);
-      resetUrl = `/${enginePath}/reset-password?email=${encodeURIComponent(normalizedEmail)}&token=${resetToken}`;
+      resetUrl = `/${enginePath}/reset-password?email=${encodeURIComponent(normalizedEmail)}&token=${encodeURIComponent(resetToken)}`;
+
+      dispatchPasswordResetEmail(normalizedEmail, resetUrl).catch((err) => {
+        console.error('Error dispatching password reset email:', err?.message || err);
+      });
     }
 
-    return res.json({
+    const responseBody: Record<string, any> = {
       success: true,
       message: 'If an authorized institutional account is registered under this email, password recovery instructions have been dispatched to your inbox.',
-      resetToken,
-      resetUrl,
-    });
+    };
+
+    if (process.env.NODE_ENV !== 'production') {
+      responseBody.resetToken = resetToken;
+      responseBody.resetUrl = resetUrl;
+    }
+
+    return res.json(responseBody);
   } catch (err: any) {
     console.error('Error handling password reset request:', err);
     return res.status(500).json({ error: 'Failed to process password recovery request' });
   }
 });
 
-// Password Reset / Set New Password Endpoint
+// Password Reset / Set New Password Endpoint (atomic, strict token verification)
 router.post('/reset-password', async (req, res) => {
-  const { email, token, newPassword, password } = req.body;
-  const effectivePassword = newPassword || password;
+  const { email, token, newPassword, password } = req.body || {};
+  const effectivePassword =
+    typeof newPassword === 'string' ? newPassword : typeof password === 'string' ? password : '';
 
-  if (!email || !effectivePassword) {
+  if (typeof email !== 'string' || !email.trim() || !effectivePassword.trim()) {
     return res.status(400).json({
       error: 'MISSING_FIELDS',
       message: 'Email address and new password are required.',
     });
   }
 
-  if (effectivePassword.length < 6) {
+  if (typeof token !== 'string' || !token.trim()) {
+    return res.status(400).json({
+      error: 'TOKEN_REQUIRED',
+      message: 'A valid password reset token is required.',
+    });
+  }
+
+  if (effectivePassword.trim().length < 6) {
     return res.status(400).json({
       error: 'PASSWORD_TOO_SHORT',
       message: 'New password must be at least 6 characters long.',
     });
   }
 
-  const normalizedEmail = String(email).trim().toLowerCase();
+  const normalizedEmail = email.trim().toLowerCase();
+  const normalizedToken = token.trim();
 
+  await ensurePasswordResetsTable();
+
+  const client = await pool.connect();
   try {
-    const userRes = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
+    await client.query('BEGIN');
+
+    // Acquire consistent lock ordering: lock user row first to serialize concurrent resets per user
+    const userRes = await client.query(
+      `SELECT id FROM users WHERE LOWER(email) = $1 FOR UPDATE`,
+      [normalizedEmail]
+    );
     if (userRes.rows.length === 0) {
-      return res.status(404).json({
-        error: 'USER_NOT_FOUND',
-        message: 'No institutional user account found matching this email address.',
+      await client.query('ROLLBACK');
+      return res.status(401).json({
+        error: 'INVALID_TOKEN',
+        message: 'Invalid or unrecognized password reset token.',
       });
     }
 
-    // If token provided, check validity
-    if (token) {
-      const resetRes = await query(
-        `SELECT id, expires_at, used FROM password_resets 
-         WHERE LOWER(email) = $1 AND token = $2 
-         ORDER BY created_at DESC LIMIT 1`,
-        [normalizedEmail, String(token).trim()]
-      );
-      if (resetRes.rows.length > 0) {
-        const row = resetRes.rows[0];
-        if (row.used) {
-          return res.status(400).json({
-            error: 'TOKEN_ALREADY_USED',
-            message: 'This password reset link has already been used. Please request a fresh reset link.',
-          });
-        }
-        if (new Date(row.expires_at).getTime() < Date.now()) {
-          return res.status(400).json({
-            error: 'TOKEN_EXPIRED',
-            message: 'This password reset link has expired. Please request a fresh reset link.',
-          });
-        }
-        await query(`UPDATE password_resets SET used = true WHERE id = $1`, [row.id]);
-      }
+    const resetRes = await client.query(
+      `SELECT id, expires_at, used
+       FROM password_resets
+       WHERE LOWER(email) = $1 AND token = $2
+       ORDER BY created_at DESC
+       LIMIT 1
+       FOR UPDATE`,
+      [normalizedEmail, normalizedToken]
+    );
+
+    if (resetRes.rows.length === 0) {
+      await client.query('ROLLBACK');
+      return res.status(401).json({
+        error: 'INVALID_TOKEN',
+        message: 'Invalid or unrecognized password reset token.',
+      });
     }
 
-    // Hash new password and update user record
+    const row = resetRes.rows[0];
+    if (row.used) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({
+        error: 'TOKEN_ALREADY_USED',
+        message: 'This password reset link has already been used. Please request a fresh reset link.',
+      });
+    }
+
+    if (new Date(row.expires_at).getTime() <= Date.now()) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({
+        error: 'TOKEN_EXPIRED',
+        message: 'This password reset link has expired. Please request a fresh reset link.',
+      });
+    }
+
+    // Consume token atomically and invalidate any remaining unused reset tokens for this user
+    const consumeRes = await client.query(
+      `UPDATE password_resets
+       SET used = true
+       WHERE id = $1 AND used = false AND expires_at > NOW()
+       RETURNING id`,
+      [row.id]
+    );
+    if (consumeRes.rowCount !== 1) {
+      await client.query('ROLLBACK');
+      return res.status(400).json({
+        error: 'TOKEN_ALREADY_USED',
+        message: 'This password reset link has already been used or expired. Please request a fresh reset link.',
+      });
+    }
+
+    await client.query(
+      `UPDATE password_resets SET used = true WHERE LOWER(email) = $1 AND used = false`,
+      [normalizedEmail]
+    );
+
     const passwordHash = await bcrypt.hash(effectivePassword.trim(), 10);
-    await query(`UPDATE users SET password_hash = $1 WHERE LOWER(email) = $2`, [passwordHash, normalizedEmail]);
+    const updRes = await client.query(
+      `UPDATE users SET password_hash = $1 WHERE id = $2 RETURNING id`,
+      [passwordHash, userRes.rows[0].id]
+    );
+    if (updRes.rowCount !== 1) {
+      throw new Error('Failed to update user password');
+    }
+
+    await client.query('COMMIT');
 
     return res.json({
       success: true,
       message: 'Password successfully updated. You may now sign in with your updated credentials.',
     });
   } catch (err: any) {
+    await client.query('ROLLBACK').catch(() => {});
     console.error('Error resetting password:', err);
     return res.status(500).json({ error: 'Failed to reset password', message: err.message });
+  } finally {
+    client.release();
   }
 });
 
