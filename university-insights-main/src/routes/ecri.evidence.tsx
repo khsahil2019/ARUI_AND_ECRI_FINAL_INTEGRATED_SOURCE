@@ -13,7 +13,12 @@ import { CoverageBar } from "@/components/ari/progress";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { EvidenceKind } from "@/api/types";
-import { queries, useCreateEvidence, useSubmitEvidence, useSaveEvidenceSelections } from "@/api/hooks";
+import {
+  queries,
+  useCreateEvidence,
+  useSubmitEvidence,
+  useSaveEvidenceSelections,
+} from "@/api/hooks";
 
 export const Route = createFileRoute("/ecri/evidence")({
   loader: async ({ context }) => {
@@ -62,7 +67,12 @@ const kinds: { value: EvidenceKind; label: string; icon: typeof FileText; hint: 
 function EcriEvidencePage() {
   const ctx = Route.useRouteContext();
   const assessmentId = (ctx as any)?.assessmentId || (ctx as any)?.session?.assessmentId;
-  const { data: view, isError, error, refetch } = useQuery({
+  const {
+    data: view,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     ...queries.evidence(assessmentId || ""),
     enabled: !!assessmentId,
   });
@@ -90,7 +100,8 @@ function EcriEvidencePage() {
         <div className="mx-auto max-w-lg py-16 text-center">
           <p className="text-sm font-semibold text-rose-600">Failed to load evidence vault</p>
           <p className="mt-2 text-xs text-muted-foreground">
-            {(error as Error)?.message || "An unexpected error occurred while loading the evidence repository."}
+            {(error as Error)?.message ||
+              "An unexpected error occurred while loading the evidence repository."}
           </p>
           <Button onClick={() => refetch()} className="mt-4" size="sm" variant="outline">
             Retry
@@ -143,10 +154,11 @@ function EcriEvidencePage() {
   const add = async () => {
     if (!title.trim() || !evidenceType) return;
     const item = await create.mutateAsync({
+      assessmentId,
       title: title.trim(),
       kind,
       evidenceType,
-      ...(file ? { fileName: file.name, fileSize: file.size } : {}),
+      ...(file ? { file, fileName: file.name, fileSize: file.size } : {}),
       ...(kind === "url" && url ? { url } : {}),
       ...(periodStart ? { periodStart } : {}),
       ...(periodEnd ? { periodEnd } : {}),
@@ -180,8 +192,17 @@ function EcriEvidencePage() {
       />
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-background px-4 py-3">
-        <p className="text-sm text-muted-foreground">Your assessment progress is tied to this assessment. You can return to the overview and continue the next stage at any time.</p>
-        <Link to="/ecri/overview" search={{ assessmentId: assessmentId || "" }} className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-muted">Return to assessment overview →</Link>
+        <p className="text-sm text-muted-foreground">
+          Your assessment progress is tied to this assessment. You can return to the overview and
+          continue the next stage at any time.
+        </p>
+        <Link
+          to="/ecri/overview"
+          search={{ assessmentId: assessmentId || "" }}
+          className="inline-flex h-9 items-center rounded-md border border-border px-3 text-sm font-medium text-foreground hover:bg-muted"
+        >
+          Return to assessment overview →
+        </Link>
       </div>
 
       <div className="mt-10 grid gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
@@ -192,7 +213,9 @@ function EcriEvidencePage() {
             onSelectionChange={(ids) => saveSelections.mutate(ids)}
             onProvidePack={(pack) => {
               setTitle(pack.suggested_filename.replace(/\.[^.]+$/, ""));
-              setDescription(`Evidence pack ${pack.id}: ${pack.title}. Minimum contents: ${pack.minimum_contents}`);
+              setDescription(
+                `Evidence pack ${pack.id}: ${pack.title}. Minimum contents: ${pack.minimum_contents}`,
+              );
               setPeriodStart("2024");
               setPeriodEnd("2026");
             }}
@@ -261,35 +284,109 @@ function EcriEvidencePage() {
 
             <div className="mt-6 pt-5 border-t border-emerald-100/80">
               <p className="eyebrow text-emerald-800">Evidence Architecture</p>
-              <h3 className="text-base font-semibold text-foreground mt-1">16 Shared Evidence Families</h3>
+              <h3 className="text-base font-semibold text-foreground mt-1">
+                16 Shared Evidence Families
+              </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Organize career readiness & WIL submissions across these standardized categories. A single comprehensive artifact can corroborate multiple families.
+                Organize career readiness & WIL submissions across these standardized categories. A
+                single comprehensive artifact can corroborate multiple families.
               </p>
               <div className="mt-4 grid gap-2.5 sm:grid-cols-2 text-[12.5px]">
                 {[
-                  { n: 1, title: "Strategy & Approved Plans", desc: "Approved strategies, objectives, accountable roles, targets and review dates." },
-                  { n: 2, title: "Policies & Governance", desc: "Current policies, approval records, committee decisions, risk registers." },
-                  { n: 3, title: "Operating Records", desc: "Dated records showing completed workflows, case records, or logs in use." },
-                  { n: 4, title: "Institutional Datasets", desc: "Structured extracts with definitions, reporting periods, and owners." },
-                  { n: 5, title: "Financial & Resource Records", desc: "Approved allocations and utilisation records for budgets and tools." },
-                  { n: 6, title: "Meeting & Decision Trails", desc: "Minutes with action owners, due dates and follow-up evidence." },
-                  { n: 7, title: "Implementation Samples", desc: "Actual curricula, teaching artifacts, work products, or system outputs." },
-                  { n: 8, title: "Participation & Coverage Records", desc: "Eligible and covered populations, scope, dates and sampling." },
-                  { n: 9, title: "Staffing & Capability Records", desc: "Capability frameworks, training completion, and staffing rosters." },
-                  { n: 10, title: "System & Infrastructure Records", desc: "Architecture diagrams, access logs, integrations, and configs." },
-                  { n: 11, title: "Quality, Evaluation & Review", desc: "Internal/external reviews, audits, benchmarks, quality checks." },
-                  { n: 12, title: "Stakeholder & External Feedback", desc: "Employer, advisory board, student or community input logs." },
-                  { n: 13, title: "Outcome & Destination Datasets", desc: "Verified destination data, student employment, or impact metrics." },
-                  { n: 14, title: "Independent Corroboration", desc: "External reports, third-party audits, co-signed agreements." },
-                  { n: 15, title: "Direct Public Sources", desc: "Accredited directories, statutory filings, direct official URLs." },
-                  { n: 16, title: "Exceptions, Limitations & Redactions", desc: "Disclosed constraints, missing periods, or sensitive redactions." },
+                  {
+                    n: 1,
+                    title: "Strategy & Approved Plans",
+                    desc: "Approved strategies, objectives, accountable roles, targets and review dates.",
+                  },
+                  {
+                    n: 2,
+                    title: "Policies & Governance",
+                    desc: "Current policies, approval records, committee decisions, risk registers.",
+                  },
+                  {
+                    n: 3,
+                    title: "Operating Records",
+                    desc: "Dated records showing completed workflows, case records, or logs in use.",
+                  },
+                  {
+                    n: 4,
+                    title: "Institutional Datasets",
+                    desc: "Structured extracts with definitions, reporting periods, and owners.",
+                  },
+                  {
+                    n: 5,
+                    title: "Financial & Resource Records",
+                    desc: "Approved allocations and utilisation records for budgets and tools.",
+                  },
+                  {
+                    n: 6,
+                    title: "Meeting & Decision Trails",
+                    desc: "Minutes with action owners, due dates and follow-up evidence.",
+                  },
+                  {
+                    n: 7,
+                    title: "Implementation Samples",
+                    desc: "Actual curricula, teaching artifacts, work products, or system outputs.",
+                  },
+                  {
+                    n: 8,
+                    title: "Participation & Coverage Records",
+                    desc: "Eligible and covered populations, scope, dates and sampling.",
+                  },
+                  {
+                    n: 9,
+                    title: "Staffing & Capability Records",
+                    desc: "Capability frameworks, training completion, and staffing rosters.",
+                  },
+                  {
+                    n: 10,
+                    title: "System & Infrastructure Records",
+                    desc: "Architecture diagrams, access logs, integrations, and configs.",
+                  },
+                  {
+                    n: 11,
+                    title: "Quality, Evaluation & Review",
+                    desc: "Internal/external reviews, audits, benchmarks, quality checks.",
+                  },
+                  {
+                    n: 12,
+                    title: "Stakeholder & External Feedback",
+                    desc: "Employer, advisory board, student or community input logs.",
+                  },
+                  {
+                    n: 13,
+                    title: "Outcome & Destination Datasets",
+                    desc: "Verified destination data, student employment, or impact metrics.",
+                  },
+                  {
+                    n: 14,
+                    title: "Independent Corroboration",
+                    desc: "External reports, third-party audits, co-signed agreements.",
+                  },
+                  {
+                    n: 15,
+                    title: "Direct Public Sources",
+                    desc: "Accredited directories, statutory filings, direct official URLs.",
+                  },
+                  {
+                    n: 16,
+                    title: "Exceptions, Limitations & Redactions",
+                    desc: "Disclosed constraints, missing periods, or sensitive redactions.",
+                  },
                 ].map((f) => (
-                  <div key={f.n} className="rounded-md border border-emerald-100/70 bg-card/60 p-2.5">
+                  <div
+                    key={f.n}
+                    className="rounded-md border border-emerald-100/70 bg-card/60 p-2.5"
+                  >
                     <div className="font-medium text-foreground flex items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">F{f.n < 10 ? `0${f.n}` : f.n}</span>
+                      <span className="font-mono text-[10px] text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded">
+                        F{f.n < 10 ? `0${f.n}` : f.n}
+                      </span>
                       <span>{f.title}</span>
                     </div>
-                    <p className="text-muted-foreground mt-1 text-[11.5px] leading-relaxed">{f.desc}</p>
+                    <p className="text-muted-foreground mt-1 text-[11.5px] leading-relaxed">
+                      {f.desc}
+                    </p>
                   </div>
                 ))}
               </div>

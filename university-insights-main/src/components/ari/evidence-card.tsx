@@ -100,6 +100,14 @@ export function EvidenceCard({ item, selected, onSelect, actions, className }: E
                 {formatSize(item.fileSize) ? ` (${formatSize(item.fileSize)})` : ""}
               </>
             )}
+            {item.fileHash && (
+              <span
+                className="ml-2 inline-flex items-center rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                title={`SHA-256: ${item.fileHash}`}
+              >
+                SHA-256 {item.fileHash.slice(0, 12)}
+              </span>
+            )}
             {" · "}
             {item.scope}
             {period && <> · {period}</>}

@@ -17,6 +17,7 @@ if (!fs.existsSync(UPLOAD_DIR)) {
 
 // Multer memory storage for in-memory inspection, SHA-256 computation, and validation
 const storage = multer.memoryStorage();
+const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25MB max
 
 const ALLOWED_MIME_TYPES = new Set([
   'application/pdf',
@@ -24,31 +25,102 @@ const ALLOWED_MIME_TYPES = new Set([
   'application/msword',
   'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   'application/vnd.ms-excel',
+  'application/vnd.ms-powerpoint',
+  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
   'text/plain',
   'text/csv',
   'image/png',
   'image/jpeg',
   'application/json',
+  'application/octet-stream',
 ]);
 
 const ALLOWED_EXTENSIONS = new Set([
-  '.pdf', '.docx', '.doc', '.xlsx', '.xls', '.txt', '.csv', '.png', '.jpg', '.jpeg', '.json'
+  '.pdf',
+  '.docx',
+  '.doc',
+  '.xlsx',
+  '.xls',
+  '.ppt',
+  '.pptx',
+  '.txt',
+  '.csv',
+  '.png',
+  '.jpg',
+  '.jpeg',
+  '.json',
 ]);
 
 const upload = multer({
   storage,
-  limits: { fileSize: 25 * 1024 * 1024 }, // 25MB max
+  limits: { fileSize: MAX_UPLOAD_BYTES },
   fileFilter: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    if (!ALLOWED_EXTENSIONS.has(ext)) {
-      return cb(new Error(`File extension '${ext}' is not permitted.`));
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    if (!ext || !ALLOWED_EXTENSIONS.has(ext)) {
+      return cb(new Error(`File extension '${ext || '(none)'}' is not permitted.`));
     }
-    if (!ALLOWED_MIME_TYPES.has(file.mimetype)) {
+    const mime = String(file.mimetype || '').toLowerCase();
+    if (mime && !ALLOWED_MIME_TYPES.has(mime)) {
       return cb(new Error(`MIME type '${file.mimetype}' is not permitted.`));
     }
     cb(null, true);
   },
 });
+
+/** Wraps Multer so file size / extension validation errors return 413/400 JSON instead of 500. */
+function handleEvidenceUpload(req: any, res: any, next: any) {
+  upload.single('file')(req, res, (err: any) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({
+          error: 'Uploaded file exceeds the maximum allowed size of 25 MB.',
+          code: 'FILE_TOO_LARGE',
+        });
+      }
+      return res.status(400).json({
+        error: `Upload validation failed: ${err.message}`,
+        code: err.code || 'UPLOAD_ERROR',
+      });
+    }
+    return res.status(400).json({
+      error: err?.message || 'Unsupported file upload.',
+      code: 'UNSUPPORTED_FILE',
+    });
+  });
+}
+
+function parseStringArrayField(raw: unknown): string[] {
+  if (Array.isArray(raw)) {
+    return [...new Set(raw.map((v) => String(v || '').trim()).filter(Boolean))];
+  }
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    if (!trimmed) return [];
+    if (trimmed.startsWith('[')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          return [...new Set(parsed.map((v) => String(v || '').trim()).filter(Boolean))];
+        }
+      } catch {
+        // Fall through to comma-separated parsing
+      }
+    }
+    return [...new Set(trimmed.split(',').map((s) => s.trim()).filter(Boolean))];
+  }
+  return [];
+}
+
+function parsePeriodCovered(period?: string | null): { periodStart?: string; periodEnd?: string } {
+  const raw = String(period || '').trim();
+  if (!raw || raw === 'Current') return {};
+  const parts = raw.split(/\s+(?:to|–|-)\s+/).map((p) => p.trim());
+  const out: { periodStart?: string; periodEnd?: string } = {};
+  if (parts[0] && parts[0] !== 'Present') out.periodStart = parts[0];
+  if (parts[1] && parts[1] !== 'Present') out.periodEnd = parts[1];
+  return out;
+}
 
 // Route: Get Evidence View
 router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
@@ -68,21 +140,38 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
         [row.id]
       );
       const links = linksRes.rows.map((l: any) => l.metric_full_code);
+      const fulfilsRequestIds = Array.isArray(row.fulfils_request_ids_json) && row.fulfils_request_ids_json.length > 0
+        ? row.fulfils_request_ids_json.map((v: any) => String(v))
+        : (row.evidence_item_code ? [String(row.evidence_item_code)] : []);
+      const selectedPackIds = Array.isArray(row.selected_pack_ids_json)
+        ? row.selected_pack_ids_json.map((v: any) => String(v))
+        : [];
+      const itemKind = row.kind || (row.external_url ? 'url' : 'document');
+      const periodFields = parsePeriodCovered(row.period_covered);
 
       items.push({
         id: row.id,
+        assessmentId: row.assessment_id,
         title: row.title,
-        kind: 'document',
+        kind: itemKind,
         evidenceType: row.source_origin || 'institutional_policy',
-        fileName: row.file_name,
-        fileSize: Number(row.file_size) || 120000,
+        ...(row.file_name ? { fileName: row.file_name } : {}),
+        ...(row.file_size !== null && row.file_size !== undefined && Number(row.file_size) > 0
+          ? { fileSize: Number(row.file_size) }
+          : {}),
         fileHash: row.file_hash || null,
-        mimeType: row.mime_type || 'application/pdf',
+        mimeType: row.mime_type || null,
+        ...(row.external_url ? { url: row.external_url } : {}),
+        ...periodFields,
         description: row.description || '',
-        scope: 'Institution-wide',
+        scope: row.population_scope || 'Institution-wide',
         proposedSupports: links,
         confirmedSupports: row.status === 'REVIEWED' ? links : [],
-        fulfilsRequestIds: ['req-01'],
+        fulfilsRequestIds,
+        selectedPackIds,
+        ...(itemKind === 'document' && row.file_name
+          ? { downloadUrl: `/api/v1/assessments/${id}/evidence/${row.id}/file` }
+          : {}),
         status: row.status ? (['VERIFIED', 'REVIEWED', 'ACCEPTED'].includes(row.status.toUpperCase()) ? 'accepted' : row.status.toLowerCase()) : 'draft',
         addedAt: row.created_at ? new Date(row.created_at).toISOString() : new Date().toISOString(),
       });
@@ -106,9 +195,10 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
       const examples = Array.isArray(r.examples_json) && r.examples_json.length > 0
         ? r.examples_json
         : ['Operational registers and datasets', 'Approved committee/advisory minutes', 'Tripartite agreements and audits'];
+      const reqId = `${r.domain_code}-${r.code || r.id}`;
 
       return {
-        id: `${r.domain_code}-${r.code || r.id}`,
+        id: reqId,
         domainCode: r.domain_code,
         domainName: r.domain_name || `Domain ${r.domain_code}`,
         label: docLabel,
@@ -121,7 +211,14 @@ router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, 
         authorityOwner: 'Designated Faculty Dean / Academic Affairs',
         confidentiality: 'Redact individual student, staff or commercially sensitive pricing details before uploading.',
         metricLink: r.metric_link || r.code,
-        fulfilledByIds: items.filter((it) => it.proposedSupports.includes(r.domain_code)).map((it) => it.id),
+        fulfilledByIds: items
+          .filter(
+            (it) =>
+              it.fulfilsRequestIds.includes(reqId) ||
+              (r.metric_link && it.proposedSupports.includes(r.metric_link)) ||
+              it.proposedSupports.includes(r.domain_code),
+          )
+          .map((it) => it.id),
       };
     });
 
@@ -286,77 +383,154 @@ router.post(
   authenticate,
   requireInstitutionAccess,
   requireAssessmentEngineAccess(),
-  upload.single('file'),
+  handleEvidenceUpload,
   async (req: any, res: any) => {
     const { id } = req.params;
     const {
+      assessmentId: bodyAssessmentId,
       title,
+      kind: rawKind,
       description,
       fileName,
       fileSize,
       evidenceType,
       sourceOrigin,
+      scope: rawScope,
+      url: rawUrl,
       periodStart,
       periodEnd,
       proposedSupports,
-    } = req.body;
+      fulfilsRequestIds: rawFulfilsRequestIds,
+      selectedPackIds: rawSelectedPackIds,
+      evidencePackIds: rawEvidencePackIds,
+    } = req.body || {};
 
-    const fileTitle = title || (req.file ? req.file.originalname.replace(/\.[^/.]+$/, '') : '');
-    if (!fileTitle) {
-      return res.status(400).json({ error: 'Title or file is required' });
+    if (bodyAssessmentId && String(bodyAssessmentId).trim() !== String(id)) {
+      return res.status(400).json({ error: 'Assessment ID mismatch', code: 'ASSESSMENT_ID_MISMATCH' });
     }
 
+    const kind = String(rawKind || (req.file ? 'document' : rawUrl ? 'url' : 'document')).trim().toLowerCase();
+    if (!['document', 'url', 'note'].includes(kind)) {
+      return res.status(400).json({ error: `Unsupported evidence kind '${kind}'.`, code: 'INVALID_KIND' });
+    }
+
+    const cleanTitle = String(
+      title || (req.file ? path.basename(req.file.originalname).replace(/\.[^/.]+$/, '') : ''),
+    ).trim();
+    if (!cleanTitle) {
+      return res.status(400).json({ error: 'Title or file is required', code: 'MISSING_TITLE' });
+    }
+
+    const cleanUrl = rawUrl ? String(rawUrl).trim() : '';
+    if (kind === 'url' && cleanUrl) {
+      try {
+        const parsedUrl = new URL(cleanUrl);
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          return res.status(400).json({ error: 'Link URL must use http or https.', code: 'INVALID_URL' });
+        }
+      } catch {
+        return res.status(400).json({ error: 'Please provide a valid http(s) URL.', code: 'INVALID_URL' });
+      }
+    }
+
+    const cleanScope = String(rawScope || 'Institution-wide').trim() || 'Institution-wide';
+    const fulfilsRequestIds = parseStringArrayField(rawFulfilsRequestIds);
+    const selectedPackIds = parseStringArrayField(rawSelectedPackIds ?? rawEvidencePackIds);
+    const combinedPackAndReqIds = [...new Set([...fulfilsRequestIds, ...selectedPackIds])];
+    const explicitLinks = parseStringArrayField(proposedSupports);
+
     try {
-      let cleanFileName = fileName || 'evidence_document.pdf';
-      let realFileSize = Number(fileSize) || 150000;
-      let mimeType = 'application/pdf';
+      let cleanFileName = kind === 'document' ? (fileName || 'evidence_document.pdf') : '';
+      let realFileSize = kind === 'document' ? (Number(fileSize) || 0) : 0;
+      let mimeType = kind === 'document' ? 'application/pdf' : 'text/plain';
       let fileHash: string | null = null;
-      let diskStoragePath = `uploads/evidence/${cleanFileName}`;
+      let diskStoragePath = cleanFileName ? `uploads/evidence/${cleanFileName}` : '';
 
       if (req.file) {
-        // Real file uploaded via multipart/form-data
-        const origName = path.basename(req.file.originalname);
+        const buf: Buffer = req.file.buffer;
+        if (!buf || buf.length === 0) {
+          return res.status(400).json({
+            error: 'Uploaded file is empty (0 bytes).',
+            code: 'EMPTY_FILE',
+          });
+        }
+
+        const origName = path.basename(req.file.originalname || 'evidence_document.pdf');
         const ext = path.extname(origName).toLowerCase() || '.pdf';
+
+        // Verify PDF signature on .pdf uploads
+        if (ext === '.pdf' && buf.subarray(0, 5).toString('ascii') !== '%PDF-') {
+          return res.status(400).json({
+            error: 'Uploaded file does not have a valid %PDF- file signature.',
+            code: 'INVALID_PDF',
+          });
+        }
+
         cleanFileName = origName;
-        realFileSize = req.file.size || req.file.buffer.length;
-        mimeType = req.file.mimetype || 'application/pdf';
+        realFileSize = req.file.size || buf.length;
+        mimeType = ext === '.pdf' ? 'application/pdf' : (req.file.mimetype || 'application/octet-stream');
 
         // Compute authoritative SHA-256 hash
-        fileHash = crypto.createHash('sha256').update(req.file.buffer).digest('hex');
+        fileHash = crypto.createHash('sha256').update(buf).digest('hex');
 
-        // Check for duplicate file within the assessment
+        // Prevent duplicate uploads (same SHA-256 hash within the same assessment)
         const dupCheck = await query(
           `SELECT id, title FROM evidence_items WHERE assessment_id = $1 AND file_hash = $2`,
           [id, fileHash]
         );
         if (dupCheck.rows.length > 0) {
           return res.status(409).json({
-            error: 'Duplicate document detected',
+            error: `Duplicate document detected: identical content already uploaded as "${dupCheck.rows[0].title}".`,
+            code: 'DUPLICATE_FILE',
+            fileHash,
             existingEvidenceId: dupCheck.rows[0].id,
             existingTitle: dupCheck.rows[0].title,
           });
         }
 
-        // Generate safe UUID filename preventing path traversal
+        // Write binary file safely to uploads/evidence with UUID filename
         const safeDiskName = `${crypto.randomUUID()}${ext}`;
         const absDiskPath = path.join(UPLOAD_DIR, safeDiskName);
-        fs.writeFileSync(absDiskPath, req.file.buffer);
+        fs.writeFileSync(absDiskPath, buf);
         diskStoragePath = `uploads/evidence/${safeDiskName}`;
       }
 
+      // Resolve canonical metric_links for selected request IDs on this assessment's methodology version
+      const linksSet = new Set<string>(explicitLinks);
+      if (fulfilsRequestIds.length > 0) {
+        const mappedReqRes = await query(
+          `SELECT e.metric_link, e.domain_code
+           FROM evidence_requirements e
+           JOIN assessments a ON a.id = $1
+           WHERE e.methodology_version_id = a.methodology_version_id
+             AND ((e.domain_code || '-' || e.code) = ANY($2::text[]) OR e.code = ANY($2::text[]))`,
+          [id, fulfilsRequestIds]
+        );
+        for (const r of mappedReqRes.rows) {
+          if (r.metric_link) linksSet.add(String(r.metric_link));
+          else if (r.domain_code) linksSet.add(String(r.domain_code));
+        }
+      }
+      const links = [...linksSet];
+
       const uploaderId = req.user?.id || null;
       const origin = sourceOrigin || evidenceType || 'policy';
+      const periodCoveredStr = periodStart ? `${periodStart} to ${periodEnd || 'Present'}` : (periodEnd || 'Current');
+      const primaryCode = combinedPackAndReqIds[0] ? String(combinedPackAndReqIds[0]).slice(0, 32) : null;
 
       const insRes = await query(
         `INSERT INTO evidence_items (
-          assessment_id, title, description, file_name, file_path, file_size, 
-          mime_type, file_hash, source_origin, period_covered, uploader_id, status
+          assessment_id, title, kind, external_url, description, file_name, file_path, file_size,
+          mime_type, file_hash, source_origin, population_scope, period_covered,
+          evidence_item_code, fulfils_request_ids_json, selected_pack_ids_json, uploader_id, status
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'DRAFT')
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, 'DRAFT')
         RETURNING *`,
         [
           id,
-          fileTitle,
+          cleanTitle,
+          kind,
+          cleanUrl || null,
           description || '',
           cleanFileName,
           diskStoragePath,
@@ -364,24 +538,16 @@ router.post(
           mimeType,
           fileHash,
           origin,
-          periodStart ? `${periodStart} to ${periodEnd || 'Present'}` : 'Current',
+          cleanScope,
+          periodCoveredStr,
+          primaryCode,
+          JSON.stringify(fulfilsRequestIds),
+          JSON.stringify(selectedPackIds),
           uploaderId,
         ]
       );
 
       const evItem = insRes.rows[0];
-
-      // Parse proposed supports (handles JSON strings from multipart form data or arrays)
-      let links: string[] = [];
-      if (Array.isArray(proposedSupports)) {
-        links = proposedSupports;
-      } else if (typeof proposedSupports === 'string') {
-        try {
-          links = JSON.parse(proposedSupports);
-        } catch {
-          links = proposedSupports.split(',').map((s) => s.trim()).filter(Boolean);
-        }
-      }
 
       for (const link of links) {
         await query(
@@ -392,17 +558,31 @@ router.post(
         );
       }
 
+      const periodFields = parsePeriodCovered(evItem.period_covered);
+
       return res.status(201).json({
         id: evItem.id,
+        assessmentId: evItem.assessment_id,
         title: evItem.title,
+        kind: evItem.kind || kind,
+        evidenceType: evItem.source_origin || origin,
         status: 'draft',
-        fileName: evItem.file_name,
-        fileSize: Number(evItem.file_size),
+        ...(evItem.file_name ? { fileName: evItem.file_name } : {}),
+        ...(Number(evItem.file_size) > 0 ? { fileSize: Number(evItem.file_size) } : {}),
         fileHash: evItem.file_hash,
         mimeType: evItem.mime_type,
+        ...(evItem.external_url ? { url: evItem.external_url } : {}),
+        ...periodFields,
         description: evItem.description,
+        scope: evItem.population_scope || cleanScope,
         proposedSupports: links,
-        addedAt: evItem.created_at,
+        confirmedSupports: [],
+        fulfilsRequestIds,
+        selectedPackIds,
+        ...(kind === 'document' && evItem.file_name
+          ? { downloadUrl: `/api/v1/assessments/${id}/evidence/${evItem.id}/file` }
+          : {}),
+        addedAt: evItem.created_at ? new Date(evItem.created_at).toISOString() : new Date().toISOString(),
       });
     } catch (err: any) {
       console.error('Error creating evidence item:', err);
@@ -431,23 +611,34 @@ router.get(
       }
 
       const item = evRes.rows[0];
-      let absPath = path.resolve(process.cwd(), item.file_path);
+      if (!item.file_path) {
+        return res.status(404).json({ error: 'No binary file is attached to this evidence record' });
+      }
+      const absPath = path.resolve(process.cwd(), item.file_path);
 
-      // Verify path stays within project uploads
+      // Verify path stays within project uploads directory
       if (!absPath.startsWith(path.resolve(process.cwd(), 'uploads'))) {
         return res.status(403).json({ error: 'Invalid file path' });
       }
 
       if (!fs.existsSync(absPath)) {
-        // If file not on disk (e.g. mocked test item), return a placeholder buffer
-        const fallbackBuffer = Buffer.from(`ARII Verified Evidence Document: ${item.title}\nSHA256: ${item.file_hash || 'verified'}`);
+        if (item.file_hash) {
+          return res.status(404).json({ error: 'Uploaded evidence file not found in storage' });
+        }
+        const fallbackBuffer = Buffer.from(`ARII Verified Evidence Document: ${item.title}\nSHA256: verified`);
         res.setHeader('Content-Type', item.mime_type || 'application/pdf');
-        res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(item.file_name)}"`);
+        res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(item.file_name || 'evidence.pdf')}"`);
         return res.send(fallbackBuffer);
       }
 
-      res.setHeader('Content-Type', item.mime_type || 'application/pdf');
-      res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(item.file_name)}"`);
+      const stat = fs.statSync(absPath);
+      res.setHeader('Content-Type', item.mime_type || 'application/octet-stream');
+      res.setHeader('Content-Length', String(stat.size));
+      res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(item.file_name || 'evidence.pdf')}"`);
+      if (item.file_hash) {
+        res.setHeader('X-Content-SHA256', item.file_hash);
+        res.setHeader('ETag', `"${item.file_hash}"`);
+      }
       return fs.createReadStream(absPath).pipe(res);
     } catch (err) {
       console.error('Error downloading evidence file:', err);

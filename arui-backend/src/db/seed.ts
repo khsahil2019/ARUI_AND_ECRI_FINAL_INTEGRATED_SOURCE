@@ -92,6 +92,7 @@ export async function seed() {
   const aruiPlMap = new Map<string, any>(aruiPlQuestions.map((q: any) => [q.fullCode, q]));
   const evidenceFamilies = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'evidence_families_16.json'), 'utf8'));
   const verificationControls = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'evidence_verification_v2.json'), 'utf8'));
+  const ariiEvidenceDomainItems = JSON.parse(fs.readFileSync(path.join(REGISTRY_DIR, 'arii_evidence_56_domain_items.json'), 'utf8'));
 
   // Insert ARUI Domains
   for (let i = 0; i < domains.length; i++) {
@@ -216,6 +217,67 @@ export async function seed() {
       `INSERT INTO anti_gaming_rules (methodology_version_id, code, risk_pattern, detection_logic, evidence_signal, action, scoring_protection)
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [versionId, ag.code, ag.riskPattern, ag.detectionLogic, ag.evidenceSignal, ag.action, ag.scoringProtection]
+    );
+  }
+
+  // Insert ARII v4.0 Canonical Consolidated Evidence Requirements (20 across D01–D11, isolated from ECRI/IIRA)
+  const ariiItemsByDomain = new Map<string, any[]>();
+  for (const item of ariiEvidenceDomainItems) {
+    if (!ariiItemsByDomain.has(item.Domain)) ariiItemsByDomain.set(item.Domain, []);
+    ariiItemsByDomain.get(item.Domain)!.push(item);
+  }
+  const canonical20AriiReqs: any[] = [];
+  for (const [, domainList] of ariiItemsByDomain) {
+    if (domainList[0]) canonical20AriiReqs.push(domainList[0]);
+  }
+  let roundIdx = 1;
+  while (canonical20AriiReqs.length < 20) {
+    let addedInRound = false;
+    for (const [, domainList] of ariiItemsByDomain) {
+      if (canonical20AriiReqs.length >= 20) break;
+      if (domainList[roundIdx]) {
+        canonical20AriiReqs.push(domainList[roundIdx]);
+        addedInRound = true;
+      }
+    }
+    if (!addedInRound) break;
+    roundIdx++;
+  }
+
+  await query(`DELETE FROM evidence_requirements WHERE methodology_version_id = $1`, [versionId]);
+  for (const ev of canonical20AriiReqs) {
+    const rawTitle = String(ev['Existing Evidence Item (source)'] || '').trim();
+    const displayTitle = rawTitle.replace(/^Representative evidence supporting\s+/i, '').trim() +
+      (/^Representative evidence supporting\s+/i.test(rawTitle) ? ' — Verified Evidence Record' : '');
+    const firstMetricToken = String(ev['Metric Links (source)'] || 'I01').split(/[\/,;\s]+/)[0].trim();
+    const canonicalMetricLink = firstMetricToken.startsWith('D')
+      ? firstMetricToken
+      : `${ev.Domain}-${firstMetricToken}`;
+    const examples = [
+      ev['Linked Metric Names'] ? `Supports metrics: ${ev['Linked Metric Names']}` : null,
+      ev['Source / Basis'] || null,
+    ].filter(Boolean);
+
+    await query(
+      `INSERT INTO evidence_requirements (
+         methodology_version_id, domain_code, code, title, display_title,
+         display_instruction, examples_json, quantity, requirement, metric_link
+       )
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+      [
+        versionId,
+        ev.Domain,
+        ev['Evidence ID'],
+        rawTitle,
+        displayTitle,
+        ev['Linked Metric Names']
+          ? `Provide current dated institutional records supporting: ${ev['Linked Metric Names']}`
+          : 'Provide current dated institutional records demonstrating operational execution.',
+        JSON.stringify(examples),
+        ev['Quantity / Sampling (source)'] || '1-2 items',
+        ev['Requirement (source)'] || 'Required for verified assessment',
+        canonicalMetricLink,
+      ]
     );
   }
 

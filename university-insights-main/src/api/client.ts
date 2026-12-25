@@ -98,6 +98,7 @@ export interface ArUiApi {
   ): Promise<{ success: boolean; evidenceSelections: string[] }>;
   createEvidence(assessmentId: string, input: CreateEvidenceInput): Promise<EvidenceItem>;
   submitEvidence(assessmentId: string, evidenceId: string): Promise<EvidenceItem>;
+  downloadEvidenceFile(assessmentId: string, evidenceId: string): Promise<Blob>;
   getPreliminaryResults(assessmentId: string): Promise<PreliminaryResults | null>;
 
   /* assessor / admin */

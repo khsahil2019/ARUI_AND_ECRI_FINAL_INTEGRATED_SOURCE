@@ -301,6 +301,25 @@ export function useSaveResponse(assessmentId: string) {
         (prev) => (prev ? { ...prev, existingResponse: saved } : prev),
       );
 
+      // Evict stale inactive `nextPrompt` entries that still point to the prompt just answered
+      qc.removeQueries({
+        type: "inactive",
+        predicate: (q) => {
+          const k = q.queryKey;
+          if (
+            !Array.isArray(k) ||
+            k[0] !== "assessment" ||
+            k[1] !== assessmentId ||
+            k[3] !== "domain" ||
+            k[5] !== "next"
+          ) {
+            return false;
+          }
+          const data = q.state.data as NextPromptResponse | undefined;
+          return data?.prompt?.id === saved.promptId;
+        },
+      });
+
       return Promise.all([
         invalidateAssessmentSlices(qc, assessmentId, ["screening", "domain", "status", "results"]),
         qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),

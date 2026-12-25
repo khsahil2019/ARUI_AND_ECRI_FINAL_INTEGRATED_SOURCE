@@ -1138,9 +1138,13 @@ export function createMockApi(): ArUiApi {
     async createEvidence(_id, input) {
       await wait(250);
       const s = load();
+      const { file: attachedFile, ...rest } = input;
       const item: EvidenceItem = {
         id: `ev-${++s.seq}`,
-        ...input,
+        ...rest,
+        ...(attachedFile ? { fileName: attachedFile.name, fileSize: attachedFile.size } : {}),
+        proposedSupports: input.proposedSupports ?? [],
+        fulfilsRequestIds: input.fulfilsRequestIds ?? [],
         confirmedSupports: [],
         status: "draft",
         addedAt: now(),
@@ -1166,6 +1170,14 @@ export function createMockApi(): ArUiApi {
       });
       persist();
       return clone(item);
+    },
+    async downloadEvidenceFile(_id, evidenceId) {
+      const s = load();
+      const item = s.evidence.find((e) => e.id === evidenceId);
+      if (!item) throw new Error("Evidence not found");
+      return new Blob([`Mock ARII Evidence: ${item.title}\n`], {
+        type: item.mimeType || "application/pdf",
+      });
     },
 
     async getPreliminaryResults() {

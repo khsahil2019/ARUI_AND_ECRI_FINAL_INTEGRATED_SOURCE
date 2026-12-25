@@ -142,8 +142,8 @@ export async function migrate() {
       display_title VARCHAR(255),
       display_instruction TEXT,
       examples_json JSONB DEFAULT '[]',
-      quantity VARCHAR(100),
-      requirement VARCHAR(100),
+      quantity TEXT,
+      requirement TEXT,
       metric_link VARCHAR(100)
     );
 
@@ -731,7 +731,26 @@ CREATE TABLE IF NOT EXISTS brand_configs (
       IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='assessments' AND column_name='evidence_selections') THEN
         ALTER TABLE assessments ADD COLUMN evidence_selections JSONB DEFAULT '[]';
       END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='evidence_items' AND column_name='kind') THEN
+        ALTER TABLE evidence_items ADD COLUMN kind VARCHAR(32) DEFAULT 'document';
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='evidence_items' AND column_name='external_url') THEN
+        ALTER TABLE evidence_items ADD COLUMN external_url TEXT;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='evidence_items' AND column_name='fulfils_request_ids_json') THEN
+        ALTER TABLE evidence_items ADD COLUMN fulfils_request_ids_json JSONB DEFAULT '[]'::jsonb;
+      END IF;
+      IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='evidence_items' AND column_name='selected_pack_ids_json') THEN
+        ALTER TABLE evidence_items ADD COLUMN selected_pack_ids_json JSONB DEFAULT '[]'::jsonb;
+      END IF;
     END $$;
+
+    ALTER TABLE evidence_requirements ALTER COLUMN quantity TYPE TEXT;
+    ALTER TABLE evidence_requirements ALTER COLUMN requirement TYPE TEXT;
+
+    CREATE INDEX IF NOT EXISTS idx_evidence_items_assessment_hash
+      ON evidence_items (assessment_id, file_hash)
+      WHERE file_hash IS NOT NULL;
 
     ALTER TABLE benchmark_dataset_snapshots DROP CONSTRAINT IF EXISTS benchmark_dataset_snapshots_assessment_id_fkey;
     ALTER TABLE benchmark_dataset_snapshots ALTER COLUMN assessment_id DROP NOT NULL;

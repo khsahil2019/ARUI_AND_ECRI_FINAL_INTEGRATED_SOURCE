@@ -444,11 +444,14 @@ export type EvidenceSubmissionStatus =
 
 export interface EvidenceItem {
   id: string;
+  assessmentId?: string;
   title: string;
   kind: EvidenceKind;
   evidenceType: string;
   fileName?: string;
   fileSize?: number;
+  fileHash?: string | null;
+  mimeType?: string | null;
   url?: string;
   periodStart?: string;
   periodEnd?: string;
@@ -460,6 +463,8 @@ export interface EvidenceItem {
   confirmedSupports: string[];
   /** Fulfils one or more backend evidence requests. */
   fulfilsRequestIds: string[];
+  selectedPackIds?: string[];
+  downloadUrl?: string;
   status: EvidenceSubmissionStatus;
   addedAt: string;
   demo?: boolean;
@@ -498,9 +503,11 @@ export interface EvidenceView {
 }
 
 export interface CreateEvidenceInput {
+  assessmentId?: string;
   title: string;
   kind: EvidenceKind;
   evidenceType: string;
+  file?: File | null;
   fileName?: string;
   fileSize?: number;
   url?: string;
@@ -508,8 +515,9 @@ export interface CreateEvidenceInput {
   periodEnd?: string;
   description: string;
   scope: string;
-  proposedSupports: string[];
-  fulfilsRequestIds: string[];
+  proposedSupports?: string[];
+  fulfilsRequestIds?: string[];
+  selectedPackIds?: string[];
 }
 
 /* ------------------------------------------------------------------ */

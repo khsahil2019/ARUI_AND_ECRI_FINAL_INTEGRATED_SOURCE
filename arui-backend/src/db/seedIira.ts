@@ -155,6 +155,7 @@ export async function seedIira() {
   console.log(`Seeded ${metrics.length} IIRA Canonical Metrics.`);
 
   // Insert Evidence Requirements (25 Packs)
+  await query(`DELETE FROM evidence_requirements WHERE methodology_version_id = $1`, [versionId]);
   for (let i = 0; i < evidencePacks.length; i++) {
     const ep = evidencePacks[i];
     await query(

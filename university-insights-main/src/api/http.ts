@@ -86,22 +86,34 @@ export function createHttpApi(baseUrl: string): ArUiApi {
             : undefined,
     );
     const session = readSession(activeEngine);
+    const isFormData = typeof FormData !== "undefined" && body instanceof FormData;
     const init: RequestInit = {
       method,
       headers: {
-        "content-type": "application/json",
+        ...(isFormData ? {} : { "content-type": "application/json" }),
         ...(activeEngine ? { "x-engine": activeEngine } : {}),
         ...(session ? { authorization: `Bearer ${session.token}` } : {}),
       },
     };
-    if (body !== undefined) init.body = JSON.stringify(body);
+    if (body !== undefined) {
+      init.body = isFormData ? body : JSON.stringify(body);
+    }
     const apiPath =
       !root.endsWith("/api/v1") && !path.startsWith("/api/") ? `/api/v1${path}` : path;
     const res = await fetch(`${root}${apiPath}`, init);
     if (res.status === 204) return undefined as T;
     if (!res.ok) {
       const text = await res.text().catch(() => "");
-      throw new Error(`ARII API ${method} ${path} failed (${res.status}): ${text}`);
+      let serverMessage = "";
+      try {
+        const parsed = JSON.parse(text) as { error?: string; message?: string };
+        serverMessage = parsed.error || parsed.message || "";
+      } catch {}
+      throw new Error(
+        serverMessage
+          ? `${serverMessage} (HTTP ${res.status})`
+          : `ARII API ${method} ${path} failed (${res.status}): ${text}`,
+      );
     }
     return (await res.json()) as T;
   }
@@ -222,14 +234,75 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
         : call("POST", `${a(id)}/evidence/selections`, { selectedIds }),
-    createEvidence: (id, input) =>
-      !id || id === "undefined"
-        ? Promise.reject(new Error("Missing assessment ID"))
-        : call("POST", `${a(id)}/evidence`, input),
+    createEvidence: (id, input) => {
+      if (!id || id === "undefined") {
+        return Promise.reject(new Error("Missing assessment ID"));
+      }
+      const targetAssessmentId = input.assessmentId || id;
+      if (typeof File !== "undefined" && input.file instanceof File) {
+        const formData = new FormData();
+        formData.append("file", input.file, input.file.name);
+        formData.append("assessmentId", targetAssessmentId);
+        formData.append("title", input.title);
+        formData.append("kind", input.kind);
+        formData.append("evidenceType", input.evidenceType);
+        formData.append("scope", input.scope);
+        formData.append("description", input.description);
+        if (input.periodStart) formData.append("periodStart", input.periodStart);
+        if (input.periodEnd) formData.append("periodEnd", input.periodEnd);
+        formData.append("proposedSupports", JSON.stringify(input.proposedSupports ?? []));
+        formData.append("fulfilsRequestIds", JSON.stringify(input.fulfilsRequestIds ?? []));
+        formData.append("selectedPackIds", JSON.stringify(input.selectedPackIds ?? []));
+        return call("POST", `${a(id)}/evidence`, formData);
+      }
+      const { file: _ignoredFile, ...jsonInput } = input;
+      return call("POST", `${a(id)}/evidence`, {
+        ...jsonInput,
+        assessmentId: targetAssessmentId,
+        proposedSupports: input.proposedSupports ?? [],
+        fulfilsRequestIds: input.fulfilsRequestIds ?? [],
+        selectedPackIds: input.selectedPackIds ?? [],
+      });
+    },
     submitEvidence: (id, evidenceId) =>
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
         : call("POST", `${a(id)}/evidence/${encodeURIComponent(evidenceId)}/submit`),
+    downloadEvidenceFile: async (id, evidenceId) => {
+      if (!id || id === "undefined") {
+        throw new Error("Missing assessment ID");
+      }
+      const path = `${a(id)}/evidence/${encodeURIComponent(evidenceId)}/file`;
+      const activeEngine = getActiveEngine(
+        path.includes("/ecri")
+          ? "ecri"
+          : path.includes("/iira")
+            ? "iira"
+            : path.includes("/arii") || path.includes("/arui")
+              ? "arii"
+              : undefined,
+      );
+      const session = readSession(activeEngine);
+      const apiPath =
+        !root.endsWith("/api/v1") && !path.startsWith("/api/") ? `/api/v1${path}` : path;
+      const res = await fetch(`${root}${apiPath}`, {
+        method: "GET",
+        headers: {
+          ...(activeEngine ? { "x-engine": activeEngine } : {}),
+          ...(session ? { authorization: `Bearer ${session.token}` } : {}),
+        },
+      });
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        let serverMessage = "";
+        try {
+          const parsed = JSON.parse(text) as { error?: string; message?: string };
+          serverMessage = parsed.error || parsed.message || "";
+        } catch {}
+        throw new Error(serverMessage || `File download failed (HTTP ${res.status})`);
+      }
+      return res.blob();
+    },
     getPreliminaryResults: (id) =>
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
