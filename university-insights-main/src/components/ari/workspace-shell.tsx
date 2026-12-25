@@ -1,5 +1,5 @@
 import { ReactNode, useState } from "react";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
@@ -94,7 +94,12 @@ export const ariiNav: NavItem[] = [
   { to: "/arii/evidence", label: "Evidence Vault", icon: FolderOpen, stage: "evidence" },
   { to: "/arii/lifecycle", label: "Lifecycle & Adaptive Probes", icon: RefreshCw },
   { to: "/arii/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
-  { to: "/arii/transformation", label: "Transformation & Continuity", icon: Route, stage: "results" },
+  {
+    to: "/arii/transformation",
+    label: "Transformation & Continuity",
+    icon: Route,
+    stage: "results",
+  },
   { to: "/arii/intelligence", label: "Strategic Intelligence", icon: Compass, stage: "results" },
 ];
 
@@ -113,18 +118,33 @@ export const ecriNav: NavItem[] = [
   { to: "/ecri/assessment", label: "11 Dimensions Hub", icon: ClipboardList, stage: "assessment" },
   { to: "/ecri/evidence", label: "WIL Evidence Vault", icon: FolderOpen, stage: "evidence" },
   { to: "/ecri/audience-reports", label: "Audience Reports", icon: FileText, stage: "results" },
-  { to: "/ecri/transformation", label: "Transformation & Quarterly Reviews", icon: Route, stage: "results" },
+  {
+    to: "/ecri/transformation",
+    label: "Transformation & Quarterly Reviews",
+    icon: Route,
+    stage: "results",
+  },
   { to: "/ecri/intelligence", label: "Career Intelligence", icon: Compass, stage: "results" },
 ];
 
 export const iiraNav: NavItem[] = [
   { to: "/iira/overview", label: "Readiness Overview", icon: LayoutDashboard, exact: true },
   { to: "/iira/profile", label: "Context Profile", icon: SlidersHorizontal, stage: "profile" },
-  { to: "/iira/assessment", label: "11 Dimensions Assessment", icon: ClipboardList, stage: "assessment" },
+  {
+    to: "/iira/assessment",
+    label: "11 Dimensions Assessment",
+    icon: ClipboardList,
+    stage: "assessment",
+  },
   { to: "/iira/evidence", label: "Evidence Packs Vault", icon: FolderOpen, stage: "evidence" },
   { to: "/iira/intelligence", label: "Diagnostic Intelligence", icon: Compass, stage: "results" },
   { to: "/iira/transformation", label: "Transformation & Roadmaps", icon: Route, stage: "results" },
-  { to: "/iira/audience-reports", label: "Institutional Reports", icon: FileText, stage: "results" },
+  {
+    to: "/iira/audience-reports",
+    label: "Institutional Reports",
+    icon: FileText,
+    stage: "results",
+  },
 ];
 
 export const workspaceNav: NavItem[] = [
@@ -218,7 +238,9 @@ export function WorkspaceShell({
 }: WorkspaceShellProps) {
   const routerState = useRouterState();
   const pathname = routerState.location.pathname;
-  const rawEngine = explicitEngine || (pathname.startsWith("/ecri") ? "ecri" : pathname.startsWith("/iira") ? "iira" : "arii");
+  const rawEngine =
+    explicitEngine ||
+    (pathname.startsWith("/ecri") ? "ecri" : pathname.startsWith("/iira") ? "iira" : "arii");
   const engine: EngineType =
     rawEngine?.toLowerCase() === "ecri"
       ? "ecri"
@@ -237,7 +259,6 @@ export function WorkspaceShell({
           : nav || workspaceNav;
   const activeNav = nav || defaultNav;
 
-  const navigate = useNavigate();
   const qc = useQueryClient();
   const logout = useLogout();
 
@@ -265,7 +286,11 @@ export function WorkspaceShell({
     title:
       status?.institutionName ??
       session.institution?.name ??
-      (engine === "ecri" ? "Institutional ECRI Workspace" : engine === "iira" ? "Institutional IIRA Workspace" : "Institutional ARII Workspace"),
+      (engine === "ecri"
+        ? "Institutional ECRI Workspace"
+        : engine === "iira"
+          ? "Institutional IIRA Workspace"
+          : "Institutional ARII Workspace"),
     subtitle: `${engineConfig.shortTitle} Cycle · 2026`,
     badge: status ? (
       <StatusBadge tone="outline" className="border-sidebar-border text-sidebar-foreground/80">
@@ -277,7 +302,7 @@ export function WorkspaceShell({
   const signOut = async () => {
     try {
       await logout.mutateAsync();
-    } catch { }
+    } catch {}
     if (typeof window !== "undefined") {
       window.localStorage.removeItem("arii.session");
       window.localStorage.removeItem("arui.session");
@@ -290,14 +315,15 @@ export function WorkspaceShell({
     }
     await qc.cancelQueries();
     qc.clear();
-    const dest = engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arii/login";
+    const dest =
+      engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arii/login";
     window.location.href = dest;
   };
 
   const [notifOpen, setNotifOpen] = useState(false);
   const notificationsQuery = useQuery({
     ...queries.ariiNotifications(),
-    enabled: (engine === "arii" || engine === "arui") && Boolean(session?.institution?.id || session?.assessmentId),
+    enabled: engine === "arii" && Boolean(session?.institution?.id || session?.assessmentId),
   });
   const markRead = useMarkNotificationRead();
   const notifications = notificationsQuery.data?.notifications ?? [];
@@ -316,14 +342,6 @@ export function WorkspaceShell({
             {items.map((item) => {
               const active = item.exact ? pathname === resolve(item) : isActive(resolve(item));
               const Icon = item.icon;
-              const [notifOpen, setNotifOpen] = useState(false);
-              const notificationsQuery = useQuery({
-                ...queries.ariiNotifications(),
-                enabled: engine === "arui" && Boolean(session?.institution?.id || session?.assessmentId),
-              });
-              const markRead = useMarkNotificationRead();
-              const notifications = notificationsQuery.data?.notifications ?? [];
-              const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
 
               return (
                 <li key={item.to}>
@@ -381,7 +399,7 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
-              {(engine === "arii" || engine === "arui") && (
+              {engine === "arii" && (
                 <div className="relative">
                   <button
                     type="button"
@@ -421,7 +439,9 @@ export function WorkspaceShell({
                               key={n.id}
                               className={cn(
                                 "rounded-md border p-2.5 text-xs",
-                                n.read_at ? "border-border bg-background/60 opacity-75" : "border-teal/40 bg-teal-soft/20",
+                                n.read_at
+                                  ? "border-border bg-background/60 opacity-75"
+                                  : "border-teal/40 bg-teal-soft/20",
                               )}
                             >
                               <div className="flex items-start justify-between gap-2">
@@ -449,7 +469,7 @@ export function WorkspaceShell({
                 {isDemo ? "Demo Mode" : apiMode === "mock" ? "Mock data" : "Live"}
               </StatusBadge>
               <span className="hidden text-xs text-muted-foreground sm:inline">
-                {session.user.name} · {roleLabels[session.user.role]}
+                {session.user.name} · {roleLabels[session.user.role] ?? session.user.role}
               </span>
               <button
                 type="button"
