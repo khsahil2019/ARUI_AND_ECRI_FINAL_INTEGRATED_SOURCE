@@ -3,15 +3,81 @@
  * Components use these; they never call the api object directly.
  */
 
-import { queryOptions, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from "@tanstack/react-query";
 import { getApi, type SaveResponseInput } from "./client";
 import type {
   CreateEvidenceInput,
   DomainCode,
+  InstitutionProfile,
   MetricScoringInput,
+  NextPromptResponse,
   ProfileValues,
+  PromptResponse,
   ScoreRun,
+  ScreeningView,
 } from "./types";
+
+function resolveEngine(engine?: string): "arii" | "ecri" | "iira" {
+  const raw = String(engine ?? "")
+    .trim()
+    .toLowerCase();
+  if (raw === "ecri" || raw === "iira") return raw;
+  if (raw === "arii" || raw === "arui") return "arii";
+  if (typeof window !== "undefined") {
+    if (window.location.pathname.startsWith("/ecri")) return "ecri";
+    if (window.location.pathname.startsWith("/iira")) return "iira";
+  }
+  return "arii";
+}
+
+export type AssessmentQuerySlice =
+  "status" | "profile" | "screening" | "domain" | "evidence" | "results";
+
+export const assessmentKeys = {
+  all: ["assessment"] as const,
+  byAssessment: (id: string) => ["assessment", id] as const,
+  byEngine: (id: string, engine?: string) => ["assessment", id, resolveEngine(engine)] as const,
+  status: (id: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "status"] as const,
+  profile: (id: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "profile"] as const,
+  screening: (id: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "screening"] as const,
+  domain: (id: string, domain: DomainCode, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "domain", domain] as const,
+  nextPrompt: (id: string, domain: DomainCode, after: string | null, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "domain", domain, "next", after ?? "first"] as const,
+  promptById: (id: string, domain: DomainCode, promptId: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "domain", domain, "prompt", promptId] as const,
+  evidence: (id: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "evidence"] as const,
+  results: (id: string, engine?: string) =>
+    ["assessment", id, resolveEngine(engine), "results"] as const,
+};
+
+export function invalidateAssessmentSlices(
+  qc: QueryClient,
+  assessmentId: string,
+  slices?: readonly AssessmentQuerySlice[],
+) {
+  if (!assessmentId) return Promise.resolve();
+  return qc.invalidateQueries({
+    predicate: (query) => {
+      const k = query.queryKey;
+      if (!Array.isArray(k) || k[0] !== "assessment" || k[1] !== assessmentId) {
+        return false;
+      }
+      if (!slices || slices.length === 0) return true;
+      return typeof k[3] === "string" && slices.includes(k[3] as AssessmentQuerySlice);
+    },
+  });
+}
 
 export const queries = {
   session: (engine?: string) =>
@@ -20,19 +86,11 @@ export const queries = {
       queryFn: () => getApi().getSession(engine),
       staleTime: 60_000,
     }),
-  status: (id: string, engine?: string) => {
-    const resolvedEngine =
-      engine ??
-      (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
-        ? "ecri"
-        : typeof window !== "undefined" && window.location.pathname.startsWith("/iira")
-          ? "iira"
-          : "arii");
-    return queryOptions({
-      queryKey: ["assessment", resolvedEngine, id, "status"],
+  status: (id: string, engine?: string) =>
+    queryOptions({
+      queryKey: assessmentKeys.status(id, engine),
       queryFn: () => getApi().getStatus(id),
-    });
-  },
+    }),
   profileForm: () =>
     queryOptions({
       queryKey: ["methodology", "profile-form"],
@@ -46,42 +104,34 @@ export const queries = {
       enabled: Boolean(state),
       staleTime: Infinity,
     }),
-  profile: (id: string) =>
+  profile: (id: string, engine?: string) =>
     queryOptions({
-      queryKey: ["assessment", id, "profile"],
+      queryKey: assessmentKeys.profile(id, engine),
       queryFn: () => getApi().getProfile(id),
     }),
-  screening: (id: string, engine?: string) => {
-    const resolvedEngine =
-      engine ??
-      (typeof window !== "undefined" && window.location.pathname.startsWith("/ecri")
-        ? "ecri"
-        : typeof window !== "undefined" && window.location.pathname.startsWith("/iira")
-          ? "iira"
-          : "arii");
-    return queryOptions({
-      queryKey: ["assessment", resolvedEngine, id, "screening"],
-      queryFn: () => getApi().getScreening(id),
-    });
-  },
-  nextPrompt: (id: string, domain: DomainCode, after: string | null) =>
+  screening: (id: string, engine?: string) =>
     queryOptions({
-      queryKey: ["assessment", id, "domain", domain, "next", after ?? "first"],
+      queryKey: assessmentKeys.screening(id, engine),
+      queryFn: () => getApi().getScreening(id),
+    }),
+  nextPrompt: (id: string, domain: DomainCode, after: string | null, engine?: string) =>
+    queryOptions({
+      queryKey: assessmentKeys.nextPrompt(id, domain, after, engine),
       queryFn: () => getApi().getNextPrompt(id, domain, after),
     }),
-  promptById: (id: string, domain: DomainCode, promptId: string) =>
+  promptById: (id: string, domain: DomainCode, promptId: string, engine?: string) =>
     queryOptions({
-      queryKey: ["assessment", id, "domain", domain, "prompt", promptId],
+      queryKey: assessmentKeys.promptById(id, domain, promptId, engine),
       queryFn: () => getApi().getPromptById(id, domain, promptId),
     }),
-  evidence: (id: string) =>
+  evidence: (id: string, engine?: string) =>
     queryOptions({
-      queryKey: ["assessment", id, "evidence"],
+      queryKey: assessmentKeys.evidence(id, engine),
       queryFn: () => getApi().getEvidence(id),
     }),
-  results: (id: string) =>
+  results: (id: string, engine?: string) =>
     queryOptions({
-      queryKey: ["assessment", id, "results"],
+      queryKey: assessmentKeys.results(id, engine),
       queryFn: () => getApi().getPreliminaryResults(id),
     }),
 
@@ -157,7 +207,7 @@ export function useSession() {
 
 function useInvalidate() {
   const qc = useQueryClient();
-  return (...keys: unknown[][]) =>
+  return (...keys: readonly unknown[][]) =>
     Promise.all(keys.map((queryKey) => qc.invalidateQueries({ queryKey })));
 }
 
@@ -193,63 +243,131 @@ export function useLogout() {
 }
 
 export function useSaveProfile(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (values: ProfileValues) => getApi().saveProfile(assessmentId, values),
-    onSuccess: () =>
-      invalidate(["assessment", assessmentId, "profile"], ["assessment", assessmentId, "status"]),
+    onSuccess: (saved: InstitutionProfile) => {
+      qc.setQueriesData<InstitutionProfile>(
+        {
+          predicate: (q) =>
+            Array.isArray(q.queryKey) &&
+            q.queryKey[0] === "assessment" &&
+            q.queryKey[1] === assessmentId &&
+            q.queryKey[3] === "profile",
+        },
+        saved,
+      );
+      return invalidateAssessmentSlices(qc, assessmentId, ["profile", "status", "results"]);
+    },
   });
 }
 
 export function useSaveResponse(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: SaveResponseInput) => getApi().saveResponse(assessmentId, input),
-    onSuccess: () => invalidate(["assessment", assessmentId]),
+    onSuccess: (saved: PromptResponse) => {
+      // Immediately patch cached screening responses so pulse "Next signal" unlocks without flicker
+      qc.setQueriesData<ScreeningView>(
+        {
+          predicate: (q) =>
+            Array.isArray(q.queryKey) &&
+            q.queryKey[0] === "assessment" &&
+            q.queryKey[1] === assessmentId &&
+            q.queryKey[3] === "screening",
+        },
+        (prev) => {
+          if (!prev) return prev;
+          const idx = prev.responses.findIndex((r) => r.promptId === saved.promptId);
+          const nextResponses =
+            idx >= 0
+              ? prev.responses.map((r, i) => (i === idx ? saved : r))
+              : [...prev.responses, saved];
+          return { ...prev, responses: nextResponses };
+        },
+      );
+
+      // Immediately patch cached promptById view if currently viewing this prompt
+      qc.setQueriesData<NextPromptResponse>(
+        {
+          predicate: (q) =>
+            Array.isArray(q.queryKey) &&
+            q.queryKey[0] === "assessment" &&
+            q.queryKey[1] === assessmentId &&
+            q.queryKey[3] === "domain" &&
+            q.queryKey[5] === "prompt" &&
+            q.queryKey[6] === saved.promptId,
+        },
+        (prev) => (prev ? { ...prev, existingResponse: saved } : prev),
+      );
+
+      return Promise.all([
+        invalidateAssessmentSlices(qc, assessmentId, ["screening", "domain", "status", "results"]),
+        qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+      ]);
+    },
   });
 }
 
 export function useCreateEvidence(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (input: CreateEvidenceInput) => getApi().createEvidence(assessmentId, input),
     onSuccess: () =>
-      invalidate(["assessment", assessmentId, "evidence"], ["assessment", assessmentId, "status"]),
+      Promise.all([
+        invalidateAssessmentSlices(qc, assessmentId, ["evidence", "status", "results", "domain"]),
+        qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+      ]),
   });
 }
 
 export function useSaveEvidenceSelections(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (selectedIds: string[]) =>
       getApi().saveEvidenceSelections(assessmentId, selectedIds),
-    onSuccess: () => invalidate(["assessment", assessmentId, "evidence"]),
+    onSuccess: () =>
+      invalidateAssessmentSlices(qc, assessmentId, ["evidence", "status", "results"]),
   });
 }
 
 export function useSubmitEvidence(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (evidenceId: string) => getApi().submitEvidence(assessmentId, evidenceId),
     onSuccess: () =>
-      invalidate(["assessment", assessmentId, "evidence"], ["assessment", assessmentId, "status"]),
+      Promise.all([
+        invalidateAssessmentSlices(qc, assessmentId, ["evidence", "status", "results", "domain"]),
+        qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+      ]),
   });
 }
 
 export function useSaveMetricScoring(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: ({ metricId, input }: { metricId: string; input: MetricScoringInput }) =>
       getApi().saveMetricScoring(assessmentId, metricId, input),
-    onSuccess: () => invalidate(["assessor", assessmentId]),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId, ["status", "results"]),
+      ]),
   });
 }
 
 export function useRequestScoreRun(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (kind: ScoreRun["kind"]) => getApi().requestScoreRun(assessmentId, kind),
-    onSuccess: () => invalidate(["assessor", assessmentId]),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId, ["status", "results"]),
+      ]),
   });
 }
 
@@ -296,33 +414,37 @@ export function useMarkNotificationRead() {
 }
 
 export function useSubmitAssessment(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (cycleId?: string) => getApi().submitAssessmentForReview(assessmentId, cycleId),
     onSuccess: () =>
-      invalidate(
-        ["assessment"],
-        ["arii", "cycles"],
-        ["arii", "notifications"],
-        ["arii", assessmentId, "adaptive-probes"],
-      ),
+      Promise.all([
+        invalidateAssessmentSlices(qc, assessmentId),
+        qc.invalidateQueries({ queryKey: ["arii"] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+      ]),
   });
 }
 
 export function useRespondAdaptiveProbe(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (v: {
       probeId: string;
       responseJson: Record<string, unknown>;
       evidenceRefs?: string[];
     }) => getApi().respondToAdaptiveProbe(assessmentId, v.probeId, v.responseJson, v.evidenceRefs),
-    onSuccess: () => invalidate(["arii", assessmentId, "adaptive-probes"]),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId, ["status", "results"]),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+      ]),
   });
 }
 
 export function useSaveSafeguardGate(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (v: {
       gateId: string;
@@ -331,25 +453,40 @@ export function useSaveSafeguardGate(assessmentId: string) {
       evidenceRefs?: string[];
       naRationale?: string | null;
       naApproved?: boolean;
+      cycleId?: string | null;
     }) => getApi().saveSafeguardGate(assessmentId, v.gateId, v),
     onSuccess: () =>
-      invalidate(["arii", assessmentId, "safeguard-gates"], ["assessor", assessmentId]),
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId, ["status", "results"]),
+      ]),
   });
 }
 
 export function useApproveBaseline(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (input?: { scoreRunId?: string; cycleId?: string; adjudicationSummary?: string }) =>
       getApi().approveAssessmentBaseline(assessmentId, input),
-    onSuccess: () => invalidate(["assessor", assessmentId], ["arii"]),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId),
+        qc.invalidateQueries({ queryKey: ["arii"] }),
+      ]),
   });
 }
 
 export function useReturnAssessment(assessmentId: string) {
-  const invalidate = useInvalidate();
+  const qc = useQueryClient();
   return useMutation({
     mutationFn: (reason: string) => getApi().returnAssessmentForClarification(assessmentId, reason),
-    onSuccess: () => invalidate(["assessor", assessmentId], ["arii"]),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        invalidateAssessmentSlices(qc, assessmentId),
+        qc.invalidateQueries({ queryKey: ["arii"] }),
+      ]),
   });
 }

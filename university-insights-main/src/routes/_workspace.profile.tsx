@@ -292,5 +292,7 @@ function ProfileField({
         </Field>
       );
     }
+    default:
+      return null;
   }
 }

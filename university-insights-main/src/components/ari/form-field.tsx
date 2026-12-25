@@ -52,10 +52,10 @@ export function SelectField({
   className,
 }: SelectFieldProps) {
   return (
-    <Select value={value ?? ""} onValueChange={onChange} disabled={disabled}>
+    <Select value={value ?? ""} onValueChange={onChange} {...(disabled ? { disabled: true } : {})}>
       <SelectTrigger
         aria-label={ariaLabel}
-        aria-invalid={ariaInvalid}
+        {...(ariaInvalid !== undefined ? { "aria-invalid": ariaInvalid } : {})}
         className={cn(
           "h-11 bg-card text-[15px] shadow-card",
           ariaInvalid && "border-rose-500 focus:ring-rose-500/40",

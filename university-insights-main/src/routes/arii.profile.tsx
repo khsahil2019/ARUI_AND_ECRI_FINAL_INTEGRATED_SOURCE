@@ -78,7 +78,7 @@ function AruiProfilePage() {
     }
   }, [assessmentId, profile?.values]);
 
-  const selectedState = typeof values.IP04 === "string" ? values.IP04.trim() : "";
+  const selectedState = typeof values["IP04"] === "string" ? values["IP04"].trim() : "";
   const districtsQuery = useQuery(queries.stateDistricts(selectedState));
 
   const districtOptions = useMemo<ChoiceOption[]>(
@@ -94,20 +94,17 @@ function AruiProfilePage() {
   const districtOptionsRef = useRef(districtValidationOptions);
   districtOptionsRef.current = districtValidationOptions;
 
+  const currentDistrict = typeof values["IP05"] === "string" ? values["IP05"] : "";
+
   // Clear stale district only when districts for the selected state finish loading and disagree
   useEffect(() => {
     if (!selectedState || districtsQuery.isLoading || !districtsQuery.data) return;
-    const currentDistrict = values.IP05;
-    if (
-      typeof currentDistrict === "string" &&
-      currentDistrict.length > 0 &&
-      !districtsQuery.data.districts.includes(currentDistrict)
-    ) {
+    if (currentDistrict.length > 0 && !districtsQuery.data.districts.includes(currentDistrict)) {
       const next = { ...latestValuesRef.current, IP05: null };
       latestValuesRef.current = next;
       setValues(next);
     }
-  }, [selectedState, districtsQuery.isLoading, districtsQuery.data, values.IP05]);
+  }, [selectedState, districtsQuery.isLoading, districtsQuery.data, currentDistrict]);
 
   const flushNow = async () => {
     if (timerRef.current) {
@@ -149,8 +146,8 @@ function AruiProfilePage() {
   const setFieldValue = (id: string, v: ProfileValue, shouldSaveNow = true) => {
     const prev = latestValuesRef.current;
     const next: ProfileValues = { ...prev, [id]: v };
-    if (id === "IP04" && v !== prev.IP04) {
-      next.IP05 = null;
+    if (id === "IP04" && v !== prev["IP04"]) {
+      next["IP05"] = null;
     }
     latestValuesRef.current = next;
     setValues(next);

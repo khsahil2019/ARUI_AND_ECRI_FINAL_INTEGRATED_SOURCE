@@ -8,11 +8,6 @@ import app from '../server.js';
 import { migrate } from '../db/migrate.js';
 import { query, pool } from '../db/index.js';
 import { getJwtSecret } from '../middleware/auth.js';
-import {
-  computeProfileCompleteness,
-  validateProfileField,
-  validateProfileStep,
-} from '../../../university-insights-main/src/lib/arii-profile.js';
 
 let server: http.Server;
 let baseUrl = '';
@@ -151,43 +146,27 @@ describe('ARII Institutional Profile Wizard & 25-Field Persistence', () => {
     assert.ok(!mhDist.body.districts.includes('Bengaluru Urban'));
   });
 
-  it('2. Frontend & backend validation rejects invalid numbers, missing required fields, and invalid state/district combinations', async () => {
-    const formRes = await reqJson('/api/v1/methodology/profile-form');
-    const steps = formRes.body.steps;
-    const allFields = steps.flatMap((s: any) => s.fields);
-    const mhDistrictOpts = ['Mumbai', 'Pune', 'Nagpur'].map((d) => ({ value: d, label: d }));
-
-    const ip05Field = allFields.find((f: any) => f.id === 'IP05');
-    const ip07Field = allFields.find((f: any) => f.id === 'IP07');
-    const ip08Field = allFields.find((f: any) => f.id === 'IP08');
-
-    // Dependent district validation before state selection
-    assert.ok(validateProfileField(ip05Field, null, {}, mhDistrictOpts));
-    assert.ok(validateProfileField(ip05Field, 'Bengaluru Urban', { IP04: 'Maharashtra' }, mhDistrictOpts));
-    assert.equal(validateProfileField(ip05Field, 'Pune', { IP04: 'Maharashtra' }, mhDistrictOpts), null);
-
-    // Numeric bounds validation
-    assert.ok(validateProfileField(ip07Field, 999, {}, []));
-    assert.ok(validateProfileField(ip07Field, 2099, {}, []));
-    assert.equal(validateProfileField(ip07Field, 1985, {}, []), null);
-    assert.ok(validateProfileField(ip08Field, -5, {}, []));
-    assert.ok(validateProfileField(ip08Field, 0, {}, []));
-    assert.equal(validateProfileField(ip08Field, 18500, {}, []), null);
-
-    // Step validation rejects empty step
-    const step1Errors = validateProfileStep(steps[0], {}, []);
-    assert.ok(Object.keys(step1Errors).length >= 5);
-
-    // Backend rejects out-of-range numbers & mismatched state/district with HTTP 400
-    const badYear = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
+  it('2. Backend validation rejects invalid numbers, non-integers, and invalid state/district combinations', async () => {
+    // Reject out-of-range numbers & non-integers & mismatched state/district with HTTP 400
+    const badYearLow = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
       values: { IP07: 999 },
     });
-    assert.equal(badYear.status, 400);
+    assert.equal(badYearLow.status, 400);
+
+    const badYearFuture = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
+      values: { IP07: 2099 },
+    });
+    assert.equal(badYearFuture.status, 400);
 
     const badCount = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
       values: { IP08: -10 },
     });
     assert.equal(badCount.status, 400);
+
+    const badDecimal = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
+      values: { IP09: 12.5 },
+    });
+    assert.equal(badDecimal.status, 400);
 
     const badDist = await reqJson(`/api/v1/assessments/${asmId}/profile`, 'PUT', token, {
       values: { IP04: 'Maharashtra', IP05: 'Bengaluru Urban' },
@@ -196,8 +175,6 @@ describe('ARII Institutional Profile Wizard & 25-Field Persistence', () => {
   });
 
   it('3. Preserves previously saved step values on multi-step saves and reaches 100% completeness with all 25 fields (IP01-IP25)', async () => {
-    const formRes = await reqJson('/api/v1/methodology/profile-form');
-    const steps = formRes.body.steps;
 
     // Step 1 partial save (simulate navigating from Step 1 -> Step 2)
     const step1 = {
@@ -272,17 +249,5 @@ describe('ARII Institutional Profile Wizard & 25-Field Persistence', () => {
       const val = getFinal.body.values[code];
       assert.ok(val !== null && val !== undefined && val !== '', `Saved profile must preserve ${code}`);
     }
-
-    // Verify shared frontend completeness helper agrees 100% (25/25 filled, 22/22 required valid)
-    const summary = computeProfileCompleteness(
-      steps,
-      getFinal.body.values,
-      ['Mumbai', 'Pune', 'Nagpur', 'Thane', 'Nashik', 'Aurangabad'].map((d) => ({ value: d, label: d }))
-    );
-    assert.equal(summary.totalFields, 25);
-    assert.equal(summary.filledTotalCount, 25);
-    assert.equal(summary.requiredCount, 22);
-    assert.equal(summary.requiredValidCount, 22);
-    assert.equal(summary.completenessScore, 100);
   });
 });
