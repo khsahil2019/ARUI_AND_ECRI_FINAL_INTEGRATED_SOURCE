@@ -3,6 +3,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { ArrowRight, Eye, EyeOff, Lock, ShieldCheck, User } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { queries, useLogin } from "@/api/hooks";
+import { isAssessorRole } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/login")({
   ssr: false,
@@ -13,8 +14,11 @@ export const Route = createFileRoute("/login")({
   beforeLoad: async ({ context, search }) => {
     const session = await context.queryClient.ensureQueryData(queries.session());
     if (session) {
-      const target =
-        search.redirect ?? (session.user.role === "assessor" ? "/assessor" : "/overview");
+      const target = isAssessorRole(session.user?.role)
+        ? search.redirect && search.redirect.startsWith("/assessor")
+          ? search.redirect
+          : "/assessor"
+        : (search.redirect ?? "/overview");
       throw redirect({
         to: target as any,
         search: (search.engine ? { engine: search.engine } : {}) as any,
@@ -60,8 +64,13 @@ function LoginPage() {
         email: email.trim(),
         password: password.trim(),
       });
+      const target = isAssessorRole(session.user?.role)
+        ? back && back.startsWith("/assessor")
+          ? back
+          : "/assessor"
+        : (back ?? "/overview");
       navigate({
-        to: back ?? (session.user.role === "assessor" ? "/assessor" : "/overview"),
+        to: target as any,
         replace: true,
       });
     } catch (err) {

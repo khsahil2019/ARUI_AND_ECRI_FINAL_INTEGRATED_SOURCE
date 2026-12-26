@@ -3,6 +3,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { ArrowRight, Briefcase, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { queries, useLogin } from "@/api/hooks";
+import { isAssessorRole, resolvePostLoginDestination } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/ecri/login")({
   ssr: false,
@@ -12,7 +13,10 @@ export const Route = createFileRoute("/ecri/login")({
     const session = await context.queryClient.ensureQueryData(queries.session("ecri"));
     if (session && session.engine === "ecri") {
       throw redirect({
-        to: search.redirect ?? (session.user.role === "assessor" ? "/assessor" : "/ecri/overview"),
+        to: resolvePostLoginDestination(session, {
+          redirectTo: search.redirect,
+          defaultEngine: "ecri",
+        }) as any,
       });
     }
   },
@@ -44,6 +48,16 @@ function EcriLoginPage() {
         productCode: "ecri",
         engine: "ecri",
       });
+      if (isAssessorRole(session.user?.role)) {
+        navigate({
+          to: resolvePostLoginDestination(session, {
+            redirectTo: back,
+            defaultEngine: "ecri",
+          }) as any,
+          replace: true,
+        });
+        return;
+      }
       if (session.engineEntitlements && session.engineEntitlements["ecri"] === "NOT_PURCHASED") {
         navigate({
           to: "/ecri/engagement",
@@ -52,7 +66,10 @@ function EcriLoginPage() {
         return;
       }
       navigate({
-        to: (back ?? (session.user.role === "assessor" ? "/assessor" : "/ecri/overview")) as any,
+        to: resolvePostLoginDestination(session, {
+          redirectTo: back,
+          defaultEngine: "ecri",
+        }) as any,
         replace: true,
       });
     } catch {

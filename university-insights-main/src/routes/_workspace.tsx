@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { WorkspaceShell, workspaceNav } from "@/components/ari/workspace-shell";
 import { queries } from "@/api/hooks";
+import { isAssessorRole } from "@/lib/role-routing";
 
 /**
  * Respondent workspace. Client-only: the session and all assessment data come
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/_workspace")({
   beforeLoad: async ({ context, location }) => {
     const session = await context.queryClient.ensureQueryData(queries.session());
     if (!session) throw redirect({ to: "/login", search: { redirect: location.href } });
-    if (session.user.role === "assessor") {
+    if (isAssessorRole(session.user?.role)) {
       throw redirect({ to: "/assessor" });
     }
     const isEcri = (session.engine || session.productCode || "").toLowerCase() === "ecri";

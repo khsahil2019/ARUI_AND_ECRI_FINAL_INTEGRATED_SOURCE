@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { WorkspaceShell, type NavItem } from "@/components/ari/workspace-shell";
 import { queries } from "@/api/hooks";
+import { canAccessAssessorWorkspace } from "@/lib/role-routing";
 
 /**
  * Assessor / admin area. Client-only, role-gated. The backend must enforce the
@@ -24,13 +25,13 @@ export const Route = createFileRoute("/assessor")({
     if (!session) {
       throw redirect({ to: "/login", search: { redirect: location.href } });
     }
-    if (!["assessor", "lead_auditor", "super_admin"].includes(String(session.user?.role || "").toLowerCase())) {
+    if (!canAccessAssessorWorkspace(session.user?.role)) {
       const target =
         session.engine === "iira"
           ? "/iira/overview"
           : session.engine === "ecri"
             ? "/ecri/overview"
-            : "/overview";
+            : "/arii/overview";
       throw redirect({ to: target });
     }
     return { session };

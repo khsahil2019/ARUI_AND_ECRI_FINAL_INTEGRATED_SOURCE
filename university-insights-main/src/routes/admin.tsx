@@ -30,6 +30,7 @@ import { Panel, PanelHeader } from "@/components/ari/panel";
 import { StatusBadge } from "@/components/ari/status-badge";
 import { useLogin } from "@/api/hooks";
 import { cn } from "@/lib/utils";
+import { isAssessorRole } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/admin")({
   ssr: false,
@@ -293,7 +294,7 @@ function AdminPage() {
 
       if (session) {
         navigate({
-          to: session.user.role === "assessor" ? "/assessor" : "/overview",
+          to: isAssessorRole(session.user?.role) ? "/assessor" : "/overview",
         });
       }
     } catch {

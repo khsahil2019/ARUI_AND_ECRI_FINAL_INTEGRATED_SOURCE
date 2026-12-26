@@ -22,7 +22,8 @@ import {
   useSubmitAssessment,
 } from "@/api/hooks";
 import { cn } from "@/lib/utils";
-import type { AriiAdaptiveProbe } from "@/api/types";
+import type { AriiAdaptiveProbe, Session } from "@/api/types";
+import { canFetchInstitutionalNotifications } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/arii/lifecycle")({
   pendingComponent: () => <PagePending />,
@@ -53,6 +54,7 @@ const CYCLE_TONES: Record<string, "teal" | "blue" | "amber" | "rose" | "neutral"
 
 function AriiLifecyclePage() {
   const ctx = Route.useRouteContext();
+  const session = (ctx as any)?.session as Session | undefined;
   const assessmentId = (ctx as any)?.assessmentId as string | undefined;
   const qc = useQueryClient();
 
@@ -60,7 +62,10 @@ function AriiLifecyclePage() {
     ...queries.ariiCycles(assessmentId),
     enabled: Boolean(assessmentId),
   });
-  const notificationsQuery = useQuery(queries.ariiNotifications());
+  const notificationsQuery = useQuery({
+    ...queries.ariiNotifications(),
+    enabled: canFetchInstitutionalNotifications("arii", session),
+  });
   const probesQuery = useQuery({
     ...queries.adaptiveProbes(assessmentId || ""),
     enabled: Boolean(assessmentId),

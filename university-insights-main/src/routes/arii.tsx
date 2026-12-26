@@ -2,6 +2,7 @@ import { createFileRoute, Outlet, redirect, useRouterState } from "@tanstack/rea
 import { useQuery } from "@tanstack/react-query";
 import { WorkspaceShell, ariiNav } from "@/components/ari/workspace-shell";
 import { queries } from "@/api/hooks";
+import { isAssessorRole } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/arii")({
   ssr: false,
@@ -20,8 +21,11 @@ export const Route = createFileRoute("/arii")({
       return {};
     }
     const session = await context.queryClient.ensureQueryData(queries.session("arii"));
-    if (!session || (session.engine && session.engine !== "arii" && session.engine !== "arii")) {
+    if (!session || (session.engine && session.engine !== "arii" && session.engine !== "arui")) {
       throw redirect({ to: "/arii/login", search: { redirect: location.href } });
+    }
+    if (isAssessorRole(session.user?.role)) {
+      throw redirect({ to: "/assessor" });
     }
     return { session, assessmentId: session.assessmentId };
   },

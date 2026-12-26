@@ -21,6 +21,7 @@ import {
   validateUserName,
   type RegistrationFieldName,
 } from "@/lib/auth-validation";
+import { resolvePostLoginDestination } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/arii/login")({
   ssr: false,
@@ -30,10 +31,17 @@ export const Route = createFileRoute("/arii/login")({
   }),
   beforeLoad: async ({ context, search }) => {
     const session = await context.queryClient.ensureQueryData(queries.session("arii"));
-    if (session && ((session.engine === "arii" || session.engine === "arii") || !session.engine))
+    if (
+      session &&
+      (session.engine === "arii" || session.engine === "arui" || !session.engine)
+    ) {
       throw redirect({
-        to: search.redirect ?? "/arii/overview",
+        to: resolvePostLoginDestination(session, {
+          redirectTo: search.redirect,
+          defaultEngine: "arii",
+        }) as any,
       });
+    }
   },
   head: () => ({
     meta: [
@@ -123,14 +131,18 @@ function AruiLoginPage() {
 
   const handleLogin = async (userEmail: string, userPass: string) => {
     try {
-      await login.mutateAsync({
+      const session = await login.mutateAsync({
         email: userEmail.trim(),
         password: userPass.trim(),
         productCode: "arii",
         engine: "arii",
       });
+      const destination = resolvePostLoginDestination(session, {
+        redirectTo: back,
+        defaultEngine: "arii",
+      });
       navigate({
-        to: (back ?? "/arii/overview") as any,
+        to: destination as any,
         replace: true,
       });
     } catch {

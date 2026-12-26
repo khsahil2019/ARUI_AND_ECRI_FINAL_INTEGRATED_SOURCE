@@ -3,6 +3,7 @@ import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-ro
 import { ArrowRight, Building2, Eye, EyeOff, Lock, Network, ShieldCheck } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { queries, useLogin } from "@/api/hooks";
+import { resolvePostLoginDestination } from "@/lib/role-routing";
 
 export const Route = createFileRoute("/iira/login")({
   ssr: false,
@@ -14,7 +15,10 @@ export const Route = createFileRoute("/iira/login")({
       .catch(() => null);
     if (session && session.engine === "iira") {
       throw redirect({
-        to: search.redirect ?? (session.user?.role === "assessor" ? "/assessor" : "/iira/overview"),
+        to: resolvePostLoginDestination(session, {
+          redirectTo: search.redirect,
+          defaultEngine: "iira",
+        }) as any,
       });
     }
   },
@@ -47,7 +51,10 @@ function IiraLoginPage() {
         engine: "iira",
       });
       navigate({
-        to: (back ?? (session.user.role === "assessor" ? "/assessor" : "/iira/overview")) as any,
+        to: resolvePostLoginDestination(session, {
+          redirectTo: back,
+          defaultEngine: "iira",
+        }) as any,
         replace: true,
       });
     } catch {

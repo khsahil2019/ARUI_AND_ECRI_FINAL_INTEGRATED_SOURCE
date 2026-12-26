@@ -22,6 +22,7 @@ import { assessmentStatusLabels } from "@/lib/catalogue";
 import { apiMode } from "@/api/client";
 import { queries, useLogout, useMarkNotificationRead } from "@/api/hooks";
 import type { AssessmentStatusView, Session } from "@/api/types";
+import { canFetchInstitutionalNotifications } from "@/lib/role-routing";
 
 export type NavStatus = "complete" | "current" | "pending" | "disabled";
 
@@ -321,13 +322,22 @@ export function WorkspaceShell({
   };
 
   const [notifOpen, setNotifOpen] = useState(false);
+  const showInstitutionalNotifications = canFetchInstitutionalNotifications(
+    engine,
+    session,
+    Boolean(identity),
+  );
   const notificationsQuery = useQuery({
     ...queries.ariiNotifications(),
-    enabled: engine === "arii" && Boolean(session?.institution?.id || session?.assessmentId),
+    enabled: showInstitutionalNotifications,
   });
   const markRead = useMarkNotificationRead();
-  const notifications = notificationsQuery.data?.notifications ?? [];
-  const unreadCount = notificationsQuery.data?.unreadCount ?? 0;
+  const notifications = showInstitutionalNotifications
+    ? (notificationsQuery.data?.notifications ?? [])
+    : [];
+  const unreadCount = showInstitutionalNotifications
+    ? (notificationsQuery.data?.unreadCount ?? 0)
+    : 0;
 
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[16.5rem_1fr]">
@@ -399,7 +409,7 @@ export function WorkspaceShell({
               <span className="text-foreground">{current}</span>
             </div>
             <div className="flex items-center gap-3">
-              {engine === "arii" && (
+              {showInstitutionalNotifications && (
                 <div className="relative">
                   <button
                     type="button"
