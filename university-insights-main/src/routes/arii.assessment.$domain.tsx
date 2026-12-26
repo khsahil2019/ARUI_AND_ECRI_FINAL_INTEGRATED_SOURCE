@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate, useParams } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, GitBranch, AlertCircle } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
@@ -17,6 +17,7 @@ function isDomain(v: string): v is DomainCode {
 }
 
 export const Route = createFileRoute("/arii/assessment/$domain")({
+  ssr: false,
   validateSearch: (search: Record<string, unknown>): { p?: string; complete?: boolean } => ({
     ...(typeof search["p"] === "string" && search["p"].trim() ? { p: search["p"].trim() } : {}),
     ...(search["complete"] === true ||
@@ -27,7 +28,9 @@ export const Route = createFileRoute("/arii/assessment/$domain")({
       : {}),
   }),
   beforeLoad: ({ params }) => {
-    if (!isDomain(params.domain) || !inScopeDomains.includes(params.domain)) throw notFound();
+    if (!isDomain(params.domain) || !inScopeDomains.includes(params.domain)) {
+      throw notFound({ routeId: "/arii/assessment/$domain" });
+    }
     return { domain: params.domain };
   },
   loaderDeps: ({ search }) => ({ p: search.p, complete: search.complete }),
@@ -45,6 +48,7 @@ export const Route = createFileRoute("/arii/assessment/$domain")({
     }
   },
   pendingComponent: () => <PagePending />,
+  notFoundComponent: AriiDomainNotFound,
   head: ({ params }) => {
     const name = isDomain(params.domain) ? domainNames[params.domain] : "Assessment";
     return {
@@ -56,6 +60,41 @@ export const Route = createFileRoute("/arii/assessment/$domain")({
   },
   component: AruiDomainRunner,
 });
+
+function AriiDomainNotFound() {
+  const params = useParams({ strict: false }) as { domain?: string };
+  const requestedDomain = params.domain ? String(params.domain) : "unknown";
+
+  return (
+    <PageContainer className="flex min-h-[60vh] items-center justify-center">
+      <div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+          HTTP 404 · Not Found
+        </p>
+        <h1 className="mt-2 font-serif text-5xl font-bold text-foreground">404</h1>
+        <h2 className="mt-3 text-lg font-semibold text-foreground">Assessment domain not found</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Domain <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">{requestedDomain}</code>{" "}
+          is not part of the active ARII framework (D01–D11).
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/arii/assessment"
+            className="inline-flex items-center justify-center rounded-md bg-navy px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-navy-deep"
+          >
+            All ARII Domains
+          </Link>
+          <Link
+            to="/arii/overview"
+            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+          >
+            Return to Overview
+          </Link>
+        </div>
+      </div>
+    </PageContainer>
+  );
+}
 
 function AruiDomainRunner() {
   const ctx = Route.useRouteContext();

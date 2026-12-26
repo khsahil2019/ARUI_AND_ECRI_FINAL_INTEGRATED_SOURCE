@@ -67,25 +67,36 @@ const upload = multer({
   },
 });
 
-/** Wraps Multer so file size / extension validation errors return 413/400 JSON instead of 500. */
+/** Wraps Multer so file size / extension validation errors return clean HTTP 400 JSON instead of 500 or stack traces. */
 function handleEvidenceUpload(req: any, res: any, next: any) {
   upload.single('file')(req, res, (err: any) => {
     if (!err) return next();
     if (err instanceof multer.MulterError) {
       if (err.code === 'LIMIT_FILE_SIZE') {
-        return res.status(413).json({
+        return res.status(400).json({
           error: 'Uploaded file exceeds the maximum allowed size of 25 MB.',
           code: 'FILE_TOO_LARGE',
         });
       }
+      const multerMessages: Record<string, string> = {
+        LIMIT_UNEXPECTED_FILE: 'Unexpected upload field name; expected form field "file".',
+        LIMIT_FILE_COUNT: 'Only one file may be uploaded per request.',
+        LIMIT_PART_COUNT: 'Too many multipart fields in upload request.',
+        LIMIT_FIELD_KEY: 'Upload field name exceeds allowed length.',
+        LIMIT_FIELD_VALUE: 'Upload field value exceeds allowed length.',
+        LIMIT_FIELD_COUNT: 'Too many form fields in upload request.',
+      };
       return res.status(400).json({
-        error: `Upload validation failed: ${err.message}`,
+        error: multerMessages[err.code] || 'Upload validation failed.',
         code: err.code || 'UPLOAD_ERROR',
       });
     }
+    const rawMsg = String(err?.message || '');
+    const isExplicitValidationError =
+      rawMsg.startsWith("File extension '") || rawMsg.startsWith("MIME type '");
     return res.status(400).json({
-      error: err?.message || 'Unsupported file upload.',
-      code: 'UNSUPPORTED_FILE',
+      error: isExplicitValidationError ? rawMsg : 'Unsupported or malformed file upload.',
+      code: isExplicitValidationError ? 'UNSUPPORTED_FILE' : 'INVALID_UPLOAD',
     });
   });
 }
@@ -586,7 +597,7 @@ router.post(
       });
     } catch (err: any) {
       console.error('Error creating evidence item:', err);
-      return res.status(500).json({ error: err.message || 'Failed to create evidence' });
+      return res.status(500).json({ error: 'Failed to create evidence' });
     }
   }
 );

@@ -330,7 +330,7 @@ describe('ARII Evidence Repository, Canonical 20 Seed & Multipart Upload/Downloa
       assert.equal(emptyRes.status, 400, '0-byte file must return 400');
       assert.equal(((await emptyRes.json()) as any).code, 'EMPTY_FILE');
 
-      // Oversized (> 25 MB) file -> HTTP 413 cleanly
+      // Oversized (> 25 MB) file -> HTTP 400 cleanly
       const overBuf = Buffer.alloc(25 * 1024 * 1024 + 2048);
       Buffer.from('%PDF-1.4\n').copy(overBuf, 0);
       const overFd = new FormData();
@@ -342,7 +342,7 @@ describe('ARII Evidence Repository, Canonical 20 Seed & Multipart Upload/Downloa
         headers: { Authorization: `Bearer ${tokenA}`, 'x-engine': 'arii' },
         body: overFd,
       });
-      assert.equal(overRes.status, 413, 'Oversized upload (>25MB) must return HTTP 413 cleanly');
+      assert.equal(overRes.status, 400, 'Oversized upload (>25MB) must return HTTP 400 cleanly');
       assert.equal(((await overRes.json()) as any).code, 'FILE_TOO_LARGE');
 
       // Mismatched assessmentId -> HTTP 400

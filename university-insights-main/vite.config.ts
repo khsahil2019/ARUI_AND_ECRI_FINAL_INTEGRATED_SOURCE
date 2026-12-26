@@ -6,27 +6,41 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const EXPLICIT_BACKEND_PREFIXES = [
+  "/api",
+  "/health",
+  "/uploads",
+  "/auth",
+  "/assessments",
+  "/methodology",
+  "/reports",
+  "/institutional-data",
+  "/enquiries",
+  "/admin/login",
+  "/admin/api",
+  "/benchmarking",
+  "/entitlements",
+];
+
+function isExplicitBackendPath(url?: string): boolean {
+  if (!url) return false;
+  const pathname = url.split("?")[0] || "";
+  if (pathname.startsWith("/samples/")) {
+    return false;
+  }
+  return EXPLICIT_BACKEND_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
+}
+
 const apiProxy = {
   target: process.env["VITE_API_PROXY_TARGET"] || "http://localhost:4000",
   changeOrigin: true,
   bypass: (req: any) => {
-    // Static sample assets under /samples/ must always be served directly by Vite/static server
-    if (req.url?.startsWith("/samples/")) {
+    if (!isExplicitBackendPath(req.url)) {
       return req.url;
     }
-    if (
-      req.url === "/health" ||
-      req.url?.startsWith("/health") ||
-      req.url?.startsWith("/api/") ||
-      (req.url?.startsWith("/reports/") && req.url?.endsWith("/pdf")) ||
-      (req.url?.startsWith("/iira/") && (req.url?.includes("/report.pdf") || req.url?.includes("/report.json")))
-    ) {
-      return undefined;
-    }
-    // If it's a browser page navigation request, let Vite/TanStack Start serve the SPA
-    if (req.headers?.accept?.includes("text/html")) {
-      return req.url;
-    }
+    return undefined;
   },
 };
 
@@ -41,21 +55,16 @@ export default defineConfig({
       allowedHosts: true,
       proxy: {
         "/api": apiProxy,
-        "/arii": apiProxy,
+        "/health": apiProxy,
+        "/uploads": apiProxy,
         "/auth": apiProxy,
         "/assessments": apiProxy,
         "/methodology": apiProxy,
-        "/assessor": apiProxy,
         "/reports": apiProxy,
-        "/evidence": apiProxy,
-        "/questions": apiProxy,
-        "/profile": apiProxy,
         "/institutional-data": apiProxy,
         "/enquiries": apiProxy,
         "/admin/login": apiProxy,
         "/admin/api": apiProxy,
-        "/uploads": apiProxy,
-        "/health": apiProxy,
         "/benchmarking": apiProxy,
         "/entitlements": apiProxy,
       },

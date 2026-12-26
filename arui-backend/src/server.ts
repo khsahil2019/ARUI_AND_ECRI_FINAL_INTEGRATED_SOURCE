@@ -189,7 +189,17 @@ app.use('/api/v1', lifecycleRoutes);
 // Global error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error('Unhandled Server Error:', err);
-  res.status(err.status || 500).json({ error: err.message || 'Internal Server Error' });
+  if (err?.name === 'MulterError' || err?.code === 'LIMIT_FILE_SIZE' || String(err?.code || '').startsWith('LIMIT_')) {
+    return res.status(400).json({
+      error: err?.code === 'LIMIT_FILE_SIZE'
+        ? 'Uploaded file exceeds the maximum allowed size of 25 MB.'
+        : 'Upload validation failed.',
+      code: err?.code === 'LIMIT_FILE_SIZE' ? 'FILE_TOO_LARGE' : err?.code || 'UPLOAD_ERROR',
+    });
+  }
+  const status = Number(err?.status || err?.statusCode || 500);
+  const message = status >= 500 ? 'Internal Server Error' : String(err?.message || 'Request failed');
+  return res.status(status).json({ error: message });
 });
 
 export default app;
