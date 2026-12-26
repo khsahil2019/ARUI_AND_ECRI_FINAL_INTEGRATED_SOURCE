@@ -71,9 +71,7 @@ export function InstitutionalPortfolioPage() {
       <header className="sticky top-0 z-40 border-b border-border/80 bg-background/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
           <div className="flex items-center gap-4">
-            <Link to="/" className="flex items-center gap-2">
-              <Wordmark engine="ecri" />
-            </Link>
+            <Wordmark engine="ecri" />
             <span className="hidden sm:inline-flex rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-semibold text-muted-foreground">
               Institutional Assessment Portfolio
             </span>
