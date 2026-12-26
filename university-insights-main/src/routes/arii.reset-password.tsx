@@ -13,6 +13,13 @@ import {
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { useResetPassword } from "@/api/hooks";
 import { Button } from "@/components/ui/button";
+import {
+  getPasswordRuleChecks,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  validateEmail,
+  validatePassword,
+} from "@/lib/auth-validation";
 
 export const Route = createFileRoute("/arii/reset-password")({
   ssr: false,
@@ -56,8 +63,15 @@ function AruiResetPasswordPage() {
       return;
     }
 
-    if (newPassword.trim().length < 6) {
-      setErrorMessage("New password must be at least 6 characters long.");
+    const emailCheck = validateEmail(email);
+    if (!emailCheck.ok) {
+      setErrorMessage(emailCheck.message);
+      return;
+    }
+
+    const passwordCheck = validatePassword(newPassword, "New password");
+    if (!passwordCheck.ok) {
+      setErrorMessage(passwordCheck.message);
       return;
     }
 
@@ -68,9 +82,9 @@ function AruiResetPasswordPage() {
 
     try {
       const resetPayload: import("@/api/types").ResetPasswordInput = {
-        email: email.trim().toLowerCase(),
+        email: emailCheck.value,
         token: token.trim(),
-        newPassword: newPassword.trim(),
+        newPassword: passwordCheck.value,
       };
       await resetPassword.mutateAsync(resetPayload);
       setIsSuccess(true);
@@ -144,14 +158,23 @@ function AruiResetPasswordPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form noValidate onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor="reset-email"
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Institutional Email *
                   </label>
                   <input
+                    id="reset-email"
+                    name="email"
                     type="email"
                     required
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="lead@institution.edu"
@@ -160,10 +183,15 @@ function AruiResetPasswordPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor="reset-token"
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Reset Token *
                   </label>
                   <input
+                    id="reset-token"
+                    name="token"
                     type="text"
                     required
                     value={token}
@@ -174,14 +202,48 @@ function AruiResetPasswordPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
-                    New Password * (min. 6 characters)
+                  <label
+                    htmlFor="reset-new-password"
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
+                    New Password * (min. {PASSWORD_MIN_LENGTH} characters)
                   </label>
+                  {(() => {
+                    const checks = getPasswordRuleChecks(newPassword);
+                    return (
+                      <ul
+                        id="reset-password-rules"
+                        className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground"
+                      >
+                        {[
+                          { met: checks.minLength, label: "At least 8 characters" },
+                          { met: checks.hasUppercase && checks.hasLowercase, label: "Upper & lowercase letters" },
+                          { met: checks.hasNumber, label: "At least 1 number" },
+                          { met: checks.hasSpecialChar && checks.noWhitespace, label: "Special char, no spaces" },
+                        ].map((rule) => (
+                          <li
+                            key={rule.label}
+                            className={`flex items-center gap-1 ${
+                              rule.met ? "text-emerald-600 dark:text-emerald-400 font-medium" : ""
+                            }`}
+                          >
+                            <CheckCircle2 className="size-3 shrink-0" />
+                            <span>{rule.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  })()}
                   <div className="relative">
                     <input
+                      id="reset-new-password"
+                      name="newPassword"
                       type={showPassword ? "text" : "password"}
                       required
+                      minLength={PASSWORD_MIN_LENGTH}
+                      maxLength={PASSWORD_MAX_LENGTH}
                       autoComplete="new-password"
+                      aria-describedby="reset-password-rules"
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="••••••••"
@@ -189,6 +251,8 @@ function AruiResetPasswordPage() {
                     />
                     <button
                       type="button"
+                      aria-pressed={showPassword}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-foreground cursor-pointer"
                       tabIndex={-1}
@@ -199,12 +263,19 @@ function AruiResetPasswordPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor="reset-confirm-password"
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Confirm New Password *
                   </label>
                   <input
+                    id="reset-confirm-password"
+                    name="confirmPassword"
                     type={showPassword ? "text" : "password"}
                     required
+                    minLength={PASSWORD_MIN_LENGTH}
+                    maxLength={PASSWORD_MAX_LENGTH}
                     autoComplete="new-password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
@@ -214,7 +285,10 @@ function AruiResetPasswordPage() {
                 </div>
 
                 {errorMessage && (
-                  <div className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-2">
+                  <div
+                    role="alert"
+                    className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-2"
+                  >
                     <AlertCircle className="size-4 shrink-0" />
                     <span>{errorMessage}</span>
                   </div>

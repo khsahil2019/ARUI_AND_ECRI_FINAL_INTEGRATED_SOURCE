@@ -5,6 +5,13 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { authenticate, getJwtSecret } from '../../middleware/auth.js';
 import { normalizeProductCode, displayRouteSlug } from '../../engines/index.js';
+import {
+  validateEmail,
+  validateInstitutionName,
+  validatePassword,
+  validateRegistrationInput,
+  validateUserName,
+} from './validation.js';
 
 const router = Router();
 
@@ -216,23 +223,35 @@ router.post('/login', async (req, res) => {
 
 // Central Platform Registration (Instructions #56, #57, #58, #71, #72)
 router.post('/register', async (req, res) => {
-  const { institutionName, email, password, name, designation, phone, productCode = 'ecri' } = req.body;
-
-  if (!institutionName || !email || !password || !name) {
+  const validation = validateRegistrationInput(req.body, { defaultProductCode: 'ecri' });
+  if (!validation.ok) {
     return res.status(400).json({
-      error: 'VALIDATION_FAILED',
-      message: 'Institution name, authorized contact name, institutional email, and password are required.',
+      error: validation.error,
+      message: validation.message,
+      fieldErrors: validation.fieldErrors,
     });
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
-  const rawProduct = (productCode || 'ecri').toLowerCase();
+  const {
+    institutionName: validInstitutionName,
+    name: validUserName,
+    email: normalizedEmail,
+    password: validPassword,
+    designation: validDesignation,
+    phone: validPhone,
+    productCode: rawProduct,
+  } = validation.data;
+
   const targetProduct = normalizeProductCode(rawProduct);
   const clientEngine = rawProduct === 'arui' ? 'arui' : displayRouteSlug(targetProduct);
 
+  const client = await pool.connect();
   try {
     // 1. Account Recognition Check (Instruction #58, #71, #72)
-    const existingUser = await query(`SELECT id, email, institution_id FROM users WHERE LOWER(email) = $1`, [normalizedEmail]);
+    const existingUser = await client.query(
+      `SELECT id, email, institution_id FROM users WHERE LOWER(email) = $1`,
+      [normalizedEmail]
+    );
     if (existingUser.rows.length > 0) {
       return res.status(409).json({
         error: 'ACCOUNT_EXISTS',
@@ -241,38 +260,55 @@ router.post('/register', async (req, res) => {
       });
     }
 
+    await client.query('BEGIN');
+
+    // Re-check inside transaction in case of concurrent duplicate registration
+    const concurrentUser = await client.query(
+      `SELECT id FROM users WHERE LOWER(email) = $1 FOR UPDATE`,
+      [normalizedEmail]
+    );
+    if (concurrentUser.rows.length > 0) {
+      await client.query('ROLLBACK');
+      return res.status(409).json({
+        error: 'ACCOUNT_EXISTS',
+        message: 'An institutional account is already registered with this email. Please sign in with your credentials.',
+        email: normalizedEmail,
+      });
+    }
+
     // 2. Create Institution Record
-    const slug =
-      institutionName
+    const baseSlug =
+      validInstitutionName
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)+/g, '') + `-${Date.now().toString().slice(-4)}`;
+        .replace(/(^-|-$)+/g, '') || 'institution';
+    const slug = `${baseSlug}-${crypto.randomBytes(3).toString('hex')}`;
 
-    const instRes = await query(
+    const instRes = await client.query(
       `INSERT INTO institutions (name, slug)
        VALUES ($1, $2)
        RETURNING id, name, slug`,
-      [institutionName.trim(), slug]
+      [validInstitutionName, slug]
     );
     const institution = instRes.rows[0];
 
     // 3. Hash Password & Create User Record
-    const passwordHash = await bcrypt.hash(password, 10);
-    const userRes = await query(
+    const passwordHash = await bcrypt.hash(validPassword, 10);
+    const userRes = await client.query(
       `INSERT INTO users (institution_id, email, password_hash, name, role, phone, designation)
        VALUES ($1, $2, $3, $4, 'INSTITUTION_ADMIN', $5, $6)
        RETURNING id, email, name, role, designation, phone`,
-      [institution.id, normalizedEmail, passwordHash, name.trim(), phone || null, designation || null]
+      [institution.id, normalizedEmail, passwordHash, validUserName, validPhone, validDesignation]
     );
     const userRow = userRes.rows[0];
 
     // 4. Initialize Engine Entitlements for all active products
-    const productsRes = await query(`SELECT code FROM products WHERE is_active = true`);
+    const productsRes = await client.query(`SELECT code FROM products WHERE is_active = true`);
     const entitlementsMap: Record<string, string> = {};
     for (const p of productsRes.rows) {
       const code = p.code.toLowerCase();
       const status = code === targetProduct ? 'ACTIVE' : 'NOT_PURCHASED';
-      await query(
+      await client.query(
         `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle)
          VALUES ($1, $2, $3, '2026-2027')
          ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET status = EXCLUDED.status`,
@@ -283,12 +319,12 @@ router.post('/register', async (req, res) => {
 
     // 4b. Create initial assessment for registering user
     let assessmentId: string | null = null;
-    const mvRes = await query(
+    const mvRes = await client.query(
       `SELECT id FROM methodology_versions WHERE product_code = $1 AND is_active = true LIMIT 1`,
       [targetProduct]
     );
     const versionId = mvRes.rows[0]?.id || null;
-    const insRes = await query(
+    const insRes = await client.query(
       `INSERT INTO assessments (product_code, institution_id, methodology_version_id, title, status, stage, current_domain)
        VALUES ($1, $2, $3, $4, 'DRAFT', 'profile', 'D01')
        RETURNING id`,
@@ -304,6 +340,8 @@ router.post('/register', async (req, res) => {
     if (insRes.rows.length > 0) {
       assessmentId = insRes.rows[0].id;
     }
+
+    await client.query('COMMIT');
 
     // 5. Generate Session Token
     const payload = {
@@ -339,8 +377,24 @@ router.post('/register', async (req, res) => {
       expiresAt,
     });
   } catch (err: any) {
+    await client.query('ROLLBACK').catch(() => {});
+    if (err?.code === '23505') {
+      const existingOnConflict = await query(
+        `SELECT id FROM users WHERE LOWER(email) = $1`,
+        [normalizedEmail]
+      ).catch(() => ({ rows: [] }));
+      if (existingOnConflict.rows.length > 0) {
+        return res.status(409).json({
+          error: 'ACCOUNT_EXISTS',
+          message: 'An institutional account is already registered with this email. Please sign in with your credentials.',
+          email: normalizedEmail,
+        });
+      }
+    }
     console.error('Registration error:', err);
     return res.status(500).json({ error: 'Registration failed', message: err.message });
+  } finally {
+    client.release();
   }
 });
 
@@ -413,23 +467,49 @@ router.get('/me', authenticate, async (req, res) => {
 
 // Request Institutional Access (First-Time Institutional User Journey)
 router.post('/request-access', async (req, res) => {
-  const { institutionName, institutionType = 'university', name, email, role, notes, productCode = 'arii' } = req.body;
+  const { institutionName, institutionType = 'university', name, email, role, notes, productCode = 'arii' } =
+    req.body || {};
 
-  if (!institutionName || !name || !email) {
+  const instRes = validateInstitutionName(institutionName);
+  const nameRes = validateUserName(name, 'Applicant name');
+  const emailRes = validateEmail(email);
+
+  if (
+    typeof institutionName !== 'string' ||
+    !institutionName.trim() ||
+    typeof name !== 'string' ||
+    !name.trim() ||
+    typeof email !== 'string' ||
+    !email.trim()
+  ) {
     return res.status(400).json({
       error: 'VALIDATION_FAILED',
       message: 'Institution name, applicant name, and institutional email are required.',
     });
   }
 
-  const normalizedEmail = String(email).trim().toLowerCase();
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(normalizedEmail)) {
+  if (!emailRes.ok) {
     return res.status(400).json({
-      error: 'INVALID_EMAIL',
-      message: 'Please provide a valid institutional email address.',
+      error: emailRes.error,
+      message: emailRes.message,
     });
   }
+
+  if (!instRes.ok) {
+    return res.status(400).json({
+      error: instRes.error,
+      message: instRes.message,
+    });
+  }
+
+  if (!nameRes.ok) {
+    return res.status(400).json({
+      error: nameRes.error,
+      message: nameRes.message,
+    });
+  }
+
+  const normalizedEmail = emailRes.value;
 
   try {
     // Ensure table exists
@@ -481,23 +561,17 @@ router.post('/request-access', async (req, res) => {
 
 // Password Recovery Request
 router.post('/forgot-password', async (req, res) => {
-  const { email, productCode = 'arii' } = req.body;
+  const { email, productCode = 'arii' } = req.body || {};
 
-  if (!email) {
+  const emailRes = validateEmail(email);
+  if (!emailRes.ok) {
     return res.status(400).json({
-      error: 'EMAIL_REQUIRED',
-      message: 'Institutional email address is required.',
+      error: emailRes.error,
+      message: emailRes.message,
     });
   }
 
-  const normalizedEmail = String(email).trim().toLowerCase();
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(normalizedEmail)) {
-    return res.status(400).json({
-      error: 'INVALID_EMAIL',
-      message: 'Please provide a valid email address.',
-    });
-  }
+  const normalizedEmail = emailRes.value;
 
   try {
     await ensurePasswordResetsTable();
@@ -558,14 +632,23 @@ router.post('/reset-password', async (req, res) => {
     });
   }
 
-  if (effectivePassword.trim().length < 6) {
+  const emailCheck = validateEmail(email);
+  if (!emailCheck.ok) {
     return res.status(400).json({
-      error: 'PASSWORD_TOO_SHORT',
-      message: 'New password must be at least 6 characters long.',
+      error: emailCheck.error,
+      message: emailCheck.message,
     });
   }
 
-  const normalizedEmail = email.trim().toLowerCase();
+  const passwordCheck = validatePassword(effectivePassword, 'New password');
+  if (!passwordCheck.ok) {
+    return res.status(400).json({
+      error: passwordCheck.error,
+      message: passwordCheck.message,
+    });
+  }
+
+  const normalizedEmail = emailCheck.value;
   const normalizedToken = token.trim();
 
   await ensurePasswordResetsTable();
@@ -643,7 +726,7 @@ router.post('/reset-password', async (req, res) => {
       [normalizedEmail]
     );
 
-    const passwordHash = await bcrypt.hash(effectivePassword.trim(), 10);
+    const passwordHash = await bcrypt.hash(passwordCheck.value, 10);
     const updRes = await client.query(
       `UPDATE users SET password_hash = $1 WHERE id = $2 RETURNING id`,
       [passwordHash, userRes.rows[0].id]

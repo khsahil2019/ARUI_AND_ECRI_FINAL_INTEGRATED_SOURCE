@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -6,13 +6,21 @@ import {
   Eye,
   EyeOff,
   Lock,
-  Building2,
-  User,
-  KeyRound,
   AlertCircle,
 } from "lucide-react";
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { queries, useLogin, useRegister } from "@/api/hooks";
+import {
+  getPasswordRuleChecks,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  validateEmail,
+  validateInstitutionName,
+  validatePassword,
+  validateRegistrationInput,
+  validateUserName,
+  type RegistrationFieldName,
+} from "@/lib/auth-validation";
 
 export const Route = createFileRoute("/arii/login")({
   ssr: false,
@@ -57,6 +65,7 @@ function AruiLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
 
   // Registration Form States
+  const formUid = useId();
   const [regInstitution, setRegInstitution] = useState("");
   const [regName, setRegName] = useState("");
   const [regEmail, setRegEmail] = useState("");
@@ -65,6 +74,52 @@ function AruiLoginPage() {
   const [regConfirmPassword, setRegConfirmPassword] = useState("");
   const [showRegPassword, setShowRegPassword] = useState(false);
   const [regError, setRegError] = useState<string | null>(null);
+  const [regFieldErrors, setRegFieldErrors] = useState<
+    Partial<Record<RegistrationFieldName, string>>
+  >({});
+
+  const passwordChecks = getPasswordRuleChecks(regPassword);
+
+  const clearRegFieldError = (field: RegistrationFieldName) => {
+    setRegFieldErrors((prev) => {
+      if (!prev[field]) return prev;
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+    if (regError) setRegError(null);
+  };
+
+  const setSingleFieldError = (field: RegistrationFieldName, message?: string) => {
+    if (message) {
+      setRegFieldErrors((prev) => ({ ...prev, [field]: message }));
+    } else {
+      clearRegFieldError(field);
+    }
+  };
+
+  const validateSingleRegField = (field: RegistrationFieldName) => {
+    if (field === "institutionName" && regInstitution) {
+      const res = validateInstitutionName(regInstitution);
+      setSingleFieldError("institutionName", res.ok ? undefined : res.message);
+    } else if (field === "name" && regName) {
+      const res = validateUserName(regName);
+      setSingleFieldError("name", res.ok ? undefined : res.message);
+    } else if (field === "email" && regEmail) {
+      const res = validateEmail(regEmail);
+      setSingleFieldError("email", res.ok ? undefined : res.message);
+    } else if (field === "password" && regPassword) {
+      const res = validatePassword(regPassword, "Password");
+      setSingleFieldError("password", res.ok ? undefined : res.message);
+    } else if (field === "confirmPassword" && regConfirmPassword) {
+      setSingleFieldError(
+        "confirmPassword",
+        regConfirmPassword !== regPassword
+          ? "Passwords do not match. Please ensure both passwords match."
+          : undefined,
+      );
+    }
+  };
 
   const handleLogin = async (userEmail: string, userPass: string) => {
     try {
@@ -83,30 +138,47 @@ function AruiLoginPage() {
     }
   };
 
-  const handleRegister = async (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setRegError(null);
 
-    if (regPassword.length < 6) {
-      setRegError("Password must be at least 6 characters long.");
+    const validation = validateRegistrationInput(
+      {
+        institutionName: regInstitution,
+        name: regName,
+        email: regEmail,
+        password: regPassword,
+        confirmPassword: regConfirmPassword,
+        designation: regDesignation,
+        productCode: "arii",
+      },
+      { defaultProductCode: "arii", requireConfirmPassword: true },
+    );
+
+    if (!validation.ok) {
+      setRegFieldErrors(validation.fieldErrors);
+      setRegError(validation.message);
+      const firstInvalid = (
+        ["institutionName", "name", "email", "password", "confirmPassword"] as const
+      ).find((f) => validation.fieldErrors[f]);
+      if (firstInvalid) {
+        document.getElementById(`${formUid}-${firstInvalid}`)?.focus();
+      }
       return;
     }
 
-    if (regPassword !== regConfirmPassword) {
-      setRegError("Passwords do not match. Please ensure both passwords match.");
-      return;
-    }
+    setRegFieldErrors({});
 
     try {
       const regPayload: import("@/api/types").RegisterRequest = {
-        institutionName: regInstitution.trim(),
-        name: regName.trim(),
-        email: regEmail.trim().toLowerCase(),
-        password: regPassword.trim(),
+        institutionName: validation.data.institutionName,
+        name: validation.data.name,
+        email: validation.data.email,
+        password: validation.data.password,
         productCode: "arii",
       };
-      if (regDesignation.trim()) {
-        regPayload.designation = regDesignation.trim();
+      if (validation.data.designation) {
+        regPayload.designation = validation.data.designation;
       }
       await register.mutateAsync(regPayload);
       navigate({
@@ -309,45 +381,106 @@ function AruiLoginPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleRegister} className="space-y-3.5">
+              <form noValidate onSubmit={handleRegister} className="space-y-3.5">
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor={`${formUid}-institutionName`}
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Institution / University Name *
                   </label>
                   <div className="relative">
                     <input
+                      id={`${formUid}-institutionName`}
+                      name="institutionName"
                       type="text"
                       required
+                      minLength={2}
+                      maxLength={200}
+                      autoComplete="organization"
+                      enterKeyHint="next"
                       value={regInstitution}
-                      onChange={(e) => setRegInstitution(e.target.value)}
+                      aria-invalid={regFieldErrors.institutionName ? "true" : "false"}
+                      aria-describedby={
+                        regFieldErrors.institutionName ? `${formUid}-inst-error` : undefined
+                      }
+                      onChange={(e) => {
+                        setRegInstitution(e.target.value);
+                        clearRegFieldError("institutionName");
+                      }}
+                      onBlur={() => validateSingleRegField("institutionName")}
                       placeholder="e.g. Apex Metropolitan University"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                      className={`w-full rounded-lg border bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 ${
+                        regFieldErrors.institutionName
+                          ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+                          : "border-input focus:border-navy focus:ring-navy"
+                      }`}
                     />
                   </div>
+                  {regFieldErrors.institutionName && (
+                    <p id={`${formUid}-inst-error`} className="text-xs text-rose-600 dark:text-rose-400">
+                      {regFieldErrors.institutionName}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                    <label
+                      htmlFor={`${formUid}-name`}
+                      className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                    >
                       Authorized Lead Name *
                     </label>
                     <input
+                      id={`${formUid}-name`}
+                      name="name"
                       type="text"
                       required
+                      minLength={2}
+                      maxLength={120}
+                      autoComplete="name"
+                      enterKeyHint="next"
                       value={regName}
-                      onChange={(e) => setRegName(e.target.value)}
+                      aria-invalid={regFieldErrors.name ? "true" : "false"}
+                      aria-describedby={regFieldErrors.name ? `${formUid}-name-error` : undefined}
+                      onChange={(e) => {
+                        setRegName(e.target.value);
+                        clearRegFieldError("name");
+                      }}
+                      onBlur={() => validateSingleRegField("name")}
                       placeholder="e.g. Dr. Jane Smith"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                      className={`w-full rounded-lg border bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 ${
+                        regFieldErrors.name
+                          ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+                          : "border-input focus:border-navy focus:ring-navy"
+                      }`}
                     />
+                    {regFieldErrors.name && (
+                      <p id={`${formUid}-name-error`} className="text-xs text-rose-600 dark:text-rose-400">
+                        {regFieldErrors.name}
+                      </p>
+                    )}
                   </div>
                   <div className="space-y-1">
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                    <label
+                      htmlFor={`${formUid}-designation`}
+                      className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                    >
                       Designation / Role
                     </label>
                     <input
+                      id={`${formUid}-designation`}
+                      name="designation"
                       type="text"
+                      maxLength={120}
+                      autoComplete="organization-title"
+                      enterKeyHint="next"
                       value={regDesignation}
-                      onChange={(e) => setRegDesignation(e.target.value)}
+                      onChange={(e) => {
+                        setRegDesignation(e.target.value);
+                        clearRegFieldError("designation");
+                      }}
                       placeholder="e.g. Vice Chancellor / CIO"
                       className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
                     />
@@ -355,36 +488,105 @@ function AruiLoginPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor={`${formUid}-email`}
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Institutional Email Address *
                   </label>
                   <input
+                    id={`${formUid}-email`}
+                    name="email"
                     type="email"
                     required
-                    autoComplete="email"
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    spellCheck={false}
+                    enterKeyHint="next"
                     value={regEmail}
-                    onChange={(e) => setRegEmail(e.target.value)}
+                    aria-invalid={regFieldErrors.email ? "true" : "false"}
+                    aria-describedby={regFieldErrors.email ? `${formUid}-email-error` : undefined}
+                    onChange={(e) => {
+                      setRegEmail(e.target.value);
+                      clearRegFieldError("email");
+                    }}
+                    onBlur={() => validateSingleRegField("email")}
                     placeholder="lead@institution.edu"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                    className={`w-full rounded-lg border bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 ${
+                      regFieldErrors.email
+                        ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+                        : "border-input focus:border-navy focus:ring-navy"
+                    }`}
                   />
+                  {regFieldErrors.email && (
+                    <p id={`${formUid}-email-error`} className="text-xs text-rose-600 dark:text-rose-400">
+                      {regFieldErrors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
-                    Create Password * (min. 6 characters)
+                  <label
+                    htmlFor={`${formUid}-password`}
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
+                    Create Password * (min. {PASSWORD_MIN_LENGTH} characters)
                   </label>
+                  <ul
+                    id={`${formUid}-password-rules`}
+                    className="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[11px] text-muted-foreground pb-1"
+                  >
+                    {[
+                      { met: passwordChecks.minLength, label: "At least 8 characters" },
+                      { met: passwordChecks.hasUppercase && passwordChecks.hasLowercase, label: "Upper & lowercase letters" },
+                      { met: passwordChecks.hasNumber, label: "At least 1 number" },
+                      { met: passwordChecks.hasSpecialChar && passwordChecks.noWhitespace, label: "Special char, no spaces" },
+                    ].map((rule) => (
+                      <li
+                        key={rule.label}
+                        className={`flex items-center gap-1 ${
+                          rule.met ? "text-emerald-600 dark:text-emerald-400 font-medium" : ""
+                        }`}
+                      >
+                        <CheckCircle2 className="size-3 shrink-0" />
+                        <span>{rule.label}</span>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="relative">
                     <input
+                      id={`${formUid}-password`}
+                      name="password"
                       type={showRegPassword ? "text" : "password"}
                       required
+                      minLength={PASSWORD_MIN_LENGTH}
+                      maxLength={PASSWORD_MAX_LENGTH}
                       autoComplete="new-password"
+                      enterKeyHint="next"
                       value={regPassword}
-                      onChange={(e) => setRegPassword(e.target.value)}
-                      placeholder="Create secure password"
-                      className="w-full rounded-lg border border-input bg-background px-3.5 py-2 pr-10 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                      aria-invalid={regFieldErrors.password ? "true" : "false"}
+                      aria-describedby={
+                        regFieldErrors.password
+                          ? `${formUid}-password-rules ${formUid}-password-error`
+                          : `${formUid}-password-rules`
+                      }
+                      onChange={(e) => {
+                        setRegPassword(e.target.value);
+                        clearRegFieldError("password");
+                      }}
+                      onBlur={() => validateSingleRegField("password")}
+                      placeholder="Create strong password"
+                      className={`w-full rounded-lg border bg-background px-3.5 py-2 pr-10 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 ${
+                        regFieldErrors.password
+                          ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+                          : "border-input focus:border-navy focus:ring-navy"
+                      }`}
                     />
                     <button
                       type="button"
+                      aria-pressed={showRegPassword}
+                      aria-label={showRegPassword ? "Hide password" : "Show password"}
                       onClick={() => setShowRegPassword(!showRegPassword)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground/60 hover:text-foreground cursor-pointer"
                       tabIndex={-1}
@@ -392,25 +594,58 @@ function AruiLoginPage() {
                       {showRegPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                     </button>
                   </div>
+                  {regFieldErrors.password && (
+                    <p id={`${formUid}-password-error`} className="text-xs text-rose-600 dark:text-rose-400">
+                      {regFieldErrors.password}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
+                  <label
+                    htmlFor={`${formUid}-confirmPassword`}
+                    className="block text-xs font-semibold uppercase tracking-wider text-foreground/80"
+                  >
                     Confirm Password *
                   </label>
                   <input
+                    id={`${formUid}-confirmPassword`}
+                    name="confirmPassword"
                     type={showRegPassword ? "text" : "password"}
                     required
+                    minLength={PASSWORD_MIN_LENGTH}
+                    maxLength={PASSWORD_MAX_LENGTH}
                     autoComplete="new-password"
+                    enterKeyHint="done"
                     value={regConfirmPassword}
-                    onChange={(e) => setRegConfirmPassword(e.target.value)}
+                    aria-invalid={regFieldErrors.confirmPassword ? "true" : "false"}
+                    aria-describedby={
+                      regFieldErrors.confirmPassword ? `${formUid}-confirm-error` : undefined
+                    }
+                    onChange={(e) => {
+                      setRegConfirmPassword(e.target.value);
+                      clearRegFieldError("confirmPassword");
+                    }}
+                    onBlur={() => validateSingleRegField("confirmPassword")}
                     placeholder="Confirm your password"
-                    className="w-full rounded-lg border border-input bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:border-navy focus:outline-none focus:ring-1 focus:ring-navy"
+                    className={`w-full rounded-lg border bg-background px-3.5 py-2 text-sm text-foreground shadow-sm placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 ${
+                      regFieldErrors.confirmPassword
+                        ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500"
+                        : "border-input focus:border-navy focus:ring-navy"
+                    }`}
                   />
+                  {regFieldErrors.confirmPassword && (
+                    <p id={`${formUid}-confirm-error`} className="text-xs text-rose-600 dark:text-rose-400">
+                      {regFieldErrors.confirmPassword}
+                    </p>
+                  )}
                 </div>
 
                 {regError && (
-                  <div className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-2">
+                  <div
+                    role="alert"
+                    className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium flex items-center gap-2"
+                  >
                     <AlertCircle className="size-4 shrink-0" />
                     <span>{regError}</span>
                   </div>

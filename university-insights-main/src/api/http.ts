@@ -107,7 +107,11 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       let serverMessage = "";
       try {
         const parsed = JSON.parse(text) as { error?: string; message?: string };
-        serverMessage = parsed.error || parsed.message || "";
+        const isMachineCode = typeof parsed.error === "string" && /^[A-Z0-9_]+$/.test(parsed.error);
+        serverMessage =
+          isMachineCode && typeof parsed.message === "string" && parsed.message
+            ? parsed.message
+            : parsed.error || parsed.message || "";
       } catch {}
       throw new Error(
         serverMessage
@@ -297,7 +301,11 @@ export function createHttpApi(baseUrl: string): ArUiApi {
         let serverMessage = "";
         try {
           const parsed = JSON.parse(text) as { error?: string; message?: string };
-          serverMessage = parsed.error || parsed.message || "";
+          const isMachineCode = typeof parsed.error === "string" && /^[A-Z0-9_]+$/.test(parsed.error);
+          serverMessage =
+            isMachineCode && typeof parsed.message === "string" && parsed.message
+              ? parsed.message
+              : parsed.error || parsed.message || "";
         } catch {}
         throw new Error(serverMessage || `File download failed (HTTP ${res.status})`);
       }

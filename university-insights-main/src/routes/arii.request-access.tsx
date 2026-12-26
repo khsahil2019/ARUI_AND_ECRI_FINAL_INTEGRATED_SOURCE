@@ -14,6 +14,11 @@ import {
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { useRequestAccess } from "@/api/hooks";
 import { Button } from "@/components/ui/button";
+import {
+  validateEmail,
+  validateInstitutionName,
+  validateUserName,
+} from "@/lib/auth-validation";
 
 export const Route = createFileRoute("/arii/request-access")({
   ssr: false,
@@ -39,25 +44,44 @@ function AruiRequestAccessPage() {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [notes, setNotes] = useState("");
+  const [validationError, setValidationError] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<any | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setValidationError(null);
+
+    const instCheck = validateInstitutionName(institutionName);
+    if (!instCheck.ok) {
+      setValidationError(instCheck.message);
+      return;
+    }
+    const nameCheck = validateUserName(name, "Applicant name");
+    if (!nameCheck.ok) {
+      setValidationError(nameCheck.message);
+      return;
+    }
+    const emailCheck = validateEmail(email);
+    if (!emailCheck.ok) {
+      setValidationError(emailCheck.message);
+      return;
+    }
+
     try {
       const res = await requestAccess.mutateAsync({
-        institutionName: institutionName.trim(),
+        institutionName: instCheck.value,
         institutionType,
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
+        name: nameCheck.value,
+        email: emailCheck.value,
         role: role.trim(),
         notes: notes.trim(),
         productCode: "arii",
       });
       setSubmittedData({
-        institutionName: institutionName.trim(),
+        institutionName: instCheck.value,
         institutionType,
-        name: name.trim(),
-        email: email.trim().toLowerCase(),
+        name: nameCheck.value,
+        email: emailCheck.value,
         role: role.trim(),
         message: res.message,
       });
@@ -178,7 +202,7 @@ function AruiRequestAccessPage() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form noValidate onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
                   <label className="block text-xs font-semibold uppercase tracking-wider text-foreground/80">
                     Institution Legal Name *
@@ -269,9 +293,13 @@ function AruiRequestAccessPage() {
                   />
                 </div>
 
-                {requestAccess.isError && (
-                  <div className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium">
-                    {(requestAccess.error as any)?.message ||
+                {(validationError || requestAccess.isError) && (
+                  <div
+                    role="alert"
+                    className="rounded-lg bg-rose-500/10 border border-rose-500/20 p-3 text-xs text-rose-600 dark:text-rose-400 font-medium"
+                  >
+                    {validationError ||
+                      (requestAccess.error as any)?.message ||
                       "Failed to submit request. Please check details and try again."}
                   </div>
                 )}

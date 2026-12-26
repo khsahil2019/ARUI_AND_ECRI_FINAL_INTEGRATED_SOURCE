@@ -13,6 +13,12 @@ import {
 import { Wordmark } from "@/components/ari/workspace-shell";
 import { getApi } from "@/api/client";
 import type { Session } from "@/api/types";
+import {
+  getPasswordRuleChecks,
+  PASSWORD_MAX_LENGTH,
+  PASSWORD_MIN_LENGTH,
+  validateRegistrationInput,
+} from "@/lib/auth-validation";
 
 export const Route = createFileRoute("/ecri/engagement")({
   component: EcriEngagementPage,
@@ -59,19 +65,35 @@ export function EcriEngagementPage() {
 
     try {
       if (isRegisterMode) {
+        const validation = validateRegistrationInput(
+          {
+            institutionName: authForm.institutionName,
+            email: authForm.email,
+            password: authForm.password,
+            name: authForm.name,
+            designation: authForm.designation,
+            phone: authForm.phone,
+            productCode: "ecri",
+          },
+          { defaultProductCode: "ecri" },
+        );
+        if (!validation.ok) {
+          setError(validation.message);
+          return;
+        }
         const s = await api.register({
-          institutionName: authForm.institutionName,
-          email: authForm.email,
-          password: authForm.password,
-          name: authForm.name,
-          designation: authForm.designation,
-          phone: authForm.phone,
+          institutionName: validation.data.institutionName,
+          email: validation.data.email,
+          password: validation.data.password,
+          name: validation.data.name,
+          ...(validation.data.designation ? { designation: validation.data.designation } : {}),
+          ...(validation.data.phone ? { phone: validation.data.phone } : {}),
           productCode: "ecri",
         });
         setSession(s);
       } else {
         const s = await api.login({
-          email: authForm.email,
+          email: authForm.email.trim(),
           password: authForm.password,
           productCode: "ecri",
           engine: "ecri",
@@ -276,14 +298,21 @@ export function EcriEngagementPage() {
                     : "Use your existing institutional credentials to activate ECRI without creating a duplicate account."}
                 </p>
 
-                <form onSubmit={handleAuthSubmit} className="space-y-3.5 text-xs">
+                <form noValidate onSubmit={handleAuthSubmit} className="space-y-3.5 text-xs">
                   {isRegisterMode && (
                     <>
                       <div>
-                        <label className="block font-semibold mb-1">Institution Name</label>
+                        <label htmlFor="ecri-inst-name" className="block font-semibold mb-1">
+                          Institution Name *
+                        </label>
                         <input
+                          id="ecri-inst-name"
+                          name="institutionName"
                           type="text"
                           required
+                          minLength={2}
+                          maxLength={200}
+                          autoComplete="organization"
                           value={authForm.institutionName}
                           onChange={(e) =>
                             setAuthForm({ ...authForm, institutionName: e.target.value })
@@ -295,10 +324,17 @@ export function EcriEngagementPage() {
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="block font-semibold mb-1">Contact Name</label>
+                          <label htmlFor="ecri-contact-name" className="block font-semibold mb-1">
+                            Contact Name *
+                          </label>
                           <input
+                            id="ecri-contact-name"
+                            name="name"
                             type="text"
                             required
+                            minLength={2}
+                            maxLength={120}
+                            autoComplete="name"
                             value={authForm.name}
                             onChange={(e) => setAuthForm({ ...authForm, name: e.target.value })}
                             placeholder="e.g. Dr. Jane Smith"
@@ -306,9 +342,15 @@ export function EcriEngagementPage() {
                           />
                         </div>
                         <div>
-                          <label className="block font-semibold mb-1">Designation</label>
+                          <label htmlFor="ecri-designation" className="block font-semibold mb-1">
+                            Designation
+                          </label>
                           <input
+                            id="ecri-designation"
+                            name="designation"
                             type="text"
+                            maxLength={120}
+                            autoComplete="organization-title"
                             value={authForm.designation}
                             onChange={(e) =>
                               setAuthForm({ ...authForm, designation: e.target.value })
@@ -322,10 +364,18 @@ export function EcriEngagementPage() {
                   )}
 
                   <div>
-                    <label className="block font-semibold mb-1">Institutional Email</label>
+                    <label htmlFor="ecri-email" className="block font-semibold mb-1">
+                      Institutional Email *
+                    </label>
                     <input
+                      id="ecri-email"
+                      name="email"
                       type="email"
                       required
+                      autoComplete={isRegisterMode ? "username" : "email"}
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
                       value={authForm.email}
                       onChange={(e) => setAuthForm({ ...authForm, email: e.target.value })}
                       placeholder="e.g. assessment@university.edu"
@@ -334,10 +384,49 @@ export function EcriEngagementPage() {
                   </div>
 
                   <div>
-                    <label className="block font-semibold mb-1">Password</label>
+                    <label htmlFor="ecri-password" className="block font-semibold mb-1">
+                      {isRegisterMode
+                        ? `Password * (min. ${PASSWORD_MIN_LENGTH} chars, A-z, 0-9 & symbol)`
+                        : "Password *"}
+                    </label>
+                    {isRegisterMode && (() => {
+                      const c = getPasswordRuleChecks(authForm.password);
+                      return (
+                        <p className="mb-1 text-[11px] text-muted-foreground">
+                          <span className={c.minLength ? "text-emerald-600 font-medium" : ""}>
+                            8+ chars
+                          </span>{" "}
+                          ·{" "}
+                          <span
+                            className={
+                              c.hasUppercase && c.hasLowercase ? "text-emerald-600 font-medium" : ""
+                            }
+                          >
+                            upper & lower
+                          </span>{" "}
+                          ·{" "}
+                          <span className={c.hasNumber ? "text-emerald-600 font-medium" : ""}>
+                            number
+                          </span>{" "}
+                          ·{" "}
+                          <span
+                            className={
+                              c.hasSpecialChar && c.noWhitespace ? "text-emerald-600 font-medium" : ""
+                            }
+                          >
+                            special char, no spaces
+                          </span>
+                        </p>
+                      );
+                    })()}
                     <input
+                      id="ecri-password"
+                      name="password"
                       type="password"
                       required
+                      minLength={isRegisterMode ? PASSWORD_MIN_LENGTH : undefined}
+                      maxLength={PASSWORD_MAX_LENGTH}
+                      autoComplete={isRegisterMode ? "new-password" : "current-password"}
                       value={authForm.password}
                       onChange={(e) => setAuthForm({ ...authForm, password: e.target.value })}
                       placeholder="••••••••••••"
