@@ -65,8 +65,14 @@ const DOMAIN_NAMES: Record<string, string> = {
 
 // Map database question to frontend Prompt contract (strictly registry-driven; respondent never sees internal weights or formulas)
 function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' = 'core', targetedReason?: string, productCode?: string) {
+  const isMultiChoice =
+    q.presentation_kind === 'multi_choice' ||
+    Boolean(q.input_type && String(q.input_type).toLowerCase().includes('multi'));
+  // Options-based questions must emit a PromptInput-supported choice kind rather than matrix_likert/scale_5 labels without grid metadata.
+  const optionPresentationKind = isMultiChoice ? 'multi_choice' : 'single_choice';
+
   let presentation: any = {
-    kind: q.presentation_kind || 'single_choice',
+    kind: optionPresentationKind,
     provisionalOptions: true,
     options: [
       { value: 'opt_0', label: 'Level 0: Absent / Non-Existent' },
@@ -82,7 +88,7 @@ function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' =
   // If custom options_json is present in database
   if (Array.isArray(q.options_json) && q.options_json.length > 0) {
     presentation = {
-      kind: q.presentation_kind || 'single_choice',
+      kind: optionPresentationKind,
       provisionalOptions: true,
       options: q.options_json.map((opt: any) => ({
         value: opt.id || opt.value,
@@ -91,7 +97,7 @@ function mapQuestionToPrompt(q: any, origin: 'screening' | 'core' | 'targeted' =
       })),
       allowOther: true,
     };
-  } else if (q.presentation_kind === 'multi_choice' || (q.input_type && q.input_type.toLowerCase().includes('multi'))) {
+  } else if (isMultiChoice) {
     presentation = {
       kind: 'multi_choice',
       provisionalOptions: true,

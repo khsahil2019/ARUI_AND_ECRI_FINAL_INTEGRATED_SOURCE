@@ -329,7 +329,8 @@ export function useSaveResponse(assessmentId: string) {
         },
       });
 
-      return Promise.all([
+      // Run background slice invalidation without blocking mutation.isPending after cache is patched.
+      void Promise.all([
         invalidateAssessmentSlices(qc, assessmentId, ["screening", "domain", "status", "results"]),
         qc.invalidateQueries({ queryKey: ["arii", assessmentId] }),
         qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
