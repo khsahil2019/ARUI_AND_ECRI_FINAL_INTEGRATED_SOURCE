@@ -40,25 +40,20 @@ export async function evaluateAndSyncAdaptiveProbes(input: {
     query(`SELECT id, institution_id, baseline_cycle_id FROM assessments WHERE id = $1`, [input.assessmentId]),
     query(`SELECT metric_full_code, domain_code, maturity, implementation, outcomes, is_na, score FROM metric_assessments WHERE assessment_id = $1`, [input.assessmentId]),
     query(
-      `SELECT l.metric_full_code, e.evidence_level, r.level AS reviewed_level,
-              COALESCE(r.temporal_validity_status, e.temporal_validity_status, 'valid') AS temporal_validity_status,
+      `SELECT l.evidence_id, l.metric_full_code, e.evidence_level, r.level AS reviewed_level,
+              COALESCE(r.temporal_validity_status, 'valid') AS temporal_validity_status,
               e.expires_at
        FROM evidence_metric_links l
        JOIN evidence_items e ON e.id = l.evidence_id
-       LEFT JOIN evidence_reviews r ON r.evidence_id = e.id
+       LEFT JOIN LATERAL (
+         SELECT er.level, er.temporal_validity_status
+         FROM evidence_reviews er
+         WHERE er.evidence_id = e.id
+         ORDER BY er.created_at DESC, er.id DESC
+         LIMIT 1
+       ) r ON true
        WHERE e.assessment_id = $1`,
       [input.assessmentId]
-    ).catch(() =>
-      query(
-        `SELECT l.metric_full_code, e.evidence_level, r.level AS reviewed_level,
-                COALESCE(r.temporal_validity_status, 'valid') AS temporal_validity_status,
-                e.expires_at
-         FROM evidence_metric_links l
-         JOIN evidence_items e ON e.id = l.evidence_id
-         LEFT JOIN evidence_reviews r ON r.evidence_id = e.id
-         WHERE e.assessment_id = $1`,
-        [input.assessmentId]
-      )
     ),
     query(`SELECT metric_code, reconciliation_status, detected_variance, closed_by_institution FROM reconciliation_records WHERE assessment_id = $1`, [input.assessmentId]),
     query(`SELECT rule_code, metric_full_code, message, is_resolved FROM anti_gaming_flags WHERE assessment_id = $1`, [input.assessmentId]),

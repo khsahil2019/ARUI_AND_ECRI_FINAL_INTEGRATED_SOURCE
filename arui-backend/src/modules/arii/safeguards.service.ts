@@ -64,14 +64,36 @@ export async function evaluateSafeguardGates(assessmentId: string): Promise<Safe
   const [storedRes, metricRes, evidenceRes, linksRes, antiGamingRes, reconRes] = await Promise.all([
     query(`SELECT * FROM arii_safeguard_gate_evaluations WHERE assessment_id = $1`, [assessmentId]),
     query(`SELECT metric_full_code, maturity, implementation, outcomes, is_na, na_approved, score FROM metric_assessments WHERE assessment_id = $1`, [assessmentId]),
-    query(`SELECT id, title, status, evidence_level, temporal_validity_status, file_hash, source_origin FROM evidence_items WHERE assessment_id = $1`, [assessmentId]).catch(() =>
-      query(`SELECT id, title, status, evidence_level, file_hash, source_origin FROM evidence_items WHERE assessment_id = $1`, [assessmentId])
+    query(
+      `SELECT e.id, e.title, e.status, e.evidence_level, e.file_hash, e.source_origin, e.expires_at,
+              r.authenticity_status,
+              COALESCE(r.temporal_validity_status, 'valid') AS temporal_validity_status,
+              r.level AS reviewed_level
+       FROM evidence_items e
+       LEFT JOIN LATERAL (
+         SELECT er.authenticity_status, er.temporal_validity_status, er.level
+         FROM evidence_reviews er
+         WHERE er.evidence_id = e.id
+         ORDER BY er.created_at DESC, er.id DESC
+         LIMIT 1
+       ) r ON true
+       WHERE e.assessment_id = $1
+       ORDER BY e.created_at DESC, e.id DESC`,
+      [assessmentId]
     ),
     query(
-      `SELECT l.evidence_id, l.metric_full_code, r.authenticity_status, r.temporal_validity_status, r.level AS reviewed_level
+      `SELECT l.evidence_id, l.metric_full_code, r.authenticity_status,
+              COALESCE(r.temporal_validity_status, 'valid') AS temporal_validity_status,
+              r.level AS reviewed_level
        FROM evidence_metric_links l
        JOIN evidence_items e ON e.id = l.evidence_id
-       LEFT JOIN evidence_reviews r ON r.evidence_id = e.id
+       LEFT JOIN LATERAL (
+         SELECT er.authenticity_status, er.temporal_validity_status, er.level
+         FROM evidence_reviews er
+         WHERE er.evidence_id = e.id
+         ORDER BY er.created_at DESC, er.id DESC
+         LIMIT 1
+       ) r ON true
        WHERE e.assessment_id = $1`,
       [assessmentId]
     ),
@@ -115,7 +137,7 @@ export async function evaluateSafeguardGates(assessmentId: string): Promise<Safe
     let autoResult: SafeguardGateResult = 'NOT_EVIDENCED';
 
     if (gateId === 'GATE-06') {
-      const hasConflictingDates = linksRes.rows.some(
+      const hasConflictingDates = [...linksRes.rows, ...evidenceRes.rows].some(
         (l: any) => l.temporal_validity_status === 'invalid' || l.authenticity_status === 'conflicting_dates'
       );
       if (hasConflictingDates || unresolvedContradictions.length >= 2) {
@@ -137,7 +159,9 @@ export async function evaluateSafeguardGates(assessmentId: string): Promise<Safe
       const assessedBound = boundMetrics.map((c) => metricMap.get(c)).filter(Boolean);
       const linkedEvForGate = boundMetrics.flatMap((c) => linksByMetric.get(c) || []);
       const validOperationalEv = linkedEvForGate.filter(
-        (l) => ['E2', 'E3', 'E4'].includes(l.reviewed_level || '') && l.temporal_validity_status !== 'expired'
+        (l) =>
+          ['E2', 'E3', 'E4'].includes(l.reviewed_level || '') &&
+          !['expired', 'invalid'].includes(l.temporal_validity_status || '')
       );
 
       if (assessedBound.length === 0 && linkedEvForGate.length === 0) {
