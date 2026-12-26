@@ -78,6 +78,8 @@ export interface EngineEntitlementItem {
   id: string;
   institutionId: string;
   productCode: string;
+  canonicalProductCode?: string;
+  legacyProductCode?: string;
   productName: string;
   status: "NOT_PURCHASED" | "PAYMENT_PENDING" | "ACTIVE" | "SUSPENDED" | "EXPIRED";
   cycle: string;
@@ -94,6 +96,7 @@ export interface PortfolioView {
   institutionId: string;
   institutionName: string;
   entitlements: EngineEntitlementItem[];
+  engineEntitlements?: Record<string, string>;
   totalActiveEngagements: number;
   totalAvailableEngagements: number;
 }

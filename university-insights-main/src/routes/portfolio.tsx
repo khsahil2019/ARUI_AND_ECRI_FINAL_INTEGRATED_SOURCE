@@ -21,6 +21,27 @@ export const Route = createFileRoute("/portfolio")({
   component: InstitutionalPortfolioPage,
 });
 
+function hasActivePortfolioEntitlement(
+  engine: "arii" | "ecri",
+  portfolio: PortfolioView | null,
+  session: Session | null,
+): boolean {
+  if (portfolio) {
+    if (portfolio.engineEntitlements?.[engine] === "ACTIVE") return true;
+    return portfolio.entitlements.some(
+      (e) =>
+        (e.canonicalProductCode === engine ||
+          e.productCode === engine ||
+          (engine === "arii" && e.productCode === "arui")) &&
+        e.status === "ACTIVE",
+    );
+  }
+  return (
+    session?.engineEntitlements?.[engine] === "ACTIVE" ||
+    (engine === "arii" && session?.engineEntitlements?.["arui"] === "ACTIVE")
+  );
+}
+
 export function InstitutionalPortfolioPage() {
   const navigate = useNavigate();
   const api = getApi();
@@ -147,10 +168,7 @@ export function InstitutionalPortfolioPage() {
                   <span className="rounded bg-teal/10 px-3 py-1 text-xs font-bold text-teal">
                     11 Dimensions · 132 Metrics
                   </span>
-                  {session?.engineEntitlements?.["ecri"] === "ACTIVE" ||
-                  portfolio?.entitlements.some(
-                    (e) => e.productCode === "ecri" && e.status === "ACTIVE",
-                  ) ? (
+                  {hasActivePortfolioEntitlement("ecri", portfolio, session) ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="size-3.5" /> Entitlement Active
                     </span>
@@ -210,13 +228,7 @@ export function InstitutionalPortfolioPage() {
                   <span className="rounded bg-navy/10 px-3 py-1 text-xs font-bold text-navy">
                     11 Domains · 143 Metrics
                   </span>
-                  {session?.engineEntitlements?.["arii"] === "ACTIVE" ||
-                  session?.engineEntitlements?.["arui"] === "ACTIVE" ||
-                  portfolio?.entitlements.some(
-                    (e) =>
-                      (e.productCode === "arii" || e.productCode === "arui") &&
-                      e.status === "ACTIVE",
-                  ) ? (
+                  {hasActivePortfolioEntitlement("arii", portfolio, session) ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-bold text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="size-3.5" /> Entitlement Active
                     </span>

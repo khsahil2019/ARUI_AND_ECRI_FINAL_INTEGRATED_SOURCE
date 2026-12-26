@@ -8,11 +8,68 @@ import type {
   PurchaseEngagementInput,
 } from './types.js';
 
+/** Maps legacy internal 'arui' code to canonical 'arii' while leaving other codes untouched. */
+export function canonicalEntitlementKey(rawCode?: string | null): string {
+  const code = String(rawCode || '').trim().toLowerCase();
+  return code === 'arui' ? 'arii' : code;
+}
+
+function dbProductCodeVariants(rawCode: string): string[] {
+  const normalized = normalizeProductCode(rawCode);
+  return normalized === 'arui' ? ['arui', 'arii'] : [normalized];
+}
+
+function pickHigherPriorityStatus(current: string | undefined, incoming: string): string {
+  if (!current) return incoming;
+  if (current === 'ACTIVE' || incoming === 'ACTIVE') return 'ACTIVE';
+  if (current === 'PAYMENT_PENDING' || incoming === 'PAYMENT_PENDING') return 'PAYMENT_PENDING';
+  if (incoming !== 'NOT_PURCHASED') return incoming;
+  return current;
+}
+
 export class EntitlementService {
+  /**
+   * Builds the institution's engineEntitlements map using canonical keys ('arii', 'ecri', 'iira').
+   * Preserves legacy 'arui' alias only when explicitly requested for backward compatibility.
+   */
+  static async getEngineEntitlementsMap(
+    institutionId: string,
+    options?: {
+      includeLegacyArui?: boolean;
+      includeInactiveStubs?: boolean;
+      queryRunner?: { query: typeof query };
+    }
+  ): Promise<Record<string, EntitlementStatus>> {
+    const runner = options?.queryRunner ?? { query };
+    const entitlementsMap: Record<string, EntitlementStatus> = {};
+    if (!institutionId) return entitlementsMap;
+
+    const entRes = await runner.query(
+      `SELECT product_code, status FROM engine_entitlements WHERE institution_id = $1`,
+      [institutionId]
+    );
+    for (const ent of entRes.rows) {
+      const canonical = canonicalEntitlementKey(ent.product_code);
+      if (!canonical) continue;
+      entitlementsMap[canonical] = pickHigherPriorityStatus(
+        entitlementsMap[canonical],
+        String(ent.status || 'NOT_PURCHASED')
+      ) as EntitlementStatus;
+    }
+
+    if (options?.includeLegacyArui && entitlementsMap['arii'] !== undefined) {
+      entitlementsMap['arui'] = entitlementsMap['arii'];
+    }
+    return entitlementsMap;
+  }
+
   /**
    * Retrieves full Institutional Assessment Portfolio across all engines (Instructions #60, #63, #78)
    */
-  static async getInstitutionPortfolio(institutionId: string): Promise<PortfolioSummary> {
+  static async getInstitutionPortfolio(
+    institutionId: string,
+    options?: { canonicalProductCodes?: boolean; includeLegacyArui?: boolean }
+  ): Promise<PortfolioSummary> {
     const instRes = await query(`SELECT id, name FROM institutions WHERE id = $1`, [institutionId]);
     if (instRes.rows.length === 0) {
       throw new Error(`Institution not found: ${institutionId}`);
@@ -28,35 +85,49 @@ export class EntitlementService {
        ORDER BY p.code ASC, pp.created_at DESC NULLS LAST`
     );
 
-    // Get all entitlements for this institution (1 per product code)
+    // Get all entitlements for this institution (1 per canonical product code)
     const entRes = await query(
-      `SELECT DISTINCT ON (ee.product_code) ee.*, a.id AS assessment_id, a.status AS assessment_status
+      `SELECT DISTINCT ON (LOWER(ee.product_code)) ee.*, a.id AS assessment_id, a.status AS assessment_status
        FROM engine_entitlements ee
        LEFT JOIN assessments a ON a.institution_id = ee.institution_id AND a.product_code = ee.product_code
        WHERE ee.institution_id = $1
-       ORDER BY ee.product_code, ee.created_at DESC, a.created_at DESC NULLS LAST`,
+       ORDER BY LOWER(ee.product_code), ee.created_at DESC, a.created_at DESC NULLS LAST`,
       [institutionId]
     );
 
     const entMap = new Map<string, any>();
     for (const r of entRes.rows) {
-      entMap.set(r.product_code.toLowerCase(), r);
+      const canonical = canonicalEntitlementKey(r.product_code);
+      const existingRow = entMap.get(canonical);
+      if (!existingRow || (r.status === 'ACTIVE' && existingRow.status !== 'ACTIVE')) {
+        entMap.set(canonical, r);
+      }
     }
 
     const entitlements: EngineEntitlement[] = [];
+    const engineEntitlements: Record<string, EntitlementStatus> = {};
     let totalActive = 0;
 
     for (const p of productsRes.rows) {
-      const code = p.code.toLowerCase();
-      const existing = entMap.get(code);
+      const rawDbCode = String(p.code || '').toLowerCase();
+      const canonicalCode = canonicalEntitlementKey(rawDbCode);
+      const exposedCode = options?.canonicalProductCodes ? canonicalCode : rawDbCode;
+      const existing = entMap.get(canonicalCode);
 
       const status: EntitlementStatus = existing ? (existing.status as EntitlementStatus) : 'NOT_PURCHASED';
       if (status === 'ACTIVE') totalActive++;
 
+      engineEntitlements[canonicalCode] = status;
+      if (options?.includeLegacyArui && rawDbCode === 'arui') {
+        engineEntitlements['arui'] = status;
+      }
+
       entitlements.push({
-        id: existing ? existing.id : `ent-stub-${code}`,
+        id: existing ? existing.id : `ent-stub-${exposedCode}`,
         institutionId,
-        productCode: code,
+        productCode: exposedCode,
+        canonicalProductCode: canonicalCode,
+        ...(rawDbCode !== exposedCode ? { legacyProductCode: rawDbCode } : {}),
         productName: p.name,
         status,
         cycle: existing?.cycle || '2026-2027',
@@ -74,6 +145,7 @@ export class EntitlementService {
       institutionId,
       institutionName,
       entitlements,
+      engineEntitlements,
       totalActiveEngagements: totalActive,
       totalAvailableEngagements: productsRes.rows.length,
     };
@@ -86,13 +158,15 @@ export class EntitlementService {
     institutionId: string,
     productCode: string
   ): Promise<{ isAllowed: boolean; status: EntitlementStatus; reason?: string }> {
-    const code = normalizeProductCode(productCode);
-    const label = displayEngineCode(code);
+    const variants = dbProductCodeVariants(productCode);
+    const label = displayEngineCode(productCode);
     const res = await query(
       `SELECT status, activated_at, expires_at 
        FROM engine_entitlements 
-       WHERE institution_id = $1 AND product_code = $2`,
-      [institutionId, code]
+       WHERE institution_id = $1 AND LOWER(product_code) = ANY($2::text[])
+       ORDER BY CASE WHEN status = 'ACTIVE' THEN 0 ELSE 1 END ASC, updated_at DESC NULLS LAST
+       LIMIT 1`,
+      [institutionId, variants]
     );
 
     if (res.rows.length === 0) {
@@ -134,7 +208,9 @@ export class EntitlementService {
     paymentId?: string,
     cycle: string = '2026-2027'
   ): Promise<EngineEntitlement> {
-    const code = normalizeProductCode(productCode);
+    const rawCode = String(productCode || 'arii').trim().toLowerCase();
+    const code = normalizeProductCode(rawCode);
+    const exposedCode = rawCode === 'arui' ? 'arui' : canonicalEntitlementKey(code);
     const label = displayEngineCode(code);
 
     // Upsert entitlement to ACTIVE
@@ -203,7 +279,9 @@ export class EntitlementService {
     return {
       id: r.id,
       institutionId: r.institution_id,
-      productCode: r.product_code,
+      productCode: exposedCode,
+      canonicalProductCode: canonicalEntitlementKey(r.product_code),
+      ...(rawCode === 'arui' ? {} : r.product_code !== exposedCode ? { legacyProductCode: r.product_code } : {}),
       productName: label,
       status: 'ACTIVE',
       cycle: r.cycle,
@@ -225,6 +303,7 @@ export class EntitlementService {
   ): Promise<{ transaction: PaymentTransaction; entitlement: EngineEntitlement }> {
     const rawCode = String(input.productCode || 'arii').trim().toLowerCase();
     const code = normalizeProductCode(rawCode);
+    const exposedCode = rawCode === 'arui' ? 'arui' : canonicalEntitlementKey(code);
     const label = displayEngineCode(code);
 
     // Get pricing amount
@@ -258,7 +337,7 @@ export class EntitlementService {
         input.paymentMethod || 'CARD',
         txRef,
         invoiceNum,
-        input.notes || `Institutional assessment engagement activation for ${code.toUpperCase()}`,
+        input.notes || `Institutional assessment engagement activation for ${label}`,
         paymentMode === 'manual' ? 'SUCCESS' : 'PENDING',
       ]
     );
@@ -268,7 +347,7 @@ export class EntitlementService {
       id: payRow.id,
       institutionId: payRow.institution_id,
       userId: payRow.user_id,
-      productCode: payRow.product_code,
+      productCode: exposedCode,
       amount: Number(payRow.amount),
       currency: payRow.currency,
       paymentMethod: payRow.payment_method,
@@ -281,7 +360,7 @@ export class EntitlementService {
     if (payRow.status !== 'SUCCESS') {
       throw new Error('PAYMENT_PENDING_PROVIDER_CONFIRMATION');
     }
-    const entitlement = await this.activateEngineEntitlement(institutionId, code, transaction.id);
+    const entitlement = await this.activateEngineEntitlement(institutionId, rawCode, transaction.id);
 
     return { transaction, entitlement };
   }

@@ -9,6 +9,8 @@ export interface EngineEntitlement {
   id: string;
   institutionId: string;
   productCode: string;
+  canonicalProductCode?: string;
+  legacyProductCode?: string;
   productName: string;
   status: EntitlementStatus;
   cycle: string;
@@ -39,6 +41,7 @@ export interface PortfolioSummary {
   institutionId: string;
   institutionName: string;
   entitlements: EngineEntitlement[];
+  engineEntitlements: Record<string, EntitlementStatus>;
   totalActiveEngagements: number;
   totalAvailableEngagements: number;
 }

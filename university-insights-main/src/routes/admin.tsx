@@ -248,16 +248,21 @@ function AdminPage() {
     }
   };
 
-  const loadTableData = async (tableName: string, offset = 0) => {
+  const loadTableData = async (tableName: string, offset = 0, refreshTablesList = false) => {
     if (!adminToken) return;
     setTableLoading(true);
     try {
       const root = getBaseUrl();
       const headers = getAuthHeaders();
-      const res = await fetch(
-        `${root}/api/v1/admin/tables/${tableName}?limit=50&offset=${offset}`,
-        { headers },
-      );
+      const [res, tablesMeta] = await Promise.all([
+        fetch(`${root}/api/v1/admin/tables/${tableName}?limit=50&offset=${offset}`, { headers }),
+        refreshTablesList
+          ? fetch(`${root}/api/v1/admin/tables`, { headers })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null)
+          : Promise.resolve(null),
+      ]);
+      if (tablesMeta?.tables) setTables(tablesMeta.tables);
       if (!res.ok) throw new Error("Failed to load table data");
       const data: TableDataResponse = await res.json();
       setTableData(data);
@@ -578,7 +583,7 @@ function AdminPage() {
         <PageHeader
           eyebrow="System Administration & Data Registry"
           title="ARII Management & Database Explorer"
-          lede="Inspect user credentials, live response counts on the 143 metrics, institutional baselines, and directly query all 26 authoritative PostgreSQL tables."
+          lede={`Inspect user credentials, live response counts on the 143 metrics, institutional baselines, and directly query all ${tables.length} authoritative PostgreSQL tables.`}
           meta={
             <StatusBadge tone="teal" dot>
               Live PostgreSQL Registry · v4.0
@@ -676,7 +681,7 @@ function AdminPage() {
             )}
           >
             <Database className="size-4" />
-            PostgreSQL Tables ({tables.length || 26})
+            PostgreSQL Tables ({tables.length})
           </button>
           <button
             type="button"
@@ -840,8 +845,8 @@ function AdminPage() {
                   PostgreSQL Database Registry
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Browse and inspect raw records from all 26 authoritative tables stored in
-                  PostgreSQL.
+                  Browse and inspect raw records from all {tables.length} authoritative tables stored
+                  in PostgreSQL.
                 </p>
               </div>
 
@@ -863,8 +868,9 @@ function AdminPage() {
                 </select>
                 <button
                   type="button"
-                  onClick={() => loadTableData(selectedTable, tableOffset)}
+                  onClick={() => loadTableData(selectedTable, tableOffset, true)}
                   disabled={tableLoading}
+                  title="Refresh tables and rows"
                   className="rounded-md border border-input bg-background p-1.5 text-muted-foreground hover:text-foreground cursor-pointer"
                 >
                   <RefreshCw className={cn("size-3.5", tableLoading && "animate-spin")} />

@@ -13,7 +13,13 @@ router.get('/portfolio', authenticate, async (req, res) => {
   }
 
   try {
-    const portfolio = await EntitlementService.getInstitutionPortfolio(institutionId);
+    const useLegacy =
+      String(req.query.legacy || '').toLowerCase() === 'true' ||
+      String(req.user?.engine || '').toLowerCase() === 'arui';
+    const portfolio = await EntitlementService.getInstitutionPortfolio(institutionId, {
+      canonicalProductCodes: !useLegacy,
+      includeLegacyArui: useLegacy,
+    });
     res.json(portfolio);
   } catch (err: any) {
     res.status(500).json({ error: 'Failed to retrieve portfolio', message: err.message });

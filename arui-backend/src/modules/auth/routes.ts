@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { authenticate, getJwtSecret } from '../../middleware/auth.js';
 import { normalizeProductCode, displayRouteSlug } from '../../engines/index.js';
+import { canonicalEntitlementKey, EntitlementService } from '../entitlements/service.js';
 import {
   validateEmail,
   validateInstitutionName,
@@ -188,17 +189,13 @@ router.post('/login', async (req, res) => {
     const token = jwt.sign(payload, secret, { expiresIn: '7d' });
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
-    // Query engine entitlements for user's institution
-    const entitlementsMap: Record<string, string> = {};
-    if (userRow.institution_id) {
-      const entRes = await query(
-        `SELECT product_code, status FROM engine_entitlements WHERE institution_id = $1`,
-        [userRow.institution_id]
-      );
-      for (const ent of entRes.rows) {
-        entitlementsMap[ent.product_code.toLowerCase()] = ent.status;
-      }
-    }
+    // Query engine entitlements for user's institution using canonical keys ('arii' instead of 'arui'),
+    // keeping legacy 'arui' alias when client explicitly authenticated as legacy 'arui'.
+    const entitlementsMap = userRow.institution_id
+      ? await EntitlementService.getEngineEntitlementsMap(userRow.institution_id, {
+          includeLegacyArui: clientEngine === 'arui',
+        })
+      : {};
 
     return res.json({
       token,
@@ -306,15 +303,19 @@ router.post('/register', async (req, res) => {
     const productsRes = await client.query(`SELECT code FROM products WHERE is_active = true`);
     const entitlementsMap: Record<string, string> = {};
     for (const p of productsRes.rows) {
-      const code = p.code.toLowerCase();
-      const status = code === targetProduct ? 'ACTIVE' : 'NOT_PURCHASED';
+      const dbCode = p.code.toLowerCase();
+      const canonicalCode = canonicalEntitlementKey(dbCode);
+      const status = dbCode === targetProduct ? 'ACTIVE' : 'NOT_PURCHASED';
       await client.query(
         `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle)
          VALUES ($1, $2, $3, '2026-2027')
          ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET status = EXCLUDED.status`,
-        [institution.id, code, status]
+        [institution.id, dbCode, status]
       );
-      entitlementsMap[code] = status;
+      entitlementsMap[canonicalCode] = status;
+      if (clientEngine === 'arui' && dbCode === 'arui') {
+        entitlementsMap['arui'] = status;
+      }
     }
 
     // 4b. Create initial assessment for registering user
@@ -429,17 +430,12 @@ router.get('/me', authenticate, async (req, res) => {
       if (aRes.rows.length > 0) assessmentId = aRes.rows[0].id;
     }
 
-    // Query entitlements map
-    const entitlementsMap: Record<string, string> = {};
-    if (userRow.institution_id) {
-      const entRes = await query(
-        `SELECT product_code, status FROM engine_entitlements WHERE institution_id = $1`,
-        [userRow.institution_id]
-      );
-      for (const ent of entRes.rows) {
-        entitlementsMap[ent.product_code.toLowerCase()] = ent.status;
-      }
-    }
+    // Query canonical entitlements map (with legacy 'arui' alias only for legacy 'arui' sessions)
+    const entitlementsMap = userRow.institution_id
+      ? await EntitlementService.getEngineEntitlementsMap(userRow.institution_id, {
+          includeLegacyArui: clientEngine === 'arui',
+        })
+      : {};
 
     const roleForClient = (userRow.role || 'INSTITUTION_ADMIN').toLowerCase();
 
