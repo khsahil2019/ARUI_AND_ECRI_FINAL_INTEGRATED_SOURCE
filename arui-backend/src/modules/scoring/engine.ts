@@ -580,9 +580,9 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   }
 
   // Also evaluate high-level domain contradictions (e.g., D01 high vs D03 low)
-  if (domainResults['D01']?.domainScore !== null && domainResults['D03']?.domainScore !== null) {
-    const d01Score = domainResults['D01'].domainScore;
-    const d03Score = domainResults['D03'].domainScore;
+  const d01Score = domainResults['D01']?.domainScore;
+  const d03Score = domainResults['D03']?.domainScore;
+  if (typeof d01Score === 'number' && typeof d03Score === 'number') {
     if (d01Score >= 70 && d03Score <= 30 && !triggeredRuleMap.has('DOMAIN_D01_D03_CONTRADICTION')) {
       triggeredRuleMap.set('DOMAIN_D01_D03_CONTRADICTION', true);
       crossDomainFindings.push({

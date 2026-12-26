@@ -12,28 +12,65 @@ import crypto from 'crypto';
 
 const router = Router();
 
+async function getAssessmentWithMethodology(assessmentId: string) {
+  const res = await query(
+    `SELECT a.*, i.name AS institution_name,
+            mv.version AS methodology_version,
+            mv.product_code AS mv_product_code
+     FROM assessments a
+     JOIN institutions i ON i.id = a.institution_id
+     LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+     WHERE a.id = $1`,
+    [assessmentId],
+  );
+  return res.rows[0] ?? null;
+}
+
+function detectEngineFlags(row: any) {
+  const pCode = String(row?.product_code || '').toLowerCase();
+  const mvCode = String(row?.mv_product_code || '').toLowerCase();
+  const mvVer = String(row?.methodology_version || row?.version || '').toLowerCase();
+  const isEcri = pCode === 'ecri' || mvCode === 'ecri' || mvVer.startsWith('ecri');
+  const isIira = pCode === 'iira' || mvCode === 'iira' || mvVer.startsWith('iira');
+  return { isEcri, isIira };
+}
+
 // Route: Assessor Queue (Strictly for Assessors/Auditors/Admins)
 router.get('/assessor/queue', authenticate, requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']), async (req, res) => {
   try {
     const asmRes = await query(
-      `SELECT a.id as assessment_id, i.name as institution_name, a.status, a.scope_domains_json, a.created_at,
+      `SELECT a.id as assessment_id, a.product_code, a.methodology_version_id, mv.version as methodology_version,
+              mv.product_code as mv_product_code, i.name as institution_name, a.status, a.scope_domains_json, a.created_at,
               (SELECT count(*) FROM anti_gaming_flags WHERE assessment_id = a.id AND is_resolved = false) as open_flags,
-              (SELECT name FROM users WHERE role = 'ASSESSOR' LIMIT 1) as assigned_to
+              (SELECT name FROM users WHERE role = 'ASSESSOR' LIMIT 1) as assigned_to,
+              COALESCE(
+                (SELECT json_agg(d.code ORDER BY d.sort_order ASC, d.code ASC)
+                 FROM domains d WHERE d.methodology_version_id = a.methodology_version_id),
+                '[]'::json
+              ) as methodology_domains
        FROM assessments a
        JOIN institutions i ON i.id = a.institution_id
+       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
        ORDER BY a.created_at DESC`
     );
 
-    const queue = asmRes.rows.map((row: any) => ({
-      assessmentId: row.assessment_id,
-      institutionName: row.institution_name,
-      status: row.status,
-      cycle: '2026 Baseline',
-      submittedAt: row.created_at ? new Date(row.created_at).toISOString() : null,
-      domainsInScope: row.scope_domains_json || ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11'],
-      openFlags: Number(row.open_flags) || 0,
-      assignedTo: row.assigned_to || 'Assessor',
-    }));
+    const queue = asmRes.rows.map((row: any) => {
+      const mDomains = Array.isArray(row.methodology_domains) && row.methodology_domains.length > 0
+        ? row.methodology_domains
+        : (row.scope_domains_json || ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11']);
+      return {
+        assessmentId: row.assessment_id,
+        productCode: row.product_code || row.mv_product_code || 'arui',
+        methodologyVersion: row.methodology_version || null,
+        institutionName: row.institution_name,
+        status: row.status,
+        cycle: '2026 Baseline',
+        submittedAt: row.created_at ? new Date(row.created_at).toISOString() : null,
+        domainsInScope: mDomains,
+        openFlags: Number(row.open_flags) || 0,
+        assignedTo: row.assigned_to || 'Assessor',
+      };
+    });
 
     return res.json(queue);
   } catch (err) {
@@ -46,16 +83,10 @@ router.get('/assessor/queue', authenticate, requireRole(['ASSESSOR', 'LEAD_AUDIT
 router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']), async (req, res) => {
   const { id } = req.params;
   try {
-    const aRes = await query(
-      `SELECT a.*, i.name as institution_name, m.version as methodology_version
-       FROM assessments a
-       JOIN institutions i ON i.id = a.institution_id
-       JOIN methodology_versions m ON m.id = a.methodology_version_id
-       WHERE a.id = $1`,
-      [id]
-    );
-    if (aRes.rows.length === 0) return res.status(404).json({ error: 'Assessment not found' });
-    const assessment = aRes.rows[0];
+    const assessment = await getAssessmentWithMethodology(id as string);
+    if (!assessment) return res.status(404).json({ error: 'Assessment not found' });
+    const methodologyVersionId = assessment.methodology_version_id;
+    const { isEcri, isIira } = detectEngineFlags(assessment);
 
     const profRes = await query(
       `SELECT values_json FROM institution_profiles WHERE assessment_id = $1 ORDER BY updated_at DESC LIMIT 1`,
@@ -64,9 +95,9 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
     const pValues = profRes.rows[0]?.values_json || {};
 
     const profileSummary = [
-      { label: 'Institution Type', value: pValues.IP02_INST_TYPE || 'Comprehensive' },
-      { label: 'Mandate', value: Array.isArray(pValues.IP03_MANDATE) ? pValues.IP03_MANDATE.join(', ') : 'Teaching & Research' },
-      { label: 'Student Enrollment', value: pValues.IP08_STUDENT_ENROLLMENT || '10,000–25,000' },
+      { label: 'Institution Type', value: pValues.IP02_INST_TYPE || pValues.IP02 || 'Comprehensive' },
+      { label: 'Mandate', value: Array.isArray(pValues.IP03_MANDATE) ? pValues.IP03_MANDATE.join(', ') : (pValues.IP03 || 'Teaching & Research') },
+      { label: 'Student Enrollment', value: pValues.IP08_STUDENT_ENROLLMENT || pValues.IP08 || '10,000–25,000' },
       { label: 'AI Exposure', value: pValues.IP10_AI_EXPOSURE || 'High' },
       { label: 'Disciplinary Consequence', value: pValues.IP11_DISCIPLINARY_CONSEQUENCE || 'High' },
     ];
@@ -78,23 +109,29 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
          (SELECT count(*) FROM assessment_responses WHERE assessment_id = $1 AND state IN ('na', 'not_applicable_requested')) as na_requested,
          (SELECT count(*) FROM evidence_items WHERE assessment_id = $1) as evidence,
          (SELECT count(*) FROM metric_assessments WHERE assessment_id = $1) as metrics_scored,
-         (SELECT count(*) FROM metrics) as metrics_total,
+         (SELECT count(*) FROM metrics WHERE methodology_version_id = $2) as metrics_total,
          (SELECT count(*) FROM anti_gaming_flags WHERE assessment_id = $1 AND is_resolved = false) as open_flags`,
-      [id]
+      [id, methodologyVersionId]
     );
     const c = countsRes.rows[0];
 
-    const domainsRes = await query(`SELECT code, name FROM domains ORDER BY sort_order ASC`);
+    const domainsRes = await query(
+      `SELECT code, name FROM domains WHERE methodology_version_id = $1 ORDER BY sort_order ASC, code ASC`,
+      [methodologyVersionId]
+    );
+    const engineLabel = isEcri ? 'ECRI dimension' : isIira ? 'IIRA dimension' : 'ARII domain';
     const applicability = domainsRes.rows.map((d: any) => ({
       domainCode: d.code,
       domainName: d.name,
       applicable: true,
-      rationale: 'Core institutional domain evaluated in assessment.',
+      rationale: `Core ${engineLabel} evaluated in assessment.`,
       accepted: true,
     }));
 
     return res.json({
       assessmentId: assessment.id,
+      productCode: assessment.product_code || assessment.mv_product_code,
+      methodologyVersionId,
       institutionName: assessment.institution_name,
       cycle: '2026 Baseline',
       status: assessment.status,
@@ -107,7 +144,7 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
         naRequested: Number(c.na_requested) || 0,
         evidence: Number(c.evidence) || 0,
         metricsScored: Number(c.metrics_scored) || 0,
-        metricsTotal: Number(c.metrics_total) || 143,
+        metricsTotal: Number(c.metrics_total) || 0,
         openFlags: Number(c.open_flags) || 0,
       },
     });
@@ -121,11 +158,20 @@ router.get('/assessor/assessments/:id', authenticate, requireRole(['ASSESSOR', '
 router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const aRes = await query(`SELECT methodology_version_id FROM assessments WHERE id = $1`, [id]);
-    const mvId = aRes.rows[0]?.methodology_version_id;
-    const qRes = mvId
-      ? await query(`SELECT * FROM questions WHERE methodology_version_id = $1 ORDER BY domain_code, sort_order ASC`, [mvId])
-      : await query(`SELECT * FROM questions ORDER BY domain_code, sort_order ASC`);
+    const assessment = await getAssessmentWithMethodology(id as string);
+    if (!assessment?.methodology_version_id) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const mvId = assessment.methodology_version_id;
+    const { isIira } = detectEngineFlags(assessment);
+
+    const qRes = await query(
+      `SELECT DISTINCT ON (domain_code, sort_order, code) *
+       FROM questions
+       WHERE methodology_version_id = $1
+       ORDER BY domain_code, sort_order ASC, code ASC`,
+      [mvId]
+    );
     const rRes = await query(`SELECT * FROM assessment_responses WHERE assessment_id = $1`, [id]);
     const responseMap: Record<string, any> = {};
     for (const r of rRes.rows) {
@@ -162,7 +208,9 @@ router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses']
         prompt: q.prompt,
         origin: isScreening ? 'screening' : 'core',
         response: promptResponse,
-        informsMetricIds: q.metric_link ? [q.metric_link] : (domainCode ? [`${domainCode}-I01`] : ['D01-I01']),
+        informsMetricIds: q.metric_link
+          ? [q.metric_link]
+          : (domainCode ? [isIira ? `MET-${domainCode}-C1` : `${domainCode}-I01`] : []),
         reviewNote: saved?.na_review_note || saved?.review_note || '',
         reviewState: saved ? (saved.state === 'not_applicable_requested' && !saved.na_approved ? 'na_pending_approval' : 'reviewed') : 'unreviewed',
       };
@@ -303,16 +351,33 @@ router.get(['/assessor/assessments/:id/execution-log', '/assessments/:id/executi
   }
 });
 
-// Route: Get Metric Scorings for Assessment
+// Route: Get Metric Scorings for Assessment (Strictly scoped by assessment's methodology_version_id)
 router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assessments'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
+    const assessment = await getAssessmentWithMethodology(id as string);
+    if (!assessment?.methodology_version_id) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const mvId = assessment.methodology_version_id;
+
     const metricsRes = await query(
-      `SELECT m.*, d.name as domain_name, c.name as capability_name
+      `SELECT DISTINCT ON (m.domain_code, m.sort_order, m.full_code)
+              m.*, d.name AS domain_name, c.name AS capability_name
        FROM metrics m
-       JOIN domains d ON d.code = m.domain_code
-       LEFT JOIN capabilities c ON c.full_code = CONCAT(m.domain_code, '-', m.code)
-       ORDER BY m.domain_code, m.sort_order ASC`
+       JOIN domains d
+         ON d.code = m.domain_code
+        AND d.methodology_version_id = m.methodology_version_id
+       LEFT JOIN capabilities c
+         ON c.methodology_version_id = m.methodology_version_id
+        AND (
+          c.full_code = m.full_code
+          OR c.full_code = REPLACE(CONCAT(m.domain_code, '-', m.code), '-I', '-C')
+          OR c.full_code = CONCAT(m.domain_code, '-', m.code)
+        )
+       WHERE m.methodology_version_id = $1
+       ORDER BY m.domain_code, m.sort_order ASC, m.full_code ASC`,
+      [mvId]
     );
 
     const scoresRes = await query(`SELECT * FROM metric_assessments WHERE assessment_id = $1`, [id]);
@@ -339,6 +404,8 @@ router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assess
         metricId: m.full_code,
         metricName: m.name,
         domainCode: m.domain_code,
+        domainName: m.domain_name,
+        methodologyVersionId: m.methodology_version_id,
         capabilityArea: m.capability_name || `Capability ${m.code}`,
         measurementMethod: m.measurement_method || 'Assessor Evaluation against Anchors',
         status: saved ? (saved.is_na ? 'not_applicable' : isScored ? 'scored' : 'draft') : 'unscored',
@@ -382,16 +449,20 @@ router.put('/assessments/:id/self-metrics/:metricId', authenticate, requireInsti
 
   try {
     const asmRes = await query(
-      `SELECT a.product_code, mv.version, mv.product_code AS mv_product_code,
-              (SELECT has_outcome FROM metrics WHERE full_code = $2 LIMIT 1) AS has_outcome
+      `SELECT a.methodology_version_id, a.product_code, mv.version, mv.product_code AS mv_product_code,
+              m.has_outcome, m.domain_code AS metric_domain_code, m.full_code AS metric_full_code
        FROM assessments a
        LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       LEFT JOIN metrics m ON m.full_code = $2 AND m.methodology_version_id = a.methodology_version_id
        WHERE a.id = $1`,
       [id, metricId]
     );
     if (!asmRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
     const row = asmRes.rows[0];
-    const isEcri = row.product_code === 'ecri' || row.mv_product_code === 'ecri' || String(row.version || '').startsWith('ecri');
+    if (!row.metric_full_code) {
+      return res.status(400).json({ error: `Metric '${metricId}' does not belong to this assessment methodology.` });
+    }
+    const { isEcri } = detectEngineFlags(row);
     const hasOutcome = Boolean(row.has_outcome);
 
     let selfScore: number | null = null;
@@ -414,7 +485,7 @@ router.put('/assessments/:id/self-metrics/:metricId', authenticate, requireInsti
       }
     }
 
-    const domainCode = metricId.split('-')[0] || 'D01';
+    const domainCode = row.metric_domain_code || metricId.split('-')[0] || 'D01';
     const upsertRes = await query(
       `INSERT INTO metric_assessments
          (assessment_id, metric_full_code, domain_code, self_maturity, self_implementation, self_outcomes, self_score, self_rationale, review_status, updated_at)
@@ -451,15 +522,22 @@ router.patch(['/assessor/assessments/:id/metrics/:metricId', '/assessments/:id/m
     }
 
     const asmMeta = await query(
-      `SELECT a.product_code, mv.version, mv.product_code AS mv_product_code,
-              (SELECT has_outcome FROM metrics WHERE full_code = $2 LIMIT 1) AS has_outcome
+      `SELECT a.methodology_version_id, a.product_code, mv.version, mv.product_code AS mv_product_code,
+              m.has_outcome, m.domain_code AS metric_domain_code, m.full_code AS metric_full_code
        FROM assessments a
        LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
+       LEFT JOIN metrics m ON m.full_code = $2 AND m.methodology_version_id = a.methodology_version_id
        WHERE a.id = $1`,
       [id, metricId]
     );
-    const row = asmMeta.rows[0] || {};
-    const isEcri = row.product_code === 'ecri' || row.mv_product_code === 'ecri' || String(row.version || '').startsWith('ecri');
+    if (!asmMeta.rowCount) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const row = asmMeta.rows[0];
+    if (!row.metric_full_code) {
+      return res.status(400).json({ error: `Metric '${metricId}' does not belong to this assessment methodology.` });
+    }
+    const { isEcri } = detectEngineFlags(row);
     const hasOutcome = !!row.has_outcome;
 
     let score: number | null = null;
@@ -482,7 +560,7 @@ router.patch(['/assessor/assessments/:id/metrics/:metricId', '/assessments/:id/m
       }
     }
 
-    const domainCode = typeof metricId === 'string' ? metricId.split('-')[0] || 'D01' : 'D01';
+    const domainCode = row.metric_domain_code || (typeof metricId === 'string' ? metricId.split('-')[0] || 'D01' : 'D01');
     const nextReviewStatus = reviewStatus || 'ADJUDICATED';
 
     const upsertRes = await query(
@@ -558,22 +636,30 @@ router.patch(['/assessor/assessments/:id/metrics/:metricId', '/assessments/:id/m
   }
 });
 
-// Route: Context Calibration View
+// Route: Context Calibration View (Strictly scoped by assessment's methodology_version_id)
 router.get('/assessor/assessments/:id/context', authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const mvRes = await query(`SELECT id FROM methodology_versions WHERE is_active = true LIMIT 1`);
-    const calc = await calculateScoreRun(id as string, mvRes.rows[0]?.id);
+    const assessment = await getAssessmentWithMethodology(id as string);
+    if (!assessment?.methodology_version_id) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const methodologyVersionId = assessment.methodology_version_id;
+    const calc = await calculateScoreRun(id as string, methodologyVersionId);
 
-    const domainsRes = await query(`SELECT code, name FROM domains ORDER BY sort_order ASC`);
+    const domainsRes = await query(
+      `SELECT code, name FROM domains WHERE methodology_version_id = $1 ORDER BY sort_order ASC, code ASC`,
+      [methodologyVersionId]
+    );
     const calibrations = domainsRes.rows.map((d: any) => {
       const c = calc.contextResults[d.code] || {};
       return {
         domainCode: d.code,
         domainName: d.name,
-        requiredMaturity: c.requiredMaturity || 3,
-        currentMaturity: c.currentMaturity || 0,
-        transformationDistance: c.transformationDistance || 3,
+        methodologyVersionId,
+        requiredMaturity: c.requiredMaturity ?? 3,
+        currentMaturity: c.currentMaturity ?? 0,
+        transformationDistance: c.transformationDistance ?? 3,
         source: 'engine',
         rationale: 'P0-4 Context Calibration based on Institution Profile factors.',
         overrideRequested: false,
@@ -592,19 +678,13 @@ router.get('/assessor/assessments/:id/context', authenticate, requireInstitution
 router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs'], authenticate, requireInstitutionAccess, async (req, res) => {
   const id = req.params.id as string;
   try {
-    const asmRes = await query(
-      `SELECT a.id, a.methodology_version_id, a.product_code, mv.version, mv.product_code as mv_product_code
-       FROM assessments a
-       LEFT JOIN methodology_versions mv ON mv.id = a.methodology_version_id
-       WHERE a.id = $1`,
-      [id]
-    );
-    const asm = asmRes.rows[0];
-    const isEcri = (asm?.product_code === 'ecri') || (asm?.mv_product_code === 'ecri') || (asm?.version && asm.version.startsWith('ecri'));
-
-    const mvRes = await query(`SELECT id, version FROM methodology_versions WHERE is_active = true LIMIT 1`);
-    const versionId = asm?.methodology_version_id || mvRes.rows[0]?.id;
-    const versionStr = asm?.version || mvRes.rows[0]?.version || 'v4.0';
+    const asm = await getAssessmentWithMethodology(id);
+    if (!asm?.methodology_version_id) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const { isEcri, isIira } = detectEngineFlags(asm);
+    const versionId = asm.methodology_version_id;
+    const versionStr = asm.methodology_version || (isEcri ? 'ecri-v6.0' : isIira ? 'iira-v3.0' : 'v4.0');
 
     const calculation = await calculateScoreRun(id, versionId, { enforceEvidenceGuard: req.body?.enforceEvidenceGuard !== false });
 
@@ -680,7 +760,7 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
     );
 
     const savedRun = insRes.rows[0];
-    if (!isEcri) {
+    if (!isEcri && !isIira) {
       await generateAndPersistP09Snapshot({
         assessmentId: id,
         scoreRunId: savedRun.id,
@@ -718,12 +798,23 @@ router.post(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-run
 router.get(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs'], authenticate, requireInstitutionAccess, async (req, res) => {
   const { id } = req.params;
   try {
-    const runsRes = await query(
-      `SELECT sr.*, mv.version as methodology_version FROM score_runs sr
-       JOIN methodology_versions mv ON mv.id = sr.methodology_version_id
-       WHERE sr.assessment_id = $1 ORDER BY sr.created_at DESC`,
-      [id]
-    );
+    const assessment = await getAssessmentWithMethodology(id as string);
+    if (!assessment?.methodology_version_id) {
+      return res.status(404).json({ error: 'Assessment not found' });
+    }
+    const [runsRes, domRes] = await Promise.all([
+      query(
+        `SELECT sr.*, mv.version as methodology_version FROM score_runs sr
+         JOIN methodology_versions mv ON mv.id = sr.methodology_version_id
+         WHERE sr.assessment_id = $1 ORDER BY sr.created_at DESC`,
+        [id]
+      ),
+      query(
+        `SELECT code FROM domains WHERE methodology_version_id = $1 ORDER BY sort_order ASC, code ASC`,
+        [assessment.methodology_version_id]
+      ),
+    ]);
+    const scopeDomains = domRes.rows.map((d: any) => d.code);
 
     const runs = runsRes.rows.map((r: any) => ({
       id: r.id,
@@ -731,7 +822,7 @@ router.get(['/assessor/assessments/:id/score-runs', '/assessments/:id/score-runs
       status: 'complete',
       kind: 'preliminary',
       methodologyVersion: r.methodology_version,
-      scope: ['D01', 'D02', 'D03', 'D04', 'D05', 'D06', 'D07', 'D08', 'D09', 'D10', 'D11'],
+      scope: scopeDomains,
       triggeredBy: 'Assessor Lead',
       summary: `Score run #${r.run_number} (${r.overall_score !== null ? Number(r.overall_score) + '%' : 'Partial'})`,
       scoreStatus: r.score_status || (r.is_locked ? 'ACCEPTED' : 'DRAFT'),
@@ -764,8 +855,8 @@ router.post(
       if (!asmRes.rowCount) return res.status(404).json({ error: 'Assessment not found' });
       const asm = asmRes.rows[0];
 
-      const isEcri = asm.product_code === 'ecri' || asm.mv_product_code === 'ecri';
-      if (!isEcri) {
+      const { isEcri, isIira } = detectEngineFlags(asm);
+      if (!isEcri && !isIira) {
         await evaluateSafeguardGates(id);
       }
 
@@ -831,7 +922,7 @@ router.post(
       }
 
       let lifecycleResult: any = null;
-      if (!isEcri) {
+      if (!isEcri && !isIira) {
         if (cycleId) {
           lifecycleResult = await completeCycleAndScheduleNext({
             institutionId: asm.institution_id,
@@ -943,7 +1034,7 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
     }
 
     const asm = asmRes.rows[0];
-    const isEcri = (asm.product_code === 'ecri') || (asm.mv_product_code === 'ecri') || (asm.mv_version && asm.mv_version.startsWith('ecri'));
+    const { isEcri, isIira } = detectEngineFlags(asm);
     const isDemo = Boolean(asm.type === 'demo' || /metropolitan apex/i.test(asm.institution_name || ''));
 
     if (isDemo) {
@@ -1057,7 +1148,7 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
     const isWithheld = isPartial || Boolean(calc.isProvisional) || hasCriticalSafeguardFail;
 
     return res.json({
-      label: isEcri ? 'Preliminary ECRI Assessment' : 'Preliminary ARII Assessment',
+      label: isEcri ? 'Preliminary ECRI Assessment' : isIira ? 'Preliminary IIRA Assessment' : 'Preliminary ARII Assessment',
       scopeNote: isPartial
         ? `Partial Assessment Baseline (${assessedCount} of 11 ${isEcri ? 'dimensions' : 'domains'} assessed)`
         : `D01–D11 Comprehensive Assessment Baseline`,

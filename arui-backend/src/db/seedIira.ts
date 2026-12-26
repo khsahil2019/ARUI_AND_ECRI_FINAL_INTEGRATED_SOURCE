@@ -183,6 +183,7 @@ export async function seedIira() {
   console.log(`Seeded ${evidencePacks.length} IIRA Evidence Packs.`);
 
   // Insert Questions (65 Questions)
+  await query(`DELETE FROM questions WHERE methodology_version_id = $1`, [versionId]);
   for (let i = 0; i < questions.length; i++) {
     const q = questions[i];
     await query(
