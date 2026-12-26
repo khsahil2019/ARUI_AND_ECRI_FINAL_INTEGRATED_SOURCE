@@ -22,15 +22,81 @@ const METRIC_CODE_RE = /^D(0[1-9]|1[0-1])-I\d{2}$/;
 
 router.use(authenticate);
 
-function resolveInstitutionId(req: any): string | null {
+const PRIVILEGED_ROLES = new Set(['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN']);
+
+type LifecycleScopeResult =
+  | { ok: true; institutionId: string; assessmentId: string | null }
+  | { ok: false; status: number; error: string };
+
+function isPrivilegedRole(req: any): boolean {
   const role = String(req.user?.role || '').toUpperCase();
-  if (['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(role)) {
+  return PRIVILEGED_ROLES.has(role);
+}
+
+function resolveInstitutionId(req: any): string | null {
+  if (isPrivilegedRole(req)) {
     const requested = req.query?.institutionId || req.body?.institutionId;
     if (requested && typeof requested === 'string' && UUID_RE.test(requested)) {
       return requested;
     }
   }
   return req.user?.institutionId || null;
+}
+
+/**
+ * Resolves the authorized institution scope for lifecycle queries.
+ * Whenever assessmentId is provided, verifies its owning institution and rejects
+ * cross-tenant access with HTTP 403 rather than silently falling back.
+ */
+async function resolveAuthorizedLifecycleScope(req: any): Promise<LifecycleScopeResult> {
+  const rawAssessmentId = req.query?.assessmentId;
+  const privileged = isPrivilegedRole(req);
+
+  if (rawAssessmentId !== undefined && rawAssessmentId !== '') {
+    if (typeof rawAssessmentId !== 'string' || !UUID_RE.test(rawAssessmentId.trim())) {
+      return { ok: false, status: 400, error: 'Invalid assessmentId format' };
+    }
+
+    const assessmentId = rawAssessmentId.trim();
+    const aRes = await query(`SELECT institution_id FROM assessments WHERE id = $1`, [assessmentId]);
+    if (!aRes.rowCount) {
+      return { ok: false, status: 404, error: 'Assessment not found' };
+    }
+
+    const assessmentInstitutionId = String(aRes.rows[0].institution_id);
+    if (!privileged) {
+      if (!req.user?.institutionId) {
+        return { ok: false, status: 403, error: 'Institution access required' };
+      }
+      if (req.user.institutionId !== assessmentInstitutionId) {
+        return { ok: false, status: 403, error: 'Forbidden: Cross-tenant access denied' };
+      }
+      return { ok: true, institutionId: req.user.institutionId, assessmentId };
+    }
+
+    const rawInstitutionId = req.query?.institutionId;
+    if (rawInstitutionId !== undefined && rawInstitutionId !== '') {
+      if (typeof rawInstitutionId !== 'string' || !UUID_RE.test(rawInstitutionId.trim())) {
+        return { ok: false, status: 400, error: 'Invalid institutionId format' };
+      }
+      if (rawInstitutionId.trim() !== assessmentInstitutionId) {
+        return {
+          ok: false,
+          status: 403,
+          error: 'Forbidden: Assessment does not belong to specified institution',
+        };
+      }
+    }
+
+    return { ok: true, institutionId: assessmentInstitutionId, assessmentId };
+  }
+
+  const instId = resolveInstitutionId(req);
+  if (!instId) {
+    return { ok: false, status: 403, error: 'Institution access required' };
+  }
+
+  return { ok: true, institutionId: instId, assessmentId: null };
 }
 
 router.get('/health/scheduler', async (_req, res) => {
@@ -61,28 +127,24 @@ router.post(
 );
 
 router.get('/cycles', async (req: any, res) => {
-  let instId = resolveInstitutionId(req);
-  const assessmentId = typeof req.query?.assessmentId === 'string' && UUID_RE.test(req.query.assessmentId) ? req.query.assessmentId : null;
-  if (!instId && assessmentId) {
-    const aRes = await query(`SELECT institution_id FROM assessments WHERE id = $1`, [assessmentId]);
-    if (aRes.rowCount) {
-      if (req.user?.role === 'INSTITUTION_ADMIN' && req.user.institutionId !== aRes.rows[0].institution_id) {
-        return res.status(403).json({ error: 'Forbidden: Cross-tenant access denied' });
-      }
-      instId = aRes.rows[0].institution_id;
+  try {
+    const scope = await resolveAuthorizedLifecycleScope(req);
+    if (!scope.ok) {
+      return res.status(scope.status).json({ error: scope.error });
     }
+    const result = await query(
+      `SELECT id, assessment_id, baseline_cycle_id, previous_cycle_id, cycle_type, cycle_number,
+              anchor_date, reminder_date, window_opens_at, window_closes_at, status,
+              methodology_version, score_run_id, completed_at, timezone, created_at
+       FROM arii_assessment_cycles
+       WHERE institution_id = $1
+       ORDER BY cycle_number ASC, created_at ASC`,
+      [scope.institutionId]
+    );
+    return res.json({ cycles: result.rows });
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || 'Failed to fetch assessment cycles' });
   }
-  if (!instId) return res.status(403).json({ error: 'Institution access required' });
-  const result = await query(
-    `SELECT id, assessment_id, baseline_cycle_id, previous_cycle_id, cycle_type, cycle_number,
-            anchor_date, reminder_date, window_opens_at, window_closes_at, status,
-            methodology_version, score_run_id, completed_at, timezone, created_at
-     FROM arii_assessment_cycles
-     WHERE institution_id = $1
-     ORDER BY cycle_number ASC, created_at ASC`,
-    [instId]
-  );
-  res.json({ cycles: result.rows });
 });
 
 router.get('/notifications', async (req: any, res) => {
@@ -227,7 +289,7 @@ router.get('/cycles/:id/adaptive-probes', async (req: any, res) => {
   const cRes = await query(`SELECT id, institution_id, assessment_id, cycle_type, status FROM arii_assessment_cycles WHERE id = $1`, [req.params.id]);
   if (!cRes.rowCount) return res.status(404).json({ error: 'Cycle not found' });
   const cycle = cRes.rows[0];
-  if (req.user?.role === 'INSTITUTION_ADMIN' && req.user.institutionId !== cycle.institution_id) {
+  if (!isPrivilegedRole(req) && req.user?.institutionId !== cycle.institution_id) {
     return res.status(403).json({ error: 'Forbidden: Cross-tenant access denied' });
   }
 
@@ -323,14 +385,15 @@ router.post(
 );
 
 router.get('/continuity-report', async (req: any, res) => {
-  const instId = resolveInstitutionId(req);
-  const assessmentId = typeof req.query?.assessmentId === 'string' && UUID_RE.test(req.query.assessmentId) ? req.query.assessmentId : null;
-  if (!instId) return res.status(403).json({ error: 'Institution access required' });
   try {
-    const report = await buildContinuityReport(instId, assessmentId);
-    res.json(report);
+    const scope = await resolveAuthorizedLifecycleScope(req);
+    if (!scope.ok) {
+      return res.status(scope.status).json({ error: scope.error });
+    }
+    const report = await buildContinuityReport(scope.institutionId, scope.assessmentId);
+    return res.json(report);
   } catch (err: any) {
-    res.status(500).json({ error: err?.message || 'Failed to generate continuity report' });
+    return res.status(500).json({ error: err?.message || 'Failed to generate continuity report' });
   }
 });
 
