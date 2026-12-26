@@ -298,25 +298,34 @@ export function useSaveResponse(assessmentId: string) {
             q.queryKey[5] === "prompt" &&
             q.queryKey[6] === saved.promptId,
         },
-        (prev) => (prev ? { ...prev, existingResponse: saved } : prev),
+        (prev) => {
+          if (!prev) return prev;
+          const nextHistory = prev.history.map((h) =>
+            h.promptId === saved.promptId ? { ...h, state: saved.state } : h,
+          );
+          const domainComplete =
+            nextHistory.length > 0 && nextHistory.every((h) => h.state !== "not_answered");
+          return {
+            ...prev,
+            existingResponse: saved,
+            history: nextHistory,
+            domainComplete,
+          };
+        },
       );
 
-      // Evict stale inactive `nextPrompt` entries that still point to the prompt just answered
+      // Evict stale inactive `nextPrompt` entries so returning to completion/resume uses fresh server state
       qc.removeQueries({
         type: "inactive",
         predicate: (q) => {
           const k = q.queryKey;
-          if (
-            !Array.isArray(k) ||
-            k[0] !== "assessment" ||
-            k[1] !== assessmentId ||
-            k[3] !== "domain" ||
-            k[5] !== "next"
-          ) {
-            return false;
-          }
-          const data = q.state.data as NextPromptResponse | undefined;
-          return data?.prompt?.id === saved.promptId;
+          return (
+            Array.isArray(k) &&
+            k[0] === "assessment" &&
+            k[1] === assessmentId &&
+            k[3] === "domain" &&
+            k[5] === "next"
+          );
         },
       });
 

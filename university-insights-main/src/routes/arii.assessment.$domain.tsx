@@ -1,28 +1,36 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, ArrowRight, Check, GitBranch, Paperclip } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, GitBranch, AlertCircle } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
 import { QuestionCard } from "@/components/ari/question-card";
 import { SignalProgress, SaveIndicator } from "@/components/ari/progress";
-import { ResponseControls, ResponsePanel } from "@/components/ari/response-controls";
+import { ResponseControls, ResponsePanel, type SaveInput } from "@/components/ari/response-controls";
 import { StatusBadge } from "@/components/ari/status-badge";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { domainNames, inScopeDomains, type DomainCode, type ChoiceOption } from "@/lib/catalogue";
 import { queries, useSaveResponse } from "@/api/hooks";
+import type { PromptResponse } from "@/api/types";
 
 function isDomain(v: string): v is DomainCode {
   return v in domainNames;
 }
 
 export const Route = createFileRoute("/arii/assessment/$domain")({
-  validateSearch: (search: Record<string, unknown>): { p?: string } =>
-    typeof search["p"] === "string" ? { p: search["p"] } : {},
+  validateSearch: (search: Record<string, unknown>): { p?: string; complete?: boolean } => ({
+    ...(typeof search["p"] === "string" && search["p"].trim() ? { p: search["p"].trim() } : {}),
+    ...(search["complete"] === true ||
+    search["complete"] === "true" ||
+    search["complete"] === "1" ||
+    search["complete"] === 1
+      ? { complete: true }
+      : {}),
+  }),
   beforeLoad: ({ params }) => {
     if (!isDomain(params.domain) || !inScopeDomains.includes(params.domain)) throw notFound();
     return { domain: params.domain };
   },
-  loaderDeps: ({ search }) => ({ p: search.p }),
+  loaderDeps: ({ search }) => ({ p: search.p, complete: search.complete }),
   loader: async ({ context, deps }) => {
     const assessmentId = (context as any)?.assessmentId;
     const domain = (context as any)?.domain;
@@ -51,10 +59,11 @@ export const Route = createFileRoute("/arii/assessment/$domain")({
 
 function AruiDomainRunner() {
   const ctx = Route.useRouteContext();
-  const assessmentId = (ctx as any)?.assessmentId;
+  const assessmentId = (ctx as any)?.assessmentId as string | undefined;
   const domain = (ctx as any)?.domain as DomainCode;
-  const { p } = Route.useSearch();
+  const { p, complete } = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
+  const qc = useQueryClient();
   const queryResult = useQuery({
     ...(p
       ? queries.promptById(assessmentId || "", domain, p)
@@ -63,6 +72,44 @@ function AruiDomainRunner() {
   });
   const data = queryResult.data;
   const save = useSaveResponse(assessmentId || "");
+
+  const [savedNotice, setSavedNotice] = useState<{
+    promptId: string;
+    state: PromptResponse["state"];
+    time: string;
+  } | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  const activePromptId = data?.prompt?.id;
+
+  // Keep the active prompt ID pinned in the URL (?p=<promptId>) so saving, refreshing,
+  // and browser Back/Forward navigation preserve the exact question in view.
+  useEffect(() => {
+    if (
+      !p &&
+      !complete &&
+      activePromptId &&
+      data &&
+      !queryResult.isFetching &&
+      assessmentId
+    ) {
+      qc.setQueryData(queries.promptById(assessmentId, domain, activePromptId).queryKey, data);
+      navigate({
+        to: ".",
+        params: { domain },
+        search: { p: activePromptId },
+        replace: true,
+      });
+    }
+  }, [activePromptId, assessmentId, complete, data, domain, navigate, p, qc, queryResult.isFetching]);
+
+  // Reset transient error banner when moving to another prompt
+  useEffect(() => {
+    setSaveError(null);
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [domain, activePromptId]);
 
   const priorId =
     data?.prompt?.presentation.kind === "matrix" &&
@@ -109,7 +156,7 @@ function AruiDomainRunner() {
       params: { domain },
     });
 
-  if (!data.prompt) {
+  if (complete || !data.prompt) {
     return (
       <PageContainer width="narrow">
         <div className="mx-auto max-w-2xl py-10">
@@ -203,10 +250,58 @@ function AruiDomainRunner() {
       : idx === -1 && data.history.length
         ? data.history[data.history.length - 1]?.promptId
         : undefined;
-  const hasResponse = !!existing;
+  const nextId =
+    idx >= 0 && idx + 1 < data.history.length ? data.history[idx + 1]?.promptId : undefined;
+  const remainingUnansweredId = data.history.find(
+    (h) => h.promptId !== prompt.id && h.state === "not_answered",
+  )?.promptId;
+
+  const isSavedForCurrent = savedNotice?.promptId === prompt.id;
+  const hasResponse = Boolean(existing) || isSavedForCurrent;
+
+  const handleSave = async (input: SaveInput) => {
+    if (!assessmentId) return;
+    setSaveError(null);
+    if (p !== prompt.id) {
+      qc.setQueryData(queries.promptById(assessmentId, domain, prompt.id).queryKey, data);
+      navigate({
+        to: ".",
+        params: { domain },
+        search: { p: prompt.id },
+        replace: true,
+      });
+    }
+    try {
+      const saved = await save.mutateAsync({ promptId: prompt.id, ...input });
+      const time = new Date(saved.updatedAt || Date.now()).toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+      setSavedNotice({ promptId: prompt.id, state: saved.state, time });
+    } catch (err: any) {
+      setSaveError(err?.message || "Failed to save response. Please check your input and try again.");
+    }
+  };
+
+  const handleContinue = () => {
+    if (nextId) {
+      goTo(nextId);
+      return;
+    }
+    if (remainingUnansweredId) {
+      goTo(remainingUnansweredId);
+      return;
+    }
+    navigate({
+      to: ".",
+      params: { domain },
+      search: { complete: true },
+    });
+  };
 
   return (
     <PageContainer width="narrow">
+      <div data-prompt-id={prompt.id}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         {position ? (
           <SignalProgress
@@ -218,12 +313,15 @@ function AruiDomainRunner() {
         ) : (
           <span className="eyebrow">{domain}</span>
         )}
-        <SaveIndicator state={save.isPending ? "saving" : "saved"} />
+        <SaveIndicator
+          state={save.isPending ? "saving" : hasResponse ? "saved" : "idle"}
+          {...(isSavedForCurrent && savedNotice?.time ? { time: savedNotice.time } : {})}
+        />
       </div>
 
       <QuestionCard
         key={prompt.id}
-        eyebrow={prompt.theme}
+        eyebrow={`${prompt.id} · ${prompt.theme}`}
         theme={
           prompt.origin === "targeted" ? (
             <StatusBadge tone="amber">Targeted follow-up</StatusBadge>
@@ -237,18 +335,25 @@ function AruiDomainRunner() {
         footer={
           <>
             <Button
+              type="button"
               variant="ghost"
               className="text-muted-foreground"
-              disabled={!prevId}
+              disabled={!prevId || save.isPending}
               onClick={() => goTo(prevId)}
             >
               <ArrowLeft /> Previous
             </Button>
             <div className="flex items-center gap-3">
+              {hasResponse && !save.isPending && (
+                <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-teal">
+                  <CheckCircle2 className="size-3.5" /> Response Saved
+                </span>
+              )}
               <Button
+                type="button"
                 className="h-10 px-5 bg-navy text-white hover:bg-navy-deep"
-                disabled={!hasResponse}
-                onClick={() => navigate({ to: ".", params: { domain }, search: {} })}
+                disabled={!hasResponse || save.isPending}
+                onClick={handleContinue}
               >
                 Continue <ArrowRight />
               </Button>
@@ -266,17 +371,47 @@ function AruiDomainRunner() {
           prompt={prompt}
           existing={existing}
           saving={save.isPending}
-          onSave={(input) => save.mutate({ promptId: prompt.id, ...input })}
+          onSave={handleSave}
           priorRows={priorRows}
           autosaveChoices
         />
         <ResponseControls
           prompt={prompt}
           existing={existing}
-          onSave={(input) => save.mutate({ promptId: prompt.id, ...input })}
+          onSave={handleSave}
           className="mt-4"
         />
+        {saveError && (
+          <div
+            role="alert"
+            className="mt-4 flex items-center gap-2 rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-700 dark:text-rose-400"
+          >
+            <AlertCircle className="size-4 shrink-0" />
+            <span>{saveError}</span>
+          </div>
+        )}
+        {(isSavedForCurrent || hasResponse) && !saveError && (
+          <div
+            role="status"
+            data-testid="response-saved-confirmation"
+            className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-teal/30 bg-teal-soft/50 px-4 py-2.5 text-xs font-medium text-foreground"
+          >
+            <span className="inline-flex items-center gap-2 text-teal font-semibold">
+              <CheckCircle2 className="size-4 shrink-0" />
+              Response Saved
+              {isSavedForCurrent && savedNotice?.time ? ` at ${savedNotice.time}` : ""}
+            </span>
+            <span className="text-muted-foreground">
+              {nextId
+                ? "Click Continue when ready to move to the next question."
+                : remainingUnansweredId
+                  ? "Click Continue to proceed to the remaining question in this domain."
+                  : "All questions in this domain are saved. Click Continue to complete this domain."}
+            </span>
+          </div>
+        )}
       </QuestionCard>
+      </div>
     </PageContainer>
   );
 }
