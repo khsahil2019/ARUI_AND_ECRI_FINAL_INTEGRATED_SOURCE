@@ -300,7 +300,11 @@ export function WorkspaceShell({
     ) : null,
   };
 
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
   const signOut = async () => {
+    setIsSigningOut(true);
+    await qc.cancelQueries({ queryKey: ["arii", "notifications"] });
     try {
       await logout.mutateAsync();
     } catch {}
@@ -322,14 +326,13 @@ export function WorkspaceShell({
   };
 
   const [notifOpen, setNotifOpen] = useState(false);
-  const showInstitutionalNotifications = canFetchInstitutionalNotifications(
-    engine,
-    session,
-    Boolean(identity),
-  );
+  const showInstitutionalNotifications =
+    !isSigningOut &&
+    canFetchInstitutionalNotifications(engine, session, Boolean(identity));
   const notificationsQuery = useQuery({
     ...queries.ariiNotifications(),
     enabled: showInstitutionalNotifications,
+    retry: false,
   });
   const markRead = useMarkNotificationRead();
   const notifications = showInstitutionalNotifications

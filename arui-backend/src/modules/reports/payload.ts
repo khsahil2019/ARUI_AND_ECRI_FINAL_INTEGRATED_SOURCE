@@ -66,25 +66,73 @@ export async function buildAssessmentReportPayload(
     [assessment.methodology_version_id]
   );
 
-  const evidenceRes = await query(`SELECT * FROM evidence_items WHERE assessment_id = $1`, [assessmentId]);
+  const evidenceRes = await query(
+    `SELECT e.*,
+            er.level as reviewed_level,
+            er.authenticity_status,
+            er.temporal_validity_status,
+            er.comments as assessor_comments
+     FROM evidence_items e
+     LEFT JOIN LATERAL (
+       SELECT level, authenticity_status, temporal_validity_status, comments
+       FROM evidence_reviews
+       WHERE evidence_id = e.id
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+     ) er ON true
+     WHERE e.assessment_id = $1
+     ORDER BY e.created_at DESC`,
+    [assessmentId]
+  );
   const evidenceItems = evidenceRes.rows;
 
   const evLinksRes = await query(
-    `SELECT el.metric_full_code, e.title, e.file_name, e.evidence_level, e.status,
+    `SELECT el.metric_full_code, e.title, e.file_name, COALESCE(er.level, e.evidence_level) as evidence_level, e.status,
             COALESCE(er.temporal_validity_status, 'valid') as temporal_validity_status,
             COALESCE(er.authenticity_status, 'verified') as authenticity_status,
             e.source_origin, e.id as evidence_id
      FROM evidence_metric_links el
      JOIN evidence_items e ON e.id = el.evidence_id
-     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
+     LEFT JOIN LATERAL (
+       SELECT level, temporal_validity_status, authenticity_status
+       FROM evidence_reviews
+       WHERE evidence_id = e.id
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+     ) er ON true
      WHERE e.assessment_id = $1`,
     [assessmentId]
   );
   const metricEvidenceMap: Record<string, any[]> = {};
+  const linksByEvidenceId: Record<string, string[]> = {};
   for (const el of evLinksRes.rows) {
     if (!metricEvidenceMap[el.metric_full_code]) metricEvidenceMap[el.metric_full_code] = [];
     metricEvidenceMap[el.metric_full_code].push(el);
+    if (!linksByEvidenceId[el.evidence_id]) linksByEvidenceId[el.evidence_id] = [];
+    if (!linksByEvidenceId[el.evidence_id].includes(el.metric_full_code)) {
+      linksByEvidenceId[el.evidence_id].push(el.metric_full_code);
+    }
   }
+
+  const detailedEvidenceItems = evidenceItems.map((e: any) => ({
+    id: e.id,
+    title: e.title,
+    kind: e.kind || (e.url ? 'url' : e.file_name ? 'document' : 'note'),
+    evidenceType: e.evidence_type || 'Institutional Evidence',
+    fileName: e.file_name || null,
+    url: e.url || null,
+    fileSizeBytes: e.file_size ? Number(e.file_size) : 0,
+    fileHash: e.file_hash || null,
+    sourceOrigin: e.source_origin || 'INSTITUTIONAL_UPLOAD',
+    periodCovered: e.period_covered || 'Current cycle',
+    evidenceLevel: e.reviewed_level || e.evidence_level || 'E1',
+    status: String(e.status || 'SUBMITTED').toUpperCase(),
+    authenticityStatus: e.authenticity_status || 'pending',
+    temporalValidityStatus: e.temporal_validity_status || 'valid',
+    assessorComments: e.assessor_comments || '',
+    linkedMetrics: linksByEvidenceId[e.id] || (e.evidence_item_code ? [e.evidence_item_code] : []),
+    createdAt: e.created_at ? new Date(e.created_at).toISOString() : null,
+  }));
 
   // Build Full Canonical Metric Traceability Appendix
   const metricAuditAppendix = metricsRes.rows.map((m: any) => {
@@ -437,7 +485,18 @@ export async function buildAssessmentReportPayload(
     productName,
     assessmentYear: 2026,
     overallScore: authoritativeOverallScore,
-    maturityTier: calculation.overallCurrentMaturity === 5 ? 'Sector-Leading' : (calculation.overallCurrentMaturity === 4 ? 'Integrated' : 'Structured'),
+    maturityTier:
+      calculation.overallCurrentMaturity === null || calculation.overallCurrentMaturity === undefined
+        ? 'Withheld'
+        : calculation.overallCurrentMaturity >= 4.5
+          ? 'Sector-Leading'
+          : calculation.overallCurrentMaturity >= 3.5
+            ? 'Integrated'
+            : calculation.overallCurrentMaturity >= 2.5
+              ? 'Structured'
+              : calculation.overallCurrentMaturity >= 1.5
+                ? 'Developing'
+                : 'Emerging',
     evaluatedDimensionsCount: assessedCount,
     totalDimensionsCount: 11,
     dimensionHighlights: domainsList.filter(d => (d.domainScore || 0) >= 75).map(d => ({ code: d.code, name: d.name, score: d.domainScore })),
@@ -477,12 +536,34 @@ export async function buildAssessmentReportPayload(
      ORDER BY c.cycle_number DESC, a.created_at ASC`,
     [assessmentId]
   ).catch(() => ({ rows: [] as any[] }));
+  const scoreRunsRes = await query(
+    `SELECT id, run_number, overall_score, score_status, evidence_confidence, is_provisional, is_locked, created_at
+     FROM score_runs
+     WHERE assessment_id = $1
+     ORDER BY run_number ASC, created_at ASC`,
+    [assessmentId]
+  ).catch(() => ({ rows: [] as any[] }));
+  const scoreRuns = scoreRunsRes.rows.map((sr: any) => ({
+    id: sr.id,
+    runNumber: Number(sr.run_number),
+    overallScore: sr.overall_score !== null && sr.overall_score !== undefined ? Number(sr.overall_score) : null,
+    scoreStatus: sr.score_status || (sr.is_provisional ? 'PROVISIONAL' : 'COMPUTED'),
+    evidenceConfidence: sr.evidence_confidence || null,
+    isProvisional: Boolean(sr.is_provisional),
+    isLocked: Boolean(sr.is_locked),
+    createdAt: sr.created_at ? new Date(sr.created_at).toISOString() : null,
+  }));
+
   const transformationTracking = trackingRes.rows.reduce((acc: any, row: any) => {
     let cycle = acc.cycles.find((c: any) => c.id === row.id);
     if (!cycle) { cycle = { id: row.id, cycleNumber: row.cycle_number, startedAt: row.started_at, dueAt: row.due_at, status: row.cycle_status, baselineScoreRunId: row.baseline_score_run_id, actions: [] }; acc.cycles.push(cycle); }
-    if (row.action_id) cycle.actions.push({ id: row.action_id, title: row.action_title, rationale: row.rationale, ownerRole: row.owner_role, dueDate: row.due_date, successMeasure: row.success_measure, consultancySupport: row.consultancy_support, status: row.action_status, progressNote: row.progress_note });
+    if (row.action_id) {
+      const act = { id: row.action_id, domainCode: 'ALL', title: row.action_title, rationale: row.rationale, ownerRole: row.owner_role, ownerName: row.owner_role, dueDate: row.due_date, successMeasure: row.success_measure, measurableResult: row.success_measure, consultancySupport: row.consultancy_support, status: row.action_status, progressNote: row.progress_note };
+      cycle.actions.push(act);
+      acc.actions.push(act);
+    }
     return acc;
-  }, { cycles: [] as any[] });
+  }, { cycles: [] as any[], actions: [] as any[], scoreRuns });
 
   let statusBanner: string;
   if (isProvisional) {
@@ -577,6 +658,7 @@ export async function buildAssessmentReportPayload(
       submittedCount,
       verifiedCount,
       guidelineCompliance: verifiedCount >= 6 ? 'High' : (submittedCount >= 3 ? 'Moderate' : 'Emerging'),
+      items: detailedEvidenceItems,
     },
     strengths: calculation.strengths,
     vulnerabilities: calculation.vulnerabilities,

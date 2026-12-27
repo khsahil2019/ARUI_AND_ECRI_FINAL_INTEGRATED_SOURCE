@@ -1546,6 +1546,10 @@ export function createMockApi(): ArUiApi {
     returnAssessmentForClarification: async () => {
       throw new Error("Not supported in offline mock");
     },
+    reviewEvidence: async () => {
+      await wait();
+      return { success: true, message: "Evidence review saved" };
+    },
   };
 }
 

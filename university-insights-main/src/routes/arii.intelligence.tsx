@@ -258,13 +258,20 @@ function AruiIntelligencePage() {
           <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <span className="font-serif text-4xl leading-none">
               {o.current !== null && o.current !== undefined
-                ? maturityLabels[o.current]
+                ? maturityLabels[Math.round(o.current) as keyof typeof maturityLabels] ??
+                  `Level ${Math.round(o.current)}`
                 : "Withheld"}
             </span>
+            {typeof o.score === "number" && (
+              <span className="rounded bg-white/15 px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                Evidence-Bounded Score: {o.score.toFixed(1)} / 100
+              </span>
+            )}
             <span className="text-sm text-primary-foreground/70">
               Required for this context:{" "}
               <span className="text-primary-foreground">
-                {maturityLabels[o.required] || "Structured"}
+                {maturityLabels[Math.round(o.required) as keyof typeof maturityLabels] ||
+                  "Structured"}
               </span>
             </span>
           </div>

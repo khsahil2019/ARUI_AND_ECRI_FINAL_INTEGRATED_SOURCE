@@ -37,6 +37,7 @@ import type {
   PromptResponse,
   ResponseReviewItem,
   ResponseState,
+  ReviewEvidenceInput,
   ScoreRun,
   ScreeningView,
   Session,
@@ -106,6 +107,11 @@ export interface ArUiApi {
   getAssessorAssessment(assessmentId: string): Promise<AssessorAssessmentView>;
   getResponseReview(assessmentId: string): Promise<ResponseReviewItem[]>;
   getEvidenceReview(assessmentId: string): Promise<EvidenceReviewItem[]>;
+  reviewEvidence(
+    assessmentId: string,
+    evidenceId: string,
+    input: ReviewEvidenceInput,
+  ): Promise<{ success: boolean; message?: string }>;
   getMetricScoring(assessmentId: string): Promise<MetricScoring[]>;
   saveMetricScoring(
     assessmentId: string,

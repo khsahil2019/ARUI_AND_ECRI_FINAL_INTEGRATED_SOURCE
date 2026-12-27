@@ -408,6 +408,10 @@ export function createHttpApi(baseUrl: string): ArUiApi {
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
         : call("GET", `/assessor${a(id)}/evidence`),
+    reviewEvidence: (_id, evidenceId, input) =>
+      !evidenceId || evidenceId === "undefined"
+        ? Promise.reject(new Error("Missing evidence ID"))
+        : call("POST", `/evidence/${encodeURIComponent(evidenceId)}/review`, input),
     getMetricScoring: (id) =>
       !id || id === "undefined"
         ? Promise.reject(new Error("Missing assessment ID"))
@@ -445,7 +449,10 @@ export function createHttpApi(baseUrl: string): ArUiApi {
         "GET",
         `/arii/cycles${assessmentId ? `?assessmentId=${encodeURIComponent(assessmentId)}` : ""}`,
       ),
-    getAriiNotifications: () => call("GET", "/arii/notifications"),
+    getAriiNotifications: () =>
+      readSession("arii")?.token
+        ? call("GET", "/arii/notifications")
+        : Promise.resolve({ notifications: [], unreadCount: 0 }),
     markNotificationRead: (notificationId) =>
       call("POST", `/arii/notifications/${encodeURIComponent(notificationId)}/read`),
     submitAssessmentForReview: (assessmentId, cycleId) =>

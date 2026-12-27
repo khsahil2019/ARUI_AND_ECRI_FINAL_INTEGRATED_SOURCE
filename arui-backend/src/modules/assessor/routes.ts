@@ -42,7 +42,14 @@ router.get('/assessor/queue', authenticate, requireRole(['ASSESSOR', 'LEAD_AUDIT
       `SELECT a.id as assessment_id, a.product_code, a.methodology_version_id, mv.version as methodology_version,
               mv.product_code as mv_product_code, i.name as institution_name, a.status, a.scope_domains_json, a.created_at,
               (SELECT count(*) FROM anti_gaming_flags WHERE assessment_id = a.id AND is_resolved = false) as open_flags,
-              (SELECT name FROM users WHERE role = 'ASSESSOR' LIMIT 1) as assigned_to,
+              COALESCE(
+                (SELECT name FROM users WHERE role = 'ASSESSOR' AND (
+                  (LOWER(COALESCE(a.product_code, 'arui')) = 'ecri' AND LOWER(email) LIKE '%@ecri.%') OR
+                  (LOWER(COALESCE(a.product_code, 'arui')) = 'iira' AND LOWER(email) LIKE '%@iira.%') OR
+                  (LOWER(COALESCE(a.product_code, 'arui')) NOT IN ('ecri', 'iira') AND (LOWER(email) LIKE '%@arui.%' OR LOWER(email) LIKE '%@arii.%'))
+                ) ORDER BY name ASC LIMIT 1),
+                (SELECT name FROM users WHERE role = 'ASSESSOR' LIMIT 1)
+              ) as assigned_to,
               COALESCE(
                 (SELECT json_agg(d.code ORDER BY d.sort_order ASC, d.code ASC)
                  FROM domains d WHERE d.methodology_version_id = a.methodology_version_id),
@@ -178,12 +185,24 @@ router.get(['/assessor/assessments/:id/responses', '/assessments/:id/responses']
       responseMap[r.prompt_id] = r;
     }
 
+    const pulseAnchorDomains = new Set<string>();
+    const pulsePromptIds = new Set<string>();
+    for (const q of qRes.rows) {
+      if (q.domain_code && !pulseAnchorDomains.has(q.domain_code)) {
+        pulseAnchorDomains.add(q.domain_code);
+        const anchorPromptId = q.code && q.domain_code && !String(q.code).startsWith(q.domain_code)
+          ? `${q.domain_code}-${q.code}`
+          : (q.code || q.id);
+        pulsePromptIds.add(anchorPromptId);
+      }
+    }
+
     const items = qRes.rows.map((q: any) => {
       const promptId = q.code && q.domain_code && !String(q.code).startsWith(q.domain_code)
         ? `${q.domain_code}-${q.code}`
         : (q.code || q.id);
       const saved = responseMap[promptId] || responseMap[q.code] || responseMap[q.id];
-      const isScreening = q.role === 'Diagnostic' || q.role === 'Screening';
+      const isScreening = q.role === 'Diagnostic' || q.role === 'Screening' || pulsePromptIds.has(promptId);
       const domainCode = q.domain_code || null;
 
       let promptResponse = null;
@@ -259,9 +278,11 @@ router.get('/assessor/assessments/:id/evidence', authenticate, requireRole(['ASS
       return {
         evidence: {
           id: ev.id,
-          kind: 'document',
+          kind: ev.kind || (ev.url ? 'url' : ev.file_name ? 'document' : 'note'),
           title: ev.title,
-          filename: ev.file_name || 'Evidence_Document.pdf',
+          filename: ev.file_name || (ev.url ? undefined : 'Evidence_Document.pdf'),
+          fileName: ev.file_name || undefined,
+          url: ev.url || undefined,
           fileSizeBytes: Number(ev.file_size) || 0,
           mimeType: ev.mime_type || 'application/pdf',
           periodStart: ev.period_covered?.split(' to ')[0] || null,
@@ -387,9 +408,43 @@ router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assess
     const runRes = await query(`SELECT id FROM score_runs WHERE assessment_id = $1 ORDER BY created_at DESC LIMIT 1`, [id]);
     const latestRunId = runRes.rows[0]?.id || 'run-latest';
 
+    const evLinksRes = await query(
+      `SELECT eml.metric_full_code, eml.evidence_id,
+              COALESCE(er.level, e.evidence_level) as effective_level
+       FROM evidence_metric_links eml
+       JOIN evidence_items e ON e.id = eml.evidence_id
+       LEFT JOIN LATERAL (
+         SELECT level FROM evidence_reviews
+         WHERE evidence_id = e.id
+         ORDER BY created_at DESC, id DESC
+         LIMIT 1
+       ) er ON true
+       WHERE e.assessment_id = $1`,
+      [id]
+    );
+    const evRank: Record<string, number> = { E0: 0, E1: 1, E2: 2, E3: 3, E4: 4 };
+    const linkedEvidenceByMetric: Record<string, { ids: string[]; bestLevel: string | null }> = {};
+    for (const row of evLinksRes.rows) {
+      const code = row.metric_full_code;
+      if (!linkedEvidenceByMetric[code]) {
+        linkedEvidenceByMetric[code] = { ids: [], bestLevel: null };
+      }
+      if (!linkedEvidenceByMetric[code].ids.includes(row.evidence_id)) {
+        linkedEvidenceByMetric[code].ids.push(row.evidence_id);
+      }
+      const lvl = row.effective_level ? String(row.effective_level).toUpperCase() : null;
+      const curBest = linkedEvidenceByMetric[code].bestLevel;
+      if (lvl && lvl in evRank && (!curBest || evRank[lvl] > (evRank[curBest] ?? -1))) {
+        linkedEvidenceByMetric[code].bestLevel = lvl;
+      }
+    }
+
     const scorings = metricsRes.rows.map((m: any) => {
       const saved = scoreMap[m.full_code];
       const isScored = saved && saved.maturity !== null && saved.maturity !== undefined;
+      const evMeta = linkedEvidenceByMetric[m.full_code] || linkedEvidenceByMetric[`DOMAIN:${m.domain_code}`];
+      const domainFallbackIds = evMeta ? evMeta.ids : [];
+      const computedEvidenceLevel = evMeta?.bestLevel || null;
 
       let engineOutput = null;
       if (saved && saved.score !== null) {
@@ -425,10 +480,10 @@ router.get(['/assessor/assessments/:id/metrics', '/assessments/:id/metric-assess
         naApproved: Boolean(saved?.na_approved),
         outcomeNotApplicable: saved ? saved.outcomes === null : false,
         outcomeNotApplicableRationale: '',
-        evidenceLevel: 'E2',
+        evidenceLevel: computedEvidenceLevel,
         rationale: saved?.rationale || '',
         linkedResponseIds: [],
-        linkedEvidenceIds: [],
+        linkedEvidenceIds: domainFallbackIds,
         flags: [],
         engine: engineOutput,
       };
@@ -1134,7 +1189,12 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
       code: d.code,
       name: d.name,
       assessed: d.assessed,
-      current: d.currentMaturity,
+      current:
+        d.currentMaturity !== null && d.currentMaturity !== undefined
+          ? Math.max(1, Math.min(5, Math.round(Number(d.currentMaturity))))
+          : undefined,
+      rawCurrent: d.rawMaturity ?? d.currentMaturity,
+      domainScore: d.domainScore,
       required: d.requiredMaturity,
       transformationDistance: d.transformationDistance,
       confidence: d.evidenceConfidence,
@@ -1146,6 +1206,10 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
     const isPartial = assessedCount < 11;
     const hasCriticalSafeguardFail = Boolean(calc.safeguardSummary?.anyCriticalFailure);
     const isWithheld = isPartial || Boolean(calc.isProvisional) || hasCriticalSafeguardFail;
+    const roundedOverallMaturity =
+      !isWithheld && calc.overallCurrentMaturity !== null && calc.overallCurrentMaturity !== undefined
+        ? Math.max(1, Math.min(5, Math.round(Number(calc.overallCurrentMaturity))))
+        : null;
 
     return res.json({
       label: isEcri ? 'Preliminary ECRI Assessment' : isIira ? 'Preliminary IIRA Assessment' : 'Preliminary ARII Assessment',
@@ -1160,7 +1224,9 @@ router.get(['/assessments/:id/results', '/assessments/:id/results/preliminary'],
       scoreRunId: 'sr-latest',
       generatedAt: new Date().toISOString(),
       overall: {
-        current: isWithheld ? null : calc.overallCurrentMaturity,
+        score: isWithheld ? null : calc.overallScore,
+        current: roundedOverallMaturity,
+        rawCurrent: isWithheld ? null : calc.overallCurrentMaturity,
         required: calc.overallRequiredMaturity,
         transformationDistance: isWithheld ? null : calc.overallTransformationDistance,
         confidence: isWithheld ? 'preliminary' : 'high',

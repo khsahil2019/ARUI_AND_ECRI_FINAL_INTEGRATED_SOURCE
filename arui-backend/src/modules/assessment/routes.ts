@@ -92,55 +92,6 @@ export async function getAssessmentStatusView(assessmentId: string) {
   const submittedEv = parseInt(evRes.rows[0].submitted, 10) || 0;
   const draftEv = parseInt(evRes.rows[0].drafts, 10) || 0;
 
-  // Stages
-  const currentStage = assessment.stage || 'profile';
-  const stages = [
-    {
-      id: 'profile',
-      label: 'Institution Profile',
-      caption: isDemo || profileComplete ? 'Profile complete' : '25-field baseline context',
-      state: isDemo || profileComplete ? 'complete' : currentStage === 'profile' ? 'current' : 'complete',
-    },
-    {
-      id: 'orientation',
-      label: isEcri ? 'Benchmark Scope' : 'Orientation & Rubric',
-      caption: isEcri ? '11-dimension scope & peer cohorts' : 'Methodology and domain briefing',
-      state: isDemo || profileComplete ? (currentStage === 'orientation' ? 'current' : 'complete') : 'upcoming',
-    },
-    {
-      id: 'pulse',
-      label: isEcri ? 'Employability Pulse' : 'Institutional Pulse',
-      caption: isDemo
-        ? `${totalScreening} of ${totalScreening} signals captured`
-        : answeredScreening > 0
-          ? `${answeredScreening} of ${totalScreening} signals captured`
-          : 'Initial rapid pulse',
-      state: isDemo || (totalScreening > 0 && answeredScreening >= totalScreening) ? 'complete' : currentStage === 'pulse' ? 'current' : 'upcoming',
-    },
-    {
-      id: 'assessment',
-      label: isEcri ? '11 Dimensions' : 'Domain Assessment',
-      caption: isDemo
-        ? 'All 11 dimensions evaluated'
-        : answeredCount > 0
-          ? `${answeredCount} responses recorded · D01–D11 evaluation`
-          : 'D01–D11 adaptive questioning',
-      state: isDemo || ['assessment', 'evidence', 'results'].includes(currentStage) ? (currentStage === 'assessment' ? 'current' : 'complete') : 'upcoming',
-    },
-    {
-      id: 'evidence',
-      label: isEcri ? 'WIL & Evidence Vault' : 'Evidence Repository',
-      caption: isDemo ? '12 verified items attached' : `${submittedEv} items submitted`,
-      state: isDemo || ['evidence', 'results'].includes(currentStage) ? (currentStage === 'evidence' ? 'current' : 'complete') : 'upcoming',
-    },
-    {
-      id: 'results',
-      label: isEcri ? 'Career Intelligence' : 'Preliminary Findings',
-      caption: isDemo ? 'Certified benchmark results' : 'Executive summary & diagnostics',
-      state: isDemo || currentStage === 'results' ? 'current' : 'upcoming',
-    },
-  ];
-
   // Domains (D01 to D11)
   const allDomainsRes = await query(
     `SELECT code, name FROM domains 
@@ -191,15 +142,100 @@ export async function getAssessmentStatusView(assessmentId: string) {
     };
   });
 
-  // Contributors from user table
+  // Stages
+  const currentStage = String(assessment.stage || 'profile').toLowerCase();
+  const statusUpper = String(assessment.status || 'DRAFT').toUpperCase();
+  const isUnderReview = ['ASSESSOR_REVIEW', 'SUBMITTED', 'UNDER_REVIEW'].includes(statusUpper);
+  const isApprovedOrLocked = ['LOCKED', 'REPORT_PUBLISHED', 'COMPLETED', 'ACCEPTED'].includes(statusUpper);
+  const inScopeDomainsList = domains.filter((d: any) => d.inScope);
+  const allDomainsComplete = inScopeDomainsList.length > 0 && inScopeDomainsList.every((d: any) => d.state === 'complete');
+
+  const stages = [
+    {
+      id: 'profile',
+      label: 'Institution Profile',
+      caption: isDemo || profileComplete ? 'Profile complete' : '25-field baseline context',
+      state: isDemo || profileComplete ? 'complete' : currentStage === 'profile' ? 'current' : 'complete',
+    },
+    {
+      id: 'orientation',
+      label: isEcri ? 'Benchmark Scope' : 'Orientation & Rubric',
+      caption: isEcri ? '11-dimension scope & peer cohorts' : 'Methodology and domain briefing',
+      state: isDemo || profileComplete || isUnderReview || isApprovedOrLocked
+        ? (currentStage === 'orientation' && !isUnderReview && !isApprovedOrLocked ? 'current' : 'complete')
+        : 'upcoming',
+    },
+    {
+      id: 'pulse',
+      label: isEcri ? 'Employability Pulse' : 'Institutional Pulse',
+      caption: isDemo
+        ? `${totalScreening} of ${totalScreening} signals captured`
+        : answeredScreening > 0
+          ? `${answeredScreening} of ${totalScreening} signals captured`
+          : 'Initial rapid pulse',
+      state: isDemo || (totalScreening > 0 && answeredScreening >= totalScreening) || isUnderReview || isApprovedOrLocked || ['assessment', 'evidence', 'review', 'results', 'completed'].includes(currentStage)
+        ? 'complete'
+        : currentStage === 'pulse' ? 'current' : 'upcoming',
+    },
+    {
+      id: 'assessment',
+      label: isEcri ? '11 Dimensions' : 'Domain Assessment',
+      caption: isDemo
+        ? 'All 11 dimensions evaluated'
+        : answeredCount > 0
+          ? `${answeredCount} responses recorded · D01–D11 evaluation`
+          : 'D01–D11 adaptive questioning',
+      state: isDemo || isApprovedOrLocked || isUnderReview || ['evidence', 'review', 'results', 'completed'].includes(currentStage) || allDomainsComplete
+        ? 'complete'
+        : (currentStage === 'assessment' || answeredCount > 0) ? 'current' : 'upcoming',
+    },
+    {
+      id: 'evidence',
+      label: isEcri ? 'WIL & Evidence Vault' : 'Evidence Repository',
+      caption: isDemo ? '12 verified items attached' : `${submittedEv} items submitted`,
+      state: isDemo || isApprovedOrLocked || isUnderReview || ['review', 'results', 'completed'].includes(currentStage)
+        ? 'complete'
+        : (currentStage === 'evidence' || submittedEv > 0) ? 'current' : 'upcoming',
+    },
+    {
+      id: 'results',
+      label: isEcri ? 'Career Intelligence' : 'Preliminary Findings',
+      caption: isDemo
+        ? 'Certified benchmark results'
+        : isApprovedOrLocked
+          ? 'Baseline verified & published'
+          : isUnderReview
+            ? 'Assessor verification in progress'
+            : 'Executive summary & diagnostics',
+      state: isDemo || isApprovedOrLocked || ['results', 'completed'].includes(currentStage)
+        ? 'complete'
+        : (isUnderReview || currentStage === 'review') ? 'current' : 'upcoming',
+    },
+  ];
+
+  // Contributors from user table (strictly scoped by institution & active product engine)
+  const productKey = String(assessment.product_code || 'arui').toLowerCase();
   const usersRes = await query(
-    `SELECT name, role FROM users WHERE institution_id = $1 OR role IN ('ASSESSOR', 'LEAD_AUDITOR') LIMIT 5`,
-    [assessment.institution_id]
+    `SELECT name, role FROM users
+     WHERE institution_id = $1
+        OR (
+          role IN ('ASSESSOR', 'LEAD_AUDITOR')
+          AND (
+            ($2 = 'ecri' AND LOWER(email) LIKE '%@ecri.%')
+            OR ($2 = 'iira' AND LOWER(email) LIKE '%@iira.%')
+            OR ($2 NOT IN ('ecri', 'iira') AND (LOWER(email) LIKE '%@arui.%' OR LOWER(email) LIKE '%@arii.%'))
+          )
+        )
+     ORDER BY CASE WHEN institution_id = $1 THEN 0 ELSE 1 END, name ASC
+     LIMIT 5`,
+    [assessment.institution_id, productKey]
   );
   const contributors = usersRes.rows.map((u: any) => ({
     name: u.name,
     role: u.role,
-    areas: u.role === 'ASSESSOR' ? ['D01–D11 Review', 'Assessor Calibration'] : ['Institutional Leadership'],
+    areas: u.role === 'ASSESSOR' || u.role === 'LEAD_AUDITOR'
+      ? ['D01–D11 Review', 'Assessor Calibration']
+      : ['Institutional Leadership'],
   }));
 
   return {

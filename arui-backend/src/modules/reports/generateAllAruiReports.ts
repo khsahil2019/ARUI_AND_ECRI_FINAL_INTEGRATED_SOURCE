@@ -13,6 +13,28 @@ import {
   generateV2TransformationReportHtml,
 } from './v2ReportGenerators.js';
 import { generateAudienceReportHtml, generateTransformationRoadmapHtml } from './audienceReports.js';
+import {
+  renderLiveAruiBoardScorecard,
+  renderLiveAruiDetailedDiagnosticReport,
+  renderLiveAruiEmployerReport,
+  renderLiveAruiEvidenceDossier,
+  renderLiveAruiExecutiveReport,
+  renderLiveAruiParentReport,
+  renderLiveAruiStudentReport,
+  renderLiveAruiTransformationReport,
+  renderLiveAruiTransformationRoadmap,
+} from './liveAruiPdfReports.js';
+
+function isLivePayloadStreamCall(target: any, resStream?: any): boolean {
+  return Boolean(
+    target &&
+      typeof target === 'object' &&
+      typeof target.write !== 'function' &&
+      (target.institution || target.assessment || target.executiveSummary) &&
+      resStream &&
+      typeof resStream.write === 'function'
+  );
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -61,6 +83,9 @@ function resolveStream(target: any, secondArg?: any): { outStream: NodeJS.Writab
 // 1. REBUILD 20-PAGE ARII EXECUTIVE INSTITUTIONAL ASSESSMENT REPORT
 // ============================================================================
 export async function generateAruiExecutiveReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiExecutiveReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Executive Institutional Assessment Report',
@@ -596,6 +621,9 @@ export async function generateAruiExecutiveReport(target: any, resStream?: any):
 // 2. REBUILD DETAILED 143-METRIC DIAGNOSTIC REPORT (8 Pages)
 // ============================================================================
 export async function generateAruiDetailed143MetricReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiDetailedDiagnosticReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Detailed 143-Metric Diagnostic Report',
@@ -861,6 +889,9 @@ export const generateAruiDetailedDiagnosticReport = generateAruiDetailed143Metri
 // 3. REBUILD BOARD SCORECARD (4 Pages)
 // ============================================================================
 export async function generateAruiBoardScorecard(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiBoardScorecard(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Boardroom Governance & Risk Scorecard',
@@ -1023,6 +1054,9 @@ export async function generateAruiBoardScorecard(target: any, resStream?: any): 
 // 4. REBUILD EVIDENCE & INTEGRITY DOSSIER (4 Pages)
 // ============================================================================
 export async function generateAruiEvidenceDossier(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiEvidenceDossier(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Evidence Integrity & Verification Dossier',
@@ -1201,6 +1235,9 @@ export async function generateAruiEvidenceDossier(target: any, resStream?: any):
 // 5. REBUILD TRANSFORMATION ROADMAP (4 Pages)
 // ============================================================================
 export async function generateAruiTransformationRoadmap(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiTransformationRoadmap(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Strategic 3-Horizon Transformation Roadmap',
@@ -1332,6 +1369,9 @@ export async function generateAruiTransformationRoadmap(target: any, resStream?:
 // 6. BUILD TRANSFORMATION REPORT (9 Pages)
 // ============================================================================
 export async function generateAruiTransformationReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiTransformationReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Institutional Transformation Report',
@@ -1592,6 +1632,9 @@ export async function generateAruiTransformationReport(target: any, resStream?: 
 // 7. BUILD PARENT INTERPRETATION REPORT (7 Pages)
 // ============================================================================
 export async function generateAruiParentReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiParentReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Parent Interpretation Report',
@@ -1801,6 +1844,9 @@ export async function generateAruiParentReport(target: any, resStream?: any): Pr
 // 8. BUILD STUDENT INTERPRETATION REPORT (7 Pages)
 // ============================================================================
 export async function generateAruiStudentReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiStudentReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Student Interpretation Report',
@@ -1989,6 +2035,9 @@ export async function generateAruiStudentReport(target: any, resStream?: any): P
 // 9. BUILD EMPLOYER INTERPRETATION REPORT (7 Pages)
 // ============================================================================
 export async function generateAruiEmployerReport(target: any, resStream?: any): Promise<void> {
+  if (isLivePayloadStreamCall(target, resStream)) {
+    return renderLiveAruiEmployerReport(target, resStream);
+  }
   const meta: AruiReportMeta = {
     ...canonicalMeta,
     productSubtitle: 'Employer Interpretation Report',

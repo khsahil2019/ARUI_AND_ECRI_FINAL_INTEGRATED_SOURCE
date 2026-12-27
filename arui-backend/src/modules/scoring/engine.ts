@@ -192,7 +192,13 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
   const evRes = await query(
     `SELECT e.*, er.level as reviewed_level, er.temporal_validity_status, er.authenticity_status
      FROM evidence_items e
-     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
+     LEFT JOIN LATERAL (
+       SELECT level, temporal_validity_status, authenticity_status
+       FROM evidence_reviews
+       WHERE evidence_id = e.id
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+     ) er ON true
      WHERE e.assessment_id = $1`,
     [assessmentId]
   );
@@ -202,7 +208,13 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     `SELECT eml.metric_full_code, eml.evidence_id, e.status, e.source_origin, e.file_hash, e.file_name, er.level as reviewed_level, er.temporal_validity_status, er.authenticity_status, e.evidence_level
      FROM evidence_metric_links eml
      JOIN evidence_items e ON e.id = eml.evidence_id
-     LEFT JOIN evidence_reviews er ON er.evidence_id = e.id
+     LEFT JOIN LATERAL (
+       SELECT level, temporal_validity_status, authenticity_status
+       FROM evidence_reviews
+       WHERE evidence_id = e.id
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+     ) er ON true
      WHERE e.assessment_id = $1`,
     [assessmentId]
   );
@@ -310,6 +322,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     let score: number | null = null;
     let isNa = false;
     let maturity: number | null = null;
+    let effectiveMaturity: number | null = null;
     let implementation: number | null = null;
     let outcomes: number | null = null;
 
@@ -394,10 +407,12 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       if (isHeld && shouldEnforceGuard) {
         // Held metric: exclude from applicable score calculation
         score = null;
+        effectiveMaturity = null;
       } else {
         const activeMaturity = shouldEnforceGuard
           ? Math.min(maturity, guardDecision.maximumPermittedMaturity)
           : maturity;
+        effectiveMaturity = activeMaturity;
 
         if (isEcri) {
           score = calculateEcriMetricPerformance({
@@ -436,6 +451,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
       domainCode: m.domain_code,
       name: m.name,
       maturity,
+      effectiveMaturity,
       defensibleMaturity: guardDecision.maximumPermittedMaturity,
       implementation,
       outcomes,
@@ -476,9 +492,12 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
     if (assessed) assessedDomainsCount++;
 
     const domainScore = calculateWeightedMean(scored.map(({ m, r }: any) => ({ value: Number(r.score), weight: Number(m.weight || 1) })));
-    const currentMaturity = calculateWeightedMean(scored
+    const rawCurrentMaturity = calculateWeightedMean(scored
       .filter(({ r }: any) => r.maturity !== null)
       .map(({ m, r }: any) => ({ value: Number(r.maturity), weight: Number(m.weight || 1) })));
+    const currentMaturity = calculateWeightedMean(scored
+      .filter(({ r }: any) => (r.effectiveMaturity ?? r.maturity) !== null)
+      .map(({ m, r }: any) => ({ value: Number(r.effectiveMaturity ?? r.maturity), weight: Number(m.weight || 1) })));
 
     let requiredMaturity = 3;
     if (isEcri) {
@@ -514,6 +533,7 @@ export async function calculateScoreRun(assessmentId: string, methodologyVersion
 
     domainResults[d.code] = {
       code: d.code, name: d.name, assessed, domainScore, currentMaturity,
+      rawMaturity: rawCurrentMaturity,
       currentMaturityLabel: currentMaturity === null ? null : matLabel,
       requiredMaturity, requiredMaturityLabel: reqLabel,
       transformationDistance, evidenceConfidence: domainConfidence,

@@ -19,6 +19,7 @@ import type {
   NextPromptResponse,
   ProfileValues,
   PromptResponse,
+  ReviewEvidenceInput,
   ScoreRun,
   ScreeningView,
 } from "./types";
@@ -516,6 +517,21 @@ export function useReturnAssessment(assessmentId: string) {
         qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
         invalidateAssessmentSlices(qc, assessmentId),
         qc.invalidateQueries({ queryKey: ["arii"] }),
+      ]),
+  });
+}
+
+export function useReviewEvidence(assessmentId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ evidenceId, input }: { evidenceId: string; input: ReviewEvidenceInput }) =>
+      getApi().reviewEvidence(assessmentId, evidenceId, input),
+    onSuccess: () =>
+      Promise.all([
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId, "evidence"] }),
+        qc.invalidateQueries({ queryKey: ["assessor", assessmentId, "metrics"] }),
+        invalidateAssessmentSlices(qc, assessmentId, ["evidence", "results", "status"]),
       ]),
   });
 }

@@ -36,8 +36,16 @@ export function canFetchInstitutionalNotifications(
   if (engine.toLowerCase() !== "arii" || hasAssessorIdentity) {
     return false;
   }
-  if (!session?.institution?.id) {
+  if (!session?.institution?.id || !session?.token) {
     return false;
+  }
+  if (typeof window !== "undefined") {
+    const raw =
+      window.localStorage.getItem("arii.session") ||
+      window.localStorage.getItem("arui.session");
+    if (!raw) {
+      return false;
+    }
   }
   return !isAssessorRole(session.user?.role);
 }

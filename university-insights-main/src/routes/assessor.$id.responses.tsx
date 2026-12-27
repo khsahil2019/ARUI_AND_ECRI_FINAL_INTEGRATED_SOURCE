@@ -48,7 +48,9 @@ function ResponseReview() {
   const [open, setOpen] = useState<string | null>(null);
 
   const filtered = items.filter((i) =>
-    domain === "screening" ? i.domainCode === null : i.domainCode === domain,
+    domain === "screening"
+      ? i.origin === "screening" || i.domainCode === null
+      : i.domainCode === domain,
   );
   const options = [
     { value: "screening", label: "Screening" },

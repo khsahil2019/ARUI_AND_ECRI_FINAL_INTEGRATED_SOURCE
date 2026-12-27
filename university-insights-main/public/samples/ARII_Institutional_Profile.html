@@ -12,18 +12,20 @@
     :root {
       --bg: #071b31;
       --card: #0f2744;
+      --card-soft: #132f50;
       --border: #203c5d;
       --teal: #397f79;
       --teal-light: #4aa39b;
       --accent: #e87524;
+      --amber: #f59e0b;
       --danger: #e11d48;
       --text: #faf8f3;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'DM Sans', -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #102d4f 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.6;
       padding: 32px 16px;
@@ -32,11 +34,18 @@
       justify-content: center;
     }
     .wrap {
-      max-width: 960px;
+      max-width: 1000px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
     .badge {
       display: inline-block;
@@ -46,73 +55,146 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+    }
+    .pill.warn { border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.12); color: #fcd34d; }
+    .pill.danger { border-color: rgba(225, 29, 72, 0.6); background: rgba(225, 29, 72, 0.16); color: #fda4af; }
+    .pill.ok { border-color: rgba(74, 163, 155, 0.5); background: rgba(74, 163, 155, 0.16); color: #99f6e4; }
     .hero {
       background: linear-gradient(135deg, #0b223d, #153152);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 40px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     }
     h1 {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 38px;
+      font-size: clamp(28px, 4vw, 38px);
       font-weight: 700;
-      margin: 16px 0 8px;
+      margin: 16px 0 6px;
       color: #fff;
+      line-height: 1.15;
     }
-    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+    .subtitle { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+    .score-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(7, 27, 49, 0.55);
+      border: 1px solid var(--border);
+    }
     .score-box {
       display: flex;
       align-items: baseline;
-      gap: 12px;
-      margin: 16px 0;
+      gap: 10px;
     }
     .score-val {
-      font-size: 60px;
+      font-size: 56px;
       font-weight: 800;
       color: var(--teal-light);
       line-height: 1;
+      letter-spacing: -0.02em;
     }
     .score-total { font-size: 20px; color: var(--muted); }
     .level-tag {
-      font-size: 15px;
+      margin-top: 8px;
+      font-size: 14px;
       font-weight: 600;
-      color: #cbd5e1;
+      color: #e2e8f0;
     }
+    .evidence-mini {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(95px, 1fr));
+      gap: 10px;
+      min-width: 280px;
+    }
+    .ev-stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .ev-stat span { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .ev-stat strong { display: block; margin-top: 2px; font-size: 14px; color: #fff; }
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 20px;
     }
     .meta-item {
       background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      padding: 12px 14px;
     }
-    .meta-item span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .meta-item strong { font-size: 14px; color: #fff; }
+    .meta-item span { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .meta-item strong { display: block; margin-top: 3px; font-size: 13px; color: #fff; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
+      padding: 26px 28px;
     }
     .card.disclosure {
       border-color: var(--danger);
       background: rgba(225, 29, 72, 0.08);
     }
-    .card h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
-    .domain-list { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+    .card h2 { font-size: 19px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .lead-muted { color: var(--muted); font-size: 13px; }
+    .gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .gate-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(7, 27, 49, 0.45);
+      font-size: 12.5px;
+    }
+    .domain-list { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
     .domain-row {
       display: grid;
-      grid-template-columns: 3.5rem 1fr 140px 80px;
+      grid-template-columns: 3.2rem minmax(180px, 1fr) 110px 150px 72px;
       align-items: center;
       gap: 12px;
       font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(32, 60, 93, 0.6);
+    }
+    .domain-meta {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
     }
     .bar-bg {
       height: 8px;
@@ -122,45 +204,101 @@
     }
     .bar-fill {
       height: 100%;
-      background: var(--teal-light);
+      background: linear-gradient(90deg, var(--teal), var(--teal-light));
       border-radius: 6px;
     }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .finding-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .finding-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .finding-item strong { display: block; color: #fff; margin-bottom: 3px; }
+    .finding-item p { color: #cbd5e1; font-size: 12.5px; line-height: 1.5; }
+    .cycle-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     footer {
       text-align: center;
       font-size: 12px;
       color: var(--muted);
-      padding: 24px 0;
+      padding: 18px 0 8px;
+    }
+    @media (max-width: 760px) {
+      .domain-row { grid-template-columns: 3rem 1fr 72px; }
+      .domain-meta, .bar-bg { display: none; }
+    }
+    @media print {
+      body { background: #fff; color: #0f172a; padding: 12px; }
+      .hero, .card { background: #fff; color: #0f172a; border-color: #cbd5e1; box-shadow: none; }
+      h1, h2, .meta-item strong, .finding-item strong { color: #0f172a; }
+      .subtitle, .lead-muted, .meta-item span, .finding-item p { color: #475569; }
+      .score-row { background: #f8fafc; border-color: #cbd5e1; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <section class="hero">
-      <span class="badge">ARII · Institutional AI Resilience Profile</span>
+      <div class="top-row">
+        <span class="badge">ARII · Institutional AI Resilience Profile</span>
+        <span class="pill ok">
+          Safeguard Gates Verified
+        </span>
+      </div>
       <h1>Metropolitan Apex University</h1>
       <p class="subtitle">Comprehensive Multi-Faculty University · 2026 Annual Cycle</p>
-      <div class="score-box">
-        <span class="score-val">75.8</span>
-        <span class="score-total">/ 100</span>
+
+      <div class="score-row">
+        <div>
+          <div class="score-box">
+            <span class="score-val">75.8</span>
+            <span class="score-total">/ 100</span>
+          </div>
+          <p class="level-tag">Level 4 · Integrated &amp; Scaling</p>
+        </div>
+        <div class="evidence-mini">
+          <div class="ev-stat">
+            <span>Assessor Maturity</span>
+            <strong>Level 4 / 5</strong>
+          </div>
+          <div class="ev-stat">
+            <span>Target Maturity</span>
+            <strong>Level 3 / 5</strong>
+          </div>
+          <div class="ev-stat">
+            <span>Evidence Items</span>
+            <strong>0 submitted · 0 verified</strong>
+          </div>
+        </div>
       </div>
-      <p class="level-tag">Level 4 · Integrated & Scaling</p>
 
       <div class="meta-grid">
         <div class="meta-item">
-          <span>Methodology</span>
-          <strong>ARII v4.0</strong>
+          <span>Methodology & Report ID</span>
+          <strong>ARII v4.0 · ARII-PROFILE</strong>
         </div>
         <div class="meta-item">
           <span>Evaluated Scope</span>
-          <strong>11 Domains · 143 Metrics</strong>
+          <strong>11 of 11 Domains · 143 Metrics</strong>
         </div>
         <div class="meta-item">
-          <span>Integrity Verification</span>
-          <strong>Deterministic Score Run</strong>
+          <span>Evidence Confidence</span>
+          <strong>Preliminary (Pending E2+ Verification)</strong>
         </div>
         <div class="meta-item">
-          <span>Readiness Qualification</span>
-          <strong>Safeguard Gates Verified</strong>
+          <span>Status & Generated</span>
+          <strong>ASSESSMENT · 2026-12-27</strong>
         </div>
       </div>
     </section>
@@ -169,83 +307,94 @@
 
     <section class="card">
       <h2>11-Dimension Institutional AI Resilience Profile</h2>
-      <p style="color:var(--muted);font-size:13px">Calibrated domain scores reflecting strategic, educational, faculty, research and institutional resilience.</p>
+      <p class="lead-muted">Calibrated domain scores reflecting strategic, educational, faculty, research and institutional resilience. Evidence confidence bounds permissible claims separately from capability scoring.</p>
 
       <div class="domain-list">
         
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D01</strong>
-            <span>Institutional Strategy, Foresight & AI Direction</span>
+            <span>Institutional Strategy, Foresight &amp; AI Direction</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:76.4%"></div></div>
             <strong style="text-align:right">76.4%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D02</strong>
-            <span>Governance, Responsible AI & Institutional Risk</span>
+            <span>Governance, Responsible AI &amp; Institutional Risk</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:73.8%"></div></div>
             <strong style="text-align:right">73.8%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D03</strong>
-            <span>Human Capability, Cognitive Readiness & AI-Ready Education</span>
+            <span>Human Capability, Cognitive Readiness &amp; AI-Ready Education</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:79.6%"></div></div>
             <strong style="text-align:right">79.6%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D04</strong>
-            <span>Curriculum & Programme Future Resilience</span>
+            <span>Curriculum &amp; Programme Future Resilience</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:71.2%"></div></div>
             <strong style="text-align:right">71.2%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D05</strong>
-            <span>Faculty Capability & Academic Workforce Transformation</span>
+            <span>Faculty Capability &amp; Academic Workforce Transformation</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:75.4%"></div></div>
             <strong style="text-align:right">75.4%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D06</strong>
-            <span>Student Capability, Agency & Future Readiness</span>
+            <span>Student Capability, Agency &amp; Future Readiness</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:77.1%"></div></div>
             <strong style="text-align:right">77.1%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D07</strong>
-            <span>Learning, Assessment & Evidence of Capability</span>
+            <span>Learning, Assessment &amp; Evidence of Capability</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:80.3%"></div></div>
             <strong style="text-align:right">80.3%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D08</strong>
-            <span>Digital, Data & Institutional Intelligence</span>
+            <span>Digital, Data &amp; Institutional Intelligence</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:68.9%"></div></div>
             <strong style="text-align:right">68.9%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D09</strong>
-            <span>Employability, Industry & Economic Relevance</span>
+            <span>Employability, Industry &amp; Economic Relevance</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:74.6%"></div></div>
             <strong style="text-align:right">74.6%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D10</strong>
-            <span>Research, Innovation & Knowledge Creation</span>
+            <span>Research, Innovation &amp; Knowledge Creation</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:72.5%"></div></div>
             <strong style="text-align:right">72.5%</strong>
           </div>
           
           <div class="domain-row">
             <strong style="color:var(--teal-light)">D11</strong>
-            <span>Institutional Adaptability & AI Resilience</span>
+            <span>Institutional Adaptability &amp; AI Resilience</span>
+            <span class="domain-meta">—</span>
             <div class="bar-bg"><div class="bar-fill" style="width:78.2%"></div></div>
             <strong style="text-align:right">78.2%</strong>
           </div>
@@ -253,16 +402,36 @@
       </div>
     </section>
 
+    
+    <div class="two-col">
+      <section class="card">
+        <h2>Verified Strengths</h2>
+        <p class="lead-muted">Highest-performing capability domains observed in this evaluation.</p>
+        <div class="finding-list">
+          <div class="finding-item"><strong>Observation</strong><p>Strategic transformation roadmap endorsed by Governing Body with allocated reserve capital.</p></div><div class="finding-item"><strong>Observation</strong><p>Active executive AI council convening bi-monthly with published minutes and institutional risk registers.</p></div><div class="finding-item"><strong>Observation</strong><p>Systematic technological foresight horizon scanning embedded into faculty resource allocation.</p></div><div class="finding-item"><strong>Observation</strong><p>Comprehensive institutional Responsible AI &amp; Algorithmic Ethics Policy formally codified.</p></div><div class="finding-item"><strong>Observation</strong><p>Active student data protection and privacy guardrails integrated with campus IT infrastructure.</p></div><div class="finding-item"><strong>Observation</strong><p>Academic integrity violation registry and automated incident audit tracking operational.</p></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Priority Focus Areas</h2>
+        <p class="lead-muted">Domains requiring evidence corroboration or targeted maturity lift.</p>
+        <div class="finding-list">
+          <div class="finding-item"><strong>Observation</strong><p>Translating high-level strategy into annual faculty-level operational milestones is uneven.</p></div><div class="finding-item"><strong>Observation</strong><p>Cross-departmental experimentation sandboxes require formalized funding gateways.</p></div><div class="finding-item"><strong>Observation</strong><p>Third-party cloud AI procurement protocols lack mandatory continuous algorithmic bias audits.</p></div><div class="finding-item"><strong>Observation</strong><p>Emergency kill-switch protocols for student-facing automated bots need documented drill testing.</p></div><div class="finding-item"><strong>Observation</strong><p>Advanced specialized cognitive modules needed for postgraduate research disciplines.</p></div><div class="finding-item"><strong>Observation</strong><p>Standardized longitudinal tracking of student cognitive agency vs automated tool reliance.</p></div>
+        </div>
+      </section>
+    </div>
+
     <section class="card">
-      <h2>Institutional Intelligence & Transformation</h2>
-      <p style="color:var(--muted);font-size:13px;line-height:1.7">
-        This public institutional profile is generated directly from the canonical ARII deterministic scoring engine.
-        Private institutional evidence and internal assessor adjudication notes remain confidential within the institutional workspace.
+      <h2>Institutional Intelligence, Continuity & Transformation</h2>
+      <p class="lead-muted" style="line-height:1.7">
+        This public institutional profile is generated directly from the canonical ARII deterministic scoring engine (score-run).
+        Private institutional evidence files and internal assessor adjudication notes remain confidential within the institutional workspace.
       </p>
+      
+      
     </section>
 
     <footer>
-      ARII · Institutional AI Resilience Index · Independent Institutional Intelligence · Not a Commercial Certification
+      ARII · Institutional AI Resilience Index · Independent Institutional Intelligence · Generated 2026-12-27 · Not a Commercial Certification or Ranking
     </footer>
   </div>
 </body>

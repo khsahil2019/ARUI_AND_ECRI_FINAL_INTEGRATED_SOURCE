@@ -44,6 +44,7 @@ function AssessorOverview() {
   const [adjudicationSummary, setAdjudicationSummary] = useState("");
   const [returnReason, setReturnReason] = useState("");
   const [actionMsg, setActionMsg] = useState<string | null>(null);
+  const [savedGateIds, setSavedGateIds] = useState<Record<string, boolean>>({});
   const [gateDrafts, setGateDrafts] = useState<Record<string, { result: string; naRationale: string; naApproved: boolean; disclosureText: string }>>({});
 
   const c = a?.counts || {
@@ -94,7 +95,17 @@ function AssessorOverview() {
   };
 
   const handleSaveGate = async (gateId: string) => {
-    const draft = gateDrafts[gateId];
+    const existingGate = (gatesQuery.data?.gates ?? []).find((x) => x.gateId === gateId);
+    const draft =
+      gateDrafts[gateId] ??
+      (existingGate
+        ? {
+            result: existingGate.result,
+            naRationale: existingGate.naRationale || "",
+            naApproved: Boolean(existingGate.naApproved),
+            disclosureText: existingGate.disclosureText || "",
+          }
+        : undefined);
     if (!draft) return;
     try {
       await saveGate.mutateAsync({
@@ -104,7 +115,8 @@ function AssessorOverview() {
         naApproved: draft.naApproved,
         disclosureText: draft.disclosureText || null,
       });
-      setActionMsg(`Safeguard gate ${gateId} updated.`);
+      setSavedGateIds((prev) => ({ ...prev, [gateId]: true }));
+      setActionMsg(`Safeguard gate ${gateId} updated (${draft.result}).`);
     } catch (err: any) {
       setActionMsg(err?.message || `Could not save ${gateId}.`);
     }
@@ -282,7 +294,7 @@ function AssessorOverview() {
                     disabled={saveGate.isPending}
                     className="h-7 text-xs"
                   >
-                    Save Gate
+                    {savedGateIds[g.gateId] ? "Save Gate ✓" : "Save Gate"}
                   </Button>
                 </div>
               </div>

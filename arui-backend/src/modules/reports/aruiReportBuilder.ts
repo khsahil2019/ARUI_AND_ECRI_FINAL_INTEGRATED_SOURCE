@@ -44,6 +44,7 @@ export interface AruiReportMeta {
   overallLevel: string;
   coverageLabel: string;
   sampleBadgeLabel?: string;
+  badgeColor?: string;
   isPartial?: boolean;
 }
 
@@ -52,6 +53,10 @@ export class AruiVectorReportBuilder {
   meta: AruiReportMeta;
   currentPageNum: number = 1;
   totalPages: number = 20;
+  readonly margin: number = 44;
+  readonly contentWidth: number = 507;
+  readonly bottomLimit: number = 776;
+  cursorY: number = 58;
 
   constructor(meta: AruiReportMeta, totalPages: number = 20) {
     this.meta = meta;
@@ -83,136 +88,155 @@ export class AruiVectorReportBuilder {
     }
 
     // Bold dark black decorative page border on all interior pages
-    d.roundedRect(16, 16, w - 32, h - 32, 4).lineWidth(1.2).stroke('#000000');
+    d.roundedRect(16, 16, w - 32, h - 32, 4).lineWidth(1.0).stroke('#0f172a');
 
     // 1. Top Running Header Dark Navy Banner
     d.roundedRect(18, 18, w - 36, 22, 3).fill(ARUI_PALETTE.NAVY_HEADER);
 
     // Right Badges (rendered first with bounded positions)
-    const badge2W = 115;
+    const badge2Text = (this.meta.sampleBadgeLabel || 'LIVE ASSESSMENT').toUpperCase();
+    const badge2Bg =
+      this.meta.badgeColor ||
+      (/SYNTHETIC SAMPLE|DEMONSTRATION/i.test(badge2Text)
+        ? ARUI_PALETTE.AMBER
+        : /WITHHELD|PROVISIONAL|CONDITIONAL|FAIL/i.test(badge2Text)
+          ? ARUI_PALETTE.AMBER
+          : ARUI_PALETTE.BLUE);
+    const badge2W = 120;
     const badge2X = w - 24 - badge2W;
-    d.roundedRect(badge2X, 21.5, badge2W, 15, 2).fill(ARUI_PALETTE.AMBER);
+    d.roundedRect(badge2X, 21.5, badge2W, 15, 2).fill(badge2Bg);
     d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(5.0)
+      .fontSize(5.2)
       .font('Helvetica-Bold')
-      .text((this.meta.sampleBadgeLabel || 'SYNTHETIC SAMPLE').toUpperCase(), badge2X + 2, 26, { width: badge2W - 4, align: 'center', lineBreak: false });
+      .text(badge2Text, badge2X + 3, 26.2, { width: badge2W - 6, align: 'center', lineBreak: false, ellipsis: true });
 
-    const badge1W = 150;
+    const badge1W = 152;
     const badge1X = badge2X - 6 - badge1W;
     d.roundedRect(badge1X, 21.5, badge1W, 15, 2).fill(ARUI_PALETTE.TEAL);
     d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(5.0)
+      .fontSize(5.2)
       .font('Helvetica-Bold')
-      .text(this.meta.coverageLabel.toUpperCase(), badge1X + 2, 26, { width: badge1W - 4, align: 'center', lineBreak: false });
+      .text(this.meta.coverageLabel.toUpperCase(), badge1X + 3, 26.2, { width: badge1W - 6, align: 'center', lineBreak: false, ellipsis: true });
 
-    // Left Title - strictly bounded before badge1X so it never overrides or collides
-    const maxTitleW = badge1X - 34;
+    // Left Title - strictly bounded before badge1X so it never collides
+    const maxTitleW = badge1X - 36;
     d.fillColor(ARUI_PALETTE.WHITE)
       .fontSize(6.5)
       .font('Helvetica-Bold')
       .text(
         `ARII · ${this.meta.productSubtitle.toUpperCase()}`,
         26,
-        25.5,
+        25.8,
         { width: maxTitleW, lineBreak: false, ellipsis: true }
       );
 
-    // 2. Bottom Running Footer
-    const footerY = 806;
+    // 2. Bottom Running Footer (left text strictly bounded so it never touches Page X of Y)
+    const footerY = 804;
     d.rect(32, footerY - 6, w - 64, 0.5).fill(ARUI_PALETTE.BORDER);
 
     d.fillColor(ARUI_PALETTE.MUTED)
       .fontSize(6.5)
       .font('Helvetica')
       .text(
-        `${this.meta.reportId} · ${this.meta.methodologyVersion} · Confidential — prepared for institutional leadership`,
+        `${this.meta.reportId} · ${this.meta.methodologyVersion} · ${this.meta.institutionName} · Confidential`,
         32,
         footerY,
-        { lineBreak: false }
+        { width: w - 150, lineBreak: false, ellipsis: true }
       );
 
     d.fillColor(ARUI_PALETTE.MUTED)
       .fontSize(6.5)
       .font('Helvetica-Bold')
-      .text(`Page ${pageNum} of ${this.totalPages}`, w - 105, footerY, { width: 73, align: 'right' });
+      .text(`Page ${pageNum} of ${this.totalPages}`, w - 110, footerY, { width: 78, align: 'right', lineBreak: false });
   }
 
-  // Draw Premium Dark Navy Cover Page (Page 1)
+  // Draw Premium Dark Navy Cover Page (Page 1) with dynamic vertical flow
   drawCoverPage(reportTitle?: string, reportSubtitle?: string) {
     this.doc.addPage();
     const d = this.doc;
     const w = d.page.width;
     const h = d.page.height;
+    const x = this.margin;
+    const cw = w - this.margin * 2;
 
     // Full Bleed Dark Navy Cover Background
     d.rect(0, 0, w, h).fill(ARUI_PALETTE.NAVY_COVER);
 
     // Top Dot Indicators & Coverage Line (11 domains)
-    const dotY = 110;
+    const dotY = 104;
     for (let i = 0; i < 11; i++) {
-      d.circle(44 + i * 9, dotY, 2.5).fill(ARUI_PALETTE.TEAL);
+      d.circle(x + 4 + i * 9, dotY, 2.5).fill(ARUI_PALETTE.TEAL);
     }
 
     d.fillColor(ARUI_PALETTE.MUTED_LIGHT)
       .fontSize(7.5)
       .font('Helvetica-Bold')
-      .text(this.meta.coverageLabel.toUpperCase(), 160, dotY - 3);
+      .text(this.meta.coverageLabel.toUpperCase(), x + 114, dotY - 3.5, { width: cw - 114, lineBreak: false, ellipsis: true });
 
-    // Subtitle uppercase
+    // Eyebrow
     d.fillColor('#94a3b8')
       .fontSize(9)
       .font('Helvetica-Bold')
-      .text('ARII · INSTITUTIONAL AI RESILIENCE INDEX', 40, 160);
+      .text('ARII · INSTITUTIONAL AI RESILIENCE INDEX', x, 148, { width: cw });
 
-    // Large Elegant Serif Title
+    // Large Elegant Serif Title (measured height so subtitle never collides)
     const titleText = reportTitle || 'ARII Institutional\nAssessment Report';
-    d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(32)
-      .font('Times-Bold')
-      .text(titleText, 40, 185, { lineGap: 6 });
+    d.font('Times-Bold').fontSize(30);
+    const titleY = 172;
+    const titleH = d.heightOfString(titleText, { width: cw, lineGap: 5 });
+    d.fillColor(ARUI_PALETTE.WHITE).text(titleText, x, titleY, { width: cw, lineGap: 5 });
 
-    // Italic Subtitle
+    // Italic Subtitle dynamically placed below title
     const subText = reportSubtitle || 'Institutional AI Resilience & Future-Readiness Assessment · Comprehensive position based on the 11-domain framework';
-    d.fillColor('#cbd5e1')
-      .fontSize(11)
-      .font('Times-Italic')
-      .text(subText, 40, 275, { width: 515 });
+    const subY = titleY + titleH + 16;
+    d.font('Times-Italic').fontSize(11);
+    const subH = d.heightOfString(subText, { width: cw, lineGap: 3 });
+    d.fillColor('#cbd5e1').text(subText, x, subY, { width: cw, lineGap: 3 });
 
-    // PREPARED FOR Section
+    // PREPARED FOR Section dynamically anchored with safe breathing room
+    const prepLabelY = Math.max(365, subY + subH + 36);
     d.fillColor('#94a3b8')
       .fontSize(7.5)
       .font('Helvetica-Bold')
-      .text('PREPARED FOR', 40, 400);
+      .text('PREPARED FOR', x, prepLabelY);
 
+    const instNameY = prepLabelY + 16;
+    d.font('Times-Bold').fontSize(22);
+    const instH = d.heightOfString(this.meta.institutionName, { width: cw, lineGap: 3 });
+    d.fillColor(ARUI_PALETTE.WHITE).text(this.meta.institutionName, x, instNameY, { width: cw, lineGap: 3 });
+
+    const instMetaY = instNameY + instH + 8;
+    d.font('Helvetica').fontSize(9.5);
+    const instMetaH = d.heightOfString(this.meta.institutionMeta, { width: cw, lineGap: 2 });
+    d.fillColor('#cbd5e1').text(this.meta.institutionMeta, x, instMetaY, { width: cw, lineGap: 2 });
+
+    // Badges dynamically placed below institution metadata
+    const badgeY = instMetaY + instMetaH + 20;
+    const b1Text = this.meta.coverageLabel.toUpperCase();
+    const b2Text = (this.meta.sampleBadgeLabel || 'LIVE ASSESSMENT').toUpperCase();
+    const b2Color =
+      this.meta.badgeColor ||
+      (/SYNTHETIC SAMPLE|DEMONSTRATION|WITHHELD|PROVISIONAL/i.test(b2Text)
+        ? ARUI_PALETTE.AMBER
+        : ARUI_PALETTE.BLUE);
+
+    d.roundedRect(x, badgeY, 225, 24, 4).fill(ARUI_PALETTE.TEAL);
     d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(24)
-      .font('Times-Bold')
-      .text(this.meta.institutionName, 40, 420);
-
-    d.fillColor('#cbd5e1')
-      .fontSize(9.5)
-      .font('Helvetica')
-      .text(this.meta.institutionMeta, 40, 455);
-
-    // Badges
-    const badgeY = 490;
-    d.roundedRect(40, badgeY, 195, 24, 4).fill(ARUI_PALETTE.TEAL);
-    d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(8)
+      .fontSize(7.5)
       .font('Helvetica-Bold')
-      .text(this.meta.coverageLabel.toUpperCase(), 40, badgeY + 7, { width: 195, align: 'center' });
+      .text(b1Text, x + 6, badgeY + 7.5, { width: 213, align: 'center', lineBreak: false, ellipsis: true });
 
-    d.roundedRect(245, badgeY, 170, 24, 4).fill(ARUI_PALETTE.AMBER);
+    d.roundedRect(x + 235, badgeY, 185, 24, 4).fill(b2Color);
     d.fillColor(ARUI_PALETTE.WHITE)
-      .fontSize(8)
+      .fontSize(7.5)
       .font('Helvetica-Bold')
-      .text((this.meta.sampleBadgeLabel || 'SYNTHETIC SAMPLE').toUpperCase(), 245, badgeY + 7, { width: 170, align: 'center' });
+      .text(b2Text, x + 241, badgeY + 7.5, { width: 173, align: 'center', lineBreak: false, ellipsis: true });
 
     // Bottom Metadata Grid in 2 rows of 4 columns
-    const metaY = 700;
-    d.rect(40, metaY - 15, w - 80, 0.5).fill('#334155');
+    const metaY = Math.max(678, badgeY + 46);
+    d.rect(x, metaY - 14, cw, 0.5).fill('#334155');
 
-    const colW = (w - 80) / 4;
+    const colW = cw / 4;
     const row1 = [
       { label: 'ASSESSMENT ID', val: this.meta.assessmentId },
       { label: 'REPORT ID', val: this.meta.reportId },
@@ -227,83 +251,372 @@ export class AruiVectorReportBuilder {
     ];
 
     row1.forEach((item, i) => {
-      d.fillColor('#94a3b8').fontSize(6.5).font('Helvetica-Bold').text(item.label, 40 + i * colW, metaY);
-      d.fillColor(ARUI_PALETTE.WHITE).fontSize(7.5).font('Helvetica').text(item.val, 40 + i * colW, metaY + 11, { width: colW - 10 });
+      const cx = x + i * colW;
+      d.fillColor('#94a3b8').fontSize(6.5).font('Helvetica-Bold').text(item.label, cx, metaY, { width: colW - 10 });
+      d.fillColor(ARUI_PALETTE.WHITE).fontSize(7.2).font('Helvetica').text(item.val, cx, metaY + 11, { width: colW - 10, lineGap: 1.5 });
     });
 
     const metaY2 = metaY + 40;
     row2.forEach((item, i) => {
-      d.fillColor('#94a3b8').fontSize(6.5).font('Helvetica-Bold').text(item.label, 40 + i * colW, metaY2);
-      d.fillColor(ARUI_PALETTE.WHITE).fontSize(7.5).font('Helvetica').text(item.val, 40 + i * colW, metaY2 + 11, { width: colW - 10 });
+      const cx = x + i * colW;
+      d.fillColor('#94a3b8').fontSize(6.5).font('Helvetica-Bold').text(item.label, cx, metaY2, { width: colW - 10 });
+      d.fillColor(ARUI_PALETTE.WHITE).fontSize(7.2).font('Helvetica').text(item.val, cx, metaY2 + 11, { width: colW - 10, lineGap: 1.5 });
     });
 
     // Confidentiality Notice at Bottom
-    d.fillColor('#64748b')
+    d.fillColor('#94a3b8')
       .fontSize(6.5)
       .font('Helvetica')
       .text(
-        'Confidential — prepared for the institution\'s leadership. Not a certification, ranking or public benchmark.\nNot a certification engine · Assessment fees never influence score, rank, verification or recognition.',
-        40,
-        785,
-        { width: 515, align: 'center' }
+        'Confidential — prepared for the institution\'s leadership. Not a statutory certification or league ranking.\nEvidence-bounded assessment methodology · Assessment fees never influence score, verification or recognition.',
+        x,
+        782,
+        { width: cw, align: 'center', lineGap: 2 }
       );
   }
 
-  // Draw Standard Section Top Header
-  drawSectionTracker(label: string, title: string, subtitle?: string, y: number = 46): number {
-    const d = this.doc;
-    d.fillColor(ARUI_PALETTE.MUTED).fontSize(7.5).font('Helvetica-Bold').text(label.toUpperCase(), 40, y);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(17).font('Times-Bold').text(title, 40, y + 14, { width: 515 });
-    let curY = y + 14 + (title.length > 55 ? 40 : 24);
-    if (subtitle) {
-      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(9).font('Helvetica').text(subtitle, 40, curY, { width: 515, lineGap: 3 });
-      curY += 28;
+  newPage(): number {
+    this.doc.addPage();
+    this.currentPageNum += 1;
+    this.cursorY = 54;
+    return this.cursorY;
+  }
+
+  ensureSpace(neededHeight: number, onNewPage?: () => void): boolean {
+    if (this.cursorY + neededHeight > this.bottomLimit) {
+      this.newPage();
+      if (onNewPage) onNewPage();
+      return true;
     }
+    return false;
+  }
+
+  startSectionPage(label: string, title: string, subtitle?: string): number {
+    this.newPage();
+    this.cursorY = this.drawSectionTracker(label, title, subtitle, 50);
+    return this.cursorY;
+  }
+
+  // Draw Standard Section Top Header with exact height calculation
+  drawSectionTracker(label: string, title: string, subtitle?: string, y: number = 50): number {
+    const d = this.doc;
+    const x = this.margin;
+    const cw = this.contentWidth;
+    d.fillColor(ARUI_PALETTE.TEAL).fontSize(7.5).font('Helvetica-Bold').text(label.toUpperCase(), x, y, { width: cw });
+    d.font('Times-Bold').fontSize(16.5);
+    const titleH = d.heightOfString(title, { width: cw, lineGap: 2 });
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).text(title, x, y + 13, { width: cw, lineGap: 2 });
+    let curY = y + 13 + titleH + 6;
+    if (subtitle) {
+      d.font('Helvetica').fontSize(8.8);
+      const subH = d.heightOfString(subtitle, { width: cw, lineGap: 2.5 });
+      d.fillColor(ARUI_PALETTE.CHARCOAL).text(subtitle, x, curY, { width: cw, lineGap: 2.5 });
+      curY += subH + 8;
+    }
+    d.rect(x, curY, cw, 0.8).fill(ARUI_PALETTE.BORDER_DARK);
+    curY += 10;
+    this.cursorY = curY;
     return curY;
   }
 
-  // Draw 4 KPI Metric Boxes Row
-  drawKpiRow(y: number, boxes: { label: string; value: string; sub: string }[]): number {
+  drawSubheading(title: string, rightBadge?: string): number {
+    this.ensureSpace(34);
     const d = this.doc;
-    const w = (515 - (boxes.length - 1) * 8) / boxes.length;
-    boxes.forEach((b, i) => {
-      const x = 40 + i * (w + 8);
-      d.roundedRect(x, y, w, 52, 4).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-      d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.5).font('Helvetica-Bold').text(b.label.toUpperCase(), x + 8, y + 7, { width: w - 16 });
-      d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(15).font('Times-Bold').text(b.value, x + 8, y + 18, { width: w - 16 });
-      d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.5).font('Helvetica').text(b.sub, x + 8, y + 36, { width: w - 16 });
-    });
-    return y + 60;
+    const x = this.margin;
+    const y = this.cursorY;
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT)
+      .fontSize(10.5)
+      .font('Helvetica-Bold')
+      .text(title, x, y, { width: rightBadge ? this.contentWidth - 110 : this.contentWidth });
+    if (rightBadge) {
+      d.fillColor(ARUI_PALETTE.TEAL)
+        .fontSize(7.5)
+        .font('Helvetica-Bold')
+        .text(rightBadge.toUpperCase(), x + this.contentWidth - 105, y + 2, { width: 105, align: 'right', lineBreak: false });
+    }
+    this.cursorY = y + 16;
+    return this.cursorY;
   }
 
-  // Draw Callout Box with Accent Bar
+  drawParagraph(
+    text: string,
+    opts?: { fontSize?: number; color?: string; bold?: boolean; italic?: boolean; gapAfter?: number; width?: number }
+  ): number {
+    const d = this.doc;
+    const fs = opts?.fontSize ?? 8.8;
+    const fontName = opts?.bold ? 'Helvetica-Bold' : opts?.italic ? 'Helvetica-Oblique' : 'Helvetica';
+    const w = opts?.width ?? this.contentWidth;
+    d.font(fontName).fontSize(fs);
+    const textH = d.heightOfString(text, { width: w, lineGap: 2.8 });
+    this.ensureSpace(textH + 6);
+    d.fillColor(opts?.color ?? ARUI_PALETTE.CHARCOAL)
+      .font(fontName)
+      .fontSize(fs)
+      .text(text, this.margin, this.cursorY, { width: w, lineGap: 2.8 });
+    this.cursorY += textH + (opts?.gapAfter ?? 8);
+    return this.cursorY;
+  }
+
+  drawBulletList(items: string[], opts?: { fontSize?: number; bulletColor?: string; gapAfter?: number }): number {
+    const d = this.doc;
+    const fs = opts?.fontSize ?? 8.5;
+    const bulletColor = opts?.bulletColor ?? ARUI_PALETTE.TEAL;
+    const textW = this.contentWidth - 14;
+    for (const item of items) {
+      d.font('Helvetica').fontSize(fs);
+      const itemH = d.heightOfString(item, { width: textW, lineGap: 2.4 });
+      this.ensureSpace(itemH + 6);
+      d.circle(this.margin + 4, this.cursorY + 4.5, 2).fill(bulletColor);
+      d.fillColor(ARUI_PALETTE.CHARCOAL)
+        .font('Helvetica')
+        .fontSize(fs)
+        .text(item, this.margin + 12, this.cursorY, { width: textW, lineGap: 2.4 });
+      this.cursorY += itemH + 5;
+    }
+    this.cursorY += opts?.gapAfter ?? 4;
+    return this.cursorY;
+  }
+
+  // Draw KPI Metric Boxes Row (dynamically sized to prevent clipping)
+  drawKpiRow(y: number, boxes: { label: string; value: string; sub: string }[]): number {
+    const d = this.doc;
+    const gap = 8;
+    const w = (this.contentWidth - (boxes.length - 1) * gap) / boxes.length;
+    const innerW = w - 16;
+
+    // Measure max height across all cards
+    let maxValH = 18;
+    let maxSubH = 12;
+    boxes.forEach((b) => {
+      d.font('Times-Bold').fontSize(b.value.length > 14 ? 11.5 : 14);
+      maxValH = Math.max(maxValH, d.heightOfString(b.value, { width: innerW }));
+      d.font('Helvetica').fontSize(6.8);
+      maxSubH = Math.max(maxSubH, d.heightOfString(b.sub, { width: innerW, lineGap: 1.4 }));
+    });
+    const cardH = Math.max(54, 24 + maxValH + maxSubH + 6);
+    if (y > 60 && y + cardH > this.bottomLimit) {
+      y = this.newPage();
+    }
+
+    boxes.forEach((b, i) => {
+      const x = this.margin + i * (w + gap);
+      d.roundedRect(x, y, w, cardH, 4).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+      d.rect(x, y + 6, 2.5, cardH - 12).fill(ARUI_PALETTE.TEAL);
+      d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.4).font('Helvetica-Bold').text(b.label.toUpperCase(), x + 9, y + 7, { width: innerW - 2, lineBreak: false, ellipsis: true });
+      const valFs = b.value.length >= 11 ? 9.6 : b.value.length >= 8 ? 11.5 : 14;
+      d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(valFs).font('Times-Bold').text(b.value, x + 9, y + 18, { width: innerW - 2, lineBreak: false, ellipsis: true });
+      d.fillColor(ARUI_PALETTE.MUTED).fontSize(6.8).font('Helvetica').text(b.sub, x + 9, y + 34, { width: innerW - 2, lineGap: 1.4 });
+    });
+    this.cursorY = y + cardH + 10;
+    return this.cursorY;
+  }
+
+  // Draw Callout Box with Accent Bar (dynamically sized to wrapped text)
   drawCallout(y: number, title: string, text: string, type: 'teal' | 'amber' | 'neutral' | 'blue' = 'teal'): number {
     const d = this.doc;
     const bgColor = type === 'teal' ? ARUI_PALETTE.TEAL_LIGHT : type === 'amber' ? ARUI_PALETTE.AMBER_LIGHT : type === 'blue' ? ARUI_PALETTE.BLUE_LIGHT : ARUI_PALETTE.LIGHT_BG;
-    const borderColor = type === 'teal' ? ARUI_PALETTE.TEAL_BORDER : type === 'amber' ? ARUI_PALETTE.AMBER_BORDER : ARUI_PALETTE.BORDER;
+    const borderColor = type === 'teal' ? ARUI_PALETTE.TEAL_BORDER : type === 'amber' ? ARUI_PALETTE.AMBER_BORDER : type === 'blue' ? '#bfdbfe' : ARUI_PALETTE.BORDER;
     const barColor = type === 'teal' ? ARUI_PALETTE.TEAL : type === 'amber' ? ARUI_PALETTE.AMBER : type === 'blue' ? ARUI_PALETTE.BLUE : ARUI_PALETTE.MUTED;
 
-    d.roundedRect(40, y, 515, 36, 4).fillAndStroke(bgColor, borderColor);
-    d.rect(40, y, 3, 36).fill(barColor);
+    const textW = this.contentWidth - 22;
+    d.font('Helvetica').fontSize(8);
+    const bodyH = d.heightOfString(text, { width: textW, lineGap: 2 });
+    const titleH = title ? (d.font('Helvetica-Bold').fontSize(8).heightOfString(title, { width: textW }) + 4) : 0;
+    const boxH = Math.max(36, 16 + titleH + bodyH);
+    if (y > 60 && y + boxH > this.bottomLimit) {
+      y = this.newPage();
+    }
+
+    d.roundedRect(this.margin, y, this.contentWidth, boxH, 4).fillAndStroke(bgColor, borderColor);
+    d.rect(this.margin, y, 3.5, boxH).fill(barColor);
 
     if (title) {
-      d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(7.5).font('Helvetica-Bold').text(title, 50, y + 7);
-      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.5).font('Helvetica').text(text, 50, y + 19, { width: 495 });
+      d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(8).font('Helvetica-Bold').text(title, this.margin + 12, y + 8, { width: textW });
+      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(8).font('Helvetica').text(text, this.margin + 12, y + 8 + titleH, { width: textW, lineGap: 2 });
     } else {
-      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.5).font('Helvetica').text(text, 50, y + 10, { width: 495 });
+      d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(8).font('Helvetica').text(text, this.margin + 12, y + 9, { width: textW, lineGap: 2 });
     }
-    return y + 44;
+    this.cursorY = y + boxH + 10;
+    return this.cursorY;
   }
 
   // Draw Large Score Block Card
   drawScoreCard(y: number, score: number, label: string, sub: string) {
+    return this.drawScoreOrWithheldCardAt(y, score, label, sub, false);
+  }
+
+  drawScoreOrWithheldCard(score: number | null, label: string, sub: string, isWithheld: boolean): number {
+    return this.drawScoreOrWithheldCardAt(this.cursorY, score, label, sub, isWithheld);
+  }
+
+  private drawScoreOrWithheldCardAt(y: number, score: number | null, label: string, sub: string, isWithheld: boolean): number {
     const d = this.doc;
-    d.roundedRect(40, y, 515, 60, 4).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
-    d.rect(40, y, 4, 60).fill(ARUI_PALETTE.TEAL);
-    d.fillColor(ARUI_PALETTE.TEAL).fontSize(24).font('Times-Bold').text(`${score.toFixed(1)}`, 54, y + 12);
-    d.fillColor(ARUI_PALETTE.MUTED).fontSize(9.5).font('Helvetica').text('/ 100', 125, y + 22);
-    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(10.5).font('Helvetica-Bold').text(label, 175, y + 12);
-    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(7.5).font('Helvetica').text(sub, 175, y + 28, { width: 360, lineGap: 1.5 });
+    const x = this.margin;
+    const cw = this.contentWidth;
+    const rightX = x + 135;
+    const rightW = cw - 147;
+    d.font('Helvetica').fontSize(8);
+    const subH = d.heightOfString(sub, { width: rightW, lineGap: 2 });
+    const boxH = Math.max(62, 30 + subH + 8);
+    if (y > 60 && y + boxH > this.bottomLimit) {
+      y = this.newPage();
+    }
+
+    const accent = isWithheld || score === null ? ARUI_PALETTE.AMBER : ARUI_PALETTE.TEAL;
+    const bg = isWithheld || score === null ? ARUI_PALETTE.AMBER_LIGHT : ARUI_PALETTE.LIGHT_BG;
+    const border = isWithheld || score === null ? ARUI_PALETTE.AMBER_BORDER : ARUI_PALETTE.BORDER;
+
+    d.roundedRect(x, y, cw, boxH, 4).fillAndStroke(bg, border);
+    d.rect(x, y, 4, boxH).fill(accent);
+
+    if (isWithheld || score === null) {
+      d.fillColor(ARUI_PALETTE.AMBER).fontSize(15).font('Times-Bold').text('WITHHELD', x + 14, y + 16, { width: 112 });
+      d.fillColor(ARUI_PALETTE.MUTED).fontSize(7.2).font('Helvetica').text('Pending release gates', x + 14, y + 36, { width: 112 });
+    } else {
+      d.fillColor(ARUI_PALETTE.TEAL).fontSize(23).font('Times-Bold').text(`${score.toFixed(1)}`, x + 14, y + 14, { width: 70 });
+      d.fillColor(ARUI_PALETTE.MUTED).fontSize(9.5).font('Helvetica').text('/ 100', x + 82, y + 23, { width: 42 });
+    }
+
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).fontSize(10.5).font('Helvetica-Bold').text(label, rightX, y + 11, { width: rightW });
+    d.fillColor(ARUI_PALETTE.CHARCOAL).fontSize(8).font('Helvetica').text(sub, rightX, y + 27, { width: rightW, lineGap: 2 });
+    this.cursorY = y + boxH + 10;
+    return this.cursorY;
+  }
+
+  drawTable(
+    columns: Array<{ header: string; width: number; align?: 'left' | 'center' | 'right' }>,
+    rows: Array<Array<{ text: string; bold?: boolean; color?: string }>>,
+    opts?: { fontSize?: number; padY?: number }
+  ): number {
+    const d = this.doc;
+    const x0 = this.margin;
+    const totalW = columns.reduce((s, c) => s + c.width, 0);
+    const fs = opts?.fontSize ?? 7.4;
+    const padY = opts?.padY ?? 5;
+    const headerH = 20;
+
+    const drawHeader = () => {
+      const y = this.cursorY;
+      d.rect(x0, y, totalW, headerH).fill(ARUI_PALETTE.NAVY_HEADER);
+      let cx = x0;
+      columns.forEach((col) => {
+        d.fillColor(ARUI_PALETTE.WHITE)
+          .font('Helvetica-Bold')
+          .fontSize(6.8)
+          .text(col.header.toUpperCase(), cx + 5, y + 6.5, {
+            width: Math.max(8, col.width - 10),
+            align: col.align ?? 'left',
+            lineBreak: false,
+            ellipsis: true,
+          });
+        cx += col.width;
+      });
+      this.cursorY = y + headerH;
+    };
+
+    this.ensureSpace(headerH + 22);
+    drawHeader();
+
+    rows.forEach((row, rIdx) => {
+      let maxCellH = 10;
+      columns.forEach((col, cIdx) => {
+        const cell = row[cIdx] ?? { text: '—' };
+        d.font(cell.bold ? 'Helvetica-Bold' : 'Helvetica').fontSize(fs);
+        const h = d.heightOfString(cell.text || '—', {
+          width: Math.max(8, col.width - 10),
+          lineGap: 1.4,
+        });
+        if (h > maxCellH) maxCellH = h;
+      });
+      const rowH = Math.max(18, maxCellH + padY * 2);
+
+      if (this.cursorY + rowH > this.bottomLimit) {
+        this.newPage();
+        drawHeader();
+      }
+
+      const ry = this.cursorY;
+      d.rect(x0, ry, totalW, rowH)
+        .fillAndStroke(rIdx % 2 === 0 ? ARUI_PALETTE.WHITE : ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+
+      let cx = x0;
+      columns.forEach((col, cIdx) => {
+        const cell = row[cIdx] ?? { text: '—' };
+        d.fillColor(cell.color ?? ARUI_PALETTE.CHARCOAL)
+          .font(cell.bold ? 'Helvetica-Bold' : 'Helvetica')
+          .fontSize(fs)
+          .text(cell.text || '—', cx + 5, ry + padY, {
+            width: Math.max(8, col.width - 10),
+            align: col.align ?? 'left',
+            lineGap: 1.4,
+          });
+        cx += col.width;
+      });
+      this.cursorY = ry + rowH;
+    });
+
+    this.cursorY += 10;
+    return this.cursorY;
+  }
+
+  drawKeyValueGrid(rows: Array<{ label: string; value: string }>, columns: number = 2): number {
+    const d = this.doc;
+    const gap = 8;
+    const colW = (this.contentWidth - (columns - 1) * gap) / columns;
+    for (let i = 0; i < rows.length; i += columns) {
+      const slice = rows.slice(i, i + columns);
+      let rowH = 30;
+      slice.forEach((item) => {
+        d.font('Helvetica').fontSize(8.2);
+        const h = d.heightOfString(item.value || 'Not provided', { width: colW - 14, lineGap: 1.5 });
+        rowH = Math.max(rowH, 20 + h);
+      });
+      this.ensureSpace(rowH + 5);
+      const ry = this.cursorY;
+      slice.forEach((item, idx) => {
+        const bx = this.margin + idx * (colW + gap);
+        d.roundedRect(bx, ry, colW, rowH, 3).fillAndStroke(ARUI_PALETTE.LIGHT_BG, ARUI_PALETTE.BORDER);
+        d.fillColor(ARUI_PALETTE.MUTED).font('Helvetica-Bold').fontSize(6.4).text(item.label.toUpperCase(), bx + 7, ry + 5, { width: colW - 14, lineBreak: false, ellipsis: true });
+        d.fillColor(ARUI_PALETTE.NAVY_TEXT).font('Helvetica').fontSize(8.2).text(item.value || 'Not provided', bx + 7, ry + 15, { width: colW - 14, lineGap: 1.5 });
+      });
+      this.cursorY = ry + rowH + 6;
+    }
+    this.cursorY += 4;
+    return this.cursorY;
+  }
+
+  drawDomainBarRow(
+    code: string,
+    name: string,
+    score: number | null,
+    curM: number | null,
+    reqM: number | null,
+    confidence: string
+  ): number {
+    const rowH = 22;
+    this.ensureSpace(rowH + 3);
+    const d = this.doc;
+    const x = this.margin;
+    const y = this.cursorY;
+    const cw = this.contentWidth;
+
+    d.roundedRect(x, y, cw, rowH, 3).fillAndStroke(ARUI_PALETTE.WHITE, ARUI_PALETTE.BORDER);
+    d.fillColor(ARUI_PALETTE.TEAL).font('Helvetica-Bold').fontSize(7.6).text(code, x + 7, y + 7, { width: 26, lineBreak: false });
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).font('Helvetica-Bold').fontSize(7.6).text(name, x + 34, y + 7, { width: 168, lineBreak: false, ellipsis: true });
+
+    const pct = score !== null ? Math.max(0, Math.min(100, score)) : 0;
+    const barCol =
+      score === null ? ARUI_PALETTE.MUTED_LIGHT : score >= 75 ? ARUI_PALETTE.EMERALD : score >= 55 ? ARUI_PALETTE.TEAL : ARUI_PALETTE.AMBER;
+    this.drawBar(x + 206, y + 7, 122, pct, barCol);
+
+    const scoreTxt = score !== null ? `${score.toFixed(1)}%` : 'N/A';
+    d.fillColor(ARUI_PALETTE.NAVY_TEXT).font('Helvetica-Bold').fontSize(7.8).text(scoreTxt, x + 332, y + 7, { width: 40, align: 'right', lineBreak: false });
+    const matTxt = `L${curM ?? '-'} / T${reqM ?? '-'}`;
+    d.fillColor(ARUI_PALETTE.CHARCOAL).font('Helvetica').fontSize(7.2).text(matTxt, x + 375, y + 7, { width: 48, align: 'center', lineBreak: false });
+    d.fillColor(ARUI_PALETTE.MUTED).font('Helvetica-Bold').fontSize(6.2).text(confidence.toUpperCase(), x + 425, y + 7.5, { width: 76, align: 'right', lineBreak: false, ellipsis: true });
+
+    this.cursorY = y + rowH + 3;
+    return this.cursorY;
   }
 
   // Draw Dimension Results Page (Matching Single Page Architecture)

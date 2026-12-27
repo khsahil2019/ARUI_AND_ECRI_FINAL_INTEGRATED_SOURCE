@@ -532,6 +532,8 @@ export interface DomainResult {
   name: string;
   assessed: boolean;
   current?: MaturityLevel;
+  rawCurrent?: number | null;
+  domainScore?: number | null;
   required?: MaturityLevel;
   /** Diagnostic only, supplied by backend. */
   transformationDistance?: number;
@@ -553,9 +555,11 @@ export interface PreliminaryResults {
   scoreRunId: string;
   generatedAt: string;
   overall: {
-    current: MaturityLevel;
+    score?: number | null;
+    current: MaturityLevel | null;
+    rawCurrent?: number | null;
     required: MaturityLevel;
-    transformationDistance: number;
+    transformationDistance: number | null;
     confidence: Confidence;
     evidenceCoverage: number;
     narrative: string;
@@ -602,8 +606,16 @@ export interface EvidenceReviewItem {
   evidence: EvidenceItem;
   assessorFinding: string;
   evidenceLevel: EvidenceLevel | null;
-  authenticityCheck: "pending" | "passed" | "failed";
+  authenticityCheck: "pending" | "passed" | "failed" | "verified" | "flagged" | string;
+  temporalValidity?: string;
   linkedMetricIds: string[];
+}
+
+export interface ReviewEvidenceInput {
+  level: EvidenceLevel;
+  authenticityStatus: string;
+  temporalValidityStatus: string;
+  comments: string;
 }
 
 export type MetricScoringStatus = "unscored" | "draft" | "scored" | "review" | "not_applicable";
