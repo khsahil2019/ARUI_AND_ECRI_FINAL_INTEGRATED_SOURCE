@@ -50,8 +50,40 @@ const ECRI_AUDIENCES: Record<AudienceKey, { title: string; subtitle: string; que
   },
 };
 
-const esc = (v: unknown) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-const list = (items: unknown[]) => items.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p>No findings have been recorded for this section yet.</p>';
+const esc = (v: unknown) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+function formatFindingObject(item: unknown): { title: string | null; body: string } {
+  if (item && typeof item === 'object') {
+    const rec = item as Record<string, unknown>;
+    const title = rec['title'] ? String(rec['title']).trim() : null;
+    const body = String(rec['body'] ?? rec['message'] ?? '').trim();
+    if (title || body) return { title, body: body || title || '' };
+  }
+  return { title: null, body: String(item ?? '').trim() };
+}
+
+const list = (items: unknown[]) => {
+  if (!items.length) return '<p class="muted">No findings have been recorded for this section yet.</p>';
+  return `<ul>${items
+    .map((x) => {
+      const f = formatFindingObject(x);
+      return f.title && f.body && f.title !== f.body
+        ? `<li><strong>${esc(f.title)}:</strong> ${esc(f.body)}</li>`
+        : `<li>${esc(f.body || f.title || '')}</li>`;
+    })
+    .join('')}</ul>`;
+};
+
+const findingCards = (items: unknown[], emptyMessage: string) => {
+  if (!items.length) return `<p class="muted">${esc(emptyMessage)}</p>`;
+  return `<div class="finding-stack">${items
+    .map((x) => {
+      const f = formatFindingObject(x);
+      return `<div class="finding-box">${f.title ? `<strong>${esc(f.title)}</strong>` : ''}<p>${esc(f.body)}</p></div>`;
+    })
+    .join('')}</div>`;
+};
 
 function audienceContent(payload: any, audience: AudienceKey) {
   const isEcri = payload?.report?.productCode === 'ecri';
@@ -62,20 +94,208 @@ function audienceContent(payload: any, audience: AudienceKey) {
   const strengths = Array.isArray(payload?.strengths) ? payload.strengths : [];
   const vulnerabilities = Array.isArray(payload?.vulnerabilities) ? payload.vulnerabilities : [];
   const actions = Array.isArray(payload?.priorities?.immediateActions) ? payload.priorities.immediateActions : [];
-  const gaps = domains.filter((d: any) => Number(d.transformationDistance || 0) > 0).sort((a: any, b: any) => Number(b.transformationDistance || 0) - Number(a.transformationDistance || 0));
+  const gaps = domains
+    .filter((d: any) => Number(d.transformationDistance || 0) > 0)
+    .sort((a: any, b: any) => Number(b.transformationDistance || 0) - Number(a.transformationDistance || 0));
   const score = payload?.executiveSummary?.overallIndex;
-  return { config, institution, domains, assessed, strengths, vulnerabilities, actions, gaps, score, isEcri };
+  const p09Items = Array.isArray(payload?.p09Snapshot?.roadmapByHorizon?.['90_DAY'])
+    ? payload.p09Snapshot.roadmapByHorizon['90_DAY'].slice(0, 5)
+    : [];
+  const transformationActions = Array.isArray(payload?.transformationTracking?.cycles?.[0]?.actions)
+    ? payload.transformationTracking.cycles[0].actions
+    : [];
+  return {
+    config,
+    institution,
+    domains,
+    assessed,
+    strengths,
+    vulnerabilities,
+    actions,
+    gaps,
+    score,
+    isEcri,
+    p09Items,
+    transformationActions,
+  };
 }
 
 export function generateAudienceReportHtml(payload: any, audience: AudienceKey): string {
   const d = audienceContent(payload, audience);
-  const scoreLabel = d.score === null || d.score === undefined ? 'Not reported for this assessment scope' : `${esc(d.score)} (institutional index; not a ranking)`;
-  const domainCards = d.assessed.map((x: any) => `<article class="domain"><h3>${esc(x.code)} · ${esc(x.name)}</h3><p>${x.domainScore === null || x.domainScore === undefined ? 'Score not reported' : `Current capability indicator: ${esc(x.domainScore)}`}</p><p>${x.transformationDistance > 0 ? `Improvement priority: current maturity is ${esc(x.transformationDistance)} level(s) below the context-calibrated target.` : 'No positive maturity gap is recorded in the current assessment.'}</p></article>`).join('');
+  const scoreLabel =
+    d.score === null || d.score === undefined
+      ? 'Not reported for this assessment scope'
+      : `${esc(d.score)} / 100 (institutional index; not a ranking)`;
+  const evSubmitted = Number(payload?.evidence?.submittedCount ?? 0);
+  const evVerified = Number(payload?.evidence?.verifiedCount ?? 0);
+  const evConfidence = String(payload?.executiveSummary?.evidenceConfidence || 'preliminary').replace(/_/g, ' ');
+  const blocksClaim = Boolean(payload?.safeguardGates?.blocksUnqualifiedReadinessClaim);
+  const anyCriticalFail = Boolean(payload?.safeguardGates?.anyCriticalFailure);
+  const generatedDate = payload?.report?.generatedAt
+    ? new Date(payload.report.generatedAt).toISOString().slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+
+  const domainCards = d.assessed
+    .map((x: any) => {
+      const hasScore = x.domainScore !== null && x.domainScore !== undefined;
+      const pct = hasScore ? Math.max(0, Math.min(100, Number(x.domainScore))) : 0;
+      const curM = x.currentMaturity !== null && x.currentMaturity !== undefined ? `Level ${esc(x.currentMaturity)}` : 'Pending';
+      const reqM = x.requiredMaturity !== null && x.requiredMaturity !== undefined ? `Level ${esc(x.requiredMaturity)}` : '—';
+      const gapVal = Number(x.transformationDistance || 0);
+      const gapBadge = gapVal > 0 ? `<span class="badge warn">Gap: +${esc(gapVal)} level(s)</span>` : `<span class="badge ok">Target met</span>`;
+      const confBadge = x.evidenceConfidence ? `<span class="badge">${esc(String(x.evidenceConfidence))}</span>` : '';
+      return `<article class="domain">
+        <div class="domain-head">
+          <h3>${esc(x.code)} · ${esc(x.name)}</h3>
+          <div class="badges">${gapBadge}${confBadge}</div>
+        </div>
+        <div class="bar-wrap"><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><strong class="bar-num">${hasScore ? `${esc(x.domainScore)}%` : '—'}</strong></div>
+        <p class="domain-meta">Observed maturity: <strong>${curM}</strong> · Context target: <strong>${reqM}</strong></p>
+        <p class="muted" style="margin:6px 0 0;font-size:13.5px">${gapVal > 0 ? `Improvement priority: current maturity is ${esc(gapVal)} level(s) below the context-calibrated target.` : 'No positive maturity gap is recorded in the current assessment.'}</p>
+      </article>`;
+    })
+    .join('');
+
   const safeguardDisclosures = Array.isArray(payload?.safeguardGates?.disclosures) ? payload.safeguardGates.disclosures : [];
   const safeguardBlock = safeguardDisclosures.length
-    ? `<section class="notice" style="border-left-color:#be123c;background:#fff1f2"><strong>Critical Safeguard Disclosures (Non-Compensable):</strong><ul>${safeguardDisclosures.map((sg: any) => `<li><strong>${esc(sg.gateId)} · ${esc(sg.safeguardName)} [${esc(sg.result)}]:</strong> ${esc(sg.message)}</li>`).join('')}</ul></section>`
+    ? `<section class="notice danger">
+        <strong>Critical Safeguard Disclosures (Non-Compensable):</strong>
+        <p style="margin:6px 0 8px;font-size:14px">High capability scores elsewhere cannot compensate for incomplete or failing safeguard requirements.</p>
+        <ul>${safeguardDisclosures.map((sg: any) => `<li><strong>${esc(sg.gateId)} · ${esc(sg.safeguardName)} [${esc(sg.result)}]:</strong> ${esc(sg.message)}</li>`).join('')}</ul>
+      </section>`
     : '';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.config.title)} — ${esc(d.institution)}</title><meta name="description" content="Institution-specific ${esc(d.config.title)} generated from the canonical assessment result."><style>:root{font-family:Inter,Arial,sans-serif;color:#172b3a;background:#f5f7f8}*{box-sizing:border-box}body{margin:0}.hero{background:#10364b;color:white;padding:42px max(24px,calc((100vw - 1080px)/2))}.hero .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:#a7d9d0;font-weight:700}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:14px 0}.hero p{max-width:780px;line-height:1.65;color:#e2edf0}.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}.score{display:inline-block;background:#e4f4ef;color:#145b4c;border-radius:12px;padding:14px 18px;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card,.domain{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin:14px 0}.card h2,.domain h3{margin-top:0}.card p,.domain p,li{line-height:1.65}.muted{color:#526774}.notice{border-left:4px solid #d39b39;background:#fff7e7;padding:16px 18px;border-radius:6px;line-height:1.6}.foot{border-top:1px solid #dce4e8;margin-top:32px;padding-top:16px;font-size:12px;color:#526774}h2{margin-top:34px}a{color:#145b72}@media print{body{background:white}.hero{padding:28px}.wrap{padding:20px}.card,.domain{break-inside:avoid}}</style></head><body><header class="hero"><div class="eyebrow">${d.isEcri ? 'ECRI · Employability & Career Readiness' : 'ARII · Institutional AI Resilience'} · Audience Report</div><h1>${esc(d.config.title)}</h1><p>${esc(d.config.subtitle)}</p><p><strong>Institution:</strong> ${esc(d.institution)} &nbsp; · &nbsp; <strong>Assessment:</strong> ${esc(payload?.assessment?.cycle || 'Current assessment')}</p></header><main class="wrap"><div class="score">${d.isEcri ? 'ECRI Index' : 'ARII Index'}: ${scoreLabel}</div><p class="muted">Coverage: ${d.assessed.length} of ${d.domains.length || 11} dimensions currently assessed. Findings below are generated from this institution’s available assessment result, not a peer comparison.</p>${safeguardBlock}<section class="card"><h2>How to interpret this report</h2><p>${esc(d.config.lens)}</p><p class="muted">This is a developmental interpretation, not an accreditation, certification, guarantee of employment, guarantee of admission growth or prediction of individual outcomes. Unassessed areas must not be read as evidence of strength or weakness.</p></section><section><h2>Questions this report should answer</h2>${list(d.config.questions)}</section><div class="grid"><section class="card"><h2>Current strengths</h2>${list(d.strengths)}</section><section class="card"><h2>Areas requiring attention</h2>${list(d.vulnerabilities)}</section></div><section><h2>Institution-specific capability picture</h2>${domainCards || '<p>No assessed dimensions are available yet. Complete the assessment before interpreting the institutional profile.</p>'}</section><section><h2>Transformation priorities</h2>${list(d.gaps.map((g: any) => `${g.code} ${g.name}: close the recorded ${g.transformationDistance}-level maturity gap through defined interventions and measurable evidence.`).concat(d.actions))}</section><section class="card"><h2>Practical next steps for this audience</h2>${list(d.config.actions)}</section><section class="notice"><strong>How to read planned improvements:</strong> a roadmap describes intended actions, not completed achievements. Progress should be reported only when the institution can show implementation evidence and relevant outcomes. Any projected admission, employment or student-success impact must be labelled as a scenario with assumptions, then checked against actual results.</section><footer class="foot">Generated from the canonical institutional assessment result. Evidence confidence is distinct from capability. This report is institution-specific and non-comparative. Generated ${esc(new Date().toISOString().slice(0,10))}.</footer></main></body></html>`;
+
+  const plannedItems: string[] = [
+    ...d.gaps.map((g: any) => `${g.code} ${g.name}: close the recorded ${g.transformationDistance}-level maturity gap through defined interventions and measurable evidence.`),
+    ...d.p09Items.map((p: any) => `${p.metricCode || p.metric_code}: ${p.title} [${p.actionStatus || p.action_status || 'PLANNED'}] — proof required: ${p.requiredEvidenceOfChange || p.required_evidence_of_change || 'Operational verification record'}.`),
+    ...d.transformationActions.map((a: any) => `${a.title} (Owner: ${a.ownerRole || 'Assigned lead'} · Status: ${a.status})`),
+    ...d.actions,
+  ];
+
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.config.title)} — ${esc(d.institution)}</title><meta name="description" content="Institution-specific ${esc(d.config.title)} generated from the canonical assessment result."><style>
+    :root{font-family:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#172b3a;background:#f5f7f8}
+    *{box-sizing:border-box}
+    body{margin:0}
+    .hero{background:linear-gradient(135deg,#0c293c,#14465e);color:white;padding:42px max(24px,calc((100vw - 1080px)/2))}
+    .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+    .hero .eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:#a7d9d0;font-weight:700}
+    .print-btn{background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.3);color:#fff;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer}
+    .print-btn:hover{background:rgba(255,255,255,0.22)}
+    .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:14px 0 10px}
+    .hero p{max-width:780px;line-height:1.65;color:#e2edf0;margin:6px 0}
+    .wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}
+    .summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:white;border:1px solid #dce4e8;border-radius:14px;padding:16px 18px}
+    .kpi span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#526774;font-weight:700}
+    .kpi strong{display:block;margin-top:6px;font-size:16px;color:#0f2d3f}
+    .kpi.accent{background:#e4f4ef;border-color:#b7e2d5}
+    .kpi.accent strong{color:#145b4c}
+    .kpi.warn{background:#fff7e7;border-color:#f1d396}
+    .kpi.warn strong{color:#8a4f0c}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+    .card,.domain{background:white;border:1px solid #dce4e8;border-radius:14px;padding:20px;margin:14px 0}
+    .card h2,.domain h3{margin-top:0;color:#0f2d3f}
+    .card p,.domain p,li{line-height:1.65}
+    .muted{color:#526774}
+    .finding-stack{display:flex;flex-direction:column;gap:10px}
+    .finding-box{background:#f8fafb;border:1px solid #e3eaee;border-radius:10px;padding:12px 14px}
+    .finding-box strong{display:block;color:#0f2d3f;margin-bottom:3px}
+    .finding-box p{margin:0;font-size:14px;color:#354b58}
+    .domain-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+    .domain-head h3{margin:0;font-size:17px}
+    .badges{display:flex;flex-wrap:wrap;gap:6px}
+    .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#eef3f6;color:#365060;text-transform:capitalize}
+    .badge.ok{background:#e4f4ef;color:#145b4c}
+    .badge.warn{background:#fff2db;color:#8a4f0c}
+    .bar-wrap{display:flex;align-items:center;gap:12px;margin:6px 0}
+    .bar-track{flex:1;height:9px;background:#e4ecef;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,#1c7c73,#2fa397);border-radius:999px}
+    .bar-num{font-size:14px;color:#0f2d3f;min-width:44px;text-align:right}
+    .domain-meta{margin:6px 0 0;font-size:13.5px;color:#334a58}
+    .notice{border-left:4px solid #d39b39;background:#fff7e7;padding:16px 18px;border-radius:8px;line-height:1.6;margin:14px 0}
+    .notice.danger{border-left-color:#be123c;background:#fff1f2}
+    .foot{border-top:1px solid #dce4e8;margin-top:32px;padding-top:16px;font-size:12px;color:#526774}
+    h2{margin-top:30px;color:#0f2d3f}
+    a{color:#145b72}
+    @media print{body{background:white}.hero{padding:24px}.wrap{padding:16px}.card,.domain,.kpi{break-inside:avoid}.print-btn{display:none}}
+  </style></head><body>
+  <header class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">${d.isEcri ? 'ECRI · Employability & Career Readiness' : 'ARII · Institutional AI Resilience'} · Audience Report</div>
+      <button class="print-btn" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+    <h1>${esc(d.config.title)}</h1>
+    <p>${esc(d.config.subtitle)}</p>
+    <p><strong>Institution:</strong> ${esc(d.institution)} &nbsp; · &nbsp; <strong>Assessment:</strong> ${esc(payload?.assessment?.cycle || 'Current assessment')} &nbsp; · &nbsp; <strong>Report ID:</strong> ${esc(payload?.report?.id || 'ARII')}</p>
+  </header>
+  <main class="wrap">
+    <section class="summary-strip">
+      <div class="kpi accent">
+        <span>${d.isEcri ? 'ECRI Index' : 'ARII Index'}</span>
+        <strong>${scoreLabel}</strong>
+      </div>
+      <div class="kpi">
+        <span>Assessment Coverage</span>
+        <strong>${d.assessed.length} of ${d.domains.length || 11} domains evaluated</strong>
+      </div>
+      <div class="kpi">
+        <span>Evidence Corroboration</span>
+        <strong>${evSubmitted} submitted (${evVerified} verified) · ${esc(evConfidence)}</strong>
+      </div>
+      <div class="kpi ${anyCriticalFail || blocksClaim ? 'warn' : 'accent'}">
+        <span>Safeguard Qualification</span>
+        <strong>${anyCriticalFail ? 'Critical Safeguard Fail' : blocksClaim ? 'Unqualified Claim Blocked' : 'All Safeguards Verified'}</strong>
+      </div>
+    </section>
+
+    <p class="muted">Findings below are generated from this institution’s canonical assessment result (${esc(generatedDate)}), not a peer comparison or commercial league table.</p>
+    ${safeguardBlock}
+
+    <section class="card">
+      <h2>How to interpret this report</h2>
+      <p>${esc(d.config.lens)}</p>
+      <p class="muted">This is a developmental interpretation, not an accreditation, certification, guarantee of employment, guarantee of admission growth or prediction of individual outcomes. Unassessed areas must not be read as evidence of strength or weakness.</p>
+    </section>
+
+    <section class="card">
+      <h2>Questions this report should answer</h2>
+      ${list(d.config.questions)}
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Current strengths</h2>
+        ${findingCards(d.strengths, 'No strength highlights have been recorded yet.')}
+      </section>
+      <section class="card">
+        <h2>Areas requiring attention</h2>
+        ${findingCards(d.vulnerabilities, 'No priority vulnerability gaps have been flagged yet.')}
+      </section>
+    </div>
+
+    <section>
+      <h2>Institution-specific capability picture</h2>
+      ${domainCards || '<p class="muted">No assessed dimensions are available yet. Complete the assessment before interpreting the institutional profile.</p>'}
+    </section>
+
+    <section class="card">
+      <h2>Transformation priorities (Planned — Proof Required)</h2>
+      ${list(plannedItems)}
+    </section>
+
+    <section class="card">
+      <h2>Practical next steps for this audience</h2>
+      ${list(d.config.actions)}
+    </section>
+
+    <section class="notice">
+      <strong>How to read planned improvements:</strong> a roadmap describes intended actions, not completed achievements. Progress should be reported only when the institution can show implementation evidence and relevant outcomes. Any projected admission, employment or student-success impact must be labelled as a scenario with assumptions, then checked against actual results.
+    </section>
+
+    <footer class="foot">
+      Generated from the canonical institutional assessment result. Evidence confidence is distinct from capability. This report is institution-specific and non-comparative. Generated ${esc(generatedDate)}.
+    </footer>
+  </main></body></html>`;
 }
 
 export function generateAudienceReportPdf(payload: any, audience: AudienceKey, res: any) {
@@ -90,7 +310,7 @@ export function generateAudienceReportPdf(payload: any, audience: AudienceKey, r
   doc.text(`${d.isEcri ? 'ECRI Index' : 'ARII Index'}: ${d.score === null || d.score === undefined ? 'Not reported for this scope' : `${d.score} (not a ranking)`}`);
   doc.moveDown().fontSize(15).fillColor('#10364b').text('How to interpret this report');
   doc.moveDown(.4).fontSize(10).fillColor('#172b3a').text(d.config.lens, { lineGap: 4 });
-  const sections: [string, string[]][] = [
+  const sections: [string, unknown[]][] = [
     ['Questions this report should answer', d.config.questions],
     ['Current strengths', d.strengths],
     ['Areas requiring attention', d.vulnerabilities],
@@ -100,7 +320,12 @@ export function generateAudienceReportPdf(payload: any, audience: AudienceKey, r
   for (const [title, items] of sections) {
     doc.moveDown().fontSize(15).fillColor('#10364b').text(title);
     doc.moveDown(.3).fontSize(10).fillColor('#172b3a');
-    for (const item of (items.length ? items : ['No findings recorded in this section yet.'])) doc.text(`• ${String(item)}`, { indent: 12, lineGap: 3 });
+    const resolved = items.length ? items : ['No findings recorded in this section yet.'];
+    for (const item of resolved) {
+      const f = formatFindingObject(item);
+      const line = f.title && f.body && f.title !== f.body ? `${f.title}: ${f.body}` : (f.body || f.title || '');
+      doc.text(`• ${line}`, { indent: 12, lineGap: 3 });
+    }
   }
   doc.moveDown().fontSize(9).fillColor('#526774').text('Developmental and non-comparative report. This is not accreditation or certification. Planned changes are not completed achievements; projected admission, employment and student outcomes are not guaranteed. Unassessed areas must not be interpreted as strengths or weaknesses.', { lineGap: 3 });
   doc.end();
