@@ -1,0 +1,441 @@
+MIRA — Complete Product Philosophy, Workflow & Developer Instructions
+
+Authoritative functional direction for the complete MIRA platform. This supersedes earlier payment-led and prototype-oriented briefs. Read this document and the attached Excel master fully before designing screens or writing code.
+
+1. Product purpose and philosophy
+
+MIRA is a private, independent, AI-enabled institutional assessment and continuous transformation platform. It helps higher educational institutions understand current capabilities, identify evidence-backed gaps, measure progress and communicate institutional development credibly to students, parents, employers, recruiters and other stakeholders.
+
+MIRA is not merely a questionnaire portal, document repository, accreditation form-filler or one-time scoring website. Its value lies in rigorous methodology, evidence traceability, meaningful interpretation, practical improvement roadmaps and quarter-on-quarter measurement.
+
+Measure the institution’s present position honestly and consistently.
+
+Make responsibilities clear without placing every burden on one person.
+
+Convert distributed institutional information into structured, evidence-backed assessment.
+
+Generate actionable findings, not just scores.
+
+Show progress across quarters using comparable methodology versions.
+
+Present a sophisticated, positive and honest institutional story.
+
+Scale to a large institutional population without redesigning the product.
+
+The UI must communicate seriousness, trust, intelligence and premium quality. Do not deliver a generic admin template, plain CRUD interface, crowded form or low-effort dashboard.
+
+2. Critical correction to previous design
+
+Remove payment collection, payment pending, invoice settlement and payment status from the operational product workflow. Commercial arrangements are handled outside this application. The operating assumption is that payment and commercial approval have already happened before an institution is provisioned. The application starts when an authorised MIRA employee creates the institution and provides access.
+
+Do not build payment gateways, payment reminders, pending-payment queues or payment-dependent in-app activation logic. A minimal internal reference may be stored only if genuinely necessary; it is not a workflow gate or an institutional task.
+
+3. Complete system hierarchy
+
+These are permission levels and workspace experiences within one integrated platform. A person can hold multiple institutional roles under one verified account.
+
+4. Super Admin — complete central control
+
+Super Admin is the highest privileged MIRA role. It must be able to see and manage every institution, MIRA employee, engine, methodology version, question, evidence rule, role master, assessment cycle, user assignment, submission state, AI processing job, report and public profile.
+
+Global overview: institution counts, active cycles, completion, overdue work, processing status, report status and alerts.
+
+Institution registry: create, edit, activate, suspend, archive, search and inspect institutions; generate unique Institution IDs; issue/reset invitations; allocate MIRA employees.
+
+Employee administration: create employee accounts, assign granular permissions, allocate/transfer institutions, suspend accounts and inspect activity.
+
+Institution tree: Institution → engine → cycle → dimension → metric → question → role assignment → contributor → response → evidence → clarification → declaration.
+
+View-as capability: authorised view-only inspection of institutional and individual workspaces, clearly labelled as admin view mode. No impersonation or silent action.
+
+Engine catalogue: maintain descriptions, scope, value, dimensions, deliverables, limitations and versions.
+
+Assessment configuration: manage approved dimensions, metrics, questions, response types, applicability, evidence, role mappings, scoring and interpretation rules.
+
+Workflow controls: monitor windows, reminders, extensions, reopening, closure and immutable snapshots.
+
+AI/report operations: monitor processing queues, extraction failures, exceptions, report jobs and publication.
+
+Global analytics: aggregated, permissioned benchmarking without exposing another institution’s confidential raw data.
+
+Security and audit: inspect privileged events, permission changes, data access and configuration changes.
+
+Super Admin visibility does not mean every employee receives unrestricted access. Enforce least privilege, MFA for privileged users, reason capture and audit trails.
+
+5. MIRA employee / operational admin flow
+
+Employee signs in using an individually provisioned account.
+
+Selects Create Institution.
+
+Enters institution identity and contact profile: legal name, institution type, location, website and primary contact.
+
+System generates a unique Institution ID.
+
+Employee records the engines already agreed with the institution. Engine selection/commercial discussions happen outside payment workflow; selected engines are entered as approved scope.
+
+Employee nominates the first Institutional Administrator by name and official email.
+
+System creates a secure invitation. Never email a permanent plaintext password; use a time-limited, single-use activation link.
+
+Employee can inspect progress only within allocated permissions.
+
+Super Admin sees the institution and actions globally.
+
+MIRA employees do not fill institutional questionnaires, fabricate evidence, edit institutional answers or certify institutional information.
+
+6. Institutional Administrator flow
+
+Administrator opens the invitation and sets credentials.
+
+Validates a short institutional profile.
+
+Sees only provisioned engines, scope and expected outputs.
+
+Reviews required roles generated from the approved role/responsibility master.
+
+Nominates people by name, official email, designation and contact details; equivalent designations use a controlled exception.
+
+One person may hold multiple roles; deduplicate by verified institution email.
+
+Assigns multiple people to a question or evidence task where information is distributed.
+
+Sets proposed assessment window within configured constraints; MIRA and institution may agree dates.
+
+Reviews consolidated assignment plan and sends/re-sends invitations.
+
+Starts the assessment window when nominations/readiness are complete.
+
+Monitors progress and resolves ownership gaps.
+
+Reviews outstanding items and submits institutional process-closure declaration without personally warranting every departmental fact.
+
+7. Role-owner and contributor experience
+
+Individual secure invitation and task-oriented workspace.
+
+Show assigned engines, responsibilities, question/contribution tasks, evidence requests, due dates, clarifications, progress and notifications.
+
+Question wording and response controls must match: single choice, multi-select, numeric, date, narrative, table, upload or other appropriate type.
+
+Explain question, reporting period, definitions, expected evidence and response guidance.
+
+Allow save draft/autosave without implying submission.
+
+Support evidence upload, unavailable/no-formal-document declarations and N/A requests where permitted.
+
+Users submit their own contributions and declare their own contribution.
+
+Support clarification responses with full history.
+
+Statuses: Not Started, In Progress, Submitted, Declared Not Available, Declared No Formal Document, N/A Requested, N/A Approved, Clarification Required, Not Submitted and Overdue.
+
+8. Shared roles and multiple contributors — mandatory
+
+A questionnaire must not be assumed to belong to one institutional person. Some information is distributed across departments. One question may have one primary response owner and multiple contributors. A person may contribute to multiple questions and hold multiple institutional roles.
+
+Example: A placement question may require TPO placement figures and department validation of eligible student lists. TPO coordinates and consolidates one institutional answer. Both contributions remain attributable. Do not create duplicate copies of the same question. Support separate independent answers only when methodology explicitly requires them.
+
+9. Engine catalogue and scope
+
+Each engine needs a substantial detail page: purpose; institutional value; what it measures; dimensions and broad assessment areas; who participates; information/evidence categories; assessment stages; outputs; score interpretation; improvement use; quarterly reassessment; exclusions and limitations.
+
+Current portfolio: ARII, ECRI, IIRA, RRI, IERI, TLI, FRI, DMI, LGI, GECI and QAI. Confirm exact approved expansions of GECI and QAI before public release. Do not invent metric/question mappings for engines whose approved masters are incomplete.
+
+The institution’s selected engines determine role requirements, questionnaires, evidence requirements and reporting modules provisioned. Unselected engines must not appear as active assessment work.
+
+10. Assessment window, notifications and closure
+
+Start/end dates visible in institutional and individual dashboards.
+
+Email and in-app notifications; optional WhatsApp Business only through approved provider, consent and compliant templates.
+
+Notify on assignment, approaching deadline, clarification and window closure.
+
+Configurable reminders, including 72-hour and final 24-hour warnings; escalation to leadership configurable.
+
+Extension/reopening requires authorised approval, reason and audit history.
+
+Closure captures each individual status and institutional process-closure declaration.
+
+Create immutable assessment snapshot; later changes require controlled amendment/reopen workflow.
+
+11. Declarations and accountability
+
+Each contributor declares their own contribution. Primary owner declares coordination/consolidation. Institutional Administrator or authorised representative declares that the institution completed the submission process to the best of available information and disclosed known gaps/unavailable items. This is process completion, not a personal warranty of every departmental fact.
+
+A declaration of unavailable information may complete a task but is not evidence and must not increase evidence coverage. N/A requires an applicability rule and, where configured, approval.
+
+12. AI assessment and scoring
+
+After closure, an authorised MIRA admin initiates assessment/report processing. AI may assist with classification, extraction, consistency checks and narrative synthesis. Scores must be calculated by deterministic, versioned rules where methodology specifies formulas; unconstrained generative AI must not invent scores.
+
+Every score traces to engine, dimension, metric, question, response, evidence and methodology version.
+
+Distinguish response completion, evidence coverage, evidence quality, confidence and assessed performance.
+
+Do not infer truth solely because a user selected an answer.
+
+Flag unreadable documents, missing periods, conflicts and unsupported claims.
+
+Retain original submissions, extracted fields, processing status, model/version metadata, scoring inputs and outputs.
+
+Provide exception queue for failed/ambiguous processing.
+
+Narratives must not conceal poor results or make unsupported positive claims.
+
+13. Admin-triggered report generation
+
+After institutional closure and snapshot lock, authorised MIRA admin clicks Generate Assessment Report. Generate a detailed premium PDF and a separate high-end HTML profile. Report generation is a background job with progress, completion, failure and retry states.
+
+PDF: cover, institution identity, report ID, assessment period and methodology version.
+
+Executive summary, institutional position, selected-engine overview and overall results.
+
+Engine-by-engine analysis; dimension and metric scores; interpretation and evidence references.
+
+Radar, trend, comparison and heatmap visualisations only where underlying data supports them.
+
+Evidence coverage, confidence, limitations and missing-information declarations.
+
+Strengths, gaps, risks, improvement priorities and practical roadmap.
+
+Quarterly comparison where prior cycles are comparable.
+
+Methodology, definitions, scoring explanation and limitations.
+
+Consistent page grid, typography, margins, chart sizing, headers/footers and page numbers. No clipped charts, broken tables or awkward page overflow.
+
+A report may approach 100 pages when multiple engines and evidence justify it. Do not force page count or pad with filler.
+
+14. Public HTML institutional profile
+
+This is a separate premium public-facing product designed for linking or embedding on the institution website. It must be responsive, fast, accessible and visually exceptional; it is not a copy of the private PDF.
+
+Hero with institution identity, assessment period and clear MIRA explanation.
+
+Selected engine cards with score, meaning and assessment date.
+
+Engine interpretations for students, parents, employers/recruiters and leadership.
+
+Evidence-supported strengths and demonstrated capabilities.
+
+Improvement priorities and transformation direction, distinguishing plans from achieved outcomes.
+
+Quarterly progress timeline and comparable movement.
+
+Evidence/confidence context, limitations, methodology, definitions and publication date.
+
+Shareable URL and secure embed option.
+
+Institution approves public content before publication; private evidence and personal information never appear publicly.
+
+Use positive, constructive language without disguising reality. Do not turn a low score into an unearned claim of excellence.
+
+15. Quarterly cycle
+
+Stages: Baseline / Q1 — Current Position; Q2 — Effectiveness; Q3 — Institutionalisation; Q4 — Outcomes & Sustainability. Baseline is the first assessment and Q1 reference point.
+
+Reuse institutional profile, valid roles and evidence where appropriate.
+
+Ask for changes and new-period data rather than restarting onboarding.
+
+Do not automatically copy old answers as new-quarter responses.
+
+Evidence reuse requires valid period, scope, definitions and provenance.
+
+Preserve methodology versions and comparability notes.
+
+Separate actual progress from planned improvement.
+
+16. UI/UX direction
+
+Design from real user journeys, not generic templates.
+
+Premium calm white/light interface, strong typography, generous spacing and readable labels.
+
+No tiny fonts, overcrowded tables, excessive gradients or decorative charts.
+
+Distinct role-specific home screens.
+
+Clear navigation, breadcrumbs, contextual actions, search, filters and status.
+
+Progressive disclosure; essential tasks first.
+
+Every chart has title, unit, period, legend and explanation.
+
+Desktop-ready administration and fully mobile-responsive role-owner tasks.
+
+Implement loading, empty, error, denied, autosave and success states. No dead buttons.
+
+17. Security, privacy and integrity
+
+Server-side tenant isolation on every query and mutation.
+
+RBAC plus institution-scoped assignments; hiding UI is not security.
+
+Secure password hashing, verified email, expiring single-use invitations, MFA for privileged users, rate limiting and session controls.
+
+Private object storage, signed expiring access, malware scanning and file validation.
+
+Encryption in transit and at rest; protect personal contact information.
+
+Immutable audit events for privileged and assessment actions.
+
+Backups, restore tests, monitoring, error tracking and disaster recovery.
+
+Secrets in secure environment management, never source control.
+
+Apply relevant Indian privacy/data-protection obligations and obtain legal review.
+
+18. Engine deployment readiness
+
+Register engine code, name, description and status.
+
+Import approved dimensions and metrics with stable IDs.
+
+Import question bank with response types, stages, applicability and scoring references.
+
+Import evidence requirements and reuse rules.
+
+Import role master and responsibility mappings.
+
+Define question-level collaboration defaults and shared-role patterns.
+
+Validate completeness, duplicate IDs, missing mappings and unsupported response types.
+
+Run synthetic test assessment; verify scores, report sections and public interpretations.
+
+Approve methodology version and publish it.
+
+Activate engine for selected institutions.
+
+An engine is not production-ready merely because its name appears in the catalogue. Engines with incomplete detailed role mapping in the current working master must remain mapping-incomplete until approved masters are supplied. Never invent data to make an engine appear complete.
+
+19. Excel master instructions
+
+Use MIRA_Engine_Role_Responsibility_Master_v1_1_Shared_Roles.xlsx as the current working reference. It retains original sheets and adds Shared_Role_Operating_Rules, Question_Assignment_Model and Shared_Role_Examples. It is a working master, not a substitute for final engine question/evidence masters.
+
+Do not use Excel row numbers as permanent IDs.
+
+Validate stable engine, role, metric and evidence codes.
+
+Import into normalized relational tables; Excel is not production database.
+
+Preserve primary and supporting role mappings.
+
+At question level allow shared response and multiple contributors.
+
+Do not automatically assign every supporting role to every question; institution confirms people and contribution scope.
+
+Flag incomplete mappings and prevent normal activation until approved or explicitly overridden by Super Admin.
+
+20. Minimum data entities
+
+21. Developer acceptance criteria
+
+Super Admin can create and inspect institution and its complete hierarchy.
+
+Employee creates institution, provisions administrator and sees only allocated institutions.
+
+Institution administrator nominates role owners, assigns one user multiple roles and creates shared question assignments.
+
+Multiple contributors submit different parts of one question; consolidator submits one final response with attribution preserved.
+
+Contributor access is limited to assigned question scopes.
+
+Conflicts are flagged and retained; no silent overwrite.
+
+Invitation, assignment, reminder, clarification and closure notifications are logged.
+
+Assessment window supports agreed dates, extension, reminders and audited closure.
+
+Individual and institutional declarations are distinct.
+
+Closure creates immutable assessment snapshot.
+
+Admin initiates assessment/report and monitors failures.
+
+Scores trace to approved methodology, responses and evidence.
+
+PDF renders cleanly with charts and pagination.
+
+HTML profile is premium, responsive, stakeholder-readable and institution-approved.
+
+Quarterly cycle preserves history and valid evidence reuse.
+
+Tenant isolation, RBAC, audit and security tests pass.
+
+No dead controls, dummy scores, placeholder reports or fabricated data.
+
+22. Explicit exclusions
+
+No in-app payment gateway or payment-pending workflow.
+
+No generic one-size-fits-all questionnaire.
+
+No forced single-owner questionnaire model.
+
+No duplicate question copies merely because multiple people contribute.
+
+No required human MIRA assessor in normal automated assessment.
+
+No fabricated scores, evidence, claims or benchmark data.
+
+No public disclosure of private documents or personal data.
+
+No claim that MIRA is statutory accreditation or guarantees NAAC/NIRF outcomes.
+
+No activation of incomplete engine masters as fully approved.
+
+23. Final instruction
+
+Do not reproduce the previous prototype UI or write isolated CRUD screens. Read this document and the Excel master in full. Produce the screen map, user journeys, permission matrix, data model and implementation plan consistent with this specification. Then build the integrated platform with a premium enterprise interface.
+
+The complete chain must be coherent: MIRA Super Admin → MIRA Employee → Institution → Institutional Administrator → Institutional Roles → Question Assignments → Multiple Contributors where needed → Consolidated Submission → Institutional Closure → AI Assessment → Detailed PDF Report → Institution-approved Public HTML Profile → Quarterly Progress.
+
+Every action must have an owner, state, notification behaviour, permission rule and audit record. Every score must have a traceable basis. Every public statement must be supportable. The objective is an institutional transformation system institutions can trust and stakeholders can understand.
+
+Level | User / system | Purpose
+1 | MIRA Super Admin | Full platform-wide control, configuration, oversight and governance.
+2 | MIRA employees / operational admins | Create institutions, provision access, allocate support ownership and monitor permitted institutions.
+3 | Institutional Administrator | Owns institution workspace, nominates role owners, configures collaboration and assessment window, monitors completion.
+4 | Role owners / contributors | Complete assigned question contributions, upload evidence, respond to clarifications and make attributable declarations.
+5 | Assessment and reporting services | Run versioned assessment, AI-supported evidence processing, scoring and report/profile generation.
+
+Concept | Required behaviour
+Question assignment | One assignment instance per institution, cycle and question by default.
+Collaboration mode | Single owner; shared response; separate contributions; reviewer confirmation.
+Primary response owner | Coordinates and consolidates; does not personally certify all facts.
+Contributors | Zero or more named users, each with defined contribution scope and deadline.
+Contribution records | Each person’s input, files, timestamps, declaration and versions remain attributable.
+Consolidated response | One final institutional answer by default, submitted by nominated consolidator.
+Evidence | Any authorised contributor may upload; retain uploader, provenance, period, scope and version.
+Conflict handling | Flag conflicts and request clarification; never silently overwrite, average or choose one answer.
+Visibility | Question-level access by default; contributors do not automatically see all institutional data.
+Audit | Record assignment, invitation, view, edit, upload, submit, consolidation, clarification and approval.
+
+Audience | Interpretation
+Students | What capabilities and learning/career opportunities the assessment indicates and what is being strengthened.
+Parents | How the institution measures and improves educational environment, student development and future readiness.
+Employers / recruiters | What assessment indicates about institutional capability development and industry engagement; no guarantee of graduate competence.
+Leadership | Current position, gaps, strategic priorities, accountability and quarterly progress.
+Faculty and staff | What works, what needs improvement and where contributions matter.
+Other stakeholders | Transparent strengths, priorities and progress.
+
+Entity | Purpose
+Institution | Identity and profile.
+MiraEmployee / Permission / Allocation | MIRA staff, permissions and institution allocation.
+InstitutionUser / InstitutionalRole / RoleMembership | Institution users and multiple role memberships.
+Engine / EngineVersion / InstitutionEngine | Catalogue, methodology version and activated engines.
+Dimension / Metric / Question / QuestionVersion | Assessment hierarchy and immutable question versions.
+EvidenceRequirement / ApplicabilityRule / ScoringRule | Evidence, N/A and scoring configuration.
+AssessmentCycle / AssessmentSnapshot | Quarterly window and immutable closure snapshot.
+QuestionAssignment / QuestionContributor / Contribution | Question-level assignments and shared contributions.
+ConsolidatedResponse / Declaration / Clarification | Final response, declarations and clarification.
+EvidenceAsset / ResponseEvidenceLink | Private files, provenance and evidence reuse.
+Notification / DeliveryAttempt | Email, in-app and optional WhatsApp delivery.
+AssessmentJob / ExtractionResult / ScoreResult | AI processing, deterministic scoring and traceable outputs.
+Report / PublicProfile / PublicationApproval | PDF and public HTML lifecycle.
+AuditEvent | Tamper-evident action history.
+
