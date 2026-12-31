@@ -4,6 +4,14 @@ import { authenticate, requireInstitutionAccess } from '../../middleware/auth.js
 import { requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
 import { loadAriiRegistryJson } from '../arii/registryLoader.js';
 import { normalizeProductCode } from '../../engines/index.js';
+import {
+  checkRoleUserEngineAccess,
+  extractDomainFromPromptId,
+  getUserDraftAnswersMap,
+  isPromptCodeAllowed,
+  isScopedSubUser,
+  upsertRoleUserDraftAnswer,
+} from '../mira/assignments.service.js';
 
 const router = Router();
 
@@ -215,8 +223,11 @@ function computePosition(list: any[], prompt: any, responseMap: Record<string, a
 
 // Route: Get Pulse / Screening Prompts (≤30 prompts)
 router.get('/assessments/:id/screening', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
-  const { id } = req.params;
+  const id = req.params.id as string;
   try {
+    const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: id });
+    if (!scopeCheck.ok) return;
+
     const productRes = await query(`SELECT product_code, methodology_version_id FROM assessments WHERE id = $1`, [id]);
     if (productRes.rows.length === 0) {
       return res.status(404).json({ error: 'Assessment not found' });
@@ -243,21 +254,47 @@ router.get('/assessments/:id/screening', authenticate, requireInstitutionAccess,
       );
     }
 
-    const prompts = qRes.rows.map((q) => mapQuestionToPrompt(q, 'screening', undefined, productCode));
+    let prompts = qRes.rows.map((q) => mapQuestionToPrompt(q, 'screening', undefined, productCode));
+    if (scopeCheck.scope) {
+      const s = scopeCheck.scope;
+      prompts = prompts.filter((p) => {
+        const dc = String(p.domainCode || '').toUpperCase();
+        if (s.allowedModules.length > 0 && dc && !s.allowedModules.includes(dc)) return false;
+        if (s.allowedQuestionCodes && !isPromptCodeAllowed(p.id, dc, s.allowedQuestionCodes)) return false;
+        return true;
+      });
+    }
     const promptIdSet = new Set(prompts.map((p) => p.id));
 
     // Fetch existing responses strictly for prompts in this screening prompt set
     const rRes = await query(`SELECT * FROM assessment_responses WHERE assessment_id = $1`, [id]);
-    const responses = rRes.rows
-      .filter((r) => promptIdSet.has(r.prompt_id))
-      .map((r) => ({
+    const respByPrompt = new Map<string, any>();
+    for (const r of rRes.rows) {
+      if (!promptIdSet.has(r.prompt_id)) continue;
+      respByPrompt.set(r.prompt_id, {
         promptId: r.prompt_id,
         state: r.state,
         value: r.response_value_json,
         note: r.notes || undefined,
         notApplicableRationale: undefined,
         updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
-      }));
+      });
+    }
+    if (scopeCheck.scope && req.user) {
+      const draftMap = await getUserDraftAnswersMap(req.user.id, scopeCheck.institutionId, id);
+      for (const [pid, dRow] of draftMap.entries()) {
+        if (!promptIdSet.has(pid)) continue;
+        respByPrompt.set(pid, {
+          promptId: pid,
+          state: dRow.state,
+          value: dRow.response_value_json,
+          note: dRow.notes || undefined,
+          notApplicableRationale: undefined,
+          updatedAt: dRow.updated_at ? new Date(dRow.updated_at).toISOString() : new Date().toISOString(),
+        });
+      }
+    }
+    const responses = Array.from(respByPrompt.values());
 
     const respondedIds = new Set(
       responses
@@ -289,10 +326,14 @@ router.get('/assessments/:id/screening', authenticate, requireInstitutionAccess,
 
 // Route: Next Adaptive Prompt for a Domain
 router.get('/assessments/:id/domains/:code/next', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
-  const { id, code } = req.params;
+  const id = req.params.id as string;
+  const code = req.params.code as string;
   const after = req.query.after as string | undefined;
 
   try {
+    const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: id, domainCode: code });
+    if (!scopeCheck.ok) return;
+
     const domainQuestionsRes = await query(
       `SELECT q.* FROM questions q
        JOIN assessments a ON a.id = $1
@@ -344,7 +385,12 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
     const allMappedPrompts = questions.map((q) => mapQuestionToPrompt(q, 'core', undefined, productCode));
     const targeted = allMappedPrompts.filter((p) => routeDomains.has(p.domainCode || ''))
       .map((p) => ({ ...p, targetedReason: highMaturityClaims.has(p.domainCode || '') ? 'High maturity claim requires corroboration' : 'Screening uncertainty/dependency route' }));
-    const mappedPrompts = targeted.length > 0 ? targeted : allMappedPrompts;
+    let mappedPrompts = targeted.length > 0 ? targeted : allMappedPrompts;
+    if (scopeCheck.scope?.allowedQuestionCodes) {
+      mappedPrompts = mappedPrompts.filter((p) =>
+        isPromptCodeAllowed(p.id, code, scopeCheck.scope!.allowedQuestionCodes!),
+      );
+    }
 
     // Fetch responses for this assessment
     const rRes = await query(
@@ -364,6 +410,21 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
         notApplicableRationale: ['na', 'not_applicable_requested'].includes(r.state) ? r.notes || undefined : undefined,
         updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
       };
+    }
+    if (scopeCheck.scope && req.user) {
+      const draftMap = await getUserDraftAnswersMap(req.user.id, scopeCheck.institutionId, id);
+      for (const [pid, dRow] of draftMap.entries()) {
+        responseMap[pid] = {
+          promptId: pid,
+          state: dRow.state,
+          value: dRow.response_value_json,
+          structuredPayload: dRow.structured_payload_json || undefined,
+          naApproved: Boolean(responseMap[pid]?.naApproved),
+          note: dRow.notes || undefined,
+          notApplicableRationale: ['na', 'not_applicable_requested'].includes(dRow.state) ? dRow.notes || undefined : undefined,
+          updatedAt: dRow.updated_at ? new Date(dRow.updated_at).toISOString() : new Date().toISOString(),
+        };
+      }
     }
 
     const history = mappedPrompts.map((p) => ({
@@ -404,9 +465,14 @@ router.get('/assessments/:id/domains/:code/next', authenticate, requireInstituti
 
 // Route: Get Prompt By ID for a Domain (handles direct navigation)
 router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
-  const { id, code, promptId } = req.params;
+  const id = req.params.id as string;
+  const code = req.params.code as string;
+  const promptId = req.params.promptId as string;
 
   try {
+    const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: id, domainCode: code, promptId });
+    if (!scopeCheck.ok) return;
+
     const domainQuestionsRes = await query(
       `SELECT q.* FROM questions q
        JOIN assessments a ON a.id = $1
@@ -419,7 +485,12 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
     const questions = domainQuestionsRes.rows;
     const productRes = await query(`SELECT product_code FROM assessments WHERE id = $1`, [id]);
     const productCode = String(productRes.rows[0]?.product_code || '').toLowerCase();
-    const mappedPrompts = questions.map((q) => mapQuestionToPrompt(q, 'core', undefined, productCode));
+    let mappedPrompts = questions.map((q) => mapQuestionToPrompt(q, 'core', undefined, productCode));
+    if (scopeCheck.scope?.allowedQuestionCodes) {
+      mappedPrompts = mappedPrompts.filter((p) =>
+        isPromptCodeAllowed(p.id, code, scopeCheck.scope!.allowedQuestionCodes!),
+      );
+    }
 
     const targetPrompt = mappedPrompts.find((p) => p.id === promptId) || null;
 
@@ -440,6 +511,21 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
         notApplicableRationale: ['na', 'not_applicable_requested'].includes(r.state) ? r.notes || undefined : undefined,
         updatedAt: r.updated_at ? new Date(r.updated_at).toISOString() : new Date().toISOString(),
       };
+    }
+    if (scopeCheck.scope && req.user) {
+      const draftMap = await getUserDraftAnswersMap(req.user.id, scopeCheck.institutionId, id);
+      for (const [pid, dRow] of draftMap.entries()) {
+        responseMap[pid] = {
+          promptId: pid,
+          state: dRow.state,
+          value: dRow.response_value_json,
+          structuredPayload: dRow.structured_payload_json || undefined,
+          naApproved: Boolean(responseMap[pid]?.naApproved),
+          note: dRow.notes || undefined,
+          notApplicableRationale: ['na', 'not_applicable_requested'].includes(dRow.state) ? dRow.notes || undefined : undefined,
+          updatedAt: dRow.updated_at ? new Date(dRow.updated_at).toISOString() : new Date().toISOString(),
+        };
+      }
     }
 
     const history = mappedPrompts.map((p) => ({
@@ -468,7 +554,8 @@ router.get('/assessments/:id/domains/:code/prompts/:promptId', authenticate, req
 
 // Route: Save Response for a Prompt (Preserving all response states + V2 structured payload)
 router.put('/assessments/:id/responses/:promptId', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
-  const { id, promptId } = req.params;
+  const id = req.params.id as string;
+  const promptId = req.params.promptId as string;
   const { state, value, structuredPayload, note, notApplicableRationale, naApproved, naReviewNote } = req.body;
 
   // Valid states: 'not_answered' | 'not_sure' | 'na' | 'not_applicable_requested' | 'answered'
@@ -487,6 +574,45 @@ router.put('/assessments/:id/responses/:promptId', authenticate, requireInstitut
   const effectiveNaApproved = isPrivilegedReviewer && Boolean(naApproved);
 
   try {
+    const domainCode = extractDomainFromPromptId(promptId);
+    const scopeCheck = await checkRoleUserEngineAccess({
+      req,
+      res,
+      assessmentId: id,
+      domainCode: domainCode !== 'ALL' ? domainCode : undefined,
+      promptId,
+    });
+    if (!scopeCheck.ok) return;
+
+    // Role-based sub-users save strictly to isolated Draft/Submission tables until Institute Admin approves
+    if (isScopedSubUser(req.user?.role) && req.user) {
+      const saved = await upsertRoleUserDraftAnswer({
+        institutionId: scopeCheck.institutionId,
+        assessmentId: id,
+        assignmentId: scopeCheck.scope?.assignmentId || null,
+        userId: req.user.id,
+        engineCode: scopeCheck.productCode,
+        moduleCode: domainCode,
+        promptId,
+        state,
+        value: value !== undefined ? value : null,
+        structuredPayload: structuredPayload !== undefined ? structuredPayload : null,
+        notes: combinedNotes,
+      });
+      return res.json({
+        promptId: saved.answer.prompt_id,
+        state: saved.answer.state,
+        value: saved.answer.response_value_json,
+        structuredPayload: saved.answer.structured_payload_json || undefined,
+        note: saved.answer.notes || undefined,
+        naApproved: false,
+        notApplicableRationale: isNaState ? saved.answer.notes || undefined : undefined,
+        submissionId: saved.submission.id,
+        submissionStatus: saved.submission.status,
+        submissionVersion: saved.submission.version,
+        updatedAt: saved.answer.updated_at ? new Date(saved.answer.updated_at).toISOString() : new Date().toISOString(),
+      });
+    }
     const upsertRes = await query(
       `INSERT INTO assessment_responses
          (assessment_id, prompt_id, state, response_value_json, structured_payload_json, notes,
@@ -530,8 +656,11 @@ router.put('/assessments/:id/responses/:promptId', authenticate, requireInstitut
       notApplicableRationale: isNaState ? row.notes || undefined : undefined,
       updatedAt: row.updated_at ? new Date(row.updated_at).toISOString() : new Date().toISOString(),
     });
-  } catch (err) {
+  } catch (err: any) {
     console.error('Error saving prompt response:', err);
+    if (err?.statusCode) {
+      return res.status(err.statusCode).json({ error: err.code || 'CONFLICT', message: err.message });
+    }
     return res.status(500).json({ error: 'Failed to save response' });
   }
 });

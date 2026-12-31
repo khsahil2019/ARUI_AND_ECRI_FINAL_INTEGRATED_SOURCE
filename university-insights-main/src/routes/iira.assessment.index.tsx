@@ -44,19 +44,26 @@ function IiraAssessmentHub() {
     return <PagePending />;
   }
 
+  const isRoleSubUser =
+    ctx &&
+    (String((ctx as any)?.session?.user?.role || "").toLowerCase() === "role_owner" ||
+      String((ctx as any)?.session?.user?.role || "").toLowerCase() === "contributor");
+
   // If status.domains is available, use it; otherwise provide the 11 canonical IIRA dimensions
   const canonicalCodes: IiraDimensionCode[] = ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11"];
-  const domainRows = canonicalCodes.map((code) => {
-    const matched = (status.domains || []).find((d) => d.code === code);
-    return {
-      code,
-      name: iiraDimensionNames[code] || matched?.name || code,
-      inScope: matched ? matched.inScope : true,
-      state: matched ? matched.state : "in_progress",
-      themesExplored: matched ? matched.themesExplored : 5,
-      themesTotal: matched ? matched.themesTotal : 5,
-    };
-  });
+  const domainRows = canonicalCodes
+    .map((code) => {
+      const matched = (status.domains || []).find((d) => d.code === code);
+      return {
+        code,
+        name: iiraDimensionNames[code] || matched?.name || code,
+        inScope: matched ? matched.inScope : true,
+        state: matched ? matched.state : "in_progress",
+        themesExplored: matched ? matched.themesExplored : 5,
+        themesTotal: matched ? matched.themesTotal : 5,
+      };
+    })
+    .filter((d) => (!isRoleSubUser ? true : d.inScope));
 
   return (
     <PageContainer>

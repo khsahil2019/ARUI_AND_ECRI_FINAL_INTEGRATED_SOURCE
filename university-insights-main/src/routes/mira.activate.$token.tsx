@@ -47,8 +47,8 @@ export function MiraActivatePage() {
       const session = await miraApi.acceptInvitation({
         token,
         password,
-        phone: phone || undefined,
-        whatsappNumber: whatsappNumber || undefined,
+        ...(phone.trim() ? { phone: phone.trim() } : {}),
+        ...(whatsappNumber.trim() ? { whatsappNumber: whatsappNumber.trim() } : {}),
         whatsappConsent,
       });
       navigate({ to: resolveMiraDefaultDestination(session.user?.role) as any, replace: true });

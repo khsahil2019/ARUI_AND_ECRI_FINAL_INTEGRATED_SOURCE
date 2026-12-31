@@ -904,7 +904,11 @@ CREATE TABLE IF NOT EXISTS brand_configs (
   ];
   const migrationsDir = migrationDirs.find((dir) => fs.existsSync(dir));
   if (migrationsDir) {
-    for (const fileName of ['20261223_arii_application_lifecycle.sql', '20261230_mira_architecture.sql']) {
+    for (const fileName of [
+      '20261223_arii_application_lifecycle.sql',
+      '20261230_mira_architecture.sql',
+      '20261231_three_level_management.sql',
+    ]) {
       const migrationPath = path.join(migrationsDir, fileName);
       if (fs.existsSync(migrationPath)) {
         const migrationSql = fs.readFileSync(migrationPath, 'utf8');

@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound, useNavigate, useParams } from "@tansta
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, CheckCircle2, GitBranch, AlertCircle } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+import { RoleSubmissionBanner } from "@/components/ari/RoleSubmissionBanner";
 import { QuestionCard } from "@/components/ari/question-card";
 import { SignalProgress, SaveIndicator } from "@/components/ari/progress";
 import { ResponseControls, ResponsePanel, type SaveInput } from "@/components/ari/response-controls";
@@ -198,6 +199,7 @@ function AruiDomainRunner() {
   if (complete || !data.prompt) {
     return (
       <PageContainer width="narrow">
+        <RoleSubmissionBanner engine="ARII" moduleCode={domain} assessmentId={assessmentId} />
         <div className="mx-auto max-w-2xl py-10">
           <div className="text-center">
             <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-teal-soft text-teal">
@@ -340,6 +342,7 @@ function AruiDomainRunner() {
 
   return (
     <PageContainer width="narrow">
+      <RoleSubmissionBanner engine="ARII" moduleCode={domain} assessmentId={assessmentId} />
       <div data-prompt-id={prompt.id}>
       <div className="flex flex-wrap items-end justify-between gap-4">
         {position ? (

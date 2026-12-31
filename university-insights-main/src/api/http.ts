@@ -53,11 +53,37 @@ function readSession(engine?: string): Session | null {
         }
       } catch {}
     }
+
+    // Bridge authenticated MIRA session (SUPER_ADMIN / INSTITUTION_ADMIN / ROLE_OWNER / CONTRIBUTOR)
+    // so clicking into assigned existing engine forms works seamlessly with server-side RBAC enforcement.
+    const miraRaw = window.localStorage.getItem("mira.session");
+    if (miraRaw) {
+      try {
+        const ms = JSON.parse(miraRaw) as Session;
+        if (ms?.token) {
+          const engList = (ms.user as any)?.assignedEngines as string[] | undefined;
+          const r = String(ms.user?.role || "").toLowerCase();
+          if (
+            ["super_admin", "institution_admin", "role_owner", "contributor"].includes(r) &&
+            (!Array.isArray(engList) ||
+              engList.length === 0 ||
+              engList.some(
+                (e) =>
+                  e.toLowerCase() === active ||
+                  (active === "arii" && e.toLowerCase() === "arui"),
+              ))
+          ) {
+            return { ...ms, engine: active, productCode: active };
+          }
+        }
+      } catch {}
+    }
+
     return null;
   }
 
-  // If on generic/shared route without engine prefix, try arii (or legacy arui) then ecri then iira
-  for (const fk of ["arii.session", "arui.session", "ecri.session", "iira.session"]) {
+  // If on generic/shared route without engine prefix, try arii (or legacy arui) then ecri then iira then mira
+  for (const fk of ["arii.session", "arui.session", "ecri.session", "iira.session", "mira.session"]) {
     const raw = window.localStorage.getItem(fk);
     if (raw) {
       try {

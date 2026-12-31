@@ -821,6 +821,67 @@ router.post('/reset-password', async (req, res) => {
   }
 });
 
+// Update Current Authenticated User Profile (All 3 Roles)
+router.patch('/me', authenticate, async (req, res) => {
+  const { name, designation, department, phone } = req.body || {};
+  try {
+    const cleanName = typeof name === 'string' && name.trim().length >= 2 ? name.trim() : null;
+    const uRes = await query(
+      `UPDATE users
+       SET name = COALESCE($1, name),
+           designation = COALESCE($2, designation),
+           department = COALESCE($3, department),
+           phone = COALESCE($4, phone),
+           updated_at = NOW()
+       WHERE id = $5
+       RETURNING id, email, name, role, institution_id, designation, department, phone, role_label`,
+      [
+        cleanName,
+        typeof designation === 'string' ? designation.trim() || null : null,
+        typeof department === 'string' ? department.trim() || null : null,
+        typeof phone === 'string' ? phone.trim() || null : null,
+        req.user?.id,
+      ],
+    );
+    if (uRes.rows.length === 0) return res.status(404).json({ error: 'User not found' });
+    return res.json({ success: true, user: uRes.rows[0] });
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || 'Failed to update profile' });
+  }
+});
+
+// Change Own Password (Authenticated Users)
+router.post('/change-password', authenticate, async (req, res) => {
+  const { currentPassword, newPassword } = req.body || {};
+  if (typeof currentPassword !== 'string' || !currentPassword) {
+    return res.status(400).json({ error: 'CURRENT_PASSWORD_REQUIRED', message: 'Current password is required.' });
+  }
+  const passwordCheck = validatePassword(newPassword, 'New password');
+  if (!passwordCheck.ok) {
+    return res.status(400).json({ error: passwordCheck.error, message: passwordCheck.message });
+  }
+
+  try {
+    const uRes = await query(`SELECT id, email, password_hash, role, institution_id FROM users WHERE id = $1`, [req.user?.id]);
+    if (uRes.rows.length === 0) return res.status(404).json({ error: 'User not found' });
+    const row = uRes.rows[0];
+    const ok = await bcrypt.compare(currentPassword, row.password_hash);
+    if (!ok) {
+      return res.status(401).json({ error: 'INVALID_CURRENT_PASSWORD', message: 'Current password is incorrect.' });
+    }
+    const nextHash = await bcrypt.hash(passwordCheck.value, 10);
+    await query(`UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2`, [nextHash, row.id]);
+    await query(
+      `INSERT INTO mira_audit_events (actor_id, actor_role, tenant_id, object_type, object_id, action, reason)
+       VALUES ($1, $2, $3, 'USER', $1, 'PASSWORD_CHANGED', 'User updated password via profile')`,
+      [row.id, String(row.role || '').toUpperCase(), row.institution_id || null],
+    ).catch(() => {});
+    return res.json({ success: true, message: 'Password changed successfully.' });
+  } catch (err: any) {
+    return res.status(500).json({ error: err?.message || 'Failed to change password' });
+  }
+});
+
 export default router;
 
 

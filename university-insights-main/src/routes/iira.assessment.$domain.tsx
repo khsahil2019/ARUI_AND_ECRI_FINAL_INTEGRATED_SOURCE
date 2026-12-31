@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, FolderOpen, Save, ShieldAlert } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+import { RoleSubmissionBanner } from "@/components/ari/RoleSubmissionBanner";
 import { PageHeader } from "@/components/ari/page-header";
 import { Panel } from "@/components/ari/panel";
 import { Button } from "@/components/ui/button";
@@ -114,13 +115,59 @@ function IiraDomainRunner() {
   useEffect(() => {
     async function fetchQuestions() {
       try {
-        const token = (() => {
-          try {
-            return JSON.parse(localStorage.getItem("iira.session") || "{}").token;
-          } catch {
-            return undefined;
+        let token: string | undefined;
+        let userRole = "";
+        try {
+          const iiraS = window.localStorage.getItem("iira.session");
+          const miraS = window.localStorage.getItem("mira.session");
+          const parsed = JSON.parse(iiraS || miraS || "{}");
+          token = parsed?.token;
+          userRole = String(parsed?.user?.role || "").toLowerCase();
+        } catch {}
+
+        // If logged in as Role-Based User, scope strictly to assigned questions & hydrate saved drafts
+        if (token && (userRole === "role_owner" || userRole === "contributor")) {
+          const ovRes = await fetch(`${window.location.origin}/api/v1/mira/workspace/three-level/overview`, {
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (ovRes.ok) {
+            const ovData = await ovRes.json();
+            const scoped = (ovData.assignedQuestions || []).filter(
+              (q: any) =>
+                String(q.engineCode).toUpperCase() === "IIRA" &&
+                String(q.moduleCode).toUpperCase() === domain.toUpperCase(),
+            );
+            const prefill: Record<string, { value: string; note: string; na: boolean }> = {};
+            const mapped: IiraQuestion[] = scoped.map((q: any) => {
+              const savedVal =
+                typeof q.savedValue === "string"
+                  ? q.savedValue
+                  : q.savedValue && typeof q.savedValue === "object"
+                    ? String((q.savedValue as any).choice || "")
+                    : "";
+              const isNa = q.savedState === "na" || q.savedState === "not_applicable_requested";
+              if (savedVal || isNa || q.savedNotes) {
+                prefill[q.promptId] = {
+                  value: savedVal,
+                  note: q.savedNotes || "",
+                  na: isNa,
+                };
+              }
+              return {
+                questionId: q.promptId || q.questionCode,
+                capabilityId: q.moduleCode,
+                dimensionId: q.moduleCode,
+                questionText: q.prompt,
+                evidenceRequired: true,
+                mappedPacks: [],
+              };
+            });
+            setQuestions(mapped);
+            setAnswers(prefill);
+            return;
           }
-        })();
+        }
+
         const res = await fetch(`${window.location.origin}/api/v1/iira/framework/questions`, {
           headers: {
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -221,6 +268,7 @@ function IiraDomainRunner() {
 
   return (
     <PageContainer width="wide">
+      <RoleSubmissionBanner engine="IIRA" moduleCode={domain} assessmentId={assessmentId} />
       <div className="mb-4">
         <Link
           to="/iira/assessment"

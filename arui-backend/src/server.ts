@@ -28,6 +28,11 @@ import miraWorkspaceRoutes from './modules/mira/workspace.routes.js';
 import miraProcessingRoutes from './modules/mira/processing.routes.js';
 import { getLifecycleSchedulerHealth } from './modules/arii/lifecycle.service.js';
 import { getJwtSecret } from './middleware/auth.js';
+import { apiRateLimiter, authRateLimiter } from './middleware/rateLimit.js';
+import { query } from './db/index.js';
+import miraAdminThreeLevelRoutes from './modules/mira/adminThreeLevel.routes.js';
+import miraInstitutionThreeLevelRoutes from './modules/mira/institutionThreeLevel.routes.js';
+import miraWorkspaceThreeLevelRoutes from './modules/mira/workspaceThreeLevel.routes.js';
 
 dotenv.config();
 
@@ -141,6 +146,43 @@ app.get(['/api/v1', '/api'], (req, res) => {
   });
 });
 
+// Enforce API rate limiting & institute active-status pre-check on login
+app.use('/api/v1', apiRateLimiter);
+app.use('/api/v1/auth/login', authRateLimiter, async (req, res, next) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  if (!email) return next();
+  try {
+    const r = await query(
+      `SELECT u.role, u.account_status, i.lifecycle_status, i.name AS inst_name
+       FROM users u
+       LEFT JOIN institutions i ON i.id = u.institution_id
+       WHERE LOWER(u.email) = $1 LIMIT 1`,
+      [email],
+    );
+    if (r.rows.length > 0) {
+      const row = r.rows[0];
+      const roleUp = String(row.role || '').toUpperCase();
+      if (row.account_status === 'SUSPENDED') {
+        return res.status(403).json({
+          error: 'ACCOUNT_SUSPENDED',
+          message: 'Your user account has been deactivated by your administrator.',
+        });
+      }
+      if (roleUp !== 'SUPER_ADMIN' && ['SUSPENDED', 'DEACTIVATED'].includes(String(row.lifecycle_status || '').toUpperCase())) {
+        return res.status(403).json({
+          error: 'INSTITUTE_DEACTIVATED',
+          message: `Institute account '${row.inst_name || 'Organization'}' is currently inactive. Contact Super Admin.`,
+        });
+      }
+    }
+  } catch {}
+  return next();
+});
+app.use('/api/v1/auth/register', authRateLimiter);
+app.use('/api/v1/auth/forgot-password', authRateLimiter);
+app.use('/api/v1/auth/reset-password', authRateLimiter);
+app.use('/api/v1/mira/invitations/accept', authRateLimiter);
+
 // Mount Production API Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/auth', authRoutes);
@@ -149,9 +191,12 @@ app.use('/auth', authRoutes);
 // Mount MIRA 5-Level Enterprise Platform APIs BEFORE any broad /api/v1 middleware routers
 app.use(['/api/v1/mira', '/api/mira'], miraCatalogRoutes);
 app.use(['/api/v1/mira/admin', '/api/mira/admin'], miraAdminRoutes);
+app.use(['/api/v1/mira/admin', '/api/mira/admin'], miraAdminThreeLevelRoutes);
 app.use(['/api/v1/mira/operations', '/api/mira/operations'], miraOperationsRoutes);
 app.use(['/api/v1/mira/institution', '/api/mira/institution'], miraInstitutionRoutes);
+app.use(['/api/v1/mira/institution', '/api/mira/institution'], miraInstitutionThreeLevelRoutes);
 app.use(['/api/v1/mira/workspace', '/api/mira/workspace'], miraWorkspaceRoutes);
+app.use(['/api/v1/mira/workspace', '/api/mira/workspace'], miraWorkspaceThreeLevelRoutes);
 app.use(['/api/v1/mira', '/api/mira'], miraProcessingRoutes);
 
 app.use('/api/v1', profileRoutes);

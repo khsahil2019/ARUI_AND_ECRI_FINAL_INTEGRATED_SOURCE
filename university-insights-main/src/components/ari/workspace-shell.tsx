@@ -74,7 +74,8 @@ export interface NavItem {
 
 const roleLabels: Record<string, string> = {
   institution_admin: "Institutional Lead",
-  contributor: "Domain Contributor",
+  role_owner: "Role-Based User",
+  contributor: "Department Contributor",
   assessor: "Independent Assessor",
   lead_auditor: "Lead Auditor",
   super_admin: "Platform Administrator",
@@ -262,8 +263,22 @@ export function WorkspaceShell({
 
   const qc = useQueryClient();
   const logout = useLogout();
+  const userRoleLower = String(session.user?.role || "").toLowerCase();
+  const isRoleSubUser = userRoleLower === "role_owner" || userRoleLower === "contributor";
 
-  const items: NavItem[] = activeNav.map((item) => ({
+  const scopedNav: NavItem[] = isRoleSubUser
+    ? [
+        { to: "/mira/workspace", label: "My Role Dashboard", icon: LayoutDashboard, exact: true },
+        ...activeNav.filter(
+          (item) =>
+            item.stage === "assessment" ||
+            item.stage === "evidence" ||
+            item.to.endsWith("/assessment"),
+        ),
+      ]
+    : activeNav;
+
+  const items: NavItem[] = scopedNav.map((item) => ({
     ...item,
     status:
       item.status ??
@@ -321,7 +336,13 @@ export function WorkspaceShell({
     await qc.cancelQueries();
     qc.clear();
     const dest =
-      engine === "ecri" ? "/ecri/login" : engine === "iira" ? "/iira/login" : "/arii/login";
+      userRoleLower === "role_owner" || userRoleLower === "contributor"
+        ? "/mira/login"
+        : engine === "ecri"
+          ? "/ecri/login"
+          : engine === "iira"
+            ? "/iira/login"
+            : "/arii/login";
     window.location.href = dest;
   };
 

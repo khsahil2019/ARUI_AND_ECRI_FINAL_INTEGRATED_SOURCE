@@ -333,4 +333,169 @@ export const miraApi = {
       { skipAuth: !preview },
     );
   },
+
+  // --- Three-Level Management & Approval APIs ---
+  adminThreeLevelOverview() {
+    return miraFetch<any>("GET", "/api/v1/mira/admin/three-level/overview");
+  },
+  adminCreateInstitution(payload: Record<string, any>) {
+    return miraFetch<any>("POST", "/api/v1/mira/admin/institutions", payload);
+  },
+  adminUpdateInstitution(id: string, payload: Record<string, any>) {
+    return miraFetch<any>("PATCH", `/api/v1/mira/admin/institutions/${id}`, payload);
+  },
+  adminGenerateInstitutionAccount(id: string, payload: Record<string, any>) {
+    return miraFetch<any>("POST", `/api/v1/mira/admin/institutions/${id}/generate-account`, payload);
+  },
+  adminAssignInstitutionEngines(id: string, payload: Record<string, any>) {
+    return miraFetch<any>("POST", `/api/v1/mira/admin/institutions/${id}/engines`, payload);
+  },
+  adminRevokeInstitutionEngine(id: string, engineCode: string, reason?: string) {
+    return miraFetch<any>(
+      "DELETE",
+      `/api/v1/mira/admin/institutions/${id}/engines/${encodeURIComponent(engineCode)}`,
+      { ...(reason ? { reason } : {}) },
+    );
+  },
+  adminRenameEngine(code: string, payload: { displayName: string; tagline?: string }) {
+    return miraFetch<any>("PATCH", `/api/v1/mira/admin/engines/${encodeURIComponent(code)}/rename`, payload);
+  },
+  adminModulesOverview(engineCode?: string) {
+    const q = engineCode ? `?engineCode=${encodeURIComponent(engineCode)}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/admin/modules-overview${q}`);
+  },
+  adminListUsers(params?: { institutionId?: string; role?: string }) {
+    const qs = new URLSearchParams();
+    if (params?.institutionId) qs.set("institutionId", params.institutionId);
+    if (params?.role) qs.set("role", params.role);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/admin/users${suffix}`);
+  },
+  adminUpdateUserStatus(userId: string, status: "ACTIVE" | "SUSPENDED") {
+    return miraFetch<any>("PATCH", `/api/v1/mira/admin/users/${userId}/status`, { status });
+  },
+  adminListSubmissions(params?: { institutionId?: string; status?: string; engineCode?: string }) {
+    const qs = new URLSearchParams();
+    if (params?.institutionId) qs.set("institutionId", params.institutionId);
+    if (params?.status) qs.set("status", params.status);
+    if (params?.engineCode) qs.set("engineCode", params.engineCode);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/admin/submissions${suffix}`);
+  },
+  adminListApprovedRecords(params?: { institutionId?: string; engineCode?: string }) {
+    const qs = new URLSearchParams();
+    if (params?.institutionId) qs.set("institutionId", params.institutionId);
+    if (params?.engineCode) qs.set("engineCode", params.engineCode);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/admin/approved-records${suffix}`);
+  },
+  adminListPermissions() {
+    return miraFetch<any>("GET", "/api/v1/mira/admin/permissions");
+  },
+  adminTogglePermission(id: string, isEnabled: boolean) {
+    return miraFetch<any>("PATCH", `/api/v1/mira/admin/permissions/${id}`, { isEnabled });
+  },
+  adminNotifications() {
+    return miraFetch<any>("GET", "/api/v1/mira/admin/notifications");
+  },
+
+  // --- Institute Three-Level APIs ---
+  institutionThreeLevelOverview() {
+    return miraFetch<any>("GET", "/api/v1/mira/institution/three-level/overview");
+  },
+  institutionModules(engineCode?: string) {
+    const q = engineCode ? `?engineCode=${encodeURIComponent(engineCode)}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/institution/modules${q}`);
+  },
+  institutionUsers() {
+    return miraFetch<any>("GET", "/api/v1/mira/institution/users");
+  },
+  institutionCreateUser(payload: Record<string, any>) {
+    return miraFetch<any>("POST", "/api/v1/mira/institution/users", payload);
+  },
+  institutionUpdateUserAssignments(userId: string, payload: Record<string, any>) {
+    return miraFetch<any>("PUT", `/api/v1/mira/institution/users/${userId}/assignments`, payload);
+  },
+  institutionUpdateUserStatus(userId: string, status: "ACTIVE" | "SUSPENDED") {
+    return miraFetch<any>("PATCH", `/api/v1/mira/institution/users/${userId}/status`, { status });
+  },
+  institutionResendActivation(userId: string) {
+    return miraFetch<any>("POST", `/api/v1/mira/institution/users/${userId}/resend-activation`, {});
+  },
+  institutionSubmissions(params?: { status?: string; engineCode?: string }) {
+    const qs = new URLSearchParams();
+    if (params?.status) qs.set("status", params.status);
+    if (params?.engineCode) qs.set("engineCode", params.engineCode);
+    const suffix = qs.toString() ? `?${qs.toString()}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/institution/submissions${suffix}`);
+  },
+  institutionSubmissionDetail(submissionId: string) {
+    return miraFetch<any>("GET", `/api/v1/mira/institution/submissions/${submissionId}`);
+  },
+  institutionReviewSubmission(
+    submissionId: string,
+    payload: { decision: "UNDER_REVIEW" | "APPROVE" | "REJECT" | "REQUEST_CORRECTIONS"; remarks?: string },
+  ) {
+    return miraFetch<any>("POST", `/api/v1/mira/institution/submissions/${submissionId}/review`, payload);
+  },
+  institutionApprovedRecords(engineCode?: string) {
+    const q = engineCode ? `?engineCode=${encodeURIComponent(engineCode)}` : "";
+    return miraFetch<any>("GET", `/api/v1/mira/institution/approved-records${q}`);
+  },
+  async institutionDownloadApprovedExport(format: "csv" | "json" = "csv") {
+    const session = getMiraSession();
+    const res = await fetch(
+      `${getBaseUrl()}/api/v1/mira/institution/approved-records/export?format=${format}`,
+      { headers: session?.token ? { authorization: `Bearer ${session.token}` } : {} },
+    );
+    if (!res.ok) throw new Error(`Export failed (${res.status})`);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `institute_approved_records.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
+  institutionNotifications() {
+    return miraFetch<any>("GET", "/api/v1/mira/institution/notifications");
+  },
+  institutionMarkNotificationRead(id: string) {
+    return miraFetch<any>("POST", `/api/v1/mira/institution/notifications/${id}/read`, {});
+  },
+  institutionUpdateProfile(payload: Record<string, any>) {
+    return miraFetch<any>("PATCH", "/api/v1/mira/institution/profile", payload);
+  },
+
+  // --- Role-Based User Three-Level APIs ---
+  workspaceThreeLevelOverview() {
+    return miraFetch<any>("GET", "/api/v1/mira/workspace/three-level/overview");
+  },
+  workspaceSubmissionDetail(submissionId: string) {
+    return miraFetch<any>("GET", `/api/v1/mira/workspace/three-level/submissions/${submissionId}`);
+  },
+  workspaceSaveDraft(payload: {
+    engineCode: string;
+    moduleCode: string;
+    assessmentId?: string;
+    answers: Array<{ promptId: string; state?: string; value?: unknown; notes?: string }>;
+  }) {
+    return miraFetch<any>("POST", "/api/v1/mira/workspace/submissions/draft", payload);
+  },
+  workspaceSubmitForApproval(payload: {
+    submissionId?: string;
+    engineCode?: string;
+    moduleCode?: string;
+    notes?: string;
+  }) {
+    return miraFetch<any>("POST", "/api/v1/mira/workspace/submissions/submit", payload);
+  },
+  authUpdateProfile(payload: { name?: string; designation?: string; department?: string; phone?: string }) {
+    return miraFetch<any>("PATCH", "/api/v1/auth/me", payload);
+  },
+  authChangePassword(payload: { currentPassword: string; newPassword: string }) {
+    return miraFetch<any>("POST", "/api/v1/auth/change-password", payload);
+  },
 };

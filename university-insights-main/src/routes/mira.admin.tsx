@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { MiraShell } from "@/components/mira/MiraShell";
+import { AdminThreeLevelPanels } from "@/components/mira/AdminThreeLevelPanels";
 import { getMiraSession, miraApi, setViewAsState } from "@/api/mira";
 
 export const Route = createFileRoute("/mira/admin")({
@@ -119,8 +120,8 @@ export function MiraSuperAdminPage() {
     setViewAsState({
       institutionId: inst.id,
       institutionName: inst.name,
-      userId,
-      userName,
+      ...(userId ? { userId } : {}),
+      ...(userName ? { userName } : {}),
       reason: reason.trim(),
     });
     navigate({ to: (userId ? "/mira/workspace" : "/mira/institution") as any });
@@ -201,22 +202,30 @@ export function MiraSuperAdminPage() {
         </div>
       }
     >
-      {/* Navigation Tabs */}
+      {/* Navigation Tabs — All 12 Super Admin Sections + MIRA Operations Governance */}
       <div className="mb-6 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5">
         {[
-          { id: "overview", label: "Global Overview" },
-          { id: "institutions", label: `Institutions (${institutions.length})` },
+          { id: "overview", label: "Dashboard Overview" },
+          { id: "institutions", label: `Institute Management (${institutions.length})` },
+          { id: "engines", label: "Engine Management" },
+          { id: "modules", label: "Module Overview" },
+          { id: "users", label: "User Management" },
+          { id: "permissions", label: "Institute Permissions" },
+          { id: "submissions", label: "Submission Management" },
+          { id: "approved", label: "Approved Data" },
+          { id: "reports", label: "Reports & Analytics" },
+          { id: "audit", label: "Audit Logs" },
+          { id: "notifications", label: "Notifications" },
+          { id: "settings", label: "Account Settings" },
           { id: "employees", label: `MIRA Employees (${employees.length})` },
-          { id: "equivalents", label: `Equivalent Roles (${equivRequests.filter((r) => r.status === "PENDING").length} pending)` },
+          { id: "equivalents", label: `Equivalent Roles (${equivRequests.filter((r) => r.status === "PENDING").length})` },
           { id: "jobs", label: "AI & Report Jobs" },
-          { id: "analytics", label: "Anonymised Analytics" },
-          { id: "audit", label: "Security Audit Log" },
         ].map((t) => (
           <button
             key={t.id}
-            onClick={() => setTab(t.id as AdminTab)}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
-              tab === t.id ? "bg-[#0f4c5c] text-white" : "text-slate-600 hover:bg-slate-100"
+            onClick={() => setTab(t.id as any)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+              tab === (t.id as any) ? "bg-[#0f4c5c] text-white" : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             {t.label}
@@ -227,6 +236,36 @@ export function MiraSuperAdminPage() {
       {notice && <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-medium text-emerald-900">{notice}</div>}
       {error && <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-medium text-rose-900">{error}</div>}
       {loading && <div className="py-12 text-center text-sm text-slate-500">Loading platform governance telemetry…</div>}
+
+      {!loading &&
+        [
+          "overview",
+          "engines",
+          "modules",
+          "users",
+          "permissions",
+          "submissions",
+          "approved",
+          "reports",
+          "notifications",
+          "settings",
+        ].includes(tab as string) && (
+          <div className="mb-6">
+            <AdminThreeLevelPanels
+              activeSection={(tab as string) === "overview" ? "overview" : (tab as any)}
+              institutions={institutions}
+              searchQ={searchQ}
+              setSearchQ={setSearchQ}
+              onRefreshParent={loadAll}
+              onInspectTree={inspectTree}
+              onLaunchViewAs={launchViewAs}
+              auditEvents={auditEvents}
+              analytics={analytics}
+              jobsData={jobsData}
+              exceptions={exceptions}
+            />
+          </div>
+        )}
 
       {!loading && overview && tab === "overview" && (
         <div className="space-y-6">
@@ -292,77 +331,19 @@ export function MiraSuperAdminPage() {
 
       {!loading && tab === "institutions" && (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <input
-              type="text"
-              placeholder="Search by legal name, Institution ID (MIRA-2026-...), or location"
-              value={searchQ}
-              onChange={(e) => setSearchQ(e.target.value)}
-              className="flex-1 min-w-[260px] rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm"
-            />
-            <button
-              onClick={loadAll}
-              className="rounded-lg bg-[#0f4c5c] px-4 py-2 text-xs font-semibold text-white"
-            >
-              Search Registry
-            </button>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full text-left text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-                  <th className="p-3 font-semibold">Institution ID &amp; Name</th>
-                  <th className="p-3 font-semibold">Provisioned Engines</th>
-                  <th className="p-3 font-semibold">Allocated MIRA Advisor(s)</th>
-                  <th className="p-3 font-semibold">Status</th>
-                  <th className="p-3 font-semibold text-right">Governance Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {institutions.map((inst) => (
-                  <tr key={inst.id} className="border-b border-slate-100 align-top">
-                    <td className="p-3">
-                      <div className="font-mono text-[11px] font-bold text-[#0f4c5c]">{inst.institution_code || "UNASSIGNED"}</div>
-                      <div className="font-semibold text-slate-900">{inst.name}</div>
-                      <div className="text-[11px] text-slate-500">{inst.institution_type} · {inst.location}</div>
-                    </td>
-                    <td className="p-3">
-                      <div className="flex flex-wrap gap-1">
-                        {(inst.engines || []).map((e: any) => (
-                          <span key={e.engineCode} className="rounded bg-slate-900 px-2 py-0.5 text-[10px] font-bold text-white">
-                            {e.engineCode}{e.overrideBySuperAdmin ? "*" : ""}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="p-3 text-slate-600">
-                      {(inst.allocated_employees || []).map((ae: any) => ae.name).join(", ") || "Unallocated"}
-                    </td>
-                    <td className="p-3">
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800 border border-emerald-200">
-                        {inst.lifecycle_status}
-                      </span>
-                    </td>
-                    <td className="p-3 text-right space-x-2 whitespace-nowrap">
-                      <button
-                        onClick={() => inspectTree(inst.id)}
-                        className="inline-flex items-center gap-1 rounded border border-slate-300 px-2.5 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
-                      >
-                        <FileSearch className="size-3" /> Institution Tree
-                      </button>
-                      <button
-                        onClick={() => launchViewAs(inst)}
-                        className="inline-flex items-center gap-1 rounded bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-950 hover:bg-amber-200"
-                      >
-                        <Eye className="size-3" /> View-As (Read-Only)
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <AdminThreeLevelPanels
+            activeSection="institutes"
+            institutions={institutions}
+            searchQ={searchQ}
+            setSearchQ={setSearchQ}
+            onRefreshParent={loadAll}
+            onInspectTree={inspectTree}
+            onLaunchViewAs={launchViewAs}
+            auditEvents={auditEvents}
+            analytics={analytics}
+            jobsData={jobsData}
+            exceptions={exceptions}
+          />
 
           {selectedTree && (
             <section className="rounded-xl border border-[#0f4c5c]/30 bg-white p-6 space-y-5">

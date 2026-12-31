@@ -5,11 +5,15 @@ import { requireEngineEntitlement, requireAssessmentEngineAccess } from '../../m
 import { normalizeProductCode } from '../../engines/index.js';
 import { notifySubmissionForReview } from '../arii/lifecycle.service.js';
 import { evaluateAndSyncAdaptiveProbes } from '../arii/adaptiveProbes.service.js';
+import { checkRoleUserEngineAccess, getUserEngineScope, isScopedSubUser } from '../mira/assignments.service.js';
 
 const router = Router();
 
 // Helper to construct AssessmentStatusView
-export async function getAssessmentStatusView(assessmentId: string) {
+export async function getAssessmentStatusView(
+  assessmentId: string,
+  userContext?: { id: string; role: string; institutionId?: string | null },
+) {
   if (!assessmentId || assessmentId === 'undefined' || assessmentId === 'null') {
     const defaultAsm = await query(`SELECT id FROM assessments ORDER BY created_at DESC LIMIT 1`);
     if (defaultAsm.rows.length === 0) return null;
@@ -123,8 +127,25 @@ export async function getAssessmentStatusView(assessmentId: string) {
     }
   }
 
+  let allowedUserModules: string[] | null = null;
+  if (userContext && isScopedSubUser(userContext.role)) {
+    const scope = await getUserEngineScope(
+      userContext.id,
+      assessment.institution_id,
+      assessment.product_code || 'arui',
+    );
+    if (scope.hasAssignment && scope.allowedModules.length > 0) {
+      allowedUserModules = scope.allowedModules.map((m) => m.toUpperCase());
+    } else if (!scope.hasAssignment) {
+      allowedUserModules = [];
+    }
+  }
+
   const domains = allDomainsRes.rows.map((d: any) => {
-    const inScope = scopeDomains.includes(d.code);
+    const codeUpper = String(d.code || '').toUpperCase();
+    const inScope =
+      scopeDomains.includes(d.code) &&
+      (allowedUserModules === null || allowedUserModules.includes(codeUpper));
     const dCount = domainCounts[d.code] || 0;
     let state = 'not_started';
     if (!inScope) state = 'not_in_scope';
@@ -284,7 +305,10 @@ router.get('/products', async (req, res) => {
 // Route: Get Assessment Status
 router.get('/assessments/:id/status', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
   try {
-    const statusView = await getAssessmentStatusView(req.params.id as string);
+    const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: req.params.id as string });
+    if (!scopeCheck.ok) return;
+
+    const statusView = await getAssessmentStatusView(req.params.id as string, req.user);
     if (!statusView) {
       return res.status(404).json({ error: 'Assessment not found' });
     }
@@ -338,6 +362,16 @@ router.get('/assessments/active', authenticate, async (req, res) => {
     if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN', 'MIRA_EMPLOYEE'].includes(req.user.role || '')) {
       const access = await (await import('../../modules/entitlements/service.js')).EntitlementService.checkEngineAccess(req.user.institutionId, productCode);
       if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PROVISIONED', productCode, status: access.status, message: access.reason });
+      if (isScopedSubUser(req.user.role)) {
+        const uScope = await getUserEngineScope(req.user.id, req.user.institutionId, productCode);
+        if (!uScope.hasAssignment) {
+          return res.status(403).json({
+            error: 'ENGINE_ASSIGNMENT_REQUIRED',
+            productCode,
+            message: `Engine ${productCode.toUpperCase()} has not been assigned to your user account.`,
+          });
+        }
+      }
     }
     let aRes;
     if (req.user?.institutionId) {
@@ -447,6 +481,12 @@ router.put('/assessments/:id/scope', authenticate, requireInstitutionAccess, req
 
 // Route: Update Assessment
 router.patch('/assessments/:id', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
+  if (isScopedSubUser(req.user?.role)) {
+    return res.status(403).json({
+      error: 'ROLE_USER_CANNOT_SUBMIT_ASSESSMENT',
+      message: 'Role-based users submit assigned modules via the approval workflow rather than mutating whole-institution assessment status.',
+    });
+  }
   const { methodologyVersionId, methodology_version_id, overallScore, score } = req.body;
 
   if (methodologyVersionId || methodology_version_id) {
@@ -500,6 +540,12 @@ router.patch('/assessments/:id', authenticate, requireInstitutionAccess, require
 
 // Route: Institution Submit Assessment for Authoritative Assessor Review (NEVER triggers baseline acceptance)
 router.post('/assessments/:id/submit', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
+  if (isScopedSubUser(req.user?.role)) {
+    return res.status(403).json({
+      error: 'ROLE_USER_CANNOT_FINALIZE_ASSESSMENT',
+      message: 'Use Submit For Approval on your module dashboard; only the Institute Admin can submit the final institution assessment.',
+    });
+  }
   const id = req.params.id as string;
   try {
     const uRes = await query(

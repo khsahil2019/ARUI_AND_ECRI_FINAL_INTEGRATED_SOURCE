@@ -11,6 +11,7 @@ import {
   Users,
 } from "lucide-react";
 import { MiraShell } from "@/components/mira/MiraShell";
+import { WorkspaceThreeLevelHub } from "@/components/mira/WorkspaceThreeLevelPanels";
 import { getMiraSession, miraApi } from "@/api/mira";
 
 export const Route = createFileRoute("/mira/workspace")({
@@ -466,6 +467,9 @@ export function MiraRoleWorkspacePage() {
           </div>
         </div>
       )}
+      <div className="mt-8 border-t border-slate-200 pt-6">
+        <WorkspaceThreeLevelHub />
+      </div>
     </MiraShell>
   );
 }

@@ -5,8 +5,8 @@ import { miraApi } from "@/api/mira";
 
 export const Route = createFileRoute("/mira/public/$slug")({
   validateSearch: (search: Record<string, unknown>): { preview?: string; embed?: string } => ({
-    preview: typeof search.preview === "string" ? search.preview : undefined,
-    embed: typeof search.embed === "string" ? search.embed : undefined,
+    ...(typeof search["preview"] === "string" ? { preview: search["preview"] } : {}),
+    ...(typeof search["embed"] === "string" ? { embed: search["embed"] } : {}),
   }),
   component: MiraPublicProfilePage,
 });

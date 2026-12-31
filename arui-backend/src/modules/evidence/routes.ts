@@ -6,6 +6,7 @@ import fs from 'fs';
 import { query } from '../../db/index.js';
 import { authenticate, requireInstitutionAccess, requireRole } from '../../middleware/auth.js';
 import { requireAssessmentEngineAccess } from '../../middleware/entitlement.js';
+import { checkRoleUserEngineAccess } from '../mira/assignments.service.js';
 
 const router = Router();
 
@@ -135,7 +136,9 @@ function parsePeriodCovered(period?: string | null): { periodStart?: string; per
 
 // Route: Get Evidence View
 router.get('/assessments/:id/evidence', authenticate, requireInstitutionAccess, requireAssessmentEngineAccess(), async (req, res) => {
-  const { id } = req.params;
+  const id = req.params.id as string;
+  const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: id });
+  if (!scopeCheck.ok) return;
 
   try {
     const evItemsRes = await query(
@@ -397,6 +400,8 @@ router.post(
   handleEvidenceUpload,
   async (req: any, res: any) => {
     const { id } = req.params;
+    const scopeCheck = await checkRoleUserEngineAccess({ req, res, assessmentId: id });
+    if (!scopeCheck.ok) return;
     const {
       assessmentId: bodyAssessmentId,
       title,

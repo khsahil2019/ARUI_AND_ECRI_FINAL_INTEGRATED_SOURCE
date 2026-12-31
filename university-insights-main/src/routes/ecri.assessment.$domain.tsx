@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-ro
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, GitBranch } from "lucide-react";
 import { PageContainer, PagePending } from "@/components/ari/workspace-shell";
+import { RoleSubmissionBanner } from "@/components/ari/RoleSubmissionBanner";
 import { QuestionCard } from "@/components/ari/question-card";
 import { SignalProgress, SaveIndicator } from "@/components/ari/progress";
 import { ResponseControls, ResponsePanel } from "@/components/ari/response-controls";
@@ -116,6 +117,7 @@ function EcriDomainRunner() {
   if (!data.prompt) {
     return (
       <PageContainer width="narrow">
+        <RoleSubmissionBanner engine="ECRI" moduleCode={domain} assessmentId={assessmentId} />
         <div className="mx-auto max-w-2xl py-10">
           <div className="text-center">
             <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
@@ -216,6 +218,7 @@ function EcriDomainRunner() {
 
   return (
     <PageContainer width="narrow">
+      <RoleSubmissionBanner engine="ECRI" moduleCode={domain} assessmentId={assessmentId} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         {position ? (
           <SignalProgress

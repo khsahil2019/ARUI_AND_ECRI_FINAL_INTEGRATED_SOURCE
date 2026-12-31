@@ -14,6 +14,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { MiraShell } from "@/components/mira/MiraShell";
+import { InstitutionThreeLevelPanels, type InstThreeLevelSection } from "@/components/mira/InstitutionThreeLevelPanels";
 import { getMiraSession, miraApi } from "@/api/mira";
 
 export const Route = createFileRoute("/mira/institution")({
@@ -260,26 +261,64 @@ export function MiraInstitutionAdminPage() {
         </div>
       }
     >
-      <div className="mb-6 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5">
+      <div className="mb-4 flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5">
         {[
-          { id: "overview", label: "1. Profile & Agreed Scope" },
-          { id: "roles", label: `2. Role Nominations (${data?.nominations?.length || 0})` },
-          { id: "assignments", label: `3. Question Assignments (${assignments.length})` },
-          { id: "closure", label: "4. Window & Closure" },
-          { id: "quarterly", label: "5. Quarterly Progression" },
-          { id: "public", label: "6. Public Profile Approval" },
+          { id: "overview", label: "Dashboard Overview" },
+          { id: "engines", label: "My Available Engines" },
+          { id: "modules", label: "My Modules" },
+          { id: "users", label: "User Management" },
+          { id: "create-user", label: "Create New User" },
+          { id: "assign-modules", label: "Assign Modules" },
+          { id: "assign-questions", label: "Assign Questions" },
+          { id: "progress", label: "User Progress" },
+          { id: "pending", label: "Pending Submissions" },
+          { id: "approved", label: "Approved Submissions" },
+          { id: "rejected", label: "Rejected Submissions" },
+          { id: "reports", label: "Reports" },
+          { id: "notifications", label: "Notifications" },
+          { id: "profile", label: "Institute Profile" },
+          { id: "roles", label: `MIRA Role Master (${data?.nominations?.length || 0})` },
+          { id: "assignments", label: `MIRA Shared Planner (${assignments.length})` },
+          { id: "closure", label: "Window & Closure" },
+          { id: "quarterly", label: "Quarterly Progression" },
+          { id: "public", label: "Public Profile Approval" },
         ].map((t) => (
           <button
             key={t.id}
-            onClick={() => setTab(t.id as InstTab)}
-            className={`rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              tab === t.id ? "bg-[#0f4c5c] text-white" : "text-slate-600 hover:bg-slate-100"
+            onClick={() => setTab(t.id as any)}
+            className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+              tab === (t.id as any) ? "bg-[#0f4c5c] text-white" : "text-slate-600 hover:bg-slate-100"
             }`}
           >
             {t.label}
           </button>
         ))}
       </div>
+
+      {[
+        "overview",
+        "engines",
+        "modules",
+        "users",
+        "create-user",
+        "assign-modules",
+        "assign-questions",
+        "progress",
+        "pending",
+        "approved",
+        "rejected",
+        "reports",
+        "notifications",
+        "profile",
+      ].includes(tab as string) && (
+        <div className="mb-6">
+          <InstitutionThreeLevelPanels
+            section={(tab as InstThreeLevelSection) || "overview"}
+            onSectionChange={(s) => setTab(s as any)}
+            onRefreshParent={loadData}
+          />
+        </div>
+      )}
 
       {notice && <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs font-medium text-emerald-900">{notice}</div>}
       {error && <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs font-medium text-rose-900">{error}</div>}
@@ -481,11 +520,11 @@ export function MiraInstitutionAdminPage() {
                 </div>
                 {collabDraft.contributors.map((c, idx) => (
                   <div key={idx} className="grid gap-2 sm:grid-cols-[1fr_1.4fr_auto] items-center bg-slate-50 p-2 rounded border border-slate-200">
-                    <select value={c.userId} onChange={(e) => { const next = [...collabDraft.contributors]; next[idx].userId = e.target.value; setCollabDraft({ ...collabDraft, contributors: next }); }} className="rounded border border-slate-300 px-2 py-1.5">
+                    <select value={c.userId} onChange={(e) => { const next = [...collabDraft.contributors]; if (next[idx]) next[idx].userId = e.target.value; setCollabDraft({ ...collabDraft, contributors: next }); }} className="rounded border border-slate-300 px-2 py-1.5">
                       <option value="">Select person…</option>
                       {uniquePeople.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
-                    <input value={c.contributionScope} onChange={(e) => { const next = [...collabDraft.contributors]; next[idx].contributionScope = e.target.value; setCollabDraft({ ...collabDraft, contributors: next }); }} placeholder="Contribution scope" className="rounded border border-slate-300 px-2 py-1.5" />
+                    <input value={c.contributionScope} onChange={(e) => { const next = [...collabDraft.contributors]; if (next[idx]) next[idx].contributionScope = e.target.value; setCollabDraft({ ...collabDraft, contributors: next }); }} placeholder="Contribution scope" className="rounded border border-slate-300 px-2 py-1.5" />
                     <button type="button" onClick={() => setCollabDraft({ ...collabDraft, contributors: collabDraft.contributors.filter((_, i) => i !== idx) })} className="text-rose-700 font-semibold px-2">Remove</button>
                   </div>
                 ))}

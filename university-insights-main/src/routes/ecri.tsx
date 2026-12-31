@@ -27,7 +27,31 @@ export const Route = createFileRoute("/ecri")({
     if (isAssessorRole(session.user?.role)) {
       throw redirect({ to: "/assessor" });
     }
-    return { session, assessmentId: session.assessmentId };
+    let resolvedAssessmentId = session.assessmentId;
+    if (!resolvedAssessmentId && session.token) {
+      const apiBase = ((import.meta as any).env?.VITE_ARUI_API_BASE_URL || "/api/v1").replace(/\/$/, "");
+      const activeRes = await fetch(`${apiBase}/assessments/active?product=ecri`, {
+        headers: { Authorization: `Bearer ${session.token}`, "x-engine": "ecri" },
+      }).catch(() => null);
+      if (activeRes && activeRes.ok) {
+        const activeJson = await activeRes.json().catch(() => null);
+        resolvedAssessmentId = activeJson?.id || undefined;
+      } else if (activeRes && activeRes.status === 403) {
+        throw redirect({ to: "/mira/workspace" });
+      }
+    }
+    const roleLower = String(session.user?.role || "").toLowerCase();
+    if (
+      (roleLower === "role_owner" || roleLower === "contributor") &&
+      !location.pathname.startsWith("/ecri/assessment") &&
+      !location.pathname.startsWith("/ecri/evidence")
+    ) {
+      throw redirect({ to: "/mira/workspace" });
+    }
+    return {
+      session: resolvedAssessmentId ? { ...session, assessmentId: resolvedAssessmentId } : session,
+      assessmentId: resolvedAssessmentId,
+    };
   },
   component: EcriLayout,
 });
