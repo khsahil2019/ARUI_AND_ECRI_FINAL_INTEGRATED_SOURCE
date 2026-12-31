@@ -58,7 +58,7 @@ function EcriLoginPage() {
         });
         return;
       }
-      if (session.engineEntitlements && session.engineEntitlements["ecri"] === "NOT_PURCHASED") {
+      if (session.engineEntitlements && ["NOT_PURCHASED", "NOT_PROVISIONED"].includes(session.engineEntitlements["ecri"] || "")) {
         navigate({
           to: "/ecri/engagement",
           replace: true,
@@ -213,10 +213,10 @@ function EcriLoginPage() {
 
             <div className="text-center pt-2">
               <Link
-                to="/ecri/engagement"
+                to="/mira/login"
                 className="text-xs font-semibold text-teal hover:underline"
               >
-                New institution? Register Institutional Account & Activate Engagement →
+                Using MIRA single-use invitation or unified portal? Sign in at MIRA Portal →
               </Link>
             </div>
           </form>

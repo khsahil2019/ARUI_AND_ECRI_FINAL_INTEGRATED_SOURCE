@@ -1,0 +1,86 @@
+[
+  {
+    "Rule ID": "SHR-01",
+    "Rule": "A question may involve multiple people",
+    "Required system behaviour": "Question-level assignment supports one primary response owner and zero or more contributors.",
+    "Acceptance test": "Create one question assignment with three contributors and one consolidator."
+  },
+  {
+    "Rule ID": "SHR-02",
+    "Rule": "One person may hold multiple institutional roles",
+    "Required system behaviour": "One verified user account can hold multiple role assignments.",
+    "Acceptance test": "Assign one user two roles; one login shows both."
+  },
+  {
+    "Rule ID": "SHR-03",
+    "Rule": "Shared does not mean duplicate questionnaires",
+    "Required system behaviour": "One question record has multiple contribution tasks, not duplicate question copies.",
+    "Acceptance test": "Two contributors see their own input tasks; one consolidated response exists."
+  },
+  {
+    "Rule ID": "SHR-04",
+    "Rule": "Question-specific collaboration",
+    "Required system behaviour": "Shared ownership is configured per question, metric or evidence item.",
+    "Acceptance test": "A question can be single-owner while another is shared."
+  },
+  {
+    "Rule ID": "SHR-05",
+    "Rule": "Primary response owner",
+    "Required system behaviour": "Coordinates and consolidates; does not personally certify all underlying facts.",
+    "Acceptance test": "Owner sees contributor progress and submits consolidated answer."
+  },
+  {
+    "Rule ID": "SHR-06",
+    "Rule": "Contributor scope",
+    "Required system behaviour": "Each contributor sees only assigned question parts unless broader access is granted.",
+    "Acceptance test": "Contributor cannot browse unrelated institutional records."
+  },
+  {
+    "Rule ID": "SHR-07",
+    "Rule": "Attributable contributions",
+    "Required system behaviour": "Keep every contributor response, file, declaration and timestamp separately attributable.",
+    "Acceptance test": "Audit identifies each contributor and consolidator."
+  },
+  {
+    "Rule ID": "SHR-08",
+    "Rule": "Evidence provenance",
+    "Required system behaviour": "Evidence retains uploader, source, reporting period, scope and version.",
+    "Acceptance test": "Uploaded evidence remains linked to uploader after consolidation."
+  },
+  {
+    "Rule ID": "SHR-09",
+    "Rule": "Conflicting information",
+    "Required system behaviour": "Flag conflicts; request clarification; never silently merge or overwrite.",
+    "Acceptance test": "Different figures trigger a clarification state."
+  },
+  {
+    "Rule ID": "SHR-10",
+    "Rule": "Declarations",
+    "Required system behaviour": "Contributor declares own input; owner declares coordination; institution closes process.",
+    "Acceptance test": "No one is asked to certify all departmental facts."
+  },
+  {
+    "Rule ID": "SHR-11",
+    "Rule": "Notifications",
+    "Required system behaviour": "Send individual email/in-app notifications; WhatsApp only with approved integration and consent.",
+    "Acceptance test": "Assignment and reminder deliveries are logged."
+  },
+  {
+    "Rule ID": "SHR-12",
+    "Rule": "History",
+    "Required system behaviour": "Post-submission changes create versions and preserve history.",
+    "Acceptance test": "Edit creates new version and audit event."
+  },
+  {
+    "Rule ID": "SHR-13",
+    "Rule": "Role master",
+    "Required system behaviour": "Role master proposes roles; institution nominates actual people and may request equivalent designation.",
+    "Acceptance test": "Equivalent role request has controlled approval."
+  },
+  {
+    "Rule ID": "SHR-14",
+    "Rule": "Engine readiness",
+    "Required system behaviour": "Incomplete role/question/evidence masters cannot be treated as production-ready.",
+    "Acceptance test": "Incomplete engine is blocked absent authorised override."
+  }
+]

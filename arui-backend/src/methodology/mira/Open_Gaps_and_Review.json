@@ -1,0 +1,72 @@
+[
+  {
+    "Gap ID": "GAP-01",
+    "Issue": "Detailed metric/evidence source not inspected",
+    "Affected engines": "TLI, FRI, DMI, LGI, GECI, QAI",
+    "Required action": "Obtain approved metric and evidence masters before creating specific role assignments.",
+    "Status": "Open \u2014 required before role master is complete"
+  },
+  {
+    "Gap ID": "GAP-02",
+    "Issue": "Exact NAAC criterion/metric mapping",
+    "Affected engines": "All engines",
+    "Required action": "Map each evidence/metric to the current applicable NAAC framework and version; do not rely on thematic labels alone.",
+    "Status": "Open \u2014 required before external claims"
+  },
+  {
+    "Gap ID": "GAP-03",
+    "Issue": "Exact NIRF parameter/sub-parameter mapping",
+    "Affected engines": "All engines",
+    "Required action": "Map eligible metrics and data fields to current category-specific NIRF definitions, denominators and reporting periods.",
+    "Status": "Open \u2014 required before external claims"
+  },
+  {
+    "Gap ID": "GAP-04",
+    "Issue": "Role title normalisation",
+    "Affected engines": "All detailed engines",
+    "Required action": "Validate titles against actual university, affiliated college and standalone institution structures; provide equivalent-role substitution.",
+    "Status": "Pilot validation"
+  },
+  {
+    "Gap ID": "GAP-05",
+    "Issue": "Metric-level task load",
+    "Affected engines": "All detailed engines",
+    "Required action": "Count unique evidence requests per role after cross-engine deduplication; avoid overloading a single office.",
+    "Status": "Pilot validation"
+  },
+  {
+    "Gap ID": "GAP-06",
+    "Issue": "Role duplication and shared ownership",
+    "Affected engines": "All detailed engines",
+    "Required action": "Resolve cases where one record has multiple owners; nominate one accountable primary owner and supporting contributors.",
+    "Status": "Pilot validation"
+  },
+  {
+    "Gap ID": "GAP-07",
+    "Issue": "Confidential / personal data handling",
+    "Affected engines": "ECRI, RRI, IERI and others",
+    "Required action": "Define anonymisation, minimum data, access permissions, retention and secure upload rules.",
+    "Status": "Required before deployment"
+  },
+  {
+    "Gap ID": "GAP-08",
+    "Issue": "Quarterly vs annual evidence refresh",
+    "Affected engines": "All detailed engines",
+    "Required action": "Set field-level refresh rules; stable policy records should not be re-uploaded every quarter.",
+    "Status": "Required before deployment"
+  },
+  {
+    "Gap ID": "GAP-09",
+    "Issue": "Institutional applicability rules",
+    "Affected engines": "All engines",
+    "Required action": "Define eligible institution types, programme scope, cohort rules and approved N/A gates metric by metric.",
+    "Status": "Required before scoring release"
+  },
+  {
+    "Gap ID": "GAP-10",
+    "Issue": "Automated AI assessment exception handling",
+    "Affected engines": "All engines",
+    "Required action": "Define what happens for unreadable, contradictory, missing or unsupported evidence; system must not infer or fabricate.",
+    "Status": "Required before scoring release"
+  }
+]

@@ -1,17 +1,26 @@
 import type { Request, Response, NextFunction } from 'express';
 import { EntitlementService } from '../modules/entitlements/service.js';
 import { query } from '../db/index.js';
-import { normalizeProductCode, sameEngine, displayEngineCode, displayRouteSlug } from '../engines/index.js';
+import { normalizeProductCode, sameEngine, displayEngineCode } from '../engines/index.js';
 
 /**
- * Server-Side Independent Verification of Engine Entitlement (Instructions #73, #74, #75)
- * Protects assessment endpoints so users cannot access unpurchased engines.
+ * Server-Side Independent Verification of Provisioned MIRA Engine Access (payment-free)
  */
 export function requireEngineEntitlement(specifiedProductCode?: string) {
   return async (req: Request, res: Response, next: NextFunction) => {
-    // Assessors, Lead Auditors, and Super Admins bypass institutional entitlement checks
     const role = req.user?.role;
     if (role === 'ASSESSOR' || role === 'LEAD_AUDITOR' || role === 'SUPER_ADMIN') {
+      return next();
+    }
+
+    if (role === 'MIRA_EMPLOYEE') {
+      const targetInstId = (req.params?.institutionId || req.body?.institutionId || req.query?.institutionId) as string | undefined;
+      if (targetInstId && !(req.user?.allocatedInstitutionIds || []).includes(targetInstId)) {
+        return res.status(403).json({
+          error: 'ALLOCATION_REQUIRED',
+          message: 'MIRA employee may only access allocated institutions.',
+        });
+      }
       return next();
     }
 
@@ -29,52 +38,53 @@ export function requireEngineEntitlement(specifiedProductCode?: string) {
     try {
       const check = await EntitlementService.checkEngineAccess(institutionId, productCode);
       if (!check.isAllowed) {
-        const slug = displayRouteSlug(productCode);
         return res.status(403).json({
-          error: 'ENGINE_NOT_PURCHASED',
+          error: 'ENGINE_NOT_PROVISIONED',
           productCode,
           status: check.status,
-          message: check.reason || `${displayEngineCode(productCode)} assessment access has not been activated for this institution.`,
-          engagementUrl: `/${slug}/engagement`,
+          message: check.reason || `${displayEngineCode(productCode)} has not been provisioned for this institution.`,
         });
       }
       next();
     } catch (err: any) {
-      return res.status(500).json({ error: 'Entitlement verification failed', message: err.message });
+      return res.status(500).json({ error: 'Engine provisioning verification failed', message: err.message });
     }
   };
 }
 
-
 /**
- * Resolve the product from the assessment itself and then enforce entitlement.
- * This prevents an ARUI/ECRI session from crossing engine boundaries and avoids
- * trusting productCode supplied by the browser for assessment-scoped operations.
+ * Resolve the product from the assessment itself and enforce institution + engine isolation.
  */
 export function requireAssessmentEngineAccess() {
   return async (req: Request, res: Response, next: NextFunction) => {
-    // Institution-scoped profile endpoints are not assessment-scoped.
     if (String(req.path).includes('/institutions/')) return next();
     const assessmentId = (req.params.id || req.params.assessmentId) as string | undefined;
     const role = req.user?.role;
     if (role === 'ASSESSOR' || role === 'LEAD_AUDITOR' || role === 'SUPER_ADMIN') return next();
     if (!assessmentId) return res.status(400).json({ error: 'ASSESSMENT_ID_REQUIRED' });
-    const institutionId = req.user?.institutionId;
-    if (!institutionId) return res.status(403).json({ error: 'INSTITUTION_REQUIRED' });
 
     try {
-      const assessmentRes = await query(`
-        SELECT product_code, institution_id
-        FROM assessments
-        WHERE id = $1
-      `, [assessmentId]);
+      const assessmentRes = await query(
+        `SELECT product_code, institution_id FROM assessments WHERE id = $1`,
+        [assessmentId]
+      );
       if (assessmentRes.rows.length === 0) return res.status(404).json({ error: 'ASSESSMENT_NOT_FOUND' });
       const assessment = assessmentRes.rows[0];
+
+      if (role === 'MIRA_EMPLOYEE') {
+        if (!(req.user?.allocatedInstitutionIds || []).includes(assessment.institution_id)) {
+          return res.status(403).json({ error: 'ALLOCATION_REQUIRED' });
+        }
+        return next();
+      }
+
+      const institutionId = req.user?.institutionId;
+      if (!institutionId) return res.status(403).json({ error: 'INSTITUTION_REQUIRED' });
       if (assessment.institution_id !== institutionId) return res.status(403).json({ error: 'FORBIDDEN' });
+
       const productCode = String(assessment.product_code || '').toLowerCase();
       if (!productCode) return res.status(409).json({ error: 'ASSESSMENT_PRODUCT_UNDEFINED' });
 
-      // Enforce strict engine isolation: prevent cross-engine token or header access
       const userEngine = String(req.user?.engine || req.user?.productCode || '').toLowerCase();
       if (userEngine && !sameEngine(userEngine, productCode)) {
         return res.status(403).json({
@@ -84,6 +94,7 @@ export function requireAssessmentEngineAccess() {
           sessionEngine: userEngine,
         });
       }
+
       const headerEngine = String(req.headers['x-engine'] || '').toLowerCase();
       if (headerEngine && !sameEngine(headerEngine, productCode)) {
         return res.status(403).json({
@@ -97,16 +108,15 @@ export function requireAssessmentEngineAccess() {
       const check = await EntitlementService.checkEngineAccess(institutionId, productCode);
       if (!check.isAllowed) {
         return res.status(403).json({
-          error: 'ENGINE_NOT_PURCHASED',
+          error: 'ENGINE_NOT_PROVISIONED',
           productCode,
           status: check.status,
-          message: check.reason || `${productCode.toUpperCase()} assessment access is not active.`,
-          engagementUrl: `/ecri/engagement`,
+          message: check.reason || `${displayEngineCode(productCode)} has not been provisioned for this institution.`,
         });
       }
       return next();
     } catch (err: any) {
-      return res.status(500).json({ error: 'Entitlement verification failed', message: err.message });
+      return res.status(500).json({ error: 'Engine provisioning verification failed', message: err.message });
     }
   };
 }

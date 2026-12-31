@@ -1,0 +1,592 @@
+[
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Registrar",
+    "Likely office / department": "Registrar / Board Secretariat",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "VC",
+    "Likely office / department": "VC/Dean Office / Governance Drive",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Office of Strategy",
+    "Likely office / department": "Office of Strategy / HR Governance",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Academic Senate",
+    "Likely office / department": "Academic Senate / IQAC Hub",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Examination Cell",
+    "Likely office / department": "Examination Cell / Quality Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "CIO Office",
+    "Likely office / department": "CIO Office / ITSM Inventory",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "IT Infrastructure",
+    "Likely office / department": "IT Infrastructure / Dean of Students",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Procurement",
+    "Likely office / department": "Procurement / Legal Vault",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Dean's Office",
+    "Likely office / department": "Dean's Office / LMS Archive",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Curriculum Committee",
+    "Likely office / department": "Curriculum Committee / Dept Heads",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "HR",
+    "Likely office / department": "HR / Faculty Development Center",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Dean of Students",
+    "Likely office / department": "Dean of Students / Library Desk",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "IQAC",
+    "Likely office / department": "IQAC / Student Affairs",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Data Protection Officer",
+    "Likely office / department": "Data Protection Officer / InfoSec",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "SOC",
+    "Likely office / department": "SOC / Risk & Compliance Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "InfoSec",
+    "Likely office / department": "InfoSec / Continuity Lead",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Office of Research",
+    "Likely office / department": "Office of Research / IRB Portal",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Sponsored Research",
+    "Likely office / department": "Sponsored Research / Industry Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "IT Ops",
+    "Likely office / department": "IT Ops / Student Services",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ARII",
+    "Specific institutional role": "Strategy Office",
+    "Likely office / department": "Strategy Office / IQAC",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Owns the source record and supplies the specified AI governance/resilience evidence.",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "ARII Evidence_Artifact_Specs: Where to Find (Repository / Owner)",
+    "Mapping status": "Source-derived owner; designation normalisation proposed"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Director, Training & Placement / Employer Relations",
+    "Likely office / department": "Training & Placement / Career Services",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Employer intelligence, sector demand, employer feedback, demand-to-programme signals",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Dean Academics / Head, Employability Capability Development",
+    "Likely office / department": "Academic Affairs / Employability Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Capability framework, occupational mapping, proficiency definitions and capability assessment",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Dean Academics / Board of Studies Coordinator",
+    "Likely office / department": "Academic Affairs / Boards of Studies / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry-informed curriculum and programme-level employability alignment",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Head, Internship & Experiential Learning",
+    "Likely office / department": "Internship Cell / Training & Placement / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Internships, live projects, work-integrated learning and practice-based exposure",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Head, Career Development Cell",
+    "Likely office / department": "Career Development / Student Support",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Career services, counselling, preparation infrastructure and career pathways",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Dean Student Welfare / Head, Student Development",
+    "Likely office / department": "Student Welfare / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Communication, professional behaviour, foundational and human capabilities",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Director, IT / Digital Learning & AI Readiness Coordinator",
+    "Likely office / department": "IT Centre / Digital Learning / Academic Affairs",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Digital, technology and AI-era work readiness",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "ECRI",
+    "Specific institutional role": "Head of relevant ECRI function",
+    "Likely office / department": "Relevant office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "ECRI evidence",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on ECRI dimension and evidence-pack content",
+    "Mapping status": "Proposed \u2014 confirm exact designation at institutional onboarding"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Director, Industry Intelligence & Partnerships",
+    "Likely office / department": "Industry Relations / Strategy Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry sector intelligence, future trends, partner/sector prioritisation",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Director, Industry Relations",
+    "Likely office / department": "Industry Relations / Corporate Relations",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry engagement strategy, partner pipeline and engagement plans",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Head, Industry Partnerships / Corporate Relations",
+    "Likely office / department": "Industry Relations / Corporate Relations",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Partner register, relationship status, substantive activity and partner depth",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Dean Academics / Industry-Academia Integration Coordinator",
+    "Likely office / department": "Academic Affairs / Boards of Studies / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry input into curriculum, programmes and academic delivery",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Head, Internship & Work-Integrated Learning",
+    "Likely office / department": "Internship Cell / Training & Placement",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Internships, workplace exposure, live projects and student participation",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Dean Faculty Development / Faculty-Industry Engagement Coordinator",
+    "Likely office / department": "Faculty Development Centre / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Faculty immersion, industry practice, joint work and faculty engagement",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Dean Research / Director, Research & Consultancy",
+    "Likely office / department": "Research Office / Consultancy Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Joint research, knowledge exchange, technology development and research collaboration",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Director, Incubation Centre / Entrepreneurship Cell",
+    "Likely office / department": "Incubation Centre / Innovation & Entrepreneurship Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry-backed startups, innovation projects, venture support and funding",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "IIRA",
+    "Specific institutional role": "Director, Industry Relations / Head, Institutional Planning",
+    "Likely office / department": "Industry Relations / IQAC / Planning Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry outcomes, partner value, institutional learning and renewal",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping from IIRA dimension scope and evidence pack definitions",
+    "Mapping status": "Proposed \u2014 confirm against institutional organisation chart"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Dean / Director Research",
+    "Likely office / department": "Research Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research strategy, governance, priorities and portfolio",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Director, Research Funding / Research Office Head",
+    "Likely office / department": "Research Office / Finance",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research funding, grants, proposal pipeline and resource mobilisation",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Research Ethics Committee Secretary / Research Integrity Officer",
+    "Likely office / department": "Research Ethics Committee / Research Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research ethics, integrity, misconduct prevention and compliance",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Director, Research Infrastructure / Central Facilities Head",
+    "Likely office / department": "Research Infrastructure / Central Facilities / IT",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Laboratories, equipment, facilities, data and research infrastructure",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Director, Research Collaboration / International Collaboration Office",
+    "Likely office / department": "Research Office / International Relations",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research collaboration, networks and external partnerships",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "RRI",
+    "Specific institutional role": "Director, Research Impact / Knowledge Exchange",
+    "Likely office / department": "Research Office / Impact & Outreach Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research impact, translation, policy, community and external use",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed lead role normalised from RRI dimension and respondent groups",
+    "Mapping status": "Proposed \u2014 confirm institutional designation"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Innovation & Entrepreneurship",
+    "Likely office / department": "Incubation Centre",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Innovation and entrepreneurship readiness",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Registrar / Institutional Innovation Nodal Officer",
+    "Likely office / department": "Registrar Office / Innovation Governance",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Innovation strategy, governance, accountability, policy and resource commitments",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Likely office / department": "Incubation Centre / Entrepreneurship Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Idea pipeline, opportunity identification, student/faculty entrepreneurship and venture development",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Likely office / department": "Incubation Centre / Innovation Labs",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Prototyping, validation, testing, product development and technical support",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "IPR / Technology Transfer Officer",
+    "Likely office / department": "IPR Cell / Technology Transfer Office",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "IP disclosures, patents, licensing, technology transfer and commercialisation",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Incubation Centre",
+    "Likely office / department": "Incubation Centre",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Incubation services, mentoring, venture progression and startup support",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Head, Entrepreneurship Development / Startup Cell",
+    "Likely office / department": "Entrepreneurship Cell / Departments",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Entrepreneurship education, capability development and venture readiness",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Likely office / department": "Incubation Centre / Industry Relations",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Industry and ecosystem partnerships supporting innovation and ventures",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Likely office / department": "Incubation Centre / Finance / External Funding Cell",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Startup funding, investment readiness and access to capital",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Likely office / department": "Incubation Centre / Alumni & Startup Relations",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Startup survival, growth, revenue, jobs and venture outcomes",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Dean Research / Director, Research & Innovation",
+    "Likely office / department": "Research Office / Incubation Centre",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Research-to-innovation pipeline and translational research",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "IERI",
+    "Specific institutional role": "Registrar / Director, Innovation & Entrepreneurship",
+    "Likely office / department": "Registrar Office / Incubation Centre",
+    "Role in MIRA workflow": "Primary data owner",
+    "Responsibility scope": "Innovation ecosystem governance, renewal and institutional learning",
+    "Suggested backup role": "Department head / nominated alternate",
+    "Mapping basis": "Proposed role mapping based on IERI dimension and metric/evidence description",
+    "Mapping status": "Proposed \u2014 confirm exact office and role at institution"
+  },
+  {
+    "Engine": "ALL",
+    "Specific institutional role": "Institutional Assessment Coordinator",
+    "Likely office / department": "IQAC / Registrar Office",
+    "Role in MIRA workflow": "Institution-wide coordination / authorisation",
+    "Responsibility scope": "Coordinates the assessment window, tracks progress and routes institutional queries; does not replace departmental data owners.",
+    "Suggested backup role": "Authorised alternate nominated by institution",
+    "Mapping basis": "Common workflow role proposed for MIRA operating architecture",
+    "Mapping status": "Proposed common role \u2014 not an engine scoring owner"
+  },
+  {
+    "Engine": "ALL",
+    "Specific institutional role": "Authorised Institutional Representative",
+    "Likely office / department": "Vice-Chancellor / Director / Registrar / authorised leadership office",
+    "Role in MIRA workflow": "Institution-wide coordination / authorisation",
+    "Responsibility scope": "Confirms nominated officers, approves institutional submission closure and authorises public score publication separately.",
+    "Suggested backup role": "Authorised alternate nominated by institution",
+    "Mapping basis": "Common workflow role proposed for MIRA operating architecture",
+    "Mapping status": "Proposed common role \u2014 not an engine scoring owner"
+  },
+  {
+    "Engine": "ALL",
+    "Specific institutional role": "Institutional IT / ERP Data Administrator",
+    "Likely office / department": "IT Centre / ERP / MIS Office",
+    "Role in MIRA workflow": "Institution-wide coordination / authorisation",
+    "Responsibility scope": "Supports system exports, access, data extraction and secure transfer; not the substantive owner of academic or research claims.",
+    "Suggested backup role": "Authorised alternate nominated by institution",
+    "Mapping basis": "Common workflow role proposed for MIRA operating architecture",
+    "Mapping status": "Proposed common role \u2014 not an engine scoring owner"
+  },
+  {
+    "Engine": "ALL",
+    "Specific institutional role": "Institutional Records / Document Management Officer",
+    "Likely office / department": "Central Records / Registrar Office",
+    "Role in MIRA workflow": "Institution-wide coordination / authorisation",
+    "Responsibility scope": "Supports retrieval of approved institutional records and document version/source identification.",
+    "Suggested backup role": "Authorised alternate nominated by institution",
+    "Mapping basis": "Common workflow role proposed for MIRA operating architecture",
+    "Mapping status": "Proposed common role \u2014 not an engine scoring owner"
+  }
+]

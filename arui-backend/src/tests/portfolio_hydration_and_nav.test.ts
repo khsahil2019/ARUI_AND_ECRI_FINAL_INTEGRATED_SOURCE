@@ -118,7 +118,7 @@ describe('Portfolio Nested Anchors, Hydration & ECRI Navigation', () => {
     await query(
       `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle, activated_at)
        VALUES ($1, 'arui', 'ACTIVE', '2026-2027', NOW()),
-              ($1, 'ecri', 'NOT_PURCHASED', '2026-2027', NULL)`,
+              ($1, 'ecri', 'NOT_PROVISIONED', '2026-2027', NULL)`,
       [ariiOnlyInstId]
     );
 

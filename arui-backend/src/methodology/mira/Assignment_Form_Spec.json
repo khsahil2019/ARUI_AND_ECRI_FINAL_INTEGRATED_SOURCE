@@ -1,0 +1,67 @@
+[
+  {
+    "Field": "Engine-specific role ID",
+    "Input rule": "System-generated",
+    "System requirement": "Unique stable role key per engine-role combination."
+  },
+  {
+    "Field": "Engine code",
+    "Input rule": "System-generated",
+    "System requirement": "Only roles belonging to purchased/activated engines are shown."
+  },
+  {
+    "Field": "Specific designation",
+    "Input rule": "Pre-populated, institution may propose equivalent",
+    "System requirement": "Do not make this a free-text generic role by default."
+  },
+  {
+    "Field": "Person full name",
+    "Input rule": "Institution enters",
+    "System requirement": "Required for primary assignee."
+  },
+  {
+    "Field": "Official email ID",
+    "Input rule": "Institution enters",
+    "System requirement": "Required; verify email before sending access."
+  },
+  {
+    "Field": "Mobile number",
+    "Input rule": "Institution enters",
+    "System requirement": "Required for account recovery/notifications; store with consent and access controls."
+  },
+  {
+    "Field": "WhatsApp number",
+    "Input rule": "Institution enters; may equal mobile",
+    "System requirement": "Optional unless WhatsApp notifications are enabled and consent obtained."
+  },
+  {
+    "Field": "Backup person name",
+    "Input rule": "Institution enters",
+    "System requirement": "Recommended for continuity; required for critical data owners if institution can nominate."
+  },
+  {
+    "Field": "Backup official email",
+    "Input rule": "Institution enters",
+    "System requirement": "Used for continuity and reassignment workflow."
+  },
+  {
+    "Field": "Equivalent designation request",
+    "Input rule": "Conditional",
+    "System requirement": "If exact role does not exist, institution enters actual designation and office; record approval."
+  },
+  {
+    "Field": "Assignment confirmation",
+    "Input rule": "Institutional authority confirms",
+    "System requirement": "Confirms that the named officer has been assigned these responsibilities."
+  },
+  {
+    "Field": "Notification status",
+    "Input rule": "System-generated",
+    "System requirement": "Invited / delivered / acknowledged / bounced / reassigned."
+  },
+  {
+    "Field": "Access scope",
+    "Input rule": "System-generated from role map",
+    "System requirement": "Only assigned tasks and authorised evidence are visible."
+  }
+]

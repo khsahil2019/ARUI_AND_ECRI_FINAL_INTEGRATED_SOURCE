@@ -116,14 +116,57 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid email or password' });
     }
 
+    if (String(userRow.account_status || 'ACTIVE').toUpperCase() === 'SUSPENDED') {
+      return res.status(403).json({ error: 'ACCOUNT_SUSPENDED: This account has been suspended.' });
+    }
+    await query(`UPDATE users SET last_login_at = NOW() WHERE id = $1`, [userRow.id]).catch(() => {});
+
     // Get institution if associated
-    let institution = null;
+    let institution: any = null;
     if (userRow.institution_id) {
-      const instRes = await query(`SELECT id, name, slug FROM institutions WHERE id = $1`, [userRow.institution_id]);
+      const instRes = await query(`SELECT id, name, slug, institution_code FROM institutions WHERE id = $1`, [userRow.institution_id]);
       if (instRes.rows.length > 0) {
         institution = instRes.rows[0];
       }
     }
+
+    let miraPermissions: string[] = [];
+    let allocatedInstitutionIds: string[] = [];
+    let miraEmployeeId: string | null = null;
+    if (roleUpper === 'MIRA_EMPLOYEE') {
+      const empRes = await query(
+        `SELECT id, permissions_json, status FROM mira_employees WHERE user_id = $1 LIMIT 1`,
+        [userRow.id]
+      );
+      if (empRes.rows.length === 0 || empRes.rows[0].status !== 'ACTIVE') {
+        return res.status(403).json({ error: 'MIRA_EMPLOYEE_SUSPENDED: Account is not active.' });
+      }
+      miraEmployeeId = empRes.rows[0].id;
+      miraPermissions = Array.isArray(empRes.rows[0].permissions_json) ? empRes.rows[0].permissions_json : [];
+      const allocRes = await query(
+        `SELECT institution_id FROM mira_institution_allocations WHERE mira_employee_id = $1 AND is_active = true`,
+        [miraEmployeeId]
+      );
+      allocatedInstitutionIds = allocRes.rows.map((r: any) => String(r.institution_id));
+    }
+
+    const roleMembershipsRes = userRow.institution_id
+      ? await query(
+          `SELECT m.id, m.institutional_role_id, m.office_department, r.role_key, r.role_title, r.engine_code
+           FROM institution_role_memberships m
+           JOIN institutional_roles r ON r.id = m.institutional_role_id
+           WHERE m.user_id = $1 AND m.institution_id = $2 AND m.is_active = true`,
+          [userRow.id, userRow.institution_id]
+        )
+      : { rows: [] };
+    const roleMemberships = roleMembershipsRes.rows.map((r: any) => ({
+      id: r.id,
+      roleId: r.institutional_role_id,
+      roleKey: r.role_key,
+      roleTitle: r.role_title,
+      engineCode: r.engine_code,
+      officeDepartment: r.office_department || null,
+    }));
 
     const rawProductCode = (req.body.productCode || req.body.engine || 'arii').toLowerCase();
     const productCode = normalizeProductCode(rawProductCode);
@@ -206,8 +249,20 @@ router.post('/login', async (req, res) => {
         email: userRow.email,
         name: userRow.name,
         role: roleForClient,
+        designation: userRow.designation,
+        phone: userRow.phone,
+        miraEmployeeId,
+        permissions: miraPermissions,
+        allocatedInstitutionIds,
+        roleMemberships,
       },
-      institution: institution ? { id: institution.id, name: institution.name } : null,
+      institution: institution
+        ? {
+            id: institution.id,
+            name: institution.name,
+            institutionCode: institution.institution_code || undefined,
+          }
+        : null,
       assessmentId,
       engineEntitlements: entitlementsMap,
       expiresAt,
@@ -299,19 +354,28 @@ router.post('/register', async (req, res) => {
     );
     const userRow = userRes.rows[0];
 
-    // 4. Initialize Engine Entitlements for all active products
+    // 4. Initialize Engine Provisioning for target product (zero payment gates)
     const productsRes = await client.query(`SELECT code FROM products WHERE is_active = true`);
     const entitlementsMap: Record<string, string> = {};
     for (const p of productsRes.rows) {
       const dbCode = p.code.toLowerCase();
       const canonicalCode = canonicalEntitlementKey(dbCode);
-      const status = dbCode === targetProduct ? 'ACTIVE' : 'NOT_PURCHASED';
+      const status = dbCode === targetProduct ? 'ACTIVE' : 'NOT_PROVISIONED';
       await client.query(
         `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle)
          VALUES ($1, $2, $3, '2026-2027')
          ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET status = EXCLUDED.status`,
         [institution.id, dbCode, status]
       );
+      if (status === 'ACTIVE') {
+        const engCodeUpper = canonicalCode.toUpperCase();
+        await client.query(
+          `INSERT INTO institution_engines (institution_id, engine_code, activation_status, cycle_label)
+           VALUES ($1, $2, 'ACTIVE', '2026-2027')
+           ON CONFLICT (institution_id, engine_code) DO NOTHING`,
+          [institution.id, engCodeUpper]
+        ).catch(() => {});
+      }
       entitlementsMap[canonicalCode] = status;
       if (clientEngine === 'arui' && dbCode === 'arui') {
         entitlementsMap['arui'] = status;
@@ -412,9 +476,9 @@ router.get('/me', authenticate, async (req, res) => {
       return res.status(404).json({ error: 'User not found' });
     }
     const userRow = uRes.rows[0];
-    let institution = null;
+    let institution: any = null;
     if (userRow.institution_id) {
-      const instRes = await query(`SELECT id, name FROM institutions WHERE id = $1`, [userRow.institution_id]);
+      const instRes = await query(`SELECT id, name, institution_code FROM institutions WHERE id = $1`, [userRow.institution_id]);
       if (instRes.rows.length > 0) institution = instRes.rows[0];
     }
 
@@ -450,8 +514,19 @@ router.get('/me', authenticate, async (req, res) => {
         role: roleForClient,
         designation: userRow.designation,
         phone: userRow.phone,
+        miraEmployeeId: req.user?.miraEmployeeId || null,
+        permissions: req.user?.permissions || [],
+        allocatedInstitutionIds: req.user?.allocatedInstitutionIds || [],
+        roleMemberships: req.user?.roleMemberships || [],
+        viewAs: req.user?.viewAs || null,
       },
-      institution: institution ? { id: institution.id, name: institution.name } : null,
+      institution: institution
+        ? {
+            id: institution.id,
+            name: institution.name,
+            institutionCode: institution.institution_code || undefined,
+          }
+        : null,
       assessmentId,
       engineEntitlements: entitlementsMap,
       expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),

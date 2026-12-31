@@ -1,0 +1,101 @@
+[
+  {
+    "Engine Code": "ARII",
+    "Engine Name": "AI Resilience Institutional Index",
+    "What it assesses": "AI governance, literacy, academic integrity, safety, infrastructure and adaptive resilience",
+    "Source/build status": "Detailed source architecture available",
+    "Dimensions in source": "10",
+    "Source architecture inspected": "ARII workbook v8",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: governance, teaching-learning, IT-enabled practices and institutional quality; indirect. NIRF: no direct equivalent; selected institutional data may support TLR."
+  },
+  {
+    "Engine Code": "ECRI",
+    "Engine Name": "Employability & Career Readiness Index",
+    "What it assesses": "Student employability capabilities, career readiness, work-integrated learning and employment transition",
+    "Source/build status": "Reduced question/evidence architecture available",
+    "Dimensions in source": "7",
+    "Source architecture inspected": "ECRI reduced 66-question / 22-evidence-pack workbook",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: student support, progression, placement and outcomes. NIRF: Graduation Outcomes (GO), with selected TLR links."
+  },
+  {
+    "Engine Code": "IIRA",
+    "Engine Name": "Industry Integration Readiness Assessment",
+    "What it assesses": "Institutional depth and outcomes of industry integration",
+    "Source/build status": "Adaptive metric/question/evidence architecture available",
+    "Dimensions in source": "9",
+    "Source architecture inspected": "IIRA adaptive quarterly/annual workbook",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: industry interaction, collaboration, internships and research/extension links. NIRF: GO and RP where relevant."
+  },
+  {
+    "Engine Code": "RRI",
+    "Engine Name": "Research Readiness Index",
+    "What it assesses": "Research governance, capacity, funding, ethics, outputs, collaboration and impact",
+    "Source/build status": "Detailed metric/question/evidence architecture available",
+    "Dimensions in source": "10",
+    "Source architecture inspected": "RRI integrated question bank and evidence packs v1.1",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: research, innovation, consultancy and extension. NIRF: Research & Professional Practice (RP)."
+  },
+  {
+    "Engine Code": "IERI",
+    "Engine Name": "Innovation & Entrepreneurship Readiness Index",
+    "What it assesses": "Innovation strategy, idea pipeline, prototyping, IP, incubation, funding and venture outcomes",
+    "Source/build status": "Detailed metric/question/evidence architecture available",
+    "Dimensions in source": "11",
+    "Source architecture inspected": "IERI consolidated aligned v6",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: innovation, incubation, entrepreneurship and research-related measures. NIRF: RP where relevant; not a direct equivalent."
+  },
+  {
+    "Engine Code": "TLI",
+    "Engine Name": "Teaching & Learning Index",
+    "What it assesses": "Teaching-learning practices, pedagogy, assessment, faculty readiness and learner outcomes",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "9",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: teaching-learning and evaluation. NIRF: TLR. Exact mapping pending."
+  },
+  {
+    "Engine Code": "FRI",
+    "Engine Name": "Future Readiness Index",
+    "What it assesses": "Strategic foresight, sustainability, emerging technology and institutional adaptability",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "8",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC/NIRF links depend on final metrics; no direct mapping assigned."
+  },
+  {
+    "Engine Code": "DMI",
+    "Engine Name": "Digital Maturity Index",
+    "What it assesses": "Digital infrastructure, platforms, data governance, digital services and technology-enabled operations",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "TBD",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: IT-enabled learning and institutional systems. NIRF: selected TLR data only; exact mapping pending."
+  },
+  {
+    "Engine Code": "LGI",
+    "Engine Name": "Leadership & Governance Index",
+    "What it assesses": "Leadership systems, institutional governance, planning, accountability and execution",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "TBD",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: governance, leadership and management. NIRF: no direct standalone equivalent."
+  },
+  {
+    "Engine Code": "GECI",
+    "Engine Name": "Global Engagement & Collaboration Index",
+    "What it assesses": "Internationalisation, global partnerships, mobility and international collaboration",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "TBD",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: internationalisation/collaboration where covered. NIRF: no direct standalone equivalent in overall parameters."
+  },
+  {
+    "Engine Code": "QAI",
+    "Engine Name": "Quality Assurance & Improvement Index",
+    "What it assesses": "Internal quality systems, review, evidence governance and continuous improvement",
+    "Source/build status": "Portfolio-level concept; role mapping pending metric master",
+    "Dimensions in source": "TBD",
+    "Source architecture inspected": "No approved metric/evidence source workbook inspected for this master",
+    "Indicative NAAC/NIRF relationship": "Indicative NAAC: IQAC and quality assurance processes. NIRF: indirect data quality support, not a scored parameter."
+  }
+]

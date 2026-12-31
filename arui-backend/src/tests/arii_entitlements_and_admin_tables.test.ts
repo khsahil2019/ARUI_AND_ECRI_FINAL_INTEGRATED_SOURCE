@@ -137,7 +137,7 @@ describe('ARII Entitlement Naming, Portfolio Display, and Dynamic Admin Table Co
     assert.equal(regArii.engine, 'arii');
     assert.equal(regArii.productCode, 'arii');
     assert.equal(regArii.engineEntitlements.arii, 'ACTIVE');
-    assert.equal(regArii.engineEntitlements.ecri, 'NOT_PURCHASED');
+    assert.equal(regArii.engineEntitlements.ecri, 'NOT_PROVISIONED');
     assert.equal('arui' in regArii.engineEntitlements, false, 'Canonical ARII registration must return arii instead of arui');
 
     // Login & /me with canonical productCode: "arii"
@@ -186,10 +186,11 @@ describe('ARII Entitlement Naming, Portfolio Display, and Dynamic Admin Table Co
     assert.equal(regEcriRes.status, 201);
     const regEcri = (await regEcriRes.json()) as any;
     cleanupInstIds.push(regEcri.institution.id);
-    assert.equal(regEcri.engineEntitlements.arii, 'NOT_PURCHASED');
+    assert.equal(regEcri.engineEntitlements.arii, 'NOT_PROVISIONED');
     assert.equal(regEcri.engineEntitlements.ecri, 'ACTIVE');
     assert.equal('arui' in regEcri.engineEntitlements, false);
 
+    // Deprecated checkout route returns 410 PAYMENT_WORKFLOW_REMOVED (Section 2 & 22)
     const purchaseRes = await fetch(`${apiBaseUrl}/entitlements/arii/purchase`, {
       method: 'POST',
       headers: {
@@ -198,11 +199,16 @@ describe('ARII Entitlement Naming, Portfolio Display, and Dynamic Admin Table Co
       },
       body: JSON.stringify({ paymentMethod: 'CARD', amount: 4999.0 }),
     });
-    assert.equal(purchaseRes.status, 200);
-    const purchaseBody = (await purchaseRes.json()) as any;
-    assert.equal(purchaseBody.entitlement.productCode, 'arii');
-    assert.equal(purchaseBody.entitlement.status, 'ACTIVE');
-    assert.ok(purchaseBody.transaction.transactionReference.startsWith('tx_arii_'));
+    assert.equal(purchaseRes.status, 410);
+    // Activate via payment-free MIRA provisioning instead
+    const provEnt = await (await import('../modules/entitlements/service.js')).EntitlementService.provisionEngine(
+      regEcri.institution.id,
+      'ARII',
+      regEcri.user.id,
+      { actorRole: 'MIRA_EMPLOYEE' }
+    );
+    assert.equal(provEnt.productCode, 'arii');
+    assert.equal(provEnt.status, 'ACTIVE');
 
     // C. Legacy compatibility: explicit productCode: "arui" preserves arui alongside canonical arii
     const regLegacyRes = await fetch(`${apiBaseUrl}/auth/register`, {
@@ -299,7 +305,7 @@ describe('ARII Entitlement Naming, Portfolio Display, and Dynamic Admin Table Co
       const ariiCard = uiState.cards.find((c: any) => c.title.includes('ARII'));
       const ecriCard = uiState.cards.find((c: any) => c.title.includes('ECRI'));
       assert.ok(ariiCard && ariiCard.text.includes('Entitlement Active'), `Expected active ARII card, got ${JSON.stringify(ariiCard)}`);
-      assert.ok(ecriCard && ecriCard.text.includes('Unactivated'), `Expected unactivated ECRI card, got ${JSON.stringify(ecriCard)}`);
+      assert.ok(ecriCard && ecriCard.text.includes('Provisioned by MIRA Operations'), `Expected unprovisioned ECRI card, got ${JSON.stringify(ecriCard)}`);
       assert.deepEqual(consoleErrors, []);
       assert.deepEqual(pageErrors, []);
     } finally {

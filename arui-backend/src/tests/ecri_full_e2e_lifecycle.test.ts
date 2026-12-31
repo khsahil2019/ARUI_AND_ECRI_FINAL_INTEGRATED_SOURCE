@@ -44,26 +44,23 @@ async function runFullE2ELifecycleTest() {
   );
   assert(userRes.rows.length > 0, 'Institutional Admin user registered');
 
-  // 2. Engine Entitlement & Purchase Activation
-  console.log('\n2. Testing ECRI Engine Entitlement Activation...');
+  // 2. Engine Provisioning Activation (Payment-Free MIRA Model)
+  console.log('\n2. Testing ECRI Engine Provisioning Activation...');
   await query(
     `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle)
-     VALUES ($1, 'ecri', 'NOT_PURCHASED', '2026-2027')
+     VALUES ($1, 'ecri', 'NOT_PROVISIONED', '2026-2027')
      ON CONFLICT (institution_id, product_code, cycle) DO NOTHING`,
     [institutionId]
   );
 
   const initialCheck = await EntitlementService.checkEngineAccess(institutionId, 'ecri');
-  assert(!initialCheck.isAllowed, 'Initial status is correctly NOT_PURCHASED');
+  assert(!initialCheck.isAllowed, 'Initial status is correctly NOT_PROVISIONED');
 
-  const purchaseRes = await EntitlementService.processEnginePayment(institutionId, userRes.rows[0].id, {
-    productCode: 'ecri',
-    amount: 4999.00,
-    currency: 'USD',
-    paymentMethod: 'CARD',
-    notes: `tx_e2e_${Date.now()}`
+  const provRes = await EntitlementService.provisionEngine(institutionId, 'ECRI', userRes.rows[0].id, {
+    actorRole: 'MIRA_EMPLOYEE',
+    notes: `prov_e2e_${Date.now()}`,
   });
-  assert(purchaseRes.entitlement.status === 'ACTIVE', 'Engine purchased and status is ACTIVE');
+  assert(provRes.status === 'ACTIVE', 'Engine provisioned and status is ACTIVE');
 
   // 3. Create ECRI Assessment
   console.log('\n3. Creating ECRI Assessment Pinned to ecri-v6.0...');

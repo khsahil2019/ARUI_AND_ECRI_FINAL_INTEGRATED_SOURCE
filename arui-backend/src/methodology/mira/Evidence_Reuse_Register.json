@@ -1,0 +1,1402 @@
+[
+  {
+    "Evidence ID / pack": "EV-01",
+    "Evidence / information request": "ARII_D01_AI_Governance_Charter_vYYYY.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Written AI Strategy",
+    "Potential source owner(s)": "Registrar",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-02",
+    "Evidence / information request": "ARII_D01_AI_Committee_Budget_Minutes_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Named AI Owner / Committee; ARII: Cross-Unit AI Coordination; ARII: Quarterly AI Governance Review",
+    "Potential source owner(s)": "VC",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-03",
+    "Evidence / information request": "ARII_D01_Delegation_Continuity_Matrix_YYYY.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Dedicated AI Budget",
+    "Potential source owner(s)": "Office of Strategy",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-04",
+    "Evidence / information request": "ARII_D02_Academic_Integrity_AI_Policy_vYYYY.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Acceptable AI Use Policy; ARII: AI Citation & Disclosure Rules; ARII: Policy Visibility & Awareness",
+    "Potential source owner(s)": "Academic Senate",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-05",
+    "Evidence / information request": "ARII_D02_Assessment_Fairness_Rubric_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Assessment Integrity Guardrails",
+    "Potential source owner(s)": "Examination Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-06",
+    "Evidence / information request": "ARII_D03_Approved_AI_Stack_Register_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI Ethics & Bias Review",
+    "Potential source owner(s)": "CIO Office",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-07",
+    "Evidence / information request": "ARII_D03_Lab_Compute_Equity_Waiver_Sheet_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Approved AI Tool Catalogue; ARII: Faculty AI Sandbox / Licenses",
+    "Potential source owner(s)": "IT Infrastructure",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-08",
+    "Evidence / information request": "ARII_D03_Vendor_SLA_Exit_Checklist_YYYY.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Equitable Student AI Access; ARII: Digital Accessibility Compliance",
+    "Potential source owner(s)": "Procurement",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-09",
+    "Evidence / information request": "ARII_D04_AI_Resilient_Syllabi_Pack_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Compute & Cloud Readiness",
+    "Potential source owner(s)": "Dean's Office",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-10",
+    "Evidence / information request": "ARII_D04_Redesigned_Viva_Project_Samples_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI Literacy Across Programs; ARII: Discipline-Specific AI Modules; ARII: Annual Syllabus Agility",
+    "Potential source owner(s)": "Curriculum Committee",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-11",
+    "Evidence / information request": "ARII_D05_Faculty_Training_Roster_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI-Resilient Assessment Redesign",
+    "Potential source owner(s)": "HR",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-12",
+    "Evidence / information request": "ARII_D05_AI_Champions_Workload_Memo_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Prompting & Verification Skills",
+    "Potential source owner(s)": "HR",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-13",
+    "Evidence / information request": "ARII_D06_Student_AI_Onboarding_Pack_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Faculty AI Upskilling Rate; ARII: Teaching Support & Templates",
+    "Potential source owner(s)": "Dean of Students",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-14",
+    "Evidence / information request": "ARII_D06_Critical_Verification_Pulse_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Admin Staff AI Training",
+    "Potential source owner(s)": "IQAC",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-15",
+    "Evidence / information request": "ARII_D07_DPA_Privacy_Vetting_Log_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Department AI Champions; ARII: Recognition for AI Innovation",
+    "Potential source owner(s)": "Data Protection Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-16",
+    "Evidence / information request": "ARII_D07_Incident_Drift_Register_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Student AI Onboarding; ARII: Student AI Disclosure Rate; ARII: Student AI Support Helpdesk",
+    "Potential source owner(s)": "SOC",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-17",
+    "Evidence / information request": "ARII_D07_Outage_RedTeam_Report_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Critical AI Output Evaluation; ARII: Student Feedback on AI Impact",
+    "Potential source owner(s)": "InfoSec",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-18",
+    "Evidence / information request": "ARII_D08_Research_AI_Ethics_Ledger_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Institutional Data Protection; ARII: Cybersecurity & Deepfake Readiness",
+    "Potential source owner(s)": "Office of Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-19",
+    "Evidence / information request": "ARII_D08_Applied_AI_Partners_MOU_Sheet_YYYY.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI Vendor Security Vetting",
+    "Potential source owner(s)": "Sponsored Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-20",
+    "Evidence / information request": "ARII_D09_Human_In_Loop_Ops_Matrix_YYYY-QX.xlsx",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI Incident & Misuse Log; ARII: Backup & Continuity Plan",
+    "Potential source owner(s)": "Registrar",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-21",
+    "Evidence / information request": "ARII_D09_ERP_LMS_SLA_Turnaround_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI in Research Ethics Rules",
+    "Potential source owner(s)": "IT Ops",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-22",
+    "Evidence / information request": "ARII_D10_Horizon_Scan_Brief_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Dataset Quality & Governance; ARII: Reproducibility & Model Documentation",
+    "Potential source owner(s)": "Strategy Office",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-23",
+    "Evidence / information request": "ARII_D10_Benchmark_Attestation_YYYY.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: Student AI Innovation Projects; ARII: Industry AI Collaboration",
+    "Potential source owner(s)": "IQAC",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-24",
+    "Evidence / information request": "ARII_D10_Action_Closure_P0_SignOff_YYYY-QX.pdf",
+    "Mapped engines": "ARII",
+    "Mapped metrics": "ARII: AI in Student Services; ARII: Human-in-the-Loop Decisions; ARII: Shadow AI Monitoring",
+    "Potential source owner(s)": "IQAC",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D01-EP01",
+    "Evidence / information request": "Employer Demand Intelligence \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Employer Demand Coverage; Employer Intelligence Recency; Occupational Demand Mapping; Emerging Skill Detection; Regional Labour-Market Relevance; Sector Demand Diversity",
+    "Potential source owner(s)": "Director, Training & Placement / Employer Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D01-EP02",
+    "Evidence / information request": "Employer Demand Intelligence \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Employer Signal Reliability; Demand-to-Programme Translation; Future Demand Scenario Use; Employer Intelligence Decision Use; Demand Data Governance; Demand Intelligence Improvement Rate",
+    "Potential source owner(s)": "Director, Training & Placement / Employer Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D02-EP01",
+    "Evidence / information request": "Employability Capability Framework \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Capability Taxonomy Completeness; Capability-to-Occupation Mapping; Capability Proficiency Definition; Programme Capability Mapping Coverage; Capability Assessment Coverage; Capability Gap Detection",
+    "Potential source owner(s)": "Dean Academics / Head, Employability Capability Development",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D02-EP02",
+    "Evidence / information request": "Employability Capability Framework \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Capability Progression Design; Employability Credential Coverage; Employer Validation of Capabilities; Capability Equity Coverage; Capability Governance; Capability Framework Refresh Rate",
+    "Potential source owner(s)": "Dean Academics / Head, Employability Capability Development",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D03-EP01",
+    "Evidence / information request": "Industry-Aligned Curriculum \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Industry-Informed Learning Outcomes; Occupational Curriculum Alignment; Curriculum Currency; Professional Content Relevance; Industry Validation Coverage; Future Skills Integration",
+    "Potential source owner(s)": "Dean Academics / Board of Studies Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D03-EP02",
+    "Evidence / information request": "Industry-Aligned Curriculum \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Programme Review Effectiveness; Curriculum Flexibility; Professional Standards Alignment; Work-Context Learning Coherence; Programme Employability Accountability; Curriculum Change Responsiveness",
+    "Potential source owner(s)": "Dean Academics / Board of Studies Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D04-EP01",
+    "Evidence / information request": "Experiential & Practice-Based Learning \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Authentic Project Coverage; Work-Integrated Learning Coverage; Internship/Placement Quality; Live Industry Brief Coverage; Practice Environment Quality; Experiential Supervision Quality",
+    "Potential source owner(s)": "Head, Internship & Experiential Learning",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D04-EP02",
+    "Evidence / information request": "Experiential & Practice-Based Learning \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Practice-Based Assessment; Reflection and Transfer Quality; Project Employer Relevance; Equitable Access to Experience; Employer Participation in Learning; Experiential Learning Outcome Quality",
+    "Potential source owner(s)": "Head, Internship & Experiential Learning",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D05-EP01",
+    "Evidence / information request": "Career Development Infrastructure \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Career Service Capacity; Career Guidance Coverage; Career Coaching Access; Career Exploration Coverage; Job-Search Readiness; Selection/Interview Readiness",
+    "Potential source owner(s)": "Head, Career Development Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D05-EP02",
+    "Evidence / information request": "Career Development Infrastructure \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Placement Preparation; Occupational Information Quality; Employer Exposure Access; Career Support Equity; Career Service Utilisation; Transition Support Effectiveness",
+    "Potential source owner(s)": "Head, Career Development Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D06-EP01",
+    "Evidence / information request": "Professional & Human Capabilities \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Communication Capability; Teamwork Capability; Problem-Solving Capability; Critical-Thinking Capability; Professional Judgement; Leadership and Initiative",
+    "Potential source owner(s)": "Dean Student Welfare / Head, Student Development",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D06-EP02",
+    "Evidence / information request": "Professional & Human Capabilities \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Adaptability and Learning Agility; Professional Work Behaviour; Creativity and Innovation; Ethical Judgement; Self-Management and Resilience; Interpersonal Effectiveness",
+    "Potential source owner(s)": "Dean Student Welfare / Head, Student Development",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D07-EP01",
+    "Evidence / information request": "Digital & AI-Era Work Readiness \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Digital Work Literacy; AI Work Literacy; AI Productivity Capability; AI Verification and Judgement; Digital Collaboration; Workplace Data Literacy",
+    "Potential source owner(s)": "Director, IT / Digital Learning & AI Readiness Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D07-EP02",
+    "Evidence / information request": "Digital & AI-Era Work Readiness \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Digital Problem Solving; Cyber/Privacy Work Readiness; Tool Adaptability; Human-AI Collaboration; AI-Era Role Awareness; Digital/AI Capability Validation",
+    "Potential source owner(s)": "Director, IT / Digital Learning & AI Readiness Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D08-EP01",
+    "Evidence / information request": "Portfolio & Capability Signalling \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Portfolio Coverage; Work-Sample Quality; Project Evidence Quality; Capability Narrative Quality; CV/Resume Readiness; Interview Evidence Readiness",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D08-EP02",
+    "Evidence / information request": "Portfolio & Capability Signalling \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Professional Digital Presence; Credential Signal Strength; Employer-Facing Signal Quality; Student Evidence Ownership; Evidence Authenticity; Capability Signal Effectiveness",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D09-EP01",
+    "Evidence / information request": "Employer Engagement & Recruitment Ecosystem \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Employer Network Breadth; Employer Relationship Depth; Advisory Engagement Effectiveness; Industry Co-Creation; Recruiter Engagement; Recruitment Ecosystem Strength",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D09-EP02",
+    "Evidence / information request": "Employer Engagement & Recruitment Ecosystem \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Internship Partnership Strength; Mentoring/Networking Access; Employer Confidence; Repeat Employer Engagement; Employer Diversity; Employer Ecosystem Governance",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D10-EP01",
+    "Evidence / information request": "Employment Outcome Quality \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Employment Outcome Coverage; Relevant Employment Rate; Role Quality; Compensation Quality; Employer Quality; Sector/Role Distribution",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D10-EP02",
+    "Evidence / information request": "Employment Outcome Quality \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Time-to-Employment; Outcome Transparency; Underemployment/Mismatch Rate; Further Study and Entrepreneurship Outcomes; Outcome Durability; Outcome Equity",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D11-EP01",
+    "Evidence / information request": "Career Adaptability, Lifelong Readiness & Employability Intelligence \u2014 Consolidated Evidence Pack 1",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Career Adaptability; Career Self-Management; Lifelong Learning Readiness; Occupational Mobility; Transition Readiness; Alumni Career Intelligence",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "ECRI-D11-EP02",
+    "Evidence / information request": "Career Adaptability, Lifelong Readiness & Employability Intelligence \u2014 Consolidated Evidence Pack 2",
+    "Mapped engines": "ECRI",
+    "Mapped metrics": "ECRI: Graduate Trajectory Coverage; Outcome Feedback Loop; Employability Intelligence Use; Post-Graduation Support; Institutional Learning Rate; Continuous Employability Improvement",
+    "Potential source owner(s)": "Head of relevant ECRI function",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP01",
+    "Evidence / information request": "Industry Intelligence & Foresight Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Intelligence & Foresight Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP02",
+    "Evidence / information request": "Industry Strategy & Future Pipeline Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Strategy & Future Pipeline Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP03",
+    "Evidence / information request": "Industry Relationship & Engagement Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Relationship & Engagement Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP04",
+    "Evidence / information request": "Industry Advisory & Committee Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Advisory & Committee Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP05",
+    "Evidence / information request": "Curriculum & Academic Integration Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Curriculum & Academic Integration Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP06",
+    "Evidence / information request": "Student Work-Based Learning Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Student Work-Based Learning Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP07",
+    "Evidence / information request": "Faculty\u2013Industry Engagement Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Faculty\u2013Industry Engagement Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP08",
+    "Evidence / information request": "Industry Research & Funding Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Research & Funding Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP09",
+    "Evidence / information request": "Consultancy & Knowledge Exchange Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Consultancy & Knowledge Exchange Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP10",
+    "Evidence / information request": "Technology Transfer & IP Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Technology Transfer & IP Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP11",
+    "Evidence / information request": "Industry Innovation & Startup Funding Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Innovation & Startup Funding Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP12",
+    "Evidence / information request": "Pilot, Deployment & Commercialisation Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Pilot, Deployment & Commercialisation Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP13",
+    "Evidence / information request": "Industry Outcomes & Value Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Outcomes & Value Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP14",
+    "Evidence / information request": "Industry Feedback & Institutional Response Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Feedback & Institutional Response Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP15",
+    "Evidence / information request": "International Industry Engagement Pack",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: International Industry Engagement Pack",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP16",
+    "Evidence / information request": "Industry Partner Data Quality & Deduplication",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Partner Data Quality & Deduplication",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP17",
+    "Evidence / information request": "Partner Segmentation, Strategic Value & Relationship Health",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Partner Segmentation, Strategic Value & Relationship Health",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP18",
+    "Evidence / information request": "Industry Challenge & Problem Bank",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Challenge & Problem Bank",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP19",
+    "Evidence / information request": "Workforce Demand, Skills & Role Validation",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Workforce Demand, Skills & Role Validation",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP20",
+    "Evidence / information request": "Joint Labs, Facilities & Shared Infrastructure",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Joint Labs, Facilities & Shared Infrastructure",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP21",
+    "Evidence / information request": "Industry Events, Expert Sessions & Talent Access",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Industry Events, Expert Sessions & Talent Access",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP22",
+    "Evidence / information request": "Student-to-Industry Outcomes & Employer Validation",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Student-to-Industry Outcomes & Employer Validation",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP23",
+    "Evidence / information request": "International Mobility & Cross-Border Work-Based Learning",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: International Mobility & Cross-Border Work-Based Learning",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP24",
+    "Evidence / information request": "Governance, Risk, Ethics & Data Protection in Industry Work",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: Governance, Risk, Ethics & Data Protection in Industry Work",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EP25",
+    "Evidence / information request": "International Strategic Partnerships & Global Industry Positioning",
+    "Mapped engines": "IIRA",
+    "Mapped metrics": "IIRA: International Strategic Partnerships & Global Industry Positioning",
+    "Potential source owner(s)": "Director, Industry Relations",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E01",
+    "Evidence / information request": "Research strategy, priorities and governance dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research strategy, priorities and governance dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E02",
+    "Evidence / information request": "Research portfolio and strategic alignment register",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research portfolio and strategic alignment register",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E03",
+    "Evidence / information request": "Research policy and performance-review dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research policy and performance-review dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E04",
+    "Evidence / information request": "Research workforce and workload profile",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research workforce and workload profile",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E05",
+    "Evidence / information request": "Research capability, mentoring and culture dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research capability, mentoring and culture dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E06",
+    "Evidence / information request": "Research recognition and career progression dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research recognition and career progression dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E07",
+    "Evidence / information request": "Research funding pipeline and proposal-development dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research funding pipeline and proposal-development dossier",
+    "Potential source owner(s)": "Director, Research Funding / Research Office Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E08",
+    "Evidence / information request": "Research funding diversity and seed-support dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research funding diversity and seed-support dossier",
+    "Potential source owner(s)": "Director, Research Funding / Research Office Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E09",
+    "Evidence / information request": "Grant stewardship and full-costing dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Grant stewardship and full-costing dossier",
+    "Potential source owner(s)": "Director, Research Funding / Research Office Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E10",
+    "Evidence / information request": "Research facilities, equipment and access dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research facilities, equipment and access dossier",
+    "Potential source owner(s)": "Research Ethics Committee Secretary / Research Integrity Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E11",
+    "Evidence / information request": "Library, data, computing and technical services dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Library, data, computing and technical services dossier",
+    "Potential source owner(s)": "Research Ethics Committee Secretary / Research Integrity Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E12",
+    "Evidence / information request": "Professional research administration and service journey dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Professional research administration and service journey dossier",
+    "Potential source owner(s)": "Research Ethics Committee Secretary / Research Integrity Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E13",
+    "Evidence / information request": "Research design, methods and scholarly contribution review",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research design, methods and scholarly contribution review",
+    "Potential source owner(s)": "Director, Research Infrastructure / Central Facilities Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E14",
+    "Evidence / information request": "Scholarly output portfolio and verification register",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Scholarly output portfolio and verification register",
+    "Potential source owner(s)": "Director, Research Infrastructure / Central Facilities Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E15",
+    "Evidence / information request": "Research robustness and scholarly feedback dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research robustness and scholarly feedback dossier",
+    "Potential source owner(s)": "Director, Research Infrastructure / Central Facilities Head",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E16",
+    "Evidence / information request": "Research ethics review and approval register",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research ethics review and approval register",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E17",
+    "Evidence / information request": "Research integrity policy, training and reporting system",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research integrity policy, training and reporting system",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E18",
+    "Evidence / information request": "Authorship, publication and conflict-management dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Authorship, publication and conflict-management dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E19",
+    "Evidence / information request": "Research data management and security dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research data management and security dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E20",
+    "Evidence / information request": "Doctoral supervision and research environment dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Doctoral supervision and research environment dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E21",
+    "Evidence / information request": "Doctoral progression and researcher development dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Doctoral progression and researcher development dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E22",
+    "Evidence / information request": "Research collaboration portfolio and agreements",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research collaboration portfolio and agreements",
+    "Potential source owner(s)": "Director, Research Collaboration / International Collaboration Office",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E23",
+    "Evidence / information request": "Interdisciplinary, network and community partnership dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Interdisciplinary, network and community partnership dossier",
+    "Potential source owner(s)": "Director, Research Collaboration / International Collaboration Office",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E24",
+    "Evidence / information request": "Repository, discoverability and open-access dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Repository, discoverability and open-access dossier",
+    "Potential source owner(s)": "Director, Research Impact / Knowledge Exchange",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E25",
+    "Evidence / information request": "Research data preservation and public communication dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research data preservation and public communication dossier",
+    "Potential source owner(s)": "Director, Research Impact / Knowledge Exchange",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E26",
+    "Evidence / information request": "Research use and impact case-study portfolio",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Research use and impact case-study portfolio",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "RR-E27",
+    "Evidence / information request": "Impact pathway, co-production and evaluation dossier",
+    "Mapped engines": "RRI",
+    "Mapped metrics": "RRI: Impact pathway, co-production and evaluation dossier",
+    "Potential source owner(s)": "Dean / Director Research",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "Evidence ID",
+    "Evidence / information request": "Metric",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Metric name",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M001",
+    "Evidence / information request": "Strategy clarity and mission fit",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Strategy clarity and mission fit",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M002",
+    "Evidence / information request": "Governance authority and accountability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Governance authority and accountability",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M003",
+    "Evidence / information request": "Policy and process coherence",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Policy and process coherence",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M004",
+    "Evidence / information request": "Dedicated resource commitment",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Dedicated resource commitment",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M005",
+    "Evidence / information request": "Cross-institution coordination",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Cross-institution coordination",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M006",
+    "Evidence / information request": "Performance review and improvement",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Performance review and improvement",
+    "Potential source owner(s)": "Registrar / Institutional Innovation Nodal Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M007",
+    "Evidence / information request": "Student participation breadth",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Student participation breadth",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M008",
+    "Evidence / information request": "Faculty participation breadth",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Faculty participation breadth",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M009",
+    "Evidence / information request": "Awareness of support pathways",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Awareness of support pathways",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M010",
+    "Evidence / information request": "Equitable access across disciplines and groups",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Equitable access across disciplines and groups",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M011",
+    "Evidence / information request": "Continuity of engagement",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Continuity of engagement",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M012",
+    "Evidence / information request": "Recognition and incentives for participation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Recognition and incentives for participation",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / Incubation Centre Director",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M013",
+    "Evidence / information request": "Structured opportunity sourcing",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Structured opportunity sourcing",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M014",
+    "Evidence / information request": "User and stakeholder problem discovery",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: User and stakeholder problem discovery",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M015",
+    "Evidence / information request": "Idea screening and selection quality",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Idea screening and selection quality",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M016",
+    "Evidence / information request": "Opportunity desirability assessment",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Opportunity desirability assessment",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M017",
+    "Evidence / information request": "Feasibility and viability screening",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Feasibility and viability screening",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M018",
+    "Evidence / information request": "Idea pipeline tracking and stage progression",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Idea pipeline tracking and stage progression",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M019",
+    "Evidence / information request": "Regional and societal opportunity relevance",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Regional and societal opportunity relevance",
+    "Potential source owner(s)": "Director, Incubation Centre / Head, Prototyping & Maker Facilities",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M020",
+    "Evidence / information request": "Access to structured innovation development support",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Access to structured innovation development support",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M021",
+    "Evidence / information request": "Proof-of-concept development",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Proof-of-concept development",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M022",
+    "Evidence / information request": "Experiment design and learning",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Experiment design and learning",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M023",
+    "Evidence / information request": "User testing and feedback integration",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: User testing and feedback integration",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M024",
+    "Evidence / information request": "Technical and functional validation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Technical and functional validation",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M025",
+    "Evidence / information request": "Iteration and pivot discipline",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Iteration and pivot discipline",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M026",
+    "Evidence / information request": "Cross-disciplinary solution development",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Cross-disciplinary solution development",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M027",
+    "Evidence / information request": "Social and community solution validation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Social and community solution validation",
+    "Potential source owner(s)": "IPR / Technology Transfer Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M028",
+    "Evidence / information request": "Prototype and product development access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Prototype and product development access",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M029",
+    "Evidence / information request": "Design and engineering support",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Design and engineering support",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M030",
+    "Evidence / information request": "Prototype testing and quality assurance",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Prototype testing and quality assurance",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M031",
+    "Evidence / information request": "Manufacturing and scale-up readiness",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Manufacturing and scale-up readiness",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M032",
+    "Evidence / information request": "Service and digital deployment readiness",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Service and digital deployment readiness",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M033",
+    "Evidence / information request": "Pilot implementation capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Pilot implementation capability",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M034",
+    "Evidence / information request": "Deployment, maintenance and support planning",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Deployment, maintenance and support planning",
+    "Potential source owner(s)": "Director, Incubation Centre",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M035",
+    "Evidence / information request": "IP awareness and disclosure",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: IP awareness and disclosure",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M036",
+    "Evidence / information request": "IP assessment and protection strategy",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: IP assessment and protection strategy",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M037",
+    "Evidence / information request": "IP ownership and revenue-sharing clarity",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: IP ownership and revenue-sharing clarity",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M038",
+    "Evidence / information request": "IP portfolio management",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: IP portfolio management",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M039",
+    "Evidence / information request": "Technology transfer and licensing capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Technology transfer and licensing capability",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M040",
+    "Evidence / information request": "Non-patent knowledge transfer",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Non-patent knowledge transfer",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M041",
+    "Evidence / information request": "Conflict-of-interest and responsible commercialisation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Conflict-of-interest and responsible commercialisation",
+    "Potential source owner(s)": "Head, Entrepreneurship Development / Startup Cell",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M042",
+    "Evidence / information request": "Pre-incubation pathway accessibility",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Pre-incubation pathway accessibility",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M043",
+    "Evidence / information request": "Incubation service capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Incubation service capability",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M044",
+    "Evidence / information request": "Founder selection and progression",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Founder selection and progression",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M045",
+    "Evidence / information request": "Incubator operational sustainability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Incubator operational sustainability",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M046",
+    "Evidence / information request": "Mentor network quality and deployment",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Mentor network quality and deployment",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M047",
+    "Evidence / information request": "Post-incubation and alumni support",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Post-incubation and alumni support",
+    "Potential source owner(s)": "Director, Innovation & Entrepreneurship / External Relations Officer",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M048",
+    "Evidence / information request": "Entrepreneurial learning and capability development",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Entrepreneurial learning and capability development",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M049",
+    "Evidence / information request": "Founder team formation and complementarity",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Founder team formation and complementarity",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M050",
+    "Evidence / information request": "Business model and value proposition development",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Business model and value proposition development",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M051",
+    "Evidence / information request": "Financial and operational management capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Financial and operational management capability",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M052",
+    "Evidence / information request": "Sales, negotiation and customer acquisition capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Sales, negotiation and customer acquisition capability",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M053",
+    "Evidence / information request": "Legal, regulatory and compliance readiness",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Legal, regulatory and compliance readiness",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M054",
+    "Evidence / information request": "Founder resilience and decision capability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Founder resilience and decision capability",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Funding Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M055",
+    "Evidence / information request": "Institutional seed funding availability",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Institutional seed funding availability",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M056",
+    "Evidence / information request": "External grant and innovation funding access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: External grant and innovation funding access",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M057",
+    "Evidence / information request": "Investor and capital network access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Investor and capital network access",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M058",
+    "Evidence / information request": "Funding readiness and application support",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Funding readiness and application support",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M059",
+    "Evidence / information request": "Follow-on funding pathways",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Follow-on funding pathways",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M060",
+    "Evidence / information request": "Non-financial resource access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Non-financial resource access",
+    "Potential source owner(s)": "Director, Incubation Centre / Startup Outcomes Coordinator",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M061",
+    "Evidence / information request": "Active industry and enterprise partnerships",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Active industry and enterprise partnerships",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M062",
+    "Evidence / information request": "Customer discovery and market access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Customer discovery and market access",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M063",
+    "Evidence / information request": "Industry problem statements and sponsored challenges",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Industry problem statements and sponsored challenges",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M064",
+    "Evidence / information request": "Pilot and procurement opportunities",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Pilot and procurement opportunities",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M065",
+    "Evidence / information request": "Mentor, alumni and ecosystem network activation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Mentor, alumni and ecosystem network activation",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M066",
+    "Evidence / information request": "Regional and national ecosystem integration",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Regional and national ecosystem integration",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M067",
+    "Evidence / information request": "International market and partnership access",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: International market and partnership access",
+    "Potential source owner(s)": "Dean Research / Director, Research & Innovation",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M068",
+    "Evidence / information request": "Idea-to-validated-innovation progression",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Idea-to-validated-innovation progression",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M069",
+    "Evidence / information request": "Startup formation and operational status",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Startup formation and operational status",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M070",
+    "Evidence / information request": "Venture survival and continuity",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Venture survival and continuity",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M071",
+    "Evidence / information request": "Customer adoption and revenue traction",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Customer adoption and revenue traction",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M072",
+    "Evidence / information request": "Employment and economic contribution",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Employment and economic contribution",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M073",
+    "Evidence / information request": "Social and community benefit",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Social and community benefit",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M074",
+    "Evidence / information request": "Technology adoption and knowledge utilisation",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Technology adoption and knowledge utilisation",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M075",
+    "Evidence / information request": "Institutional contribution and additionality",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Institutional contribution and additionality",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  },
+  {
+    "Evidence ID / pack": "EV-IERI-M076",
+    "Evidence / information request": "Learning from unsuccessful initiatives",
+    "Mapped engines": "IERI",
+    "Mapped metrics": "IERI: Learning from unsuccessful initiatives",
+    "Potential source owner(s)": "Registrar / Director, Innovation & Entrepreneurship",
+    "Reuse rule": "Reuse same source record where reporting period, scope, definitions and provenance match; do not reuse as proof for a different claim unless the evidence actually supports it."
+  }
+]

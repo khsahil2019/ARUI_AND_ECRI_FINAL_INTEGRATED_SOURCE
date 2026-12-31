@@ -1,0 +1,79 @@
+[
+  {
+    "Engine": "ARII",
+    "MIRA scope": "AI strategy, governance, academic integrity, access, privacy and AI use",
+    "Indicative NAAC relationship": "Potentially relevant to institutional governance, teaching-learning practices and IT-enabled systems; exact NAAC metric IDs to validate.",
+    "Indicative NIRF relationship": "No direct ARII parameter. Some underlying data may be relevant to TLR; do not claim equivalence.",
+    "Mapping status": "Indirect / metric-level review required"
+  },
+  {
+    "Engine": "ECRI",
+    "MIRA scope": "Employability capability, career services, work-integrated learning, student outcomes",
+    "Indicative NAAC relationship": "Potentially relevant to student support, progression, placement, skills and outcomes; exact criterion/metric IDs to validate.",
+    "Indicative NIRF relationship": "Graduation Outcomes (GO); selected TLR links only where the exact parameter definition supports it.",
+    "Mapping status": "Partial thematic alignment; exact crosswalk required"
+  },
+  {
+    "Engine": "IIRA",
+    "MIRA scope": "Industry relationships, internships, industry-integrated learning, faculty/research exchange and outcomes",
+    "Indicative NAAC relationship": "Potentially relevant to industry interaction, collaborations, internships, consultancy, research and extension.",
+    "Indicative NIRF relationship": "GO for eligible student outcome data; RP for eligible research/professional practice data.",
+    "Mapping status": "Partial thematic alignment; activity-specific evidence needed"
+  },
+  {
+    "Engine": "RRI",
+    "MIRA scope": "Research governance, capacity, funding, ethics, outputs, doctoral pipeline, collaboration and impact",
+    "Indicative NAAC relationship": "Research, innovation, consultancy, extension and doctoral/research-related measures.",
+    "Indicative NIRF relationship": "Research & Professional Practice (RP), subject to exact metric definitions and source data.",
+    "Mapping status": "Strong thematic alignment; not an equivalence"
+  },
+  {
+    "Engine": "IERI",
+    "MIRA scope": "Innovation strategy, idea pipeline, prototyping, IPR, incubation, funding and venture outcomes",
+    "Indicative NAAC relationship": "Innovation, incubation, entrepreneurship and research-related measures where present in current framework.",
+    "Indicative NIRF relationship": "RP only for outputs that meet NIRF definitions; startup/venture activity is not automatically a scored NIRF item.",
+    "Mapping status": "Partial thematic alignment; exact crosswalk required"
+  },
+  {
+    "Engine": "TLI",
+    "MIRA scope": "Teaching and learning",
+    "Indicative NAAC relationship": "Teaching-learning and evaluation.",
+    "Indicative NIRF relationship": "TLR.",
+    "Mapping status": "Pending metric master"
+  },
+  {
+    "Engine": "FRI",
+    "MIRA scope": "Future readiness and institutional adaptability",
+    "Indicative NAAC relationship": "Depends on final metrics.",
+    "Indicative NIRF relationship": "No direct mapping assigned.",
+    "Mapping status": "Pending metric master"
+  },
+  {
+    "Engine": "DMI",
+    "MIRA scope": "Digital maturity and institutional technology",
+    "Indicative NAAC relationship": "IT-enabled learning and institutional systems.",
+    "Indicative NIRF relationship": "Selected TLR data only where definitions match.",
+    "Mapping status": "Pending metric master"
+  },
+  {
+    "Engine": "LGI",
+    "MIRA scope": "Leadership and governance",
+    "Indicative NAAC relationship": "Governance, leadership and management.",
+    "Indicative NIRF relationship": "No direct standalone parameter; possible indirect support.",
+    "Mapping status": "Pending metric master"
+  },
+  {
+    "Engine": "GECI",
+    "MIRA scope": "Global engagement and collaboration",
+    "Indicative NAAC relationship": "Internationalisation/collaboration where covered.",
+    "Indicative NIRF relationship": "No direct standalone equivalent assigned.",
+    "Mapping status": "Pending metric master"
+  },
+  {
+    "Engine": "QAI",
+    "MIRA scope": "Quality assurance and continuous improvement",
+    "Indicative NAAC relationship": "IQAC and quality assurance processes.",
+    "Indicative NIRF relationship": "Supports data quality but is not itself a direct NIRF parameter.",
+    "Mapping status": "Pending metric master"
+  }
+]

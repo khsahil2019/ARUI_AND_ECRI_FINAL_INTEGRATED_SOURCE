@@ -36,19 +36,34 @@ export type {
 /* Session / entry                                                     */
 /* ------------------------------------------------------------------ */
 
+export interface RoleMembershipSummary {
+  id: string;
+  roleId: string;
+  roleKey: string;
+  roleTitle: string;
+  engineCode: string;
+  officeDepartment: string | null;
+}
+
 export interface SessionUser {
   id: string;
   name: string;
   email: string;
   role: Role;
+  designation?: string | null;
+  phone?: string | null;
+  miraEmployeeId?: string | null;
+  permissions?: string[];
+  allocatedInstitutionIds?: string[];
+  roleMemberships?: RoleMembershipSummary[];
 }
 
 export interface Session {
   token: string;
-  engine?: "arii" | "arui" | "ecri" | string;
-  productCode?: "arii" | "arui" | "ecri" | string;
+  engine?: "arii" | "arui" | "ecri" | "iira" | string;
+  productCode?: "arii" | "arui" | "ecri" | "iira" | string;
   user: SessionUser;
-  institution: { id: string; name: string } | null;
+  institution: { id: string; name: string; institutionCode?: string } | null;
   /** Institutional assessment the user is currently working in (null for assessors). */
   assessmentId: string | null;
   engineEntitlements?: Record<string, string>;
@@ -81,15 +96,15 @@ export interface EngineEntitlementItem {
   canonicalProductCode?: string;
   legacyProductCode?: string;
   productName: string;
-  status: "NOT_PURCHASED" | "PAYMENT_PENDING" | "ACTIVE" | "SUSPENDED" | "EXPIRED";
+  status: "NOT_PROVISIONED" | "NOT_PURCHASED" | "ACTIVE" | "SUSPENDED" | "EXPIRED";
+  readinessStatus?: "PRODUCTION_READY" | "ROLE_EVIDENCE_MAPPED" | "MAPPING_INCOMPLETE";
+  isNormalActivationAllowed?: boolean;
+  overrideBySuperAdmin?: boolean;
   cycle: string;
-  paymentId?: string;
   activatedAt?: string;
   expiresAt?: string;
   assessmentId?: string;
   assessmentStatus?: string;
-  pricingAmount?: number;
-  currency?: string;
 }
 
 export interface PortfolioView {

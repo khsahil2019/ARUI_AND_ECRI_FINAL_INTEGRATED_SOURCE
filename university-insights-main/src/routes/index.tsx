@@ -74,16 +74,18 @@ function WelcomePage() {
 
           <div className="flex items-center gap-4">
             <Link
-              to="/synthetic-validation"
+              to="/mira/engines"
               className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-[#293743] hover:text-orange transition-colors"
             >
               <ShieldCheck className="size-3.5 text-teal" />
-              <span>Synthetic Validation (12/12 PASS)</span>
+              <span>MIRA 11-Engine Register</span>
             </Link>
-            <div className="hidden md:inline-flex items-center gap-2 rounded-[2px] border border-line bg-cream-2 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-navy">
-              <span className="size-1.5 rounded-full bg-orange" />
-              <span>Triple Engines Active</span>
-            </div>
+            <Link
+              to="/mira/login"
+              className="inline-flex items-center gap-2 rounded-[2px] border border-navy bg-white px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-navy hover:bg-cream-2"
+            >
+              <span>MIRA Sign In</span>
+            </Link>
             <Link
               to="/arii/sample"
               className="cm-btn-orange px-4 py-2.5 text-[11px] uppercase tracking-[0.04em]"
@@ -136,12 +138,15 @@ function WelcomePage() {
               Readiness, and Industry Integration.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#frameworks" className="cm-btn-orange px-5 py-3 text-sm">
-                <span>Explore Assessment Engines</span>
+              <Link to="/mira/login" className="cm-btn-orange px-5 py-3 text-sm">
+                <span>Sign In to MIRA Platform</span>
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
+              <Link to="/mira/engines" className="cm-btn-ghost-light px-5 py-3 text-sm">
+                <span>Explore All 11 Engines</span>
+              </Link>
               <Link to="/arii/sample" className="cm-btn-ghost-light px-5 py-3 text-sm">
-                <span>View Sample Assessment</span>
+                <span>Sample Assessment</span>
               </Link>
             </div>
             <div className="mt-9 flex items-center gap-3 text-xs text-[#a8b5bf]">

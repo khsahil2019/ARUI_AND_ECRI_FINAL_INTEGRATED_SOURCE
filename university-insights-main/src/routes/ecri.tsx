@@ -15,6 +15,7 @@ export const Route = createFileRoute("/ecri")({
       location.pathname.startsWith("/ecri/register") ||
       location.pathname.startsWith("/ecri/forgot-password") ||
       location.pathname.startsWith("/ecri/reset-password") ||
+      location.pathname.startsWith("/ecri/engagement") ||
       location.pathname.startsWith("/ecri/sample")
     ) {
       return {};
@@ -43,6 +44,7 @@ function EcriLayout() {
     pathname.startsWith("/ecri/register") ||
     pathname.startsWith("/ecri/forgot-password") ||
     pathname.startsWith("/ecri/reset-password") ||
+    pathname.startsWith("/ecri/engagement") ||
     pathname.startsWith("/ecri/sample") ||
     !session;
 

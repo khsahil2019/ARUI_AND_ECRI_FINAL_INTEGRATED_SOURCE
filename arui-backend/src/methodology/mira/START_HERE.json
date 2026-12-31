@@ -1,0 +1,62 @@
+[
+  [
+    "MIRA ENGINE-WISE ROLE & RESPONSIBILITY MASTER",
+    "Version 1.0 \u2014 working master for review"
+  ],
+  [
+    "Purpose",
+    "Define exactly which institutional role supplies each engine\u2019s information and evidence. This master drives role nomination, individual dashboards, task routing and quarterly reminders."
+  ],
+  [
+    "Scope in this version",
+    "Detailed role/evidence mapping for ARII, ECRI, IIRA, RRI and IERI, using available source workbooks. TLI, FRI, DMI, LGI, GECI and QAI are listed in Engine_Register but their detailed metric-level role mapping remains pending because approved metric/evidence masters were not available in the inspected source set."
+  ],
+  [
+    "Important status",
+    "This is a working proposal, not a final approved role dictionary. Source-derived office/owner information is distinguished from proposed role normalisation. Institutions may nominate an equivalent designation where the actual office structure differs."
+  ],
+  [
+    "How to use",
+    "Review Engine_Register \u2192 Role_Master \u2192 Responsibility_Map. Check whether every responsibility is assigned to a specific role, whether the evidence request is realistic, and whether the same record is reused rather than requested twice."
+  ],
+  [
+    "Role assignment rule",
+    "MIRA generates roles only for selected engines, merges duplicate role designations, and allows one person to hold multiple roles. Every role requires a named primary contact; backup contact is strongly recommended."
+  ],
+  [
+    "No generic default",
+    "Avoid generic \u201cdepartment coordinator\u201d roles where the evidence has a known owner. Generic coordinator is reserved for cross-institution progress tracking, not substantive data ownership."
+  ],
+  [
+    "Quarterly rule",
+    "Stable policies and institutional master records should be carried forward and re-requested only when changed/expired. Operational data should be refreshed by its defined reporting period; outcome data should follow the appropriate cohort window."
+  ],
+  [
+    "Evidence status",
+    "The response workflow must distinguish: uploaded; information available but no formal document; not available/not established; not applicable (system eligibility gate); unable to provide; and pending. Submission completion is separate from evidence coverage and score."
+  ],
+  [
+    "NAAC/NIRF mapping",
+    "Mappings in this workbook are indicative thematic crosswalks only. Exact criterion/metric/parameter IDs, definitions, reporting periods and current framework versions must be validated in a separate controlled crosswalk before making compliance claims."
+  ],
+  [
+    "AI-only assessment",
+    "Institutional staff submit and confirm source information. MIRA software/AI processes evidence and calculates results. No MIRA human assessor is assumed in this operating model. Unresolved or unreadable evidence must be flagged, not guessed."
+  ],
+  [
+    "Source files inspected",
+    "ARII_MIRA_Complete_Workbook_v1_Final_4Q_Annual_v8; ECRI_REDUCED_66_QUESTIONS_22_EVIDENCE_PACKS; IIRA_Adaptive_Quarterly_Annual_Assessment_Model; RRI_Integrated_Question_Bank_and_Evidence_Packs_v1_1; IERI_76_Metric_Assessment_Consolidated_Aligned_v6; MIRA_Common_Assessment_Rulebook_v2_0."
+  ],
+  [
+    "Review required",
+    "Validate role titles against Indian university/college organisation structures; verify all metric-to-evidence links; complete exact NAAC/NIRF crosswalk; test role load and task volumes with a pilot institution."
+  ],
+  [
+    "Version 1.1 update",
+    "Adds question-level shared-role collaboration model, assignment entities and examples."
+  ],
+  [
+    "Important",
+    "One shared question has multiple attributable contributions and normally one consolidated institutional response."
+  ]
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "Object": "EngineQuestion",
+    "Purpose": "Versioned question within engine, dimension and metric.",
+    "Key fields / relationships": "question_id; engine_version_id; dimension_id; metric_id; question_text; response_type; required_flag; applicability_rule_id; evidence_rule_ids; status.",
+    "Lifecycle / rule": "Published versions immutable for active cycles."
+  },
+  {
+    "Object": "QuestionAssignment",
+    "Purpose": "Assignment instance for institution/cycle/question.",
+    "Key fields / relationships": "assignment_id; institution_id; cycle_id; question_id; collaboration_mode; primary_owner_user_id; consolidation_owner_user_id; due_at; status.",
+    "Lifecycle / rule": "One assignment per question/cycle by default."
+  },
+  {
+    "Object": "QuestionContributor",
+    "Purpose": "Named person contributing to a shared question.",
+    "Key fields / relationships": "assignment_id; user_id; institutional_role_id; contribution_scope; required_flag; due_at; status.",
+    "Lifecycle / rule": "Many contributors can link to one assignment."
+  },
+  {
+    "Object": "Contribution",
+    "Purpose": "A person\u2019s attributable input to the question.",
+    "Key fields / relationships": "contribution_id; assignment_id; contributor_user_id; response_part; structured_values; notes; submitted_at; version.",
+    "Lifecycle / rule": "Preserve each contribution until consolidation."
+  },
+  {
+    "Object": "ConsolidatedResponse",
+    "Purpose": "Final institutional answer for the question.",
+    "Key fields / relationships": "response_id; assignment_id; consolidated_by; response_payload; declaration; submitted_at; version.",
+    "Lifecycle / rule": "One consolidated response by default."
+  },
+  {
+    "Object": "EvidenceAsset",
+    "Purpose": "Uploaded evidence and provenance.",
+    "Key fields / relationships": "evidence_id; institution_id; uploader_user_id; storage_key; file_hash; document_type; period; scope; version; scan_status.",
+    "Lifecycle / rule": "Private storage, malware scan and access control."
+  },
+  {
+    "Object": "ResponseEvidenceLink",
+    "Purpose": "Links evidence to questions/metrics.",
+    "Key fields / relationships": "response_id/contribution_id; evidence_id; relevance_note; reporting_period; reuse_basis.",
+    "Lifecycle / rule": "Reuse only when scope, period, definitions and provenance remain valid."
+  },
+  {
+    "Object": "Clarification",
+    "Purpose": "Question-level query to contributors or consolidator.",
+    "Key fields / relationships": "clarification_id; assignment_id; raised_by; recipient; query; status; response; resolved_at.",
+    "Lifecycle / rule": "Retain all clarification history."
+  },
+  {
+    "Object": "Declaration",
+    "Purpose": "Attributable declaration by contributor, consolidator or institutional authority.",
+    "Key fields / relationships": "declaration_id; subject_type; subject_id; declaration_type; actor_id; timestamp.",
+    "Lifecycle / rule": "Separate contribution accuracy from institutional process closure."
+  },
+  {
+    "Object": "AuditEvent",
+    "Purpose": "Tamper-evident action history.",
+    "Key fields / relationships": "actor_id; tenant_id; object_type; object_id; action; before/after references; timestamp; reason; request_id.",
+    "Lifecycle / rule": "No silent edits; privileged actions require reason."
+  }
+]

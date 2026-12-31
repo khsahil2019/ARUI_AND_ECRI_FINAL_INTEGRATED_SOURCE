@@ -141,12 +141,12 @@ describe('Report Access Authentication & Multi-Tenant Authorization Security', (
       [instAId, emailCon, hash]
     );
 
-    // Grant A active ARUI only (NOT_PURCHASED on ECRI); B active ARUI
+    // Grant A active ARUI only (NOT_PROVISIONED on ECRI); B active ARUI
     await query(
       `INSERT INTO engine_entitlements (institution_id, product_code, status, cycle, activated_at)
        VALUES
          ($1, 'arui', 'ACTIVE', '2026-2027', NOW()),
-         ($1, 'ecri', 'NOT_PURCHASED', '2026-2027', NULL),
+         ($1, 'ecri', 'NOT_PROVISIONED', '2026-2027', NULL),
          ($2, 'arui', 'ACTIVE', '2026-2027', NOW())`,
       [instAId, instBId]
     );
@@ -368,11 +368,11 @@ describe('Report Access Authentication & Multi-Tenant Authorization Security', (
     });
     assert.equal(crossEngineRes.status, 403, 'ECRI token accessing ARUI report must return 403');
 
-    // Unpurchased engine entitlement -> 403 ENGINE_NOT_PURCHASED
+    // Unprovisioned engine scope -> 403 ENGINE_NOT_PROVISIONED
     const unpurchasedRes = await reqRaw(`/api/v1/assessments/${ecriAsmAId}/reports/executive.pdf`, {
       Authorization: `Bearer ${ecriTokenA}`,
     });
-    assert.equal(unpurchasedRes.status, 403, 'NOT_PURCHASED ECRI assessment must return 403');
+    assert.equal(unpurchasedRes.status, 403, 'NOT_PROVISIONED ECRI assessment must return 403');
 
     // Authenticated requests with non-existent guessed UUIDs or malformed IDs -> 404 (no data, no 500)
     const guessedUuid = '00000000-0000-4000-8000-000000000099';

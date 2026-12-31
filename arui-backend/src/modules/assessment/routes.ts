@@ -335,9 +335,9 @@ router.get('/assessments', authenticate, async (req, res) => {
 router.get('/assessments/active', authenticate, async (req, res) => {
   try {
     const productCode = normalizeProductCode((req.query.product as string) || 'arii');
-    if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(req.user.role || '')) {
+    if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN', 'MIRA_EMPLOYEE'].includes(req.user.role || '')) {
       const access = await (await import('../../modules/entitlements/service.js')).EntitlementService.checkEngineAccess(req.user.institutionId, productCode);
-      if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PURCHASED', productCode, status: access.status, message: access.reason });
+      if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PROVISIONED', productCode, status: access.status, message: access.reason });
     }
     let aRes;
     if (req.user?.institutionId) {
@@ -390,9 +390,12 @@ router.post('/assessments', authenticate, async (req, res) => {
   const { institutionId, title, scopeDomains, productCode } = req.body;
   const targetProduct = normalizeProductCode(productCode || 'arii');
   let targetInstitutionId = institutionId || req.user?.institutionId;
+  if (req.user?.role === 'MIRA_EMPLOYEE') {
+    return res.status(403).json({ error: 'MIRA_EMPLOYEE_CANNOT_SUBMIT_OR_CERTIFY', message: 'MIRA employees cannot create or alter institutional assessment submissions.' });
+  }
   if (req.user?.institutionId && !['ASSESSOR', 'LEAD_AUDITOR', 'SUPER_ADMIN'].includes(req.user.role || '')) {
     const access = await (await import('../entitlements/service.js')).EntitlementService.checkEngineAccess(req.user.institutionId, targetProduct);
-    if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PURCHASED', productCode: targetProduct, status: access.status, message: access.reason });
+    if (!access.isAllowed) return res.status(403).json({ error: 'ENGINE_NOT_PROVISIONED', productCode: targetProduct, status: access.status, message: access.reason });
   }
 
   if (req.user?.role === 'INSTITUTION_ADMIN') {

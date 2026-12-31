@@ -20,6 +20,12 @@ import aiRoutes from './modules/ai/routes.js';
 import syntheticValidationRoutes from './modules/synthetic-validation/routes.js';
 import iiraRoutes from './modules/iira/routes.js';
 import lifecycleRoutes from './modules/arii/lifecycle.routes.js';
+import miraCatalogRoutes from './modules/mira/catalog.routes.js';
+import miraAdminRoutes from './modules/mira/admin.routes.js';
+import miraOperationsRoutes from './modules/mira/operations.routes.js';
+import miraInstitutionRoutes from './modules/mira/institution.routes.js';
+import miraWorkspaceRoutes from './modules/mira/workspace.routes.js';
+import miraProcessingRoutes from './modules/mira/processing.routes.js';
 import { getLifecycleSchedulerHealth } from './modules/arii/lifecycle.service.js';
 import { getJwtSecret } from './middleware/auth.js';
 
@@ -139,6 +145,14 @@ app.get(['/api/v1', '/api'], (req, res) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/auth', authRoutes);
+
+// Mount MIRA 5-Level Enterprise Platform APIs BEFORE any broad /api/v1 middleware routers
+app.use(['/api/v1/mira', '/api/mira'], miraCatalogRoutes);
+app.use(['/api/v1/mira/admin', '/api/mira/admin'], miraAdminRoutes);
+app.use(['/api/v1/mira/operations', '/api/mira/operations'], miraOperationsRoutes);
+app.use(['/api/v1/mira/institution', '/api/mira/institution'], miraInstitutionRoutes);
+app.use(['/api/v1/mira/workspace', '/api/mira/workspace'], miraWorkspaceRoutes);
+app.use(['/api/v1/mira', '/api/mira'], miraProcessingRoutes);
 
 app.use('/api/v1', profileRoutes);
 app.use('/', profileRoutes);

@@ -175,11 +175,13 @@ export const assessmentStatusLabels = {
 export type AssessmentStatus = keyof typeof assessmentStatusLabels;
 
 export const roleLabels = {
-  institution_admin: "Institution Admin",
-  contributor: "Contributor",
+  super_admin: "MIRA Super Admin",
+  mira_employee: "MIRA Operations Advisor",
+  institution_admin: "Institutional Administrator",
+  role_owner: "Institutional Role Owner",
+  contributor: "Question Contributor",
   viewer: "Viewer",
   assessor: "Assessor",
   lead_auditor: "Lead Auditor",
-  super_admin: "Super Admin",
 } as const;
 export type Role = keyof typeof roleLabels;

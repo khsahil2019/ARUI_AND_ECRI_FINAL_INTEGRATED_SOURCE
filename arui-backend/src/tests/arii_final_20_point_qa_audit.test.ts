@@ -186,7 +186,7 @@ describe('Complete 20-Point ARII Post-Fix Release QA Audit', () => {
     cleanupInstIds.push(instAId);
     assert.equal(bodyA.engine, 'arii');
     assert.equal(bodyA.engineEntitlements.arii, 'ACTIVE');
-    assert.equal(bodyA.engineEntitlements.ecri, 'NOT_PURCHASED');
+    assert.equal(bodyA.engineEntitlements.ecri, 'NOT_PROVISIONED');
     assert.equal('arui' in bodyA.engineEntitlements, false);
 
     // Duplicate registration rejected 409

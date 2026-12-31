@@ -66,6 +66,11 @@ import { Route as IiraOverviewRouteImport } from './routes/iira.overview'
 import { Route as IiraProfileRouteImport } from './routes/iira.profile'
 import { Route as IiraSampleRouteImport } from './routes/iira.sample'
 import { Route as IiraTransformationRouteImport } from './routes/iira.transformation'
+import { Route as MiraAdminRouteImport } from './routes/mira.admin'
+import { Route as MiraInstitutionRouteImport } from './routes/mira.institution'
+import { Route as MiraLoginRouteImport } from './routes/mira.login'
+import { Route as MiraOperationsRouteImport } from './routes/mira.operations'
+import { Route as MiraWorkspaceRouteImport } from './routes/mira.workspace'
 import { Route as WorkspaceAssessmentIndexRouteImport } from './routes/_workspace.assessment.index'
 import { Route as WorkspaceAssessmentDomainRouteImport } from './routes/_workspace.assessment.$domain'
 import { Route as AriiAssessmentIndexRouteImport } from './routes/arii.assessment.index'
@@ -110,6 +115,10 @@ import { Route as IiraSampleReceiveRouteImport } from './routes/iira.sample.rece
 import { Route as IiraSampleReportsRouteImport } from './routes/iira.sample.reports'
 import { Route as IiraSampleWhatRouteImport } from './routes/iira.sample.what'
 import { Route as IiraSampleWhyRouteImport } from './routes/iira.sample.why'
+import { Route as MiraActivateTokenRouteImport } from './routes/mira.activate.$token'
+import { Route as MiraEnginesIndexRouteImport } from './routes/mira.engines.index'
+import { Route as MiraEnginesCodeRouteImport } from './routes/mira.engines.$code'
+import { Route as MiraPublicSlugRouteImport } from './routes/mira.public.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -395,6 +404,31 @@ const IiraTransformationRoute = IiraTransformationRouteImport.update({
   path: '/transformation',
   getParentRoute: () => IiraRoute,
 } as any)
+const MiraAdminRoute = MiraAdminRouteImport.update({
+  id: '/mira/admin',
+  path: '/mira/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraInstitutionRoute = MiraInstitutionRouteImport.update({
+  id: '/mira/institution',
+  path: '/mira/institution',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraLoginRoute = MiraLoginRouteImport.update({
+  id: '/mira/login',
+  path: '/mira/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraOperationsRoute = MiraOperationsRouteImport.update({
+  id: '/mira/operations',
+  path: '/mira/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraWorkspaceRoute = MiraWorkspaceRouteImport.update({
+  id: '/mira/workspace',
+  path: '/mira/workspace',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkspaceAssessmentIndexRoute =
   WorkspaceAssessmentIndexRouteImport.update({
     id: '/assessment/',
@@ -617,6 +651,26 @@ const IiraSampleWhyRoute = IiraSampleWhyRouteImport.update({
   path: '/why',
   getParentRoute: () => IiraSampleRoute,
 } as any)
+const MiraActivateTokenRoute = MiraActivateTokenRouteImport.update({
+  id: '/mira/activate/$token',
+  path: '/mira/activate/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraEnginesIndexRoute = MiraEnginesIndexRouteImport.update({
+  id: '/mira/engines/',
+  path: '/mira/engines/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraEnginesCodeRoute = MiraEnginesCodeRouteImport.update({
+  id: '/mira/engines/$code',
+  path: '/mira/engines/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MiraPublicSlugRoute = MiraPublicSlugRouteImport.update({
+  id: '/mira/public/$slug',
+  path: '/mira/public/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -670,6 +724,11 @@ export interface FileRoutesByFullPath {
   '/iira/profile': typeof IiraProfileRoute
   '/iira/sample': typeof IiraSampleRouteWithChildren
   '/iira/transformation': typeof IiraTransformationRoute
+  '/mira/admin': typeof MiraAdminRoute
+  '/mira/institution': typeof MiraInstitutionRoute
+  '/mira/login': typeof MiraLoginRoute
+  '/mira/operations': typeof MiraOperationsRoute
+  '/mira/workspace': typeof MiraWorkspaceRoute
   '/arii/': typeof AriiIndexRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
@@ -711,6 +770,9 @@ export interface FileRoutesByFullPath {
   '/iira/sample/reports': typeof IiraSampleReportsRoute
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
+  '/mira/activate/$token': typeof MiraActivateTokenRoute
+  '/mira/engines/$code': typeof MiraEnginesCodeRoute
+  '/mira/public/$slug': typeof MiraPublicSlugRoute
   '/assessment/': typeof WorkspaceAssessmentIndexRoute
   '/arii/assessment/': typeof AriiAssessmentIndexRoute
   '/arii/sample/': typeof AriiSampleIndexRoute
@@ -719,6 +781,7 @@ export interface FileRoutesByFullPath {
   '/ecri/sample/': typeof EcriSampleIndexRoute
   '/iira/assessment/': typeof IiraAssessmentIndexRoute
   '/iira/sample/': typeof IiraSampleIndexRoute
+  '/mira/engines/': typeof MiraEnginesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -764,6 +827,11 @@ export interface FileRoutesByTo {
   '/iira/overview': typeof IiraOverviewRoute
   '/iira/profile': typeof IiraProfileRoute
   '/iira/transformation': typeof IiraTransformationRoute
+  '/mira/admin': typeof MiraAdminRoute
+  '/mira/institution': typeof MiraInstitutionRoute
+  '/mira/login': typeof MiraLoginRoute
+  '/mira/operations': typeof MiraOperationsRoute
+  '/mira/workspace': typeof MiraWorkspaceRoute
   '/arii': typeof AriiIndexRoute
   '/arui': typeof AruiIndexRoute
   '/assessor': typeof AssessorIndexRoute
@@ -805,6 +873,9 @@ export interface FileRoutesByTo {
   '/iira/sample/reports': typeof IiraSampleReportsRoute
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
+  '/mira/activate/$token': typeof MiraActivateTokenRoute
+  '/mira/engines/$code': typeof MiraEnginesCodeRoute
+  '/mira/public/$slug': typeof MiraPublicSlugRoute
   '/assessment': typeof WorkspaceAssessmentIndexRoute
   '/arii/assessment': typeof AriiAssessmentIndexRoute
   '/arii/sample': typeof AriiSampleIndexRoute
@@ -813,6 +884,7 @@ export interface FileRoutesByTo {
   '/ecri/sample': typeof EcriSampleIndexRoute
   '/iira/assessment': typeof IiraAssessmentIndexRoute
   '/iira/sample': typeof IiraSampleIndexRoute
+  '/mira/engines': typeof MiraEnginesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -868,6 +940,11 @@ export interface FileRoutesById {
   '/iira/profile': typeof IiraProfileRoute
   '/iira/sample': typeof IiraSampleRouteWithChildren
   '/iira/transformation': typeof IiraTransformationRoute
+  '/mira/admin': typeof MiraAdminRoute
+  '/mira/institution': typeof MiraInstitutionRoute
+  '/mira/login': typeof MiraLoginRoute
+  '/mira/operations': typeof MiraOperationsRoute
+  '/mira/workspace': typeof MiraWorkspaceRoute
   '/arii/': typeof AriiIndexRoute
   '/arui/': typeof AruiIndexRoute
   '/assessor/': typeof AssessorIndexRoute
@@ -909,6 +986,9 @@ export interface FileRoutesById {
   '/iira/sample/reports': typeof IiraSampleReportsRoute
   '/iira/sample/what': typeof IiraSampleWhatRoute
   '/iira/sample/why': typeof IiraSampleWhyRoute
+  '/mira/activate/$token': typeof MiraActivateTokenRoute
+  '/mira/engines/$code': typeof MiraEnginesCodeRoute
+  '/mira/public/$slug': typeof MiraPublicSlugRoute
   '/_workspace/assessment/': typeof WorkspaceAssessmentIndexRoute
   '/arii/assessment/': typeof AriiAssessmentIndexRoute
   '/arii/sample/': typeof AriiSampleIndexRoute
@@ -917,6 +997,7 @@ export interface FileRoutesById {
   '/ecri/sample/': typeof EcriSampleIndexRoute
   '/iira/assessment/': typeof IiraAssessmentIndexRoute
   '/iira/sample/': typeof IiraSampleIndexRoute
+  '/mira/engines/': typeof MiraEnginesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -972,6 +1053,11 @@ export interface FileRouteTypes {
     | '/iira/profile'
     | '/iira/sample'
     | '/iira/transformation'
+    | '/mira/admin'
+    | '/mira/institution'
+    | '/mira/login'
+    | '/mira/operations'
+    | '/mira/workspace'
     | '/arii/'
     | '/arui/'
     | '/assessor/'
@@ -1013,6 +1099,9 @@ export interface FileRouteTypes {
     | '/iira/sample/reports'
     | '/iira/sample/what'
     | '/iira/sample/why'
+    | '/mira/activate/$token'
+    | '/mira/engines/$code'
+    | '/mira/public/$slug'
     | '/assessment/'
     | '/arii/assessment/'
     | '/arii/sample/'
@@ -1021,6 +1110,7 @@ export interface FileRouteTypes {
     | '/ecri/sample/'
     | '/iira/assessment/'
     | '/iira/sample/'
+    | '/mira/engines/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -1066,6 +1156,11 @@ export interface FileRouteTypes {
     | '/iira/overview'
     | '/iira/profile'
     | '/iira/transformation'
+    | '/mira/admin'
+    | '/mira/institution'
+    | '/mira/login'
+    | '/mira/operations'
+    | '/mira/workspace'
     | '/arii'
     | '/arui'
     | '/assessor'
@@ -1107,6 +1202,9 @@ export interface FileRouteTypes {
     | '/iira/sample/reports'
     | '/iira/sample/what'
     | '/iira/sample/why'
+    | '/mira/activate/$token'
+    | '/mira/engines/$code'
+    | '/mira/public/$slug'
     | '/assessment'
     | '/arii/assessment'
     | '/arii/sample'
@@ -1115,6 +1213,7 @@ export interface FileRouteTypes {
     | '/ecri/sample'
     | '/iira/assessment'
     | '/iira/sample'
+    | '/mira/engines'
   id:
     | '__root__'
     | '/'
@@ -1169,6 +1268,11 @@ export interface FileRouteTypes {
     | '/iira/profile'
     | '/iira/sample'
     | '/iira/transformation'
+    | '/mira/admin'
+    | '/mira/institution'
+    | '/mira/login'
+    | '/mira/operations'
+    | '/mira/workspace'
     | '/arii/'
     | '/arui/'
     | '/assessor/'
@@ -1210,6 +1314,9 @@ export interface FileRouteTypes {
     | '/iira/sample/reports'
     | '/iira/sample/what'
     | '/iira/sample/why'
+    | '/mira/activate/$token'
+    | '/mira/engines/$code'
+    | '/mira/public/$slug'
     | '/_workspace/assessment/'
     | '/arii/assessment/'
     | '/arii/sample/'
@@ -1218,6 +1325,7 @@ export interface FileRouteTypes {
     | '/ecri/sample/'
     | '/iira/assessment/'
     | '/iira/sample/'
+    | '/mira/engines/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -1232,7 +1340,16 @@ export interface RootRouteChildren {
   PortfolioRoute: typeof PortfolioRoute
   SyntheticValidationRoute: typeof SyntheticValidationRoute
   AruiSplatRoute: typeof AruiSplatRoute
+  MiraAdminRoute: typeof MiraAdminRoute
+  MiraInstitutionRoute: typeof MiraInstitutionRoute
+  MiraLoginRoute: typeof MiraLoginRoute
+  MiraOperationsRoute: typeof MiraOperationsRoute
+  MiraWorkspaceRoute: typeof MiraWorkspaceRoute
   AruiIndexRoute: typeof AruiIndexRoute
+  MiraActivateTokenRoute: typeof MiraActivateTokenRoute
+  MiraEnginesCodeRoute: typeof MiraEnginesCodeRoute
+  MiraPublicSlugRoute: typeof MiraPublicSlugRoute
+  MiraEnginesIndexRoute: typeof MiraEnginesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1636,6 +1753,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IiraTransformationRouteImport
       parentRoute: typeof IiraRoute
     }
+    '/mira/admin': {
+      id: '/mira/admin'
+      path: '/mira/admin'
+      fullPath: '/mira/admin'
+      preLoaderRoute: typeof MiraAdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/institution': {
+      id: '/mira/institution'
+      path: '/mira/institution'
+      fullPath: '/mira/institution'
+      preLoaderRoute: typeof MiraInstitutionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/login': {
+      id: '/mira/login'
+      path: '/mira/login'
+      fullPath: '/mira/login'
+      preLoaderRoute: typeof MiraLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/operations': {
+      id: '/mira/operations'
+      path: '/mira/operations'
+      fullPath: '/mira/operations'
+      preLoaderRoute: typeof MiraOperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/workspace': {
+      id: '/mira/workspace'
+      path: '/mira/workspace'
+      fullPath: '/mira/workspace'
+      preLoaderRoute: typeof MiraWorkspaceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_workspace/assessment/': {
       id: '/_workspace/assessment/'
       path: '/assessment'
@@ -1944,6 +2096,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IiraSampleWhyRouteImport
       parentRoute: typeof IiraSampleRoute
     }
+    '/mira/activate/$token': {
+      id: '/mira/activate/$token'
+      path: '/mira/activate/$token'
+      fullPath: '/mira/activate/$token'
+      preLoaderRoute: typeof MiraActivateTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/engines/': {
+      id: '/mira/engines/'
+      path: '/mira/engines'
+      fullPath: '/mira/engines/'
+      preLoaderRoute: typeof MiraEnginesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/engines/$code': {
+      id: '/mira/engines/$code'
+      path: '/mira/engines/$code'
+      fullPath: '/mira/engines/$code'
+      preLoaderRoute: typeof MiraEnginesCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mira/public/$slug': {
+      id: '/mira/public/$slug'
+      path: '/mira/public/$slug'
+      fullPath: '/mira/public/$slug'
+      preLoaderRoute: typeof MiraPublicSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -2221,7 +2401,16 @@ const rootRouteChildren: RootRouteChildren = {
   PortfolioRoute: PortfolioRoute,
   SyntheticValidationRoute: SyntheticValidationRoute,
   AruiSplatRoute: AruiSplatRoute,
+  MiraAdminRoute: MiraAdminRoute,
+  MiraInstitutionRoute: MiraInstitutionRoute,
+  MiraLoginRoute: MiraLoginRoute,
+  MiraOperationsRoute: MiraOperationsRoute,
+  MiraWorkspaceRoute: MiraWorkspaceRoute,
   AruiIndexRoute: AruiIndexRoute,
+  MiraActivateTokenRoute: MiraActivateTokenRoute,
+  MiraEnginesCodeRoute: MiraEnginesCodeRoute,
+  MiraPublicSlugRoute: MiraPublicSlugRoute,
+  MiraEnginesIndexRoute: MiraEnginesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

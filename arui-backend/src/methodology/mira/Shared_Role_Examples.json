@@ -1,0 +1,42 @@
+[
+  {
+    "Example": "Placement outcomes",
+    "Question / information request": "Verified placement outcomes for reporting year.",
+    "Person A contribution": "TPO provides placement counts, salary bands and employer details.",
+    "Person B contribution": "Department heads validate eligible student lists and offer records.",
+    "Primary response owner / consolidator": "TPO consolidates and submits one institutional response.",
+    "Final system treatment": "One question, two contribution tasks, one consolidated response."
+  },
+  {
+    "Example": "Research output",
+    "Question / information request": "Research output and quality information.",
+    "Person A contribution": "Research Director supplies publication and grant data.",
+    "Person B contribution": "Department coordinators validate departmental records.",
+    "Primary response owner / consolidator": "Research Director consolidates.",
+    "Final system treatment": "Conflicts flagged; evidence retains provenance."
+  },
+  {
+    "Example": "Digital systems",
+    "Question / information request": "Institutional digital systems and adoption.",
+    "Person A contribution": "IT Head supplies systems inventory and uptime.",
+    "Person B contribution": "Administrative owner supplies process adoption and usage.",
+    "Primary response owner / consolidator": "Nominated digital lead consolidates.",
+    "Final system treatment": "Question-level access; one final answer."
+  },
+  {
+    "Example": "Innovation activity",
+    "Question / information request": "Student innovation and venture support.",
+    "Person A contribution": "Incubation Director supplies startup and mentoring records.",
+    "Person B contribution": "Faculty coordinator supplies student project evidence.",
+    "Primary response owner / consolidator": "Incubation Director consolidates.",
+    "Final system treatment": "Evidence reuse is traceable."
+  },
+  {
+    "Example": "Single owner",
+    "Question / information request": "Approved institutional policy details.",
+    "Person A contribution": "Registrar uploads policy and date.",
+    "Person B contribution": "No second contributor required.",
+    "Primary response owner / consolidator": "Registrar submits.",
+    "Final system treatment": "Single-owner assignment; shared feature not forced."
+  }
+]

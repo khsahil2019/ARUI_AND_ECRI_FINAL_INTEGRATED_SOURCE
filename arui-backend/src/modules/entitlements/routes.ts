@@ -1,11 +1,10 @@
 import { Router } from 'express';
 import { authenticate } from '../../middleware/auth.js';
-import { query } from '../../db/index.js';
 import { EntitlementService } from './service.js';
 
 const router = Router();
 
-// 1. Get Full Institutional Assessment Portfolio (Instruction #60, #78)
+// 1. Get Institutional Provisioned Engine Portfolio (Payment-free MIRA scope view)
 router.get('/portfolio', authenticate, async (req, res) => {
   const institutionId = req.user?.institutionId;
   if (!institutionId) {
@@ -26,7 +25,7 @@ router.get('/portfolio', authenticate, async (req, res) => {
   }
 });
 
-// 2. Check Entitlement for a Specific Engine (Instruction #74)
+// 2. Check Provisioning Access for a Specific Engine
 router.get('/:productCode/check', authenticate, async (req, res) => {
   const institutionId = req.user?.institutionId;
   const productCode = (req.params.productCode as string) || 'ecri';
@@ -39,54 +38,21 @@ router.get('/:productCode/check', authenticate, async (req, res) => {
     const check = await EntitlementService.checkEngineAccess(institutionId, productCode);
     res.json(check);
   } catch (err: any) {
-    res.status(500).json({ error: 'Failed to verify engine access', message: err.message });
+    res.status(500).json({ error: 'Failed to verify engine provisioning', message: err.message });
   }
 });
 
-// 3. Purchase & Activate Engine Entitlement (Instructions #58, #64, #70)
-router.post('/:productCode/purchase', authenticate, async (req, res) => {
-  const institutionId = req.user?.institutionId;
-  const userId = req.user?.id;
-  const productCode = (req.params.productCode as string) || 'ecri';
-
-  if (!institutionId) {
-    return res.status(400).json({ error: 'User is not associated with an institution' });
-  }
-
-  try {
-    const result = await EntitlementService.processEnginePayment(institutionId, userId, {
-      productCode,
-      ...req.body,
-    });
-    res.json({
-      message: `${productCode.toUpperCase()} assessment engagement activated successfully`,
-      ...result,
-    });
-  } catch (err: any) {
-    res.status(500).json({ error: 'Payment and activation failed', message: err.message });
-  }
+// 3. Deprecated Payment Checkout Endpoint — Removed per MIRA Specification (Section 2 & 22)
+router.post('/:productCode/purchase', authenticate, async (_req, res) => {
+  return res.status(410).json({
+    error: 'PAYMENT_WORKFLOW_REMOVED',
+    message: 'In-app payments and checkout activation have been removed in MIRA. Agreed engines are provisioned directly by authorised MIRA Operations staff.',
+  });
 });
 
-// 4. Institutional Payment History
-router.get('/transactions', authenticate, async (req, res) => {
-  const institutionId = req.user?.institutionId;
-  if (!institutionId) {
-    return res.status(400).json({ error: 'User is not associated with an institution' });
-  }
-
-  try {
-    const payRes = await query(
-      `SELECT p.*, u.name AS user_name, u.email AS user_email 
-       FROM payments p
-       LEFT JOIN users u ON p.user_id = u.id
-       WHERE p.institution_id = $1
-       ORDER BY p.created_at DESC`,
-      [institutionId]
-    );
-    res.json(payRes.rows);
-  } catch (err: any) {
-    res.status(500).json({ error: 'Failed to retrieve transactions', message: err.message });
-  }
+// 4. Deprecated Payment Transactions Endpoint
+router.get('/transactions', authenticate, async (_req, res) => {
+  return res.json([]);
 });
 
 export default router;

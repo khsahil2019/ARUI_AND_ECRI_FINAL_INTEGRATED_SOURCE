@@ -1,11 +1,9 @@
 import { query } from '../../db/index.js';
-import { normalizeProductCode, displayEngineCode } from '../../engines/index.js';
+import { normalizeProductCode, displayEngineCode, toMiraEngineCode } from '../../engines/index.js';
 import type {
   EngineEntitlement,
   EntitlementStatus,
-  PaymentTransaction,
   PortfolioSummary,
-  PurchaseEngagementInput,
 } from './types.js';
 
 /** Maps legacy internal 'arui' code to canonical 'arii' while leaving other codes untouched. */
@@ -19,24 +17,31 @@ function dbProductCodeVariants(rawCode: string): string[] {
   return normalized === 'arui' ? ['arui', 'arii'] : [normalized];
 }
 
-function pickHigherPriorityStatus(current: string | undefined, incoming: string): string {
-  if (!current) return incoming;
-  if (current === 'ACTIVE' || incoming === 'ACTIVE') return 'ACTIVE';
-  if (current === 'PAYMENT_PENDING' || incoming === 'PAYMENT_PENDING') return 'PAYMENT_PENDING';
-  if (incoming !== 'NOT_PURCHASED') return incoming;
-  return current;
+function normalizeProvisionedStatus(raw?: string | null): EntitlementStatus {
+  const upper = String(raw || '').toUpperCase();
+  if (upper === 'ACTIVE') return 'ACTIVE';
+  if (upper === 'SUSPENDED') return 'SUSPENDED';
+  if (upper === 'EXPIRED') return 'EXPIRED';
+  return 'NOT_PROVISIONED';
+}
+
+function pickHigherPriorityStatus(current: string | undefined, incoming: string): EntitlementStatus {
+  const normIn = normalizeProvisionedStatus(incoming);
+  if (!current) return normIn;
+  if (current === 'ACTIVE' || normIn === 'ACTIVE') return 'ACTIVE';
+  if (normIn !== 'NOT_PROVISIONED') return normIn;
+  return normalizeProvisionedStatus(current);
 }
 
 export class EntitlementService {
   /**
-   * Builds the institution's engineEntitlements map using canonical keys ('arii', 'ecri', 'iira').
-   * Preserves legacy 'arui' alias only when explicitly requested for backward compatibility.
+   * Builds the institution's active/provisioned engines map using canonical keys ('arii', 'ecri', 'iira', etc.)
+   * completely free of payment dependencies or payment-pending states.
    */
   static async getEngineEntitlementsMap(
     institutionId: string,
     options?: {
       includeLegacyArui?: boolean;
-      includeInactiveStubs?: boolean;
       queryRunner?: { query: typeof query };
     }
   ): Promise<Record<string, EntitlementStatus>> {
@@ -44,6 +49,25 @@ export class EntitlementService {
     const entitlementsMap: Record<string, EntitlementStatus> = {};
     if (!institutionId) return entitlementsMap;
 
+    // 1. Authoritative MIRA institution_engines table
+    const ieRes = await runner.query(
+      `SELECT engine_code, activation_status FROM institution_engines WHERE institution_id = $1`,
+      [institutionId]
+    ).catch(() => ({ rows: [] as any[] }));
+
+    for (const row of ieRes.rows) {
+      const key = String(row.engine_code || '').trim().toLowerCase();
+      if (!key) continue;
+      const mappedStatus =
+        row.activation_status === 'ACTIVE' || row.activation_status === 'COMPLETED'
+          ? 'ACTIVE'
+          : row.activation_status === 'SUSPENDED'
+            ? 'SUSPENDED'
+            : 'NOT_PROVISIONED';
+      entitlementsMap[key] = pickHigherPriorityStatus(entitlementsMap[key], mappedStatus);
+    }
+
+    // 2. Legacy engine_entitlements synchronization (excluding removed payment statuses)
     const entRes = await runner.query(
       `SELECT product_code, status FROM engine_entitlements WHERE institution_id = $1`,
       [institutionId]
@@ -53,8 +77,8 @@ export class EntitlementService {
       if (!canonical) continue;
       entitlementsMap[canonical] = pickHigherPriorityStatus(
         entitlementsMap[canonical],
-        String(ent.status || 'NOT_PURCHASED')
-      ) as EntitlementStatus;
+        String(ent.status || 'NOT_PROVISIONED')
+      );
     }
 
     if (options?.includeLegacyArui && entitlementsMap['arii'] !== undefined) {
@@ -64,29 +88,45 @@ export class EntitlementService {
   }
 
   /**
-   * Retrieves full Institutional Assessment Portfolio across all engines (Instructions #60, #63, #78)
+   * Retrieves institutional assessment portfolio across MIRA catalogue & provisioned engines (zero payment fields).
    */
   static async getInstitutionPortfolio(
     institutionId: string,
     options?: { canonicalProductCodes?: boolean; includeLegacyArui?: boolean }
   ): Promise<PortfolioSummary> {
-    const instRes = await query(`SELECT id, name FROM institutions WHERE id = $1`, [institutionId]);
+    const instRes = await query(`SELECT id, name, institution_code FROM institutions WHERE id = $1`, [institutionId]);
     if (instRes.rows.length === 0) {
       throw new Error(`Institution not found: ${institutionId}`);
     }
     const institutionName = instRes.rows[0].name;
+    const institutionCode = instRes.rows[0].institution_code;
 
-    // Get all registered active assessment products (1 per product code)
-    const productsRes = await query(
-      `SELECT DISTINCT ON (p.code) p.code, p.name, p.description, pp.amount, pp.currency
-       FROM products p
-       LEFT JOIN product_pricing pp ON p.code = pp.product_code AND pp.is_active = true
-       WHERE p.is_active = true
-       ORDER BY p.code ASC, pp.created_at DESC NULLS LAST`
+    const enginesRes = await query(
+      `SELECT code, internal_product_code, name, readiness_status, is_normal_activation_allowed
+       FROM mira_engines
+       ORDER BY sort_order ASC`
     );
 
-    // Get all entitlements for this institution (1 per canonical product code)
-    const entRes = await query(
+    const ieRes = await query(
+      `SELECT ie.*, a.id AS assessment_id, a.status AS assessment_status
+       FROM institution_engines ie
+       LEFT JOIN assessments a ON a.institution_id = ie.institution_id
+         AND (
+           (ie.engine_code = 'ARII' AND LOWER(a.product_code) IN ('arui','arii'))
+           OR LOWER(a.product_code) = LOWER(ie.engine_code)
+         )
+       WHERE ie.institution_id = $1
+       ORDER BY ie.activated_at DESC, a.created_at DESC NULLS LAST`,
+      [institutionId]
+    );
+
+    const ieMap = new Map<string, any>();
+    for (const r of ieRes.rows) {
+      const k = String(r.engine_code || '').toUpperCase();
+      if (!ieMap.has(k)) ieMap.set(k, r);
+    }
+
+    const legRes = await query(
       `SELECT DISTINCT ON (LOWER(ee.product_code)) ee.*, a.id AS assessment_id, a.status AS assessment_status
        FROM engine_entitlements ee
        LEFT JOIN assessments a ON a.institution_id = ee.institution_id AND a.product_code = ee.product_code
@@ -94,72 +134,102 @@ export class EntitlementService {
        ORDER BY LOWER(ee.product_code), ee.created_at DESC, a.created_at DESC NULLS LAST`,
       [institutionId]
     );
-
-    const entMap = new Map<string, any>();
-    for (const r of entRes.rows) {
-      const canonical = canonicalEntitlementKey(r.product_code);
-      const existingRow = entMap.get(canonical);
-      if (!existingRow || (r.status === 'ACTIVE' && existingRow.status !== 'ACTIVE')) {
-        entMap.set(canonical, r);
-      }
+    const legMap = new Map<string, any>();
+    for (const r of legRes.rows) {
+      const c = canonicalEntitlementKey(r.product_code);
+      if (!legMap.has(c) || r.status === 'ACTIVE') legMap.set(c, r);
     }
 
     const entitlements: EngineEntitlement[] = [];
     const engineEntitlements: Record<string, EntitlementStatus> = {};
     let totalActive = 0;
 
-    for (const p of productsRes.rows) {
-      const rawDbCode = String(p.code || '').toLowerCase();
-      const canonicalCode = canonicalEntitlementKey(rawDbCode);
-      const exposedCode = options?.canonicalProductCodes ? canonicalCode : rawDbCode;
-      const existing = entMap.get(canonicalCode);
+    for (const eng of enginesRes.rows) {
+      const engineCodeUpper = String(eng.code || '').toUpperCase();
+      const canonicalCode = engineCodeUpper.toLowerCase();
+      const internalCode = String(eng.internal_product_code || canonicalCode).toLowerCase();
+      const exposedCode = options?.canonicalProductCodes ? canonicalCode : internalCode;
+      const ieRow = ieMap.get(engineCodeUpper);
+      const legRow = legMap.get(canonicalCode);
 
-      const status: EntitlementStatus = existing ? (existing.status as EntitlementStatus) : 'NOT_PURCHASED';
+      let status: EntitlementStatus = 'NOT_PROVISIONED';
+      if (ieRow) {
+        status = ieRow.activation_status === 'ACTIVE' || ieRow.activation_status === 'COMPLETED'
+          ? 'ACTIVE'
+          : ieRow.activation_status === 'SUSPENDED'
+            ? 'SUSPENDED'
+            : 'NOT_PROVISIONED';
+      } else if (legRow) {
+        status = normalizeProvisionedStatus(legRow.status);
+      }
+
       if (status === 'ACTIVE') totalActive++;
 
       engineEntitlements[canonicalCode] = status;
-      if (options?.includeLegacyArui && rawDbCode === 'arui') {
+      if (options?.includeLegacyArui && internalCode === 'arui') {
         engineEntitlements['arui'] = status;
       }
 
       entitlements.push({
-        id: existing ? existing.id : `ent-stub-${exposedCode}`,
+        id: ieRow?.id || legRow?.id || `prov-${exposedCode}`,
         institutionId,
         productCode: exposedCode,
         canonicalProductCode: canonicalCode,
-        ...(rawDbCode !== exposedCode ? { legacyProductCode: rawDbCode } : {}),
-        productName: p.name,
+        ...(internalCode !== exposedCode ? { legacyProductCode: internalCode } : {}),
+        productName: `${eng.name} (${engineCodeUpper})`,
         status,
-        cycle: existing?.cycle || '2026-2027',
-        paymentId: existing?.payment_id,
-        activatedAt: existing?.activated_at,
-        expiresAt: existing?.expires_at,
-        assessmentId: existing?.assessment_id,
-        assessmentStatus: existing?.assessment_status,
-        pricingAmount: Number(p.amount || 4999.0),
-        currency: p.currency || 'USD',
+        readinessStatus: eng.readiness_status,
+        isNormalActivationAllowed: Boolean(eng.is_normal_activation_allowed),
+        overrideBySuperAdmin: Boolean(ieRow?.override_by_super_admin),
+        cycle: ieRow?.cycle_label || legRow?.cycle || '2026-2027',
+        activatedAt: ieRow?.activated_at || legRow?.activated_at,
+        expiresAt: legRow?.expires_at,
+        assessmentId: ieRow?.assessment_id || legRow?.assessment_id,
+        assessmentStatus: ieRow?.assessment_status || legRow?.assessment_status,
       });
     }
 
     return {
       institutionId,
       institutionName,
+      institutionCode,
       entitlements,
       engineEntitlements,
       totalActiveEngagements: totalActive,
-      totalAvailableEngagements: productsRes.rows.length,
+      totalAvailableEngagements: enginesRes.rows.length,
     };
   }
 
   /**
-   * Server-side independent validation of engine entitlement (Instruction #73, #74)
+   * Server-side independent validation of provisioned engine scope (zero payment gating).
    */
   static async checkEngineAccess(
     institutionId: string,
     productCode: string
   ): Promise<{ isAllowed: boolean; status: EntitlementStatus; reason?: string }> {
+    const engineCode = toMiraEngineCode(productCode);
     const variants = dbProductCodeVariants(productCode);
     const label = displayEngineCode(productCode);
+
+    const ieRes = await query(
+      `SELECT activation_status FROM institution_engines WHERE institution_id = $1 AND engine_code = $2 LIMIT 1`,
+      [institutionId, engineCode]
+    ).catch(() => ({ rows: [] as any[] }));
+
+    if (ieRes.rows.length > 0) {
+      const actStatus = String(ieRes.rows[0].activation_status || '');
+      if (actStatus === 'ACTIVE' || actStatus === 'COMPLETED') {
+        return { isAllowed: true, status: 'ACTIVE' };
+      }
+      if (actStatus === 'SUSPENDED') {
+        return {
+          isAllowed: false,
+          status: 'SUSPENDED',
+          reason: `${label} engagement is currently suspended for this institution.`,
+        };
+      }
+    }
+
     const res = await query(
       `SELECT status, activated_at, expires_at 
        FROM engine_entitlements 
@@ -172,16 +242,15 @@ export class EntitlementService {
     if (res.rows.length === 0) {
       return {
         isAllowed: false,
-        status: 'NOT_PURCHASED',
-        reason: `${label} assessment access has not been purchased for this institution.`,
+        status: 'NOT_PROVISIONED',
+        reason: `${label} has not been provisioned as an agreed engine for this institution. Contact MIRA Operations to enable agreed scope.`,
       };
     }
 
     const entitlement = res.rows[0];
-    const status = entitlement.status as EntitlementStatus;
+    const status = normalizeProvisionedStatus(entitlement.status);
 
     if (status === 'ACTIVE') {
-      // Check expiration if set
       if (entitlement.expires_at && new Date(entitlement.expires_at) < new Date()) {
         return {
           isAllowed: false,
@@ -195,173 +264,153 @@ export class EntitlementService {
     return {
       isAllowed: false,
       status,
-      reason: `${label} assessment status is currently ${status}.`,
+      reason: `${label} engine provisioning status is ${status}.`,
     };
   }
 
   /**
-   * Activates engine entitlement and ensures initial assessment workspace exists (Instruction #58, #64)
+   * Provisions an agreed MIRA engine for an institution (MIRA Employee / Super Admin only; no payment step).
+   * Enforces SHR-14: incomplete engines cannot be activated normally unless Super Admin provides explicit override.
    */
-  static async activateEngineEntitlement(
+  static async provisionEngine(
     institutionId: string,
-    productCode: string,
-    paymentId?: string,
-    cycle: string = '2026-2027'
+    rawEngineCode: string,
+    actorUserId: string | null,
+    options?: {
+      actorRole?: string;
+      overrideIncomplete?: boolean;
+      overrideReason?: string;
+      cycle?: string;
+      notes?: string;
+    }
   ): Promise<EngineEntitlement> {
-    const rawCode = String(productCode || 'arii').trim().toLowerCase();
-    const code = normalizeProductCode(rawCode);
-    const exposedCode = rawCode === 'arui' ? 'arui' : canonicalEntitlementKey(code);
-    const label = displayEngineCode(code);
+    const engineCode = toMiraEngineCode(rawEngineCode);
+    const engineRes = await query(`SELECT * FROM mira_engines WHERE code = $1 LIMIT 1`, [engineCode]);
+    if (engineRes.rows.length === 0) {
+      throw new Error(`UNKNOWN_ENGINE: ${engineCode}`);
+    }
+    const engineRow = engineRes.rows[0];
+    const cycle = options?.cycle || '2026-2027';
 
-    // Upsert entitlement to ACTIVE
-    const entRes = await query(
-      `INSERT INTO engine_entitlements (
-         institution_id, product_code, status, cycle, payment_id, activated_at, updated_at
-       )
-       VALUES ($1, $2, 'ACTIVE', $3, $4, NOW(), NOW())
-       ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET
-         status = 'ACTIVE',
-         payment_id = COALESCE(EXCLUDED.payment_id, engine_entitlements.payment_id),
-         activated_at = COALESCE(engine_entitlements.activated_at, NOW()),
-         updated_at = NOW()
-       RETURNING *`,
-      [institutionId, code, cycle, paymentId || null]
-    );
-
-    const r = entRes.rows[0];
-
-    // Ensure an assessment instance exists for this engine
-    const existingAssess = await query(
-      `SELECT id, status FROM assessments WHERE institution_id = $1 AND product_code = $2 LIMIT 1`,
-      [institutionId, code]
-    );
-
-    let assessmentId: string;
-    let assessmentStatus: string;
-
-    if (existingAssess.rows.length === 0) {
-      // Find active methodology version for this product
-      const mvRes = await query(
-        `SELECT id FROM methodology_versions WHERE product_code = $1 AND is_active = true ORDER BY created_at DESC LIMIT 1`,
-        [code]
-      );
-      const versionId = mvRes.rows[0]?.id;
-      if (!versionId) {
-        throw new Error(`No active methodology version registered for product: ${code}`);
+    if (!engineRow.is_normal_activation_allowed) {
+      const isSuperAdmin = String(options?.actorRole || '').toUpperCase() === 'SUPER_ADMIN';
+      if (!isSuperAdmin || !options?.overrideIncomplete || !options?.overrideReason?.trim()) {
+        const err: any = new Error(
+          `${engineCode} (${engineRow.readiness_status}) cannot be normally activated until its approved metric/question/role master is completed and approved (SHR-14). Super Admin override with reason is required.`
+        );
+        err.code = 'INCOMPLETE_ENGINE_BLOCKED';
+        err.status = 422;
+        throw err;
       }
-
-      const instRes = await query(`SELECT name FROM institutions WHERE id = $1`, [institutionId]);
-      const instName = instRes.rows[0]?.name || 'Institution';
-
-      const newAssess = await query(
-        `INSERT INTO assessments (
-           product_code, institution_id, methodology_version_id, title, status, stage
-         )
-         VALUES ($1, $2, $3, $4, 'DRAFT', 'profile')
-         RETURNING id, status`,
-        [code, institutionId, versionId, `${instName} — ${label} Assessment Engagement (${cycle})`]
-      );
-      assessmentId = newAssess.rows[0].id;
-      assessmentStatus = newAssess.rows[0].status;
-
-      // Initialize institution profile
-      await query(
-        `INSERT INTO institution_profiles (institution_id, assessment_id, status, values_json)
-         VALUES ($1, $2, 'in_progress', '{}')
-         ON CONFLICT (institution_id, assessment_id) DO NOTHING`,
-        [institutionId, assessmentId]
-      );
-    } else {
-      assessmentId = existingAssess.rows[0].id;
-      assessmentStatus = existingAssess.rows[0].status;
     }
 
+    const internalCode = String(engineRow.internal_product_code || engineCode.toLowerCase()).toLowerCase();
+    const mvRes = await query(
+      `SELECT id FROM methodology_versions WHERE product_code = $1 AND is_active = true ORDER BY created_at DESC LIMIT 1`,
+      [internalCode]
+    );
+    const versionId = mvRes.rows[0]?.id || null;
+
+    const ieRes = await query(
+      `INSERT INTO institution_engines (
+         institution_id, engine_code, methodology_version_id, activation_status,
+         override_by_super_admin, override_reason, activated_by, cycle_label, notes
+       )
+       VALUES ($1,$2,$3,'ACTIVE',$4,$5,$6,$7,$8)
+       ON CONFLICT (institution_id, engine_code) DO UPDATE SET
+         activation_status = 'ACTIVE',
+         override_by_super_admin = EXCLUDED.override_by_super_admin,
+         override_reason = COALESCE(EXCLUDED.override_reason, institution_engines.override_reason),
+         activated_by = COALESCE(EXCLUDED.activated_by, institution_engines.activated_by),
+         notes = COALESCE(EXCLUDED.notes, institution_engines.notes),
+         updated_at = NOW()
+       RETURNING *`,
+      [
+        institutionId,
+        engineCode,
+        versionId,
+        Boolean(options?.overrideIncomplete),
+        options?.overrideReason || null,
+        actorUserId,
+        cycle,
+        options?.notes || null,
+      ]
+    );
+
+    let assessmentId: string | undefined;
+    let assessmentStatus: string | undefined;
+
+    if (['ARII', 'ECRI', 'IIRA'].includes(engineCode) && versionId) {
+      await query(
+        `INSERT INTO engine_entitlements (
+           institution_id, product_code, status, cycle, activated_at, updated_at
+         )
+         VALUES ($1, $2, 'ACTIVE', $3, NOW(), NOW())
+         ON CONFLICT (institution_id, product_code, cycle) DO UPDATE SET
+           status = 'ACTIVE',
+           activated_at = COALESCE(engine_entitlements.activated_at, NOW()),
+           updated_at = NOW()`,
+        [institutionId, internalCode, cycle]
+      );
+
+      const existingAssess = await query(
+        `SELECT id, status FROM assessments WHERE institution_id = $1 AND product_code = $2 LIMIT 1`,
+        [institutionId, internalCode]
+      );
+
+      if (existingAssess.rows.length === 0) {
+        const instRes = await query(`SELECT name FROM institutions WHERE id = $1`, [institutionId]);
+        const instName = instRes.rows[0]?.name || 'Institution';
+        const newAssess = await query(
+          `INSERT INTO assessments (
+             product_code, institution_id, methodology_version_id, title, status, stage
+           )
+           VALUES ($1, $2, $3, $4, 'DRAFT', 'profile')
+           RETURNING id, status`,
+          [internalCode, institutionId, versionId, `${instName} — ${engineCode} Assessment Engagement (${cycle})`]
+        );
+        assessmentId = newAssess.rows[0].id;
+        assessmentStatus = newAssess.rows[0].status;
+
+        await query(
+          `INSERT INTO institution_profiles (institution_id, assessment_id, status, values_json)
+           VALUES ($1, $2, 'in_progress', '{}')
+           ON CONFLICT (institution_id, assessment_id) DO NOTHING`,
+          [institutionId, assessmentId]
+        );
+      } else {
+        assessmentId = existingAssess.rows[0].id;
+        assessmentStatus = existingAssess.rows[0].status;
+      }
+    }
+
+    const r = ieRes.rows[0];
     return {
       id: r.id,
       institutionId: r.institution_id,
-      productCode: exposedCode,
-      canonicalProductCode: canonicalEntitlementKey(r.product_code),
-      ...(rawCode === 'arui' ? {} : r.product_code !== exposedCode ? { legacyProductCode: r.product_code } : {}),
-      productName: label,
+      productCode: engineCode.toLowerCase(),
+      canonicalProductCode: engineCode.toLowerCase(),
+      productName: `${engineRow.name} (${engineCode})`,
       status: 'ACTIVE',
-      cycle: r.cycle,
-      paymentId: r.payment_id,
+      readinessStatus: engineRow.readiness_status,
+      isNormalActivationAllowed: Boolean(engineRow.is_normal_activation_allowed),
+      overrideBySuperAdmin: Boolean(r.override_by_super_admin),
+      cycle: r.cycle_label,
       activatedAt: r.activated_at,
-      expiresAt: r.expires_at,
       assessmentId,
       assessmentStatus,
     };
   }
 
   /**
-   * Processes payment and activates the engine-specific entitlement (Instructions #58, #64, #73)
+   * Backward-compatible non-payment activation helper for existing engine test fixtures.
    */
-  static async processEnginePayment(
+  static async activateEngineEntitlement(
     institutionId: string,
-    userId: string | undefined,
-    input: PurchaseEngagementInput
-  ): Promise<{ transaction: PaymentTransaction; entitlement: EngineEntitlement }> {
-    const rawCode = String(input.productCode || 'arii').trim().toLowerCase();
-    const code = normalizeProductCode(rawCode);
-    const exposedCode = rawCode === 'arui' ? 'arui' : canonicalEntitlementKey(code);
-    const label = displayEngineCode(code);
-
-    // Get pricing amount
-    const priceRes = await query(
-      `SELECT amount, currency FROM product_pricing WHERE product_code = $1 AND is_active = true LIMIT 1`,
-      [code]
-    );
-    if (priceRes.rows.length === 0) throw new Error(`No active price configured for ${code}`);
-    const amount = Number(priceRes.rows[0].amount);
-    const currency = String(priceRes.rows[0].currency);
-    if (input.amount !== undefined && Number(input.amount) !== amount) throw new Error('PRICE_MISMATCH');
-    if (input.currency !== undefined && String(input.currency).toUpperCase() !== currency.toUpperCase()) throw new Error('CURRENCY_MISMATCH');
-    const paymentMode = process.env.PAYMENT_MODE || 'manual';
-
-    const txRef = `tx_${rawCode === 'arui' ? 'arui' : label.toLowerCase()}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const invoiceNum = `INV-${label}-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-
-    const payRes = await query(
-      `INSERT INTO payments (
-         institution_id, user_id, product_code, amount, currency, payment_method,
-         transaction_reference, status, invoice_number, notes
-       )
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $10, $8, $9)
-       RETURNING *`,
-      [
-        institutionId,
-        userId || null,
-        code,
-        amount,
-        currency,
-        input.paymentMethod || 'CARD',
-        txRef,
-        invoiceNum,
-        input.notes || `Institutional assessment engagement activation for ${label}`,
-        paymentMode === 'manual' ? 'SUCCESS' : 'PENDING',
-      ]
-    );
-
-    const payRow = payRes.rows[0];
-    const transaction: PaymentTransaction = {
-      id: payRow.id,
-      institutionId: payRow.institution_id,
-      userId: payRow.user_id,
-      productCode: exposedCode,
-      amount: Number(payRow.amount),
-      currency: payRow.currency,
-      paymentMethod: payRow.payment_method,
-      transactionReference: payRow.transaction_reference,
-      status: payRow.status,
-      invoiceNumber: payRow.invoice_number,
-      createdAt: payRow.created_at,
-    };
-
-    if (payRow.status !== 'SUCCESS') {
-      throw new Error('PAYMENT_PENDING_PROVIDER_CONFIRMATION');
-    }
-    const entitlement = await this.activateEngineEntitlement(institutionId, rawCode, transaction.id);
-
-    return { transaction, entitlement };
+    productCode: string,
+    _unusedRef?: string,
+    cycle: string = '2026-2027'
+  ): Promise<EngineEntitlement> {
+    return this.provisionEngine(institutionId, productCode, null, { cycle });
   }
 }

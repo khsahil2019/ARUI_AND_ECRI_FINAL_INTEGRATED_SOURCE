@@ -103,6 +103,13 @@ export function InstitutionalPortfolioPage() {
               <strong className="text-foreground">{user?.name}</strong>
               <span className="text-muted-foreground text-[11px]">{institutionName}</span>
             </div>
+            <Link
+              to="/mira/institution"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#0f4c5c] px-3 py-1.5 font-semibold text-white hover:bg-[#0b3a47] transition-colors"
+            >
+              <span>MIRA Institution Hub</span>
+              <ArrowRight className="size-3.5" />
+            </Link>
             <button
               onClick={handleLogout}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -173,8 +180,8 @@ export function InstitutionalPortfolioPage() {
                       <CheckCircle2 className="size-3.5" /> Entitlement Active
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-400">
-                      <Lock className="size-3.5" /> Unactivated
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                      <Lock className="size-3.5" /> Provisioned by MIRA Operations
                     </span>
                   )}
                 </div>
@@ -233,8 +240,8 @@ export function InstitutionalPortfolioPage() {
                       <CheckCircle2 className="size-3.5" /> Entitlement Active
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-bold text-amber-800 dark:text-amber-400">
-                      <Lock className="size-3.5" /> Unactivated
+                    <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                      <Lock className="size-3.5" /> Provisioned by MIRA Operations
                     </span>
                   )}
                 </div>
